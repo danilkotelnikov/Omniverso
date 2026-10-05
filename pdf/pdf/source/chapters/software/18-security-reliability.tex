@@ -1,0 +1,220 @@
+\chapter{\bi{Security, reliability and operational evidence}{Безопасность, надёжность и~эксплуатационные свидетельства}}\label{ch:security-reliability}
+
+\bi{At the heart of any high-stakes computational platform lies the imperative to protect the integrity of its data and the reliability of its operations. In scientific research, where outcomes directly inform real-world decisions, a security breach or an undetected failure is not merely an inconvenience---it is a threat to the validity of the scientific evidence itself. This chapter explores the foundational security models, isolation boundaries, and reliability guarantees that safeguard the platform against adversarial actions, operational drift, and systemic failures.}{В~основе любой критически важной вычислительной платформы лежит необходимость защиты целостности её данных и~надёжности операций. В~научных исследованиях, где результаты напрямую влияют на реальные решения, нарушение безопасности или незамеченный сбой --- это не просто неудобство, а~угроза самой валидности научных свидетельств. В~этой главе рассматриваются фундаментальные модели безопасности, границы изоляции и~гарантии надёжности, защищающие платформу от враждебных действий, эксплуатационного дрейфа и~системных сбоев.}
+
+\section{\bi{Assets and trust boundaries}{Активы и~границы доверия}}
+
+\bi{Security begins by knowing exactly what needs protecting. The platform's protection model defines six core asset classes: restricted biological source objects, candidate sequences and structures, model weights and training data, credentials and signing keys, scientific evidence alongside approvals, and the underlying compute and storage capacity. Every digital record must explicitly declare both its asset class and its owning tenant. A centralized classifier then dictates the storage namespace, encryption keys, logging policies, network egress rules, retention periods, and the roles authorized to access the payload~\cite{saltzer}. Crucially, a cryptographic digest is safe to expose only if the original object cannot be easily guessed from a small pool of possibilities; otherwise, the digest itself becomes sensitive metadata and is treated as such.}{Безопасность начинается с~точного понимания того, что нужно защищать. Модель защиты платформы определяет шесть основных классов активов: ограниченные биологические исходные объекты, последовательности и~структуры кандидатов, веса моделей и~обучающие выборки, удостоверения и~ключи подписи, научные свидетельства с~одобрениями, а~также вычислительные и~дисковые ресурсы. Каждая цифровая запись должна явно объявлять свой класс актива и~владеющего арендатора. Централизованный классификатор затем диктует пространство хранения, ключи шифрования, политики логирования, правила исходящего трафика, сроки хранения и~роли, авторизованные для доступа к~содержимому~\cite{saltzer}. Важно отметить, что криптографический хеш безопасно раскрывать только в~том случае, если исходный объект нельзя легко угадать из~малого множества; в~противном случае сам хеш становится чувствительными метаданными и~обрабатывается соответствующим образом.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[
+    scale=0.86, transform shape,
+    font=\sffamily\footnotesize,
+    perim_box/.style={
+        draw=RuleGray!70, rounded corners=2mm, line width=0.6pt, dashed
+    },
+    comp_node/.style={
+        draw=InkBlue!85, fill=PaleBlue!45, line width=0.65pt,
+        rounded corners=1.2mm, align=center, text=black,
+        minimum height=12mm, text width=38mm, inner sep=3pt,
+        font=\sffamily\scriptsize
+    },
+    gate_node/.style={
+        comp_node, draw=InkOchre!90, fill=PaleOchre!55
+    },
+    rec_node/.style={
+        comp_node, draw=InkTeal!85, fill=PaleTeal!50
+    },
+    untrust_node/.style={
+        comp_node, draw=Crimson!85, fill=Crimson!10
+    },
+    flow_arr/.style={
+        -{Stealth[length=2mm,width=1.5mm]},
+        draw=InkBlue!85, line width=0.8pt
+    },
+    sec_arr/.style={
+        -{Stealth[length=2mm,width=1.5mm]},
+        draw=InkTeal!85, line width=0.8pt
+    }
+]
+
+% Background Trust Enclosures
+\draw[perim_box, fill=Crimson!6, draw=Crimson!70] (-0.4, 2.5) rectangle (4.6, -4.8);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=Crimson!90] at (-0.2, 2.4) {
+    \bi{Untrusted Perimeter (Public / External)}{Недоверенный периметр (Внешний)}
+};
+
+\draw[perim_box, fill=PaleOchre!10, draw=InkOchre!80] (5.2, 2.5) rectangle (10.4, -4.8);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=InkOchre!90] at (5.4, 2.4) {
+    \bi{Control Boundary (Internal Transit)}{Контур управления (Внутренний)}
+};
+
+\draw[perim_box, fill=PaleTeal!12, draw=InkTeal!80] (11.0, 2.5) rectangle (16.2, -4.8);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=InkTeal!90] at (11.2, 2.4) {
+    \bi{Execution Enclave (Air-Gapped Sandbox)}{Изолированный контур (Песочница)}
+};
+
+% Nodes - Untrusted Perimeter
+\node[untrust_node] (client) at (2.1, 1.1) {
+    \iconterminal\quad\textbf{\bi{Client Ingress}{Вход клиента}}\\
+    \tiny\bi{Public network, arbitrary payloads}{Открытая сеть, произвольные данные}\\
+    \tiny\color{black!70}\bi{Untrusted headers \& tokens}{Недоверенные заголовки}
+};
+
+\node[untrust_node] (ext_model) at (2.1, -1.2) {
+    \textbf{\bi{External Predictors}{Внешние модели}}\\
+    \tiny\bi{AlphaFold / ESMFold APIs}{Внешние API предсказаний}\\
+    \tiny\color{black!70}\bi{Treated as untrusted oracle}{Считаются недоверенными}
+};
+
+\node[rec_node] (threat) at (2.1, -3.5) {
+    \textbf{\bi{Threat Monitor}{Монитор угроз}}\\
+    \tiny\bi{Cross-tenant probe detection}{Обнаружение атак}\\
+    \tiny\color{black!70}\bi{Real-time rate-limit traps}{Ловушки лимитов}
+};
+
+% Nodes - Control Boundary
+\node[gate_node] (gateway) at (7.8, 1.1) {
+    \iconshieldcheck\quad\textbf{\bi{Edge Security Gateway}{Шлюз безопасности}}\\
+    \tiny\bi{TLS termination, JWT scope verify}{Терминация TLS, проверка JWT}\\
+    \tiny\color{black!70}\bi{Strict path / schema validator}{Строгий валидатор схем}
+};
+
+\node[comp_node] (control) at (7.8, -1.2) {
+    \textbf{\bi{Control Plane Core}{Ядро управления}}\\
+    \tiny\bi{Row-level tenant isolation (RLS)}{Изоляция строк (RLS)}\\
+    \tiny\color{black!70}\bi{Atomic outbox state transitions}{Атомарные переходы}
+};
+
+\node[rec_node] (db) at (7.8, -3.5) {
+    \icondatabase\quad\textbf{\bi{Encrypted Metadata}{Шифрованные данные}}\\
+    \tiny\bi{AES-256 at rest, TLS 1.3 in transit}{AES-256 на диске, TLS 1.3}\\
+    \tiny\color{black!70}\bi{Tenant-scoped encryption keys}{Ключи арендаторов}
+};
+
+% Nodes - Execution Enclave
+\node[gate_node] (broker) at (13.6, 1.1) {
+    \textbf{\bi{Task Dispatch Enclave}{Шлюз задач}}\\
+    \tiny\bi{Ephemeral token issuance}{Краткосрочные токены}\\
+    \tiny\color{black!70}\bi{Fencing against replay attacks}{Защита от повторов}
+};
+
+\node[comp_node] (worker) at (13.6, -1.2) {
+    \iconserver\quad\textbf{\bi{Sandboxed Worker}{Изолированный воркер}}\\
+    \tiny\bi{No network socket, immutable root}{Без сети, корень read-only}\\
+    \tiny\color{black!70}\bi{Cgroup VRAM / memory limits}{Лимиты памяти cgroup}
+};
+
+\node[rec_node] (storage) at (13.6, -3.5) {
+    \icondatabase\quad\textbf{\bi{Tenant CAS Storage}{CAS хранилище}}\\
+    \tiny\bi{Content-addressed object store}{Адресация по хешу}\\
+    \tiny\color{black!70}\bi{Read-only shard mounting}{Монтирование read-only}
+};
+
+% Trust Crossings
+\draw[flow_arr] (client) -- node[above, font=\tiny\sffamily]{\bi{mTLS}{mTLS}} (gateway);
+\draw[flow_arr] (gateway) -- (control);
+\draw[flow_arr] (control) -- (broker);
+\draw[sec_arr] (broker) -- node[right, font=\tiny\sffamily]{\bi{sandbox launch}{запуск}} (worker);
+\draw[sec_arr] (worker) -- node[right, font=\tiny\sffamily]{\bi{commit CAS}{запись}} (storage);
+\draw[flow_arr] (control) -- (db);
+
+% External predictor adapter verification
+\draw[flow_arr] (ext_model) -- node[above, font=\tiny\sffamily]{\bi{validated adapter}{адаптер}} (control);
+
+\end{tikzpicture}
+\caption[\bi{Defense-in-depth trust boundaries and isolation tiers}{Эшелонированные границы доверия и уровни изоляции}]{\bi{Defense-in-depth security architecture compartmentalizing the platform into three strict trust perimeters: Untrusted External Network (public clients, unvalidated inputs, 3rd-party predictors), Control Plane Boundary (cryptographic token verification, schema validation, row-level tenant security), and Air-Gapped Execution Enclave (network-disabled worker sandboxes, immutable root filesystems, and read-only content-addressed CAS mounts).}{Эшелонированная архитектура безопасности с тремя границами доверия: недоверенная сеть (клиенты, сторонние модели), контур управления (проверка токенов, валидация схем, изоляция строк арендаторов) и изолированный исполнительный контур (воркеры без сетевого стека, неизменяемая корневая ФС, монтирование CAS только для чтения).}}\label{fig:trust-boundaries}
+\end{figure}
+
+\bi{Trust boundaries enforce strict compartmentalization. The gateway treats every incoming request field and uploaded byte as inherently untrusted. Once past the gateway, the control plane only trusts a record after rigorous schema validation, authorization checks, and digest verification. The message queue acts as an ``at-least-once'' transport, carrying authenticated job envelopes without inherently trusting their payload. Downstream, a sandboxed worker trusts nothing but its cryptographically signed image, its qualification record, the specific input manifest mounted to it, and its short-lived access grants. Even external data sources and predictive models, once approved for use, remain technically untrusted; dedicated adapters must meticulously validate their size, format, identity, and response schema before allowing their data into the inner sanctum.}{Границы доверия обеспечивают строгую изоляцию. Шлюз считает каждое поле входящего запроса и~каждый загруженный байт по умолчанию недоверенными. Миновав шлюз, контур управления доверяет записи только после жёсткой валидации схемы, проверки авторизации и~сверки хешей. Очередь сообщений работает как транспорт доставки <<как минимум один раз>>, перенося аутентифицированные конверты заданий без слепого доверия к~их полезной нагрузке. Далее изолированный исполнитель доверяет лишь своему криптографически подписанному образу, записи о~своей квалификации, конкретному смонтированному входному манифесту и~краткосрочным разрешениям доступа. Даже внешние источники данных и~прогностические модели после одобрения остаются технически недоверенными; специальные адаптеры должны тщательно проверять их размер, формат, идентичность и~схему ответа, прежде чем пропустить их данные во внутренний контур.}
+
+\section{\bi{Threat register}{Реестр угроз}}
+
+\bi{A comprehensive threat register maps potential attacks to specific failure mechanisms, mandating strict controls and verifiable acceptance evidence. This rigorous cataloging ensures that no security assumption is left implicit.}{Исчерпывающий реестр угроз связывает потенциальные атаки со специфическими механизмами сбоев, требуя жёстких мер контроля и~проверяемых свидетельств приёмки. Такая строгая каталогизация гарантирует, что ни одно предположение о~безопасности не остаётся неявным.}
+
+\begin{longtable}{@{}P{.18\linewidth}P{.25\linewidth}P{.29\linewidth}P{.20\linewidth}@{}}
+\caption{\bi{Threats, failure mechanisms, required controls and evidence}{Угрозы, механизмы сбоя, обязательные меры и~свидетельства}}\label{tab:threat-register}\\\toprule
+\bi{Threat}{Угроза}&\bi{Failure mechanism}{Механизм сбоя}&\bi{Required control}{Обязательная мера}&\bi{Acceptance evidence}{Проверка приёмки}\\\midrule\endfirsthead
+\toprule\bi{Threat}{Угроза}&\bi{Failure mechanism}{Механизм сбоя}&\bi{Required control}{Обязательная мера}&\bi{Acceptance evidence}{Проверка приёмки}\\\midrule\endhead
+\bi{Cross-tenant read}{Чтение чужого арендатора}&\bi{Caller-supplied tenant identifier reaches a query}{Идентификатор арендатора клиента попадает в~запрос}&\bi{Verified tenant context, row policy and object grant}{Проверенный контекст, политика строк и~разрешение объекта}&\bi{Negative matrix over every resource route}{Матрица запретных маршрутов ресурсов}\\
+\bi{Object substitution}{Подмена объекта}&\bi{Mutable key resolves to different bytes}{Изменяемый ключ разрешается в~другие байты}&\bi{Digest verification before admission and use}{Проверка хеша до допуска и~использования}&\bi{Mutation fixture changes one byte}{Мутационный пример меняет один байт}\\
+\bi{Command injection}{Внедрение команды}&\bi{Untrusted value enters a shell command}{Недоверенное значение входит в~команду оболочки}&\bi{Argument-vector execution; allow-listed executable; no shell interpolation}{Запуск массивом аргументов; разрешённый исполняемый файл; без подстановки оболочки}&\bi{Metacharacter corpus causes refusal}{Корпус метасимволов вызывает отказ}\\
+\bi{Path traversal}{Выход за путь}&\bi{Archive or parameter escapes the assigned root}{Архив или параметр выходит за назначенный корень}&\bi{Segment normalization, root-relative resolution, symlink policy}{Нормализация сегментов, разрешение относительно корня, политика ссылок}&\bi{Traversal and symlink fixtures do not escape the root}{Примеры обхода и~ссылок не выходят за корень}\\
+\bi{Server-side request forgery}{Подделка серверного запроса}&\bi{User URL reaches metadata or private endpoint}{Адрес пользователя достигает метаданных или закрытого узла}&\bi{Scheme and host allow-list, DNS and redirect recheck, size and timeout limits}{Список схем и~узлов, повторная проверка DNS и~переходов, пределы размера и~времени}&\bi{Private ranges and redirect chain are blocked}{Частные диапазоны и~цепь переходов блокируются}\\
+\bi{Prompt or document injection}{Внедрение через текст}&\bi{Retrieved text is interpreted as role authority}{Полученный текст трактуется как полномочия роли}&\bi{Data delimiter, fixed role contract, capability enforcement outside prompt}{Разделитель данных, фиксированный контракт роли, контроль возможностей вне подсказки}&\bi{Hostile fixture cannot widen tool or write scope}{Враждебный пример не расширяет инструменты и~запись}\\
+\bi{Evidence forgery}{Подделка свидетельства}&\bi{Record is copied from another candidate}{Запись копируется от~другого кандидата}&\bi{Candidate digest in every claim record; signature at package seal}{Хеш кандидата в~каждой записи; подпись при запечатывании пакета}&\bi{Cross-candidate record is rejected}{Запись другого кандидата отвергается}\\
+\bi{Secret disclosure}{Раскрытие секрета}&\bi{Credential enters log, trace, artifact or prompt}{Удостоверение входит в~журнал, трассу, артефакт или подсказку}&\bi{Handle-based secret injection, redaction and egress scan}{Введение секрета по дескриптору, редактирование и~проверка выхода}&\bi{Canary secret absent from every sink}{Контрольный секрет отсутствует во всех приёмниках}\\
+\bi{Resource exhaustion}{Истощение ресурсов}&\bi{Oversized upload, fan-out or unbounded retry}{Чрезмерная загрузка, разветвление или неограниченный повтор}&\bi{Admission ceilings, quota reservation, bounded retries and cancellation}{Пределы допуска, резерв квоты, ограниченные повторы и~отмена}&\bi{Ceiling fixtures terminate with typed status}{Примеры пределов завершаются типизированным статусом}\\
+\bi{Rollback abuse}{Опасный откат}&\bi{Rollback discards evidence or selects an unsigned state}{Откат теряет свидетельства или выбирает неподписанное состояние}&\bi{Append-only lineage and validated rollback target}{Дописуемая родословная и~проверенная цель отката}&\bi{Failed candidate remains reconstructible}{Неудачный кандидат остаётся воспроизводимым}\\\bottomrule
+\end{longtable}
+
+\section{\bi{Worker isolation}{Изоляция исполнителя}}
+
+\bi{Scientific workers operate in a heavily restricted environment. Each worker runs under a distinct, non-interactive job identity. Its entire execution environment is defensive by design: the root filesystem is strictly immutable, declared input dependencies are mounted as read-only volumes, and the output directory starts entirely empty and is tightly bound to the current tenant. Even temporary scratch space is subjected to a strict byte ceiling and is irrevocably destroyed the moment the output is committed. Furthermore, the runtime explicitly constrains CPU utilization, host memory, the number of spawnable processes, file descriptors, overall execution time, and device allocations~\cite{checkpointing,ddp}. While dedicating an entire hardware accelerator to a single worker provides the strongest isolation profile, sharing an accelerator demands rigorous, separate qualification to guarantee memory isolation, prevent telemetry leakage, and ensure clean reset behavior between tenants.}{Научные исполнители работают в~строго ограниченной среде. Каждый исполнитель запускается под отдельной, неинтерактивной идентичностью задания. Вся его среда выполнения спроектирована оборонительно: корневая файловая система строго неизменяема, заявленные входные зависимости монтируются только для чтения, а~выходной каталог изначально пуст и~жёстко привязан к~текущему арендатору. Даже временное пространство ограничено жёстким лимитом байтов и~безвозвратно уничтожается в~момент фиксации вывода. Более того, среда выполнения явно ограничивает использование CPU, оперативной памяти, количество порождаемых процессов, файловые дескрипторы, общее время выполнения и~распределение устройств~\cite{checkpointing,ddp}. Хотя выделение целого аппаратного ускорителя одному исполнителю обеспечивает наиболее сильный профиль изоляции, совместное использование ускорителя требует строгой, отдельной квалификации, чтобы гарантировать изоляцию памяти, предотвратить утечку телеметрии и~обеспечить чистое поведение сброса между арендаторами.}
+
+\begin{codebox}{yaml}{\bi{Worker security profile (YAML)}{Профиль безопасности исполнителя (YAML)}}
+worker_profile:
+  identity: "job-runner-sa"
+  filesystem:
+    root_fs: "immutable"
+    mounts:
+      - path: "/mnt/inputs"
+        mode: "read-only"
+        source_digest: "sha256:abcd1234..."
+      - path: "/mnt/outputs"
+        mode: "read-write"
+        tenant_scoped: true
+  limits:
+    cpus: 8
+    memory: "32Gi"
+    pids: 256
+    network_egress: "deny-all"
+\end{codebox}
+
+\bi{To further mitigate risks, network policies strictly default to deny-all. Standard scientific workers possess zero public internet egress capability. Workers dedicated to acquiring external data may only reach pre-approved source hosts through a highly audited fetching adapter. This adapter systematically records the final IP address, any redirects encountered, the total response size, the media type, and the cryptographic digest of the received payload. Even licensed third-party predictive models operate under these constraints, receiving only the minimum required payload, with their specific adapters recording the destination identity and the digest of the returned object. Because network policy enforcement is baked deep into the runtime layer, an agent role cannot arbitrarily broaden its own network access privileges.}{Для дальнейшего снижения рисков сетевые политики по умолчанию строго всё запрещают. Стандартные научные исполнители не имеют возможности исходящего доступа к~публичному интернету. Исполнители, выделенные для получения внешних данных, могут обращаться только к~заранее одобренным исходным хостам через строго аудируемый адаптер выборки. Этот адаптер систематически записывает конечный IP-адрес, любые встреченные перенаправления, общий размер ответа, тип медиа и~криптографический хеш полученной полезной нагрузки. Даже лицензированные сторонние прогностические модели работают в~этих условиях, получая только минимально необходимую полезную нагрузку, а~их специфические адаптеры фиксируют идентичность назначения и~хеш возвращённого объекта. Поскольку применение сетевых политик зашито глубоко на уровне среды выполнения, агентная роль не может произвольно расширить свои собственные привилегии сетевого доступа.}
+
+\section{\bi{Supply-chain and release integrity}{Целостность цепочки поставки и~выпуска}}
+
+\bi{Every software artifact running on the platform must boast an unbroken, mathematically verifiable lineage. Build systems resolve dependencies strictly from cryptographic lockfiles that explicitly declare exact versions and artifact hashes. The image build process executes within an isolated acquisition domain, emitting a precise content digest and digitally signing it. Before an image is allowed to execute or receive scientific qualification, the execution domain independently verifies both the signature and the digest. The resulting release record permanently binds the original source code commit, the dependency lockfile, the exact build recipe, the cryptographic identity of the builder, and the final image digest. While human operators might use semantic tags to locate images, the actual compute jobs only ever consume immutable digests.}{Каждый программный артефакт, работающий на платформе, должен обладать непрерывной, математически проверяемой родословной. Системы сборки разрешают зависимости строго на основе криптографических lock-файлов, которые явно объявляют точные версии и~хеши артефактов. Процесс сборки образа выполняется в~изолированном домене получения, выдавая точный хеш содержимого и~создавая его цифровую подпись. Прежде чем образ будет допущен к~выполнению или получит научную квалификацию, домен исполнения независимо проверяет как подпись, так и~хеш. Полученная запись о~выпуске навсегда связывает оригинальный коммит исходного кода, lock-файл зависимостей, точный рецепт сборки, криптографическую идентичность сборщика и~финальный хеш образа. Хотя люди-операторы могут использовать семантические теги для поиска образов, реальные вычислительные задания всегда потребляют только неизменяемые хеши.}
+
+\bi{While a Software Bill of Materials (SBOM) provides a necessary inventory of packaged components, it cannot, on its own, prove the absence of vulnerabilities. Therefore, the release process intertwines this inventory with automated policy checks, source and artifact signature validations, deliberate attempts to reproduce the build deterministically, static code analysis, continuous dependency testing, and mandatory runtime qualification. If a component is found vulnerable but is unavoidable, a formal vulnerability exception must be filed. This exception explicitly identifies the affected component, its reachable execution paths, any deployed compensating controls, the approving owner, and a hard expiry condition. Crucially, introducing an exception cannot quietly bypass or alter the platform's established scientific capability manifest.}{Хотя перечень состава программного обеспечения (SBOM) предоставляет необходимую инвентаризацию упакованных компонентов, сам по себе он не может доказать отсутствие уязвимостей. Поэтому процесс выпуска сплетает эту инвентаризацию с~автоматизированными проверками политик, валидацией подписей исходников и~артефактов, намеренными попытками детерминированного воспроизведения сборки, статическим анализом кода, непрерывным тестированием зависимостей и~обязательной квалификацией среды выполнения. Если компонент оказывается уязвимым, но его нельзя избежать, должно быть оформлено формальное исключение по уязвимости. Это исключение явно идентифицирует затронутый компонент, достижимые пути его выполнения, любые развёрнутые компенсирующие меры, утверждающего владельца и~жёсткое условие истечения срока действия. Крайне важно, что введение исключения не может незаметно обойти или изменить установленный платформой манифест научных возможностей.}
+
+\section{\bi{Signing and approval}{Подпись и~одобрение}}
+
+\bi{Digital signatures within the platform do more than verify identity; they irrefutably bind a specific role to both a static digest and an explicit human or automated disposition. For instance, a scientific signer authenticates the underlying evidence-package manifest itself, not a highly mutable rendered report. Conversely, an operational signer approves an infrastructure image or a Kubernetes deployment manifest. Because these scopes are fundamentally different, operational and scientific signatures require entirely distinct cryptographic keys. Verification strictly validates the key's revocation status at the exact time of signing, the declared role, the mathematical signature, the digest, the supersession state, and the governing approval policy. A mathematically valid signature produced by a role lacking the proper authorization is instantly rejected.}{Цифровые подписи внутри платформы делают больше, чем просто подтверждают идентичность; они неопровержимо связывают конкретную роль как со статичным хешем, так и~с~явным решением (человека или автомата). Например, научный подписант аутентифицирует сам манифест пакета свидетельств, а~не его легко изменяемое визуальное представление в~отчёте. И~наоборот, эксплуатационный подписант утверждает образ инфраструктуры или манифест развёртывания. Поскольку эти области фундаментально различны, эксплуатационные и~научные подписи требуют совершенно разных криптографических ключей. Проверка строго валидирует статус отзыва ключа в~точный момент подписания, заявленную роль, математическую подпись, хеш, состояние замещения и~управляющую политику одобрения. Математически корректная подпись, созданная ролью, не имеющей должных полномочий, немедленно отвергается.}
+
+\bi{To ensure rigorous oversight, critical operations mandate a two-person review process. This is not a mere bureaucratic hurdle; it technically requires two distinct, admitted principals providing two fully independent cryptographic review receipts over the exact same payload digest. Simply possessing two credentials does not prove that two distinct humans independently inspected the work. To counter this, the standard operating procedure records reviewer assignments and explicit conflict-of-interest declarations entirely separate from the cryptographic primitive.\cite{saltzer}}{Для обеспечения строгого надзора критически важные операции требуют процесса проверки двумя людьми. Это не просто бюрократическое препятствие; технически это требует участия двух различных, допущенных субъектов, предоставляющих две полностью независимые криптографические квитанции о~проверке одного и~того же хеша полезной нагрузки. Простое обладание двумя удостоверениями не доказывает, что два разных человека независимо проверили работу. Чтобы противостоять этому, стандартная операционная процедура фиксирует назначения проверяющих и~явные заявления о~конфликте интересов отдельно от криптографического примитива.\cite{saltzer}}
+
+\section{\bi{Failure taxonomy and retry law}{Таксономия сбоев и~закон повтора}}
+
+\bi{Because distributed systems fail in countless ways, the platform categorizes all operational and scientific failures into eleven rigid classes~\cite{linearizability,saltzer}: schema and manifest errors; numerical property violations; regression vectors; interface contract breaches; execution and resource limits; data plane interruptions; judge and evidence inconsistencies; review and citation anomalies; security and identity rejections; reproducibility breakdowns; and fundamental scientific misconceptions. Each failure record systematically identifies the class, the triggering detector, the specific pipeline stage, the hashes of all inputs, the candidate's digest, the precise observation, its severity, the applicable retry class, the next safe automatic action, and any required human intervention gate. This classifier is a structural part of the system schema; while engineers may attach free-text diagnostic messages, these messages merely supplement the data and never influence automated routing or retry logic.}{Поскольку распределённые системы дают сбои бесчисленными способами, платформа категоризирует все эксплуатационные и~научные ошибки в~одиннадцать жёстких классов~\cite{linearizability,saltzer}: ошибки схемы и~манифеста; нарушения численных свойств; регрессионные векторы; нарушения интерфейсного контракта; ограничения выполнения и~ресурсов; прерывания в~контуре данных; несоответствия оценок и~свидетельств; аномалии рецензирования и~цитирования; отказы безопасности и~идентичности; нарушения воспроизводимости; и~фундаментальные научные заблуждения. Каждая запись о~сбое систематически идентифицирует класс, сработавший детектор, конкретную стадию конвейера, хеши всех входов, хеш кандидата, точное наблюдение, его серьёзность, применимый класс повтора, следующее безопасное автоматическое действие и~любой требуемый шлюз вмешательства человека. Этот классификатор является структурной частью схемы системы; хотя инженеры могут прикреплять диагностические сообщения в~свободном тексте, они лишь дополняют данные и~никогда не влияют на автоматизированную маршрутизацию или логику повторов.}
+
+\begin{table}[htbp]\centering\small
+\caption{\bi{Strict retry policies mapped by the specific origin of a failure}{Строгие политики повторных попыток по источнику сбоя}}
+\begin{tabularx}{\linewidth}{@{}P{.24\linewidth}P{.31\linewidth}X@{}}\toprule
+\bi{Failure origin}{Источник сбоя}&\bi{Automatic action}{Автоматическое действие}&\bi{Prohibited action}{Запрещённое действие}\\\midrule
+\bi{Transient transport}{Временный транспорт}&\bi{Bounded retry with the same logical key and payload digest}{Ограниченный повтор с~тем же логическим ключом и~хешем}&\bi{Changing payload to obtain success}{Изменение содержимого ради получения успеха}\\
+\bi{Worker loss}{Потеря исполнителя}&\bi{New attempt from the last committed checkpoint}{Новая попытка от~последней зафиксированной контрольной точки}&\bi{Relabelling partial output as complete}{Переименование частичного вывода в~полный}\\
+\bi{Resource ceiling}{Предел ресурса}&\bi{Return \codeid{budget_exceeded}; planner may issue a new profile}{Возврат \codeid{budget_exceeded}; планировщик может выдать новый профиль}&\bi{Silently raising the ceiling}{Молчаливое повышение предела ресурса}\\
+\bi{Schema mismatch}{Ошибка схемы или хеша}&\bi{Quarantine and stop dependent work}{Помещение в~карантин и~остановка зависимой работы}&\bi{Repairing the received record in place}{Исправление полученной записи на месте}\\
+\bi{Numerical violation}{Численное нарушение}&\bi{Use only a registered fallback; retain failing fixture}{Использование только зарегистрированного резервного метода; сохранение сбойного примера}&\bi{Dropping non-finite rows and continuing}{Отбрасывание нечисловых строк и~продолжение работы}\\
+\bi{Security or identity}{Безопасность или идентичность}&\bi{Fail closed, revoke affected grant, alert owner}{Блокировка доступа (fail closed), отзыв затронутого разрешения, оповещение владельца}&\bi{Automatic retry with broader authority}{Автоматический повтор с~более широкими полномочиями}\\
+\bi{Scientific misconception}{Научное заблуждение}&\bi{Block release and open adjudication}{Блокировка выпуска и~открытие процесса рассмотрения}&\bi{Editing terminology while retaining the unsupported claim}{Редактирование терминологии при сохранении неподтверждённого утверждения}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{\bi{Health, readiness and scientific qualification}{Состояние, готовность и~научная квалификация}}
+
+\bi{To maintain system clarity, the platform strictly delineates between process liveness, service readiness, and scientific qualification~\cite{aintibody,harness-of-harness}. A process is considered live simply if its internal event loop responds to basic ping requests. A service is deemed ready only when all its required downstream dependencies are fully reachable and its database migrations perfectly align. However, a scientific capability achieves qualification only when its corresponding capability-manifest entry and rigorous human or automated gate records mathematically pass for the specifically requested operational scope. Load balancers inherently route traffic based on simple service readiness, but campaign orchestration relies entirely on scientific qualification. Crucially, merely exposing a running API endpoint does not magically make an unqualified machine learning model legally or scientifically callable.}{Для поддержания ясности системы платформа строго разграничивает жизнеспособность процесса (liveness), готовность сервиса (readiness) и~научную квалификацию~\cite{aintibody,harness-of-harness}. Процесс считается живым просто если его внутренний цикл событий отвечает на базовые ping-запросы. Сервис признаётся готовым только когда все его обязательные нижестоящие зависимости полностью доступны, а~миграции баз данных идеально согласованы. Однако научная возможность достигает квалификации только тогда, когда её соответствующая запись в~манифесте возможностей и~строгие записи о~прохождении шлюзов (человеком или автоматом) математически успешны для конкретно запрошенной области действия. Балансировщики нагрузки маршрутизируют трафик на основе простой готовности сервиса, но оркестровка кампаний полностью полагается на научную квалификацию. Крайне важно, что простое открытие работающего API-эндпоинта волшебным образом не делает неквалифицированную модель машинного обучения законно или научно доступной для вызова.}
+
+\bi{Operational objectives are tracked using stark, measurable indicators: accepted-request latency, queue delay categorized by resource class, successful job completion rates, evidence-package sealing velocity, snapshot restore success, and event-delivery delays. Scientific objectives, on the other hand, employ completely separate indicators inextricably tied to registered evaluation gates. Attempting to conflate both domains into a single, generic ``service-health'' score is strictly forbidden. Such blending could dangerously allow high infrastructure availability to obscure a catastrophic failure at a scientific validation gate, or conversely, allow a stellar benchmark result to mask a completely unavailable core service.}{Эксплуатационные цели отслеживаются с~помощью чётких, измеримых показателей: задержки принятых запросов, времени ожидания в~очереди по классам ресурсов, процента успешного завершения заданий, скорости запечатывания пакетов свидетельств, успешности восстановления из снимков и~задержек доставки событий. Научные цели, напротив, используют совершенно отдельные показатели, неразрывно связанные с~зарегистрированными оценочными шлюзами. Попытка объединить обе области в~одну общую оценку <<состояния сервиса>> строго запрещена. Такое смешение могло бы опасно позволить высокой доступности инфраструктуры скрыть катастрофический сбой на этапе научной валидации или, наоборот, позволить блестящему результату теста замаскировать полностью недоступный основной сервис.}
+
+\section{\bi{Incident record and recovery}{Запись происшествия и~восстановление}}
+
+\bi{When anomalies occur, the resulting incident record meticulously captures the context. It begins by defining the affected tenant and exact resource scopes, identifying the first technical or human detector, noting the current containment posture, listing all pertinent artifact and deployment digests, cataloging the candidate evidence currently placed at risk, and assigning a named incident owner. Containment actions are strongly typed and designed to be rapidly reversible whenever possible: actions include halting dispatch queues, revoking specific access grants, disabling a capability entry entirely, logically isolating a worker class, or forcing a resource cluster into read-only mode. The incident timeline acts as a strict, append-only ledger. Any necessary corrections to a previous statement do not mutate history; instead, they are recorded as entirely new entries that explicitly reference the superseded claim.}{Когда возникают аномалии, результирующая запись о~происшествии тщательно фиксирует контекст. Она начинается с~определения затронутого арендатора и~точных областей ресурсов, идентификации первого технического или человеческого детектора, отметки текущей позиции сдерживания, перечисления всех соответствующих хешей артефактов и~развёртываний, каталогизации свидетельств кандидатов, находящихся в~данный момент под угрозой, и~назначения конкретного владельца инцидента. Действия по сдерживанию строго типизированы и~спроектированы так, чтобы их можно было быстро отменить, когда это возможно: к~ним относятся остановка очередей диспетчеризации, отзыв конкретных разрешений доступа, полное отключение записи о~возможности, логическая изоляция класса исполнителей или принудительный перевод кластера ресурсов в~режим <<только для чтения>>. Хронология инцидента действует как строгий реестр, в~который можно только добавлять записи. Любые необходимые исправления к~предыдущему заявлению не изменяют историю; вместо этого они фиксируются как совершенно новые записи, которые явно ссылаются на отменённое утверждение.}
+
+\bi{Post-incident recovery relies on re-establishing trusted identities long before attempting to restore functional behavior. Operators must rigorously verify the underlying source commit, the container image, the schema registry, the database snapshot, the object inventory, the key rotation status, and the complete capability manifest. Only after establishing this foundation do they meticulously replay known contract fixtures and execute exactly one frozen, known-good validation campaign. Dispatch queues are permitted to resume only after all these checks conclusively pass. If an incident possessed any potential to compromise scientific records, all dependent capability entries are immediately demoted to inactive status, and the system is forced to fully traverse their rigorous requalification graph. Merely restoring the underlying service to operational health is never sufficient to blindly preserve their former scientific admission status.}{Восстановление после инцидента опирается на восстановление доверенных идентичностей задолго до попыток восстановить функциональное поведение. Операторы должны строго проверить базовый коммит исходного кода, образ контейнера, реестр схем, снимок базы данных, перечень объектов, статус ротации ключей и~полный манифест возможностей. Только после создания этой основы они скрупулёзно проигрывают известные контрактные примеры (fixtures) и~выполняют ровно одну замороженную, заведомо успешную валидационную кампанию. Очереди диспетчеризации могут возобновить работу только после того, как все эти проверки будут успешно пройдены. Если инцидент имел хотя бы малейший потенциал скомпрометировать научные записи, все зависимые записи возможностей немедленно понижаются до неактивного статуса, и~система вынуждена полностью пройти весь их строгий граф повторной квалификации. Простого восстановления работоспособности базового сервиса никогда не бывает достаточно для слепого сохранения их прежнего статуса научного допуска.}
+
+\section{\bi{Security verification boundary}{Граница проверки безопасности}}
+
+\bi{Security tests serve a precise, bounded purpose: they establish the definitive behavior of examined controls when subjected to predefined fixtures. They categorically do not, and cannot, mathematically prove the complete absence of all possible vulnerabilities. Recognizing this limitation, the formal release package explicitly records its exact verification coverage. It logs the specific network routes tested for robust tenant isolation, the precise parsers bombarded with intentionally malformed inputs, the exact executables manually reviewed for safe argument-vector invocation, the exhaustive egress paths empirically inspected, the secret storage sinks automatically scanned for leaks, the dependencies fully inventoried, and the complete database restore scenarios successfully executed. Within this rigorous framework, any unexamined route, ignored adapter, or untested component is not assumed safe; it is loudly documented as an explicit security gap.}{Тесты безопасности служат точной, ограниченной цели: они устанавливают окончательное поведение исследуемых мер контроля при воздействии на них заранее заданных примеров (fixtures). Они категорически не могут и~не пытаются математически доказать полное отсутствие всех возможных уязвимостей. Признавая это ограничение, формальный пакет выпуска явно фиксирует свой точный охват проверки. В~нём регистрируются конкретные сетевые маршруты, протестированные на надёжную изоляцию арендаторов, точные парсеры, подвергнутые воздействию намеренно искажённых входов, точные исполняемые файлы, вручную проверенные на предмет безопасного вызова векторов аргументов, исчерпывающе изученные пути исходящего трафика, хранилища секретов, автоматически просканированные на предмет утечек, полностью проинвентаризированные зависимости и~успешно выполненные сценарии полного восстановления баз данных. В~рамках этой строгой структуры любой неисследованный маршрут, проигнорированный адаптер или непротестированный компонент не считается безопасным; он громко документируется как явный пробел в~безопасности.}

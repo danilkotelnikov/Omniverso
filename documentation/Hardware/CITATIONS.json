@@ -1,0 +1,8 @@
+{
+  "section": "Hardware",
+  "files": {
+    "00 Compute Topology and Job Distribution.md": [],
+    "01 NVIDIA Training and Inference Qualification.md": [],
+    "02 Resource Self-Identification and Scenario Profiles.md": []
+  }
+}

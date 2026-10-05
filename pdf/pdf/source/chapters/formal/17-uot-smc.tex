@@ -1,0 +1,451 @@
+\chapter{\bi{Unbalanced contact transport and sequential Monte Carlo}{Несбалансированный транспорт контактов и последовательный Монте-Карло}}\label{ch:formal-uot-smc}
+\chaptermark{\bi{Transport and particle inference}{Транспорт и метод частиц}}
+
+\section{\bi{Physical contact allocation with soft marginal relaxation}{Распределение физических контактов с мягкой релаксацией маргиналов}}
+
+\bi{The structural interface between an antibody and its target antigen represents a spatially localized, chemically heterogeneous contact zone. In contrast to global macromolecular docking or full-sequence alignment, only a restricted subset of paratope and epitope residues participate directly in intermolecular interactions. Classical balanced optimal transport (Monge--Kantorovich formulation) requires strict mass conservation: every unit of reference mass assigned to the paratope must be mapped to an equivalent unit of mass on the antigen. When applied to macromolecular complexes, balanced transport introduces catastrophic physical artifacts: peripheral framework residues and distal non-epitope surface patches are forcefully coupled under unphysically high transport penalties, corrupting the energetic interpretation of the contact interface.}{Структурный интерфейс между антителом и целевым антигеном представляет собой пространственно локализованную, химически гетерогенную контактную зону. В отличие от глобального макромолекулярного докинга или выравнивания полных последовательностей, лишь ограниченное подмножество остатков паратопа и эпитопа непосредственно участвует в межмолекулярных взаимодействиях. Классический сбалансированный оптимальный транспорт (постановка Монжа--Канторовича) требует строгого сохранения массы: каждая единица опорной массы паратопа обязана отображаться в эквивалентную единицу массы антигена. Применительно к макромолекулярным комплексам сбалансированный транспорт порождает катастрофические физические артефакты: периферические каркасные остатки и удалённые участки поверхности антигена принудительно связываются под действием искусственно завышенных штрафов, искажая энергетический смысл интерфейса.}
+
+\bi{To circumvent this fundamental pathology, Omniverso formulates contact assignment through \emph{Unbalanced Optimal Transport} (UOT)~\cite{chizat-uot,sejourne-usinkhorn}. Let $a \in \R_+^m$ and $b \in \R_+^n$ denote strictly positive reference capacity vectors assigned to the $m$ paratope candidate sites and $n$ antigen epitope residues, respectively. Typically, $a_i$ and $b_j$ represent solvent-accessible surface areas (SASA) or atomic contact capacities. Let $C \in \R_+^{m \times n}$ denote a dimensionless contact cost matrix, where $C_{ij}$ quantifies the energetic or spatial impedance of forming a bond between paratope site $i$ and antigen site $j$:
+\begin{equation}\label{eq:contact-cost-scaling}
+C_{ij} = \frac{d(\mathbf{x}_i, \mathbf{y}_j)^2}{\ell_0^2} + \psi_{\mathrm{chem}}(i, j),
+\end{equation}
+where $d(\mathbf{x}_i, \mathbf{y}_j)$ is the Euclidean distance between representative sidechain centroids, $\ell_0 = 4.5\text{ \AA}$ is the characteristic non-covalent interaction scale, and $\psi_{\mathrm{chem}}$ incorporates electrostatic and hydrogen-bonding compatibility penalties.}{Чтобы преодолеть эту принципиальную патологию, Omniverso формулирует задачу контактного сопряжения через \emph{несбалансированный оптимальный транспорт} (UOT)~\cite{chizat-uot,sejourne-usinkhorn}. Пусть $a \in \R_+^m$ и $b \in \R_+^n$ обозначают строго положительные векторы опорной ёмкости, приписанные $m$ позициям паратопа и $n$ остаткам эпитопа соответственно. Как правило, $a_i$ и $b_j$ отражают доступную растворителю площадь поверхности (SASA) или атомную контактную ёмкость. Пусть $C \in \R_+^{m \times n}$ — безразмерная матрица стоимости контактов, где $C_{ij}$ выражает энергетическое или пространственное сопротивление образованию связи между позицией паратопа $i$ и остатком антигена $j$:
+\begin{equation}\label{eq:contact-cost-scaling}
+C_{ij} = \frac{d(\mathbf{x}_i, \mathbf{y}_j)^2}{\ell_0^2} + \psi_{\mathrm{chem}}(i, j),
+\end{equation}
+где $d(\mathbf{x}_i, \mathbf{y}_j)$ — евклидово расстояние между центроидами боковых цепей, $\ell_0 = 4{,}5\text{ \AA}$ — характерный масштаб нековалентного взаимодействия, а $\psi_{\mathrm{chem}}$ учитывает электростатическую и гидрофобную несовместимость.}
+
+\bi{A non-negative coupling matrix $\Gamma \in \R_+^{m \times n}$ assigns transported contact mass to residue pairs. Its realized row and column marginals are given by $r = \Gamma \mathbf{1}_n \in \R_+^m$ and $c = \Gamma^\top \mathbf{1}_m \in \R_+^n$. Rather than enforcing rigid equality constraints $r = a$ and $c = b$, UOT penalizes marginal discrepancies using the generalized Kullback--Leibler (GKL) divergence. For non-negative vectors $x, y \in \R_+^p$, the generalized relative entropy is defined as:
+\begin{equation}\label{eq:gkl-uot}
+\operatorname{GKL}(x \parallel y) = \sum_{k=1}^p \left[ x_k \log \frac{x_k}{y_k} - x_k + y_k \right],
+\end{equation}
+under the standard lower-semicontinuous conventions $0 \log 0 = 0$, $0 \log(0/0) = 0$, and $x_k \log(x_k / 0) = +\infty$ for $x_k > 0$. The GKL divergence is non-negative, convex in both arguments, and vanishes if and only if $x = y$.}{Неотрицательная матрица сопряжения $\Gamma \in \R_+^{m \times n}$ распределяет контактную массу по парам остатков. Её фактические строчные и столбцовые маргинали равны $r = \Gamma \mathbf{1}_n \in \R_+^m$ и $c = \Gamma^\top \mathbf{1}_m \in \R_+^n$. Вместо наложения жёстких ограничений $r = a$ и $c = b$ несбалансированный транспорт штрафует отклонения маргиналов через обобщённую дивергенцию Кульбака--Лейблера (GKL). Для неотрицательных векторов $x, y \in \R_+^p$ обобщённая относительная энтропия определяется формулой:
+\begin{equation}\label{eq:gkl-uot}
+\operatorname{GKL}(x \parallel y) = \sum_{k=1}^p \left[ x_k \log \frac{x_k}{y_k} - x_k + y_k \right],
+\end{equation}
+с полунепрерывными снизу соглашениями $0 \log 0 = 0$, $0 \log(0/0) = 0$ и $x_k \log(x_k / 0) = +\infty$ при $x_k > 0$. Дивергенция GKL неотрицательна, выпукла по обоим аргументам и обращается в ноль тогда и только тогда, когда $x = y$.}
+
+\bi{The entropy-regularized unbalanced optimal transport primal objective is formulated as:
+\begin{equation}\label{eq:uot-primal-formal}
+\mathcal{T}_{\rho, \varepsilon}(a, b; C) = \min_{\Gamma \ge 0} \left\{ \langle C, \Gamma \rangle + \rho \, \operatorname{GKL}(r \parallel a) + \rho \, \operatorname{GKL}(c \parallel b) + \varepsilon \, \operatorname{GKL}(\Gamma \parallel a \otimes b) \right\},
+\end{equation}
+where $\langle C, \Gamma \rangle = \sum_{i,j} C_{ij} \Gamma_{ij}$ is the linear transport expenditure, $\rho > 0$ is the marginal relaxation scale, $\varepsilon > 0$ is the entropic smoothing parameter, and $(a \otimes b)_{ij} = a_i b_j$ denotes the tensor product reference measure.}{Энтропийно регуляризованная прямая задача несбалансированного оптимального транспорта формулируется как:
+\begin{equation}\label{eq:uot-primal-formal-ru}
+\mathcal{T}_{\rho, \varepsilon}(a, b; C) = \min_{\Gamma \ge 0} \left\{ \langle C, \Gamma \rangle + \rho \, \operatorname{GKL}(r \parallel a) + \rho \, \operatorname{GKL}(c \parallel b) + \varepsilon \, \operatorname{GKL}(\Gamma \parallel a \otimes b) \right\},
+\end{equation}
+где $\langle C, \Gamma \rangle = \sum_{i,j} C_{ij} \Gamma_{ij}$ — линейные транспортные затраты, $\rho > 0$ — параметр релаксации маргиналов, $\varepsilon > 0$ — коэффициент энтропийного сглаживания, а $(a \otimes b)_{ij} = a_i b_j$ задаёт опорную меру тензорного произведения.}
+
+\bi{Each term in \eqref{eq:uot-primal-formal} governs a distinct physical mechanism. The cost term $\langle C, \Gamma \rangle$ penalizes unfavorable spatial separations and electrostatic repulsion. The marginal penalties $\rho \operatorname{GKL}(r \parallel a)$ and $\rho \operatorname{GKL}(c \parallel b)$ price the destruction or creation of contact mass: when a surface site cannot find an energetically favorable partner within interaction distance, the optimizer dynamically reduces its realized marginal ($r_i < a_i$), incurring a penalty proportional to $\rho$ rather than forcing an artificial contact. Finally, the entropic regularization $\varepsilon \operatorname{GKL}(\Gamma \parallel a \otimes b)$ enforces strictly convex thermodynamic dispersion across degenerate binding poses.}{Каждое слагаемое в \eqref{eq:uot-primal-formal-ru} отвечает за отдельный физический механизм. Член стоимости $\langle C, \Gamma \rangle$ штрафует неблагоприятные пространственные расстояния и электростатическое отталкивание. Маргинальные штрафы $\rho \operatorname{GKL}(r \parallel a)$ и $\rho \operatorname{GKL}(c \parallel b)$ определяют цену уничтожения или создания контактной массы: когда поверхностный остаток не может найти энергетически выгодного партнёра на допустимом расстоянии, оптимизатор адаптивно снижает его фактическую массу ($r_i < a_i$), уплачивая штраф, пропорциональный $\rho$, вместо создания фиктивного контакта. Наконец, энтропийная регуляризация $\varepsilon \operatorname{GKL}(\Gamma \parallel a \otimes b)$ обеспечивает строго выпуклое термодинамическое рассеяние по вырожденным позам связывания.}
+
+\begin{theorem}[\bi{Existence, uniqueness and interior positivity}{Существование, единственность и внутренняя положительность}]\label{thm:uot-existence}
+\bi{Assume that reference capacities satisfy $a_i > 0$ for all $i \in \{1, \dots, m\}$ and $b_j > 0$ for all $j \in \{1, \dots, n\}$, that the contact cost matrix $C_{ij} \in [0, +\infty)$ is entrywise finite, and that $\rho, \varepsilon > 0$. Then the primal optimization problem \eqref{eq:uot-primal-formal} admits a unique global minimizer $\Gamma^\star \in \R_+^{m \times n}$. Furthermore, every entry of the optimal plan is strictly positive:
+\begin{equation}\label{eq:gamma-positivity}
+\Gamma_{ij}^\star > 0 \qquad \forall i \in \{1, \dots, m\}, \quad j \in \{1, \dots, n\}.
+\end{equation}}{Пусть опорные ёмкости удовлетворяют условиям $a_i > 0$ для всех $i \in \{1, \dots, m\}$ и $b_j > 0$ для всех $j \in \{1, \dots, n\}$, матрица стоимости контактов $C_{ij} \in [0, +\infty)$ покомпонентно конечна, а $\rho, \varepsilon > 0$. Тогда прямая задача оптимизации \eqref{eq:uot-primal-formal-ru} имеет единственное глобальное решение $\Gamma^\star \in \R_+^{m \times n}$. Более того, каждый элемент оптимального плана строго положителен:
+\begin{equation}\label{eq:gamma-positivity}
+\Gamma_{ij}^\star > 0 \qquad \forall i \in \{1, \dots, m\}, \quad j \in \{1, \dots, n\}.
+\end{equation}}
+\end{theorem}
+\bi{The existence, uniqueness, and strict positivity proofs via lower semicontinuity, coercivity, and boundary gradient divergence are detailed in Supplementary Appendix~\ref{app:formal-transport-smc} (Proof of Theorem~\ref{thm:uot-existence}).}{Доказательства существования, единственности и строгой положительности через полунепрерывность снизу, коэрцитивность и расходимость градиента на границе приведены в дополнительном Приложении~\ref{app:formal-transport-smc} (доказательство теоремы~\ref{thm:uot-existence}).}
+
+
+\bi{The mathematical guarantee of strict positivity ($\Gamma_{ij}^\star > 0$) reflects the entropy-driven thermodynamic dispersion of the model, rather than asserting that every paratope site forms a physical bond with every antigen residue. In physical execution, hard contact graphs are extracted only via thresholding $\Gamma_{ij}^\star > \tau_{\mathrm{contact}}$ or maximum-weight matching. Because the continuous transport plan is dense, any discrete contact claims must report sensitivity to the choice of cutoff $\tau_{\mathrm{contact}}$ and the total retained mass $\|\Gamma^\star\|_1 = \sum_{i,j} \Gamma_{ij}^\star$.}{Математическая гарантия строгой положительности ($\Gamma_{ij}^\star > 0$) отражает термодинамическое энтропийное рассеяние модели, а не физическое утверждение о том, что каждая позиция паратопа образует связь с каждым остатком антигена. При физической интерпретации дискретный граф контактов извлекается пороговым отсечением $\Gamma_{ij}^\star > \tau_{\mathrm{contact}}$ или паросочетанием максимального веса. Поскольку непрерывный план переноса плотен, любые утверждения о контактах обязаны сопровождаться анализом чувствительности к порогу $\tau_{\mathrm{contact}}$ и доле сохранённой массы $\|\Gamma^\star\|_1 = \sum_{i,j} \Gamma_{ij}^\star$.}
+
+\section{\bi{Fenchel--Rockafellar duality and generalized Sinkhorn scaling}{Двойственность Фенхеля--Рокафеллара и обобщённое масштабирование Синкхорна}}
+
+\bi{Direct numerical optimization of the primal problem \eqref{eq:uot-primal-formal} in the $m \times n$ matrix space is computationally prohibitive for high-throughput candidate evaluation. By applying Fenchel--Rockafellar duality, the constrained matrix optimization problem is mapped to an unconstrained smooth concave maximization over dual potential vectors.}{Прямая численная оптимизация прямой задачи \eqref{eq:uot-primal-formal-ru} в матричном пространстве размера $m \times n$ вычислительно непрактична для массовой оценки кандидатов. С помощью двойственности Фенхеля--Рокафеллара задача условной матричной оптимизации сводится к гладкой вогнутой максимизации по векторам двойственных потенциалов.}
+
+\begin{theorem}[\bi{Unbalanced Fenchel--Rockafellar dual}{Несбалансированная двойственная задача Фенхеля--Рокафеллара}]\label{thm:uot-dual}
+\bi{Under the assumptions of Theorem~\ref{thm:uot-existence}, strong duality holds, and the primal minimum $\mathcal{T}_{\rho, \varepsilon}(a, b; C)$ equals the unconstrained dual supremum:
+\begin{equation}\label{eq:uot-dual-formal}
+\sup_{f \in \R^m, \, g \in \R^n} \mathcal{D}_{\rho, \varepsilon}(f, g),
+\end{equation}
+where the dual objective is given by:
+\begin{align}\label{eq:uot-dual-objective}
+\mathcal{D}_{\rho, \varepsilon}(f, g) = &-\rho \sum_{i=1}^m a_i \left( \exp\left(-\frac{f_i}{\rho}\right) - 1 \right) - \rho \sum_{j=1}^n b_j \left( \exp\left(-\frac{g_j}{\rho}\right) - 1 \right) \notag \\
+&-\varepsilon \sum_{i=1}^m \sum_{j=1}^n a_i b_j \left( \exp\left( \frac{f_i + g_j - C_{ij}}{\varepsilon} \right) - 1 \right).
+\end{align}
+Moreover, at the unique dual maximizer $(f^\star, g^\star)$, the primal optimal transport plan is recovered analytically by:
+\begin{equation}\label{eq:uot-plan-potential}
+\Gamma_{ij}^\star = a_i b_j \exp\left( \frac{f_i^\star + g_j^\star - C_{ij}}{\varepsilon} \right).
+\end{equation}}{При условиях теоремы~\ref{thm:uot-existence} имеет место сильная двойственность, и минимум прямой задачи $\mathcal{T}_{\rho, \varepsilon}(a, b; C)$ в точности равен безусловному супремуму двойственной задачи:
+\begin{equation}\label{eq:uot-dual-formal-ru}
+\sup_{f \in \R^m, \, g \in \R^n} \mathcal{D}_{\rho, \varepsilon}(f, g),
+\end{equation}
+где двойственный функционал имеет вид:
+\begin{align}\label{eq:uot-dual-objective}
+\mathcal{D}_{\rho, \varepsilon}(f, g) = &-\rho \sum_{i=1}^m a_i \left( \exp\left(-\frac{f_i}{\rho}\right) - 1 \right) - \rho \sum_{j=1}^n b_j \left( \exp\left(-\frac{g_j}{\rho}\right) - 1 \right) \notag \\
+&-\varepsilon \sum_{i=1}^m \sum_{j=1}^n a_i b_j \left( \exp\left( \frac{f_i + g_j - C_{ij}}{\varepsilon} \right) - 1 \right).
+\end{align}
+Кроме того, в единственной точке двойственного максимума $(f^\star, g^\star)$ оптимальный план восстанавливается аналитически:
+\begin{equation}\label{eq:uot-plan-potential-ru}
+\Gamma_{ij}^\star = a_i b_j \exp\left( \frac{f_i^\star + g_j^\star - C_{ij}}{\varepsilon} \right).
+\end{equation}}
+\end{theorem}
+\bi{The dual derivation via Legendre--Fenchel conjugates of generalized relative entropy is established in Supplementary Appendix~\ref{app:formal-transport-smc} (Derivation of Theorem~\ref{thm:uot-dual}).}{Вывод двойственной задачи через преобразование Лежандра--Фенхеля обобщённой относительной энтропии установлен в дополнительном Приложении~\ref{app:formal-transport-smc} (вывод теоремы~\ref{thm:uot-dual}).}
+
+
+\bi{To derive an alternating scaling algorithm analogous to the classical Sinkhorn iterations, we define scaling potentials $u \in \R_+^m$, $v \in \R_+^n$ and the Gibbs kernel matrix $K \in \R_+^{m \times n}$:
+\begin{equation}\label{eq:scaling-variables}
+u_i = \exp\left(\frac{f_i}{\varepsilon}\right), \qquad v_j = \exp\left(\frac{g_j}{\varepsilon}\right), \qquad K_{ij} = \exp\left(-\frac{C_{ij}}{\varepsilon}\right).
+\end{equation}
+In these variables, the coupling matrix factors as $\Gamma^\star = \operatorname{diag}(a \odot u) \, K \, \operatorname{diag}(b \odot v)$, where $\odot$ denotes the Hadamard entrywise product. Setting the partial derivatives of the dual objective \eqref{eq:uot-dual-objective} with respect to $f_i$ and $g_j$ to zero yields the coupled stationarity relations:
+\[
+a_i \exp\left(-\frac{f_i}{\rho}\right) = \sum_{j=1}^n a_i b_j \exp\left( \frac{f_i + g_j - C_{ij}}{\varepsilon} \right) = a_i u_i \big[ K (b \odot v) \big]_i.
+\]
+Taking logarithms and rearranging reveals the generalized Sinkhorn fixed-point iterations:
+\begin{equation}\label{eq:uot-scaling}
+u = \left( K (b \odot v) \right)^{-\tau}, \qquad v = \left( K^\top (a \odot u) \right)^{-\tau}, \qquad \tau = \frac{\rho}{\rho + \varepsilon} \in (0, 1).
+\end{equation}
+All powers and divisions in \eqref{eq:uot-scaling} operate componentwise. Notice that as $\rho \to \infty$ (the balanced transport limit), the scaling exponent $\tau \to 1$, recovering the standard Sinkhorn equations $u = 1 / (K(b \odot v))$. For finite $\rho$, the exponent $\tau < 1$ introduces contractive damping, accelerating convergence.}{Чтобы вывести алгоритм попеременного масштабирования, аналогичный классическим итерациям Синкхорна, введём мультипликативные потенциалы $u \in \R_+^m$, $v \in \R_+^n$ и матрицу ядра Гиббса $K \in \R_+^{m \times n}$:
+\begin{equation}\label{eq:scaling-variables}
+u_i = \exp\left(\frac{f_i}{\varepsilon}\right), \qquad v_j = \exp\left(\frac{g_j}{\varepsilon}\right), \qquad K_{ij} = \exp\left(-\frac{C_{ij}}{\varepsilon}\right).
+\end{equation}
+В этих переменных матрица сопряжения факторизуется как $\Gamma^\star = \operatorname{diag}(a \odot u) \, K \, \operatorname{diag}(b \odot v)$, где $\odot$ обозначает покомпонентное произведение Адамара. Приравнивание частных производных двойственного функционала \eqref{eq:uot-dual-objective} по $f_i$ и $g_j$ к нулю приводит к соотношениям стационарности:
+\[
+a_i \exp\left(-\frac{f_i}{\rho}\right) = \sum_{j=1}^n a_i b_j \exp\left( \frac{f_i + g_j - C_{ij}}{\varepsilon} \right) = a_i u_i \big[ K (b \odot v) \big]_i.
+\]
+Логарифмируя и группируя члены, получаем обобщённые итерации неподвижной точки Синкхорна:
+\begin{equation}\label{eq:uot-scaling-ru}
+u = \left( K (b \odot v) \right)^{-\tau}, \qquad v = \left( K^\top (a \odot u) \right)^{-\tau}, \qquad \tau = \frac{\rho}{\rho + \varepsilon} \in (0, 1).
+\end{equation}
+Все степени и деления в \eqref{eq:uot-scaling-ru} выполняются покомпонентно. Заметим, что при $\rho \to \infty$ (предел сбалансированного транспорта) показатель масштабирования $\tau \to 1$, возвращая стандартные уравнения Синкхорна $u = 1 / (K(b \odot v))$. При конечном $\rho$ показатель $\tau < 1$ обеспечивает дополнительное сжатие, ускоряющее сходимость.}
+
+\bi{In finite-precision floating-point arithmetic, evaluating \eqref{eq:uot-scaling} in the linear domain induces severe underflow whenever $C_{ij} / \varepsilon > 80$. Production implementations in Omniverso evaluate the updates strictly in the logarithmic domain via stabilized $\operatorname{LogSumExp}$ operations:
+\begin{equation}\label{eq:log-sinkhorn}
+f_i \leftarrow -\tau \varepsilon \operatorname{LSE}_{j} \left( \log b_j + \frac{g_j - C_{ij}}{\varepsilon} \right), \qquad g_j \leftarrow -\tau \varepsilon \operatorname{LSE}_{i} \left( \log a_i + \frac{f_i - C_{ij}}{\varepsilon} \right).
+\end{equation}
+To prevent unconstrained numerical gauge drift ($f \to f + c, g \to g - c$), a centering projection $\sum_i f_i = 0$ is applied every 10 iterations. Convergence is certified not by increments $\|u^{(k+1)} - u^{(k)}\|$, but by the primal--dual duality gap $\mathcal{T}_{\rho, \varepsilon}(\Gamma^{(k)}) - \mathcal{D}_{\rho, \varepsilon}(f^{(k)}, g^{(k)}) < 10^{-5}$.}{В арифметике с плавающей запятой конечной точности вычисление \eqref{eq:uot-scaling-ru} в исходном пространстве приводит к исчезновению порядка при $C_{ij} / \varepsilon > 80$. Промышленная реализация Omniverso вычисляет обновления строго в логарифмической шкале через стабилизированные операции $\operatorname{LogSumExp}$:
+\begin{equation}\label{eq:log-sinkhorn}
+f_i \leftarrow -\tau \varepsilon \operatorname{LSE}_{j} \left( \log b_j + \frac{g_j - C_{ij}}{\varepsilon} \right), \qquad g_j \leftarrow -\tau \varepsilon \operatorname{LSE}_{i} \left( \log a_i + \frac{f_i - C_{ij}}{\varepsilon} \right).
+\end{equation}
+Для предотвращения калибровочного дрейфа ($f \to f + c, g \to g - c$) каждые 10 шагов применяется проекция центрирования $\sum_i f_i = 0$. Сходимость сертифицируется не по приращениям $\|u^{(k+1)} - u^{(k)}\|$, а по величине прямо-двойственного разрыва $\mathcal{T}_{\rho, \varepsilon}(\Gamma^{(k)}) - \mathcal{D}_{\rho, \varepsilon}(f^{(k)}, g^{(k)}) < 10^{-5}$.}
+
+\begin{proposition}[\bi{Envelope gradient for structural steering}{Градиент по теореме об огибающей для управления структурой}]\label{prop:uot-envelope}
+\bi{Suppose the cost matrix $C = C(\theta)$ depends differentiably on atomic coordinates or latent parameters $\theta$. If the assumptions of Theorem~\ref{thm:uot-existence} hold in an open neighborhood of $\theta$, the gradient of the optimal transport value is given exactly by the Danskin--Danskin envelope formula:
+\begin{equation}\label{eq:uot-envelope}
+\nabla_\theta \mathcal{T}_{\rho, \varepsilon}(a, b; C(\theta)) = \sum_{i=1}^m \sum_{j=1}^n \Gamma_{ij}^\star(\theta) \, \nabla_\theta C_{ij}(\theta) = \langle \Gamma^\star(\theta), \, \nabla_\theta C(\theta) \rangle.
+\end{equation}
+If the reference capacities $a(\theta)$ or $b(\theta)$ also depend on $\theta$ (e.g., via SASA neural surrogates), their partial derivatives contribute explicit boundary terms:
+\begin{equation}\label{eq:uot-envelope-full}
+\nabla_\theta \mathcal{T}_{\rho, \varepsilon} = \langle \Gamma^\star, \nabla_\theta C \rangle - \rho \sum_{i=1}^m \left( \exp\left(-\frac{f_i^\star}{\rho}\right) - 1 \right) \nabla_\theta a_i - \rho \sum_{j=1}^n \left( \exp\left(-\frac{g_j^\star}{\rho}\right) - 1 \right) \nabla_\theta b_j.
+\end{equation}}{Пусть матрица стоимости $C = C(\theta)$ дифференцируемо зависит от атомных координат или параметров модели $\theta$. Если условия теоремы~\ref{thm:uot-existence} выполнены в окрестности $\theta$, градиент значения оптимального транспорта выражается формулой огибающей Данскина:
+\begin{equation}\label{eq:uot-envelope}
+\nabla_\theta \mathcal{T}_{\rho, \varepsilon}(a, b; C(\theta)) = \sum_{i=1}^m \sum_{j=1}^n \Gamma_{ij}^\star(\theta) \, \nabla_\theta C_{ij}(\theta) = \langle \Gamma^\star(\theta), \, \nabla_\theta C(\theta) \rangle.
+\end{equation}
+Если опорные ёмкости $a(\theta)$ или $b(\theta)$ также зависят от $\theta$ (например, через дифференцируемые нейросетевые оценки SASA), их производные добавляют явные граничные слагаемые:
+\begin{equation}\label{eq:uot-envelope-full}
+\nabla_\theta \mathcal{T}_{\rho, \varepsilon} = \langle \Gamma^\star, \nabla_\theta C \rangle - \rho \sum_{i=1}^m \left( \exp\left(-\frac{f_i^\star}{\rho}\right) - 1 \right) \nabla_\theta a_i - \rho \sum_{j=1}^n \left( \exp\left(-\frac{g_j^\star}{\rho}\right) - 1 \right) \nabla_\theta b_j.
+\end{equation}}
+\end{proposition}
+\bi{The envelope derivation via Danskin's theorem on the concave dual objective is established in Supplementary Appendix~\ref{app:formal-transport-smc} (Proof of Proposition~\ref{prop:uot-envelope}).}{Вывод формулы огибающей по теореме Данскина на вогнутом двойственном функционале приведён в дополнительном Приложении~\ref{app:formal-transport-smc} (доказательство утверждения~\ref{prop:uot-envelope}).}
+
+
+\section{\bi{Feynman--Kac path measures for guided diffusion sampling}{Целевые меры Фейнмана--Каца для управляемой диффузионной генерации}}
+
+\bi{While unbalanced optimal transport solves a static geometric allocation problem across residue coordinates, steering generative diffusion trajectories toward target biophysical properties requires sampling from dynamic conditional path distributions. Naive rejection sampling fails catastrophically in high-dimensional macromolecular spaces: the probability that an unguided diffusion trajectory spontaneously satisfies stringent binding, solubility, and developability criteria decays exponentially with trajectory length $K$. Sequential Monte Carlo (SMC) provides an exact mathematical framework for sampling from such conditional distributions without exponential particle attrition~\cite{smc,wu-twisted-diffusion}.}{В то время как несбалансированный оптимальный транспорт решает статическую геометрическую задачу сопряжения остатков, управление диффузионными траекториями в сторону заданных биофизических свойств требует генерации из динамических условных распределений на путях. Наивный сэмплинг с отклонением терпит катастрофическую неудачу в высокоразмерных молекулярных пространствах: вероятность того, что свободная диффузия спонтанно удовлетворит критериям аффинности, растворимости и технологичности, экспоненциально убывает с ростом длины траектории $K$. Последовательный метод Монте-Карло (SMC) предоставляет строгий математический аппарат для точной генерации из таких распределений без экспоненциального вырождения ансамбля~\cite{smc,wu-twisted-diffusion}.}
+
+\bi{Let $(\mathcal{X}, \mathcal{B}(\mathcal{X}))$ denote the state space of macromolecular conformations. A discrete-time generative diffusion process over horizon $K$ is governed by an initial probability distribution $M_0(\dd x_0)$ and a sequence of Markov transition kernels $M_k(x_{k-1}, \dd x_k)$ for $k \in \{1, \dots, K\}$. Let $G_0: \mathcal{X} \to (0, +\infty)$ and $G_k: \mathcal{X} \times \mathcal{X} \to (0, +\infty)$ denote bounded, strictly positive potential functions representing incremental physical rewards (e.g., negative binding energy increments or developability scores). The unnormalized Feynman--Kac path measure $\gamma_K$ on the product space $\mathcal{X}^{K+1}$ is defined as:
+\begin{equation}\label{eq:feynman-kac}
+\gamma_K(\dd x_{0:K}) = M_0(\dd x_0) \, G_0(x_0) \prod_{k=1}^K M_k(x_{k-1}, \dd x_k) \, G_k(x_{k-1}, x_k).
+\end{equation}
+The total normalizing partition function $Z_K$ and the normalized target path distribution $\eta_K$ are:
+\begin{equation}\label{eq:fk-normalizer}
+Z_K = \gamma_K(\mathbf{1}) = \int_{\mathcal{X}^{K+1}} \gamma_K(\dd x_{0:K}), \qquad \eta_K(\dd x_{0:K}) = \frac{\gamma_K(\dd x_{0:K})}{Z_K}.
+\end{equation}
+For any bounded test function $\varphi: \mathcal{X} \to \R$ on terminal molecular conformations, the goal is to evaluate the endpoint expectation $\eta_K(\varphi) = \int \varphi(x_K) \, \eta_K(\dd x_{0:K})$.}{Пусть $(\mathcal{X}, \mathcal{B}(\mathcal{X}))$ обозначает конфигурационное пространство конформаций. Дискретный во времени диффузионный процесс на горизонте $K$ задаётся начальным распределением $M_0(\dd x_0)$ и последовательностью марковских переходных ядер $M_k(x_{k-1}, \dd x_k)$ при $k \in \{1, \dots, K\}$. Пусть $G_0: \mathcal{X} \to (0, +\infty)$ и $G_k: \mathcal{X} \times \mathcal{X} \to (0, +\infty)$ — ограниченные строго положительные потенциалы, выражающие приращения физической полезности (например, убыль энергии связывания или оценки технологичности). Ненормированная мера пути Фейнмана--Каца $\gamma_K$ на пространстве траекторий $\mathcal{X}^{K+1}$ определяется выражением:
+\begin{equation}\label{eq:feynman-kac}
+\gamma_K(\dd x_{0:K}) = M_0(\dd x_0) \, G_0(x_0) \prod_{k=1}^K M_k(x_{k-1}, \dd x_k) \, G_k(x_{k-1}, x_k).
+\end{equation}
+Полная нормирующая статистическая сумма $Z_K$ и нормированное целевое распределение путей $\eta_K$ равны:
+\begin{equation}\label{eq:fk-normalizer}
+Z_K = \gamma_K(\mathbf{1}) = \int_{\mathcal{X}^{K+1}} \gamma_K(\dd x_{0:K}), \qquad \eta_K(\dd x_{0:K}) = \frac{\gamma_K(\dd x_{0:K})}{Z_K}.
+\end{equation}
+Для любой ограниченной пробной функции $\varphi: \mathcal{X} \to \R$ на конечных конформациях задача состоит в оценке математического ожидания $\eta_K(\varphi) = \int \varphi(x_K) \, \eta_K(\dd x_{0:K})$.}
+
+\bi{In practice, simulating directly from the unguided kernels $M_k$ leads to particle divergence because intermediate states may wander into sterically clashed or unreactive conformations. SMC introduces an importance proposal kernel $\widetilde{M}_k(x_{k-1}, \dd x_k)$ (e.g., guided by auxiliary gradient fields $\nabla_x U$). To preserve exact target consistency, the incremental importance weight must incorporate the Radon--Nikodym derivative:
+\begin{equation}\label{eq:incremental-weight-formal}
+\widetilde{G}_k(x_{k-1}, x_k) = G_k(x_{k-1}, x_k) \, \frac{\dd M_k(x_{k-1}, \cdot)}{\dd \widetilde{M}_k(x_{k-1}, \cdot)}(x_k).
+\end{equation}
+A fundamental absolute continuity requirement governs this construction: $\widetilde{M}_k(x_{k-1}, \cdot)$ must dominate $M_k(x_{k-1}, \cdot)$ wherever $G_k > 0$. If an ad-hoc steering heuristic proposes transitions outside the support of the base diffusion law, no finite importance weight can restore the missing support, destroying mathematical validity.}{На практике прямое моделирование по свободным ядрам $M_k$ приводит к деградации ансамбля, так как промежуточные состояния уходят в стерически невозможные области. Метод SMC вводит вспомогательные ядра предложения $\widetilde{M}_k(x_{k-1}, \dd x_k)$ (например, управляемые градиентом полезности $\nabla_x U$). Для сохранения строгого соответствия целевому закону приращение важностного веса обязано содержать производную Радона--Никодима:
+\begin{equation}\label{eq:incremental-weight-formal}
+\widetilde{G}_k(x_{k-1}, x_k) = G_k(x_{k-1}, x_k) \, \frac{\dd M_k(x_{k-1}, \cdot)}{\dd \widetilde{M}_k(x_{k-1}, \cdot)}(x_k).
+\end{equation}
+Ключевым условием корректности является абсолютная непрерывность: мера $\widetilde{M}_k(x_{k-1}, \cdot)$ обязана доминировать над $M_k(x_{k-1}, \cdot)$ всюду на носителе $G_k > 0$. Если эвристическое управление генерирует переходы вне носителя базовой диффузии, никакой конечный вес не восстановит утраченный носитель, что разрушает математическую строгость.}
+
+\begin{theorem}[\bi{Asymptotic consistency and unbiased partition estimation}{Асимптотическая состоятельность и несмещённая оценка статсуммы}]\label{thm:smc-consistency-formal}
+\bi{Let $K < \infty$ be a fixed time horizon. Assume that every potential $G_k$ is uniformly bounded and strictly positive ($0 < G_k \le C_G$), that the proposal kernels $\widetilde{M}_k$ satisfy absolute continuity with bounded Radon--Nikodym derivatives, and that resampling is conditionally unbiased. Let $\{X_k^i, W_k^i\}_{i=1}^N$ denote the interacting particle system. Then, for any bounded measurable test function $\varphi$:
+\begin{equation}\label{eq:smc-consistency-formal}
+\eta_K^N(\varphi) = \sum_{i=1}^N W_K^i \, \varphi(X_K^i) \xrightarrow[N \to \infty]{\Prob} \eta_K(\varphi).
+\end{equation}
+Furthermore, the cumulative product of mean particle weights:
+\begin{equation}\label{eq:unbiased-partition-estimate}
+\widehat{Z}_K^N = \prod_{k=1}^K \left( \frac{1}{N} \sum_{i=1}^N w_k^i \right)
+\end{equation}
+is a strictly unbiased estimator of the true partition function for all $N \ge 1$:
+\begin{equation}\label{eq:exact-unbiasedness}
+\E\left[ \widehat{Z}_K^N \right] = Z_K.
+\end{equation}}{Пусть $K < \infty$ — фиксированный временной горизонт. Предположим, что каждый потенциал $G_k$ равномерно ограничен и строго положителен ($0 < G_k \le C_G$), ядра предложения $\widetilde{M}_k$ абсолютно непрерывны с ограниченными производными Радона--Никодима, а схема ресэмплинга условно несмещена. Пусть $\{X_k^i, W_k^i\}_{i=1}^N$ обозначает систему взаимодействующих частиц. Тогда для любой ограниченной измеримой функции $\varphi$:
+\begin{equation}\label{eq:smc-consistency-formal}
+\eta_K^N(\varphi) = \sum_{i=1}^N W_K^i \, \varphi(X_K^i) \xrightarrow[N \to \infty]{\Prob} \eta_K(\varphi).
+\end{equation}
+Более того, накопленное произведение средних весов частиц:
+\begin{equation}\label{eq:unbiased-partition-estimate}
+\widehat{Z}_K^N = \prod_{k=1}^K \left( \frac{1}{N} \sum_{i=1}^N w_k^i \right)
+\end{equation}
+является строго несмещённой оценкой истинной статистической суммы при любом $N \ge 1$:
+\begin{equation}\label{eq:exact-unbiasedness}
+\E\left[ \widehat{Z}_K^N \right] = Z_K.
+\end{equation}}
+\end{theorem}
+\bi{The inductive consistency proof and tower-property unbiasedness derivation are detailed in Supplementary Appendix~\ref{app:formal-transport-smc} (Proof sketch of Theorem~\ref{thm:smc-consistency-formal}).}{Индуктивное доказательство состоятельности и вывод несмещённости через свойство башни подробно приведены в дополнительном Приложении~\ref{app:formal-transport-smc} (схема доказательства теоремы~\ref{thm:smc-consistency-formal}).}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[science diagram]
+
+% Panel A: Closed-Loop SMC Cycle
+\begin{scope}[local bounding box=panelA]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.7) {\bi{(a) Closed-loop SMC algorithmic cycle}{(a) Замкнутый алгоритмический цикл SMC}};
+
+\node[box, align=center, text width=21mm] (part0) at (0,3.3) {
+  \bi{\textbf{Particles}\\\footnotesize $\{X_{k-1}^i, W_{k-1}^i\}$\\\scriptsize Population}{
+      \textbf{Частицы}\\\footnotesize $\{X_{k-1}^i, W_{k-1}^i\}$\\\scriptsize Ансамбль}
+};
+
+\node[tbox, align=center, text width=20mm, right=3mm of part0] (decision) {
+  \bi{\textbf{ESS Check}\\\footnotesize $\operatorname{ESS} < \tau N$?\\\scriptsize Trigger}{
+      \textbf{Тест ESS}\\\footnotesize $\operatorname{ESS} < \tau N$?\\\scriptsize Триггер}
+};
+
+\node[obox, align=center, text width=20mm, right=3mm of decision] (resample) {
+  \bi{\textbf{Resample}\\\footnotesize Systematic\\\scriptsize Comb $U$}{
+      \textbf{Ресэмплинг}\\\footnotesize Систем.\\\scriptsize Гребёнка $U$}
+};
+
+\node[tbox, align=center, text width=20mm] (mutate) at (4.6,1.1) {
+  \bi{\textbf{Mutation}\\\footnotesize $X_k^i \sim \widetilde{M}_k$\\\scriptsize Guided drift}{
+      \textbf{Мутация}\\\footnotesize $X_k^i \sim \widetilde{M}_k$\\\scriptsize Снос}
+};
+
+\node[box, align=center, text width=20mm, left=3mm of mutate] (weight) {
+  \bi{\textbf{Reweight}\\\footnotesize $w_k^i = \widetilde{G}_k$\\\scriptsize Importance}{
+      \textbf{Пересчёт}\\\footnotesize $w_k^i = \widetilde{G}_k$\\\scriptsize Веса}
+};
+
+\node[obox, align=center, text width=21mm, left=3mm of weight] (accum) {
+  \bi{\textbf{Normalizer}\\\footnotesize $\widehat{Z}_k = \widehat{Z}_{k-1} \bar{w}_k$\\\scriptsize Unbiased sum}{
+      \textbf{Статсумма}\\\footnotesize $\widehat{Z}_k = \widehat{Z}_{k-1} \bar{w}_k$\\\scriptsize Несмещ. сумма}
+};
+
+% Connecting Arrows
+\draw[arr] (part0) -- (decision);
+\draw[arr] (decision) -- node[above, font=\tiny\sffamily\bfseries, text=InkTeal] {\bi{Yes}{Да}} (resample);
+\draw[arr] (resample) -- (mutate);
+\draw[arr] (decision) |- node[below right, pos=0.3, font=\tiny\sffamily, text=BurgundySlate] {\bi{No (held)}{Нет}} (mutate.west);
+\draw[arr] (mutate) -- (weight);
+\draw[arr] (weight) -- (accum);
+\draw[arr] (accum) -- node[left, font=\tiny\sffamily, text=InkBlue] {\bi{Step $k+1$}{Шаг $k+1$}} (part0);
+\end{scope}
+
+% Panel B: Adaptive ESS Trajectory
+\begin{scope}[shift={(7.5,0)},local bounding box=panelB]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.7) {\bi{(b) Adaptive ESS dynamics \& weight entropy}{(b) Динамика ESS и энтропия весов}};
+
+\begin{axis}[
+  at={(0,0)},
+  width=65mm,
+  height=45mm,
+  xlabel={$k$ \bi{(diffusion time step)}{(шаг диффузии)}},
+  ylabel={\bi{Effective Sample Size $\operatorname{ESS}/N$}{Эффективный размер $\operatorname{ESS}/N$}},
+  xmin=0, xmax=50, ymin=0, ymax=1.1,
+  legend pos=south west,
+  legend style={font=\tiny,fill=white,fill opacity=0.92,draw=gray!30},
+  grid=major, grid style={dotted,gray!30}
+]
+% Adaptive SMC trajectory (sawtooth resets at 0.5)
+\addplot[NavySlate,very thick] coordinates{
+  (0,1.0)(2,0.88)(4,0.76)(6,0.64)(8,0.54)(9,0.49)
+  (9,1.0)(11,0.87)(13,0.74)(15,0.63)(17,0.52)(18,0.48)
+  (18,1.0)(20,0.89)(22,0.77)(24,0.66)(26,0.55)(27,0.49)
+  (27,1.0)(29,0.88)(31,0.75)(33,0.64)(35,0.53)(36,0.48)
+  (36,1.0)(39,0.82)(42,0.68)(45,0.56)(47,0.49)
+  (47,1.0)(49,0.89)(50,0.84)
+};
+\addlegendentry{\bi{Adaptive SMC (systematic)}{Адаптивный SMC}}
+
+% Unresampled collapse trajectory
+\addplot[BurgundySlate,very thick,dashed] coordinates{
+  (0,1.0)(2,0.88)(4,0.76)(6,0.64)(8,0.52)(10,0.41)(12,0.31)(15,0.20)(20,0.09)(25,0.04)(30,0.015)(40,0.002)(50,0.0003)
+};
+\addlegendentry{\bi{No resampling (collapse)}{Без ресэмплинга}}
+
+\draw[densely dotted,DeepAmber,very thick] (axis cs:0,0.5) -- (axis cs:50,0.5);
+\node[anchor=south east,font=\tiny\bfseries,DeepAmber] at (axis cs:48,0.52) {$\tau_{\mathrm{res}} = 0.5$ \bi{threshold}{порог}};
+\end{axis}
+\end{scope}
+
+\end{tikzpicture}
+\caption[\bi{One registered Sequential Monte Carlo algorithmic cycle}{Один алгоритмический цикл последовательного Монте-Карло}]{\textbf{\bi{Sequential Monte Carlo particle transport and adaptive resampling dynamics.}{Транспорт частиц методом последовательного Монте-Карло и адаптивный ресэмплинг.}} \bi{(a)~The closed-loop SMC cycle executed at each diffusion interval $k$: an adaptive trigger inspects the Effective Sample Size ($\operatorname{ESS}_k < \tau_{\mathrm{res}} N$). If triggered, low-variance systematic resampling eliminates exhausted particles and duplicates promising paratopes. Guided mutation $\widetilde{M}_k$ advances the particles under drift and noise, followed by importance reweighting $\widetilde{G}_k$, ancestral telemetry recording, and unbiased partition function accumulation $\widehat{Z}_k$. (b)~Evolution of Effective Sample Size $\operatorname{ESS}/N$ across diffusion intervals: without resampling (dashed red), weight degeneracy causes rapid collapse toward a single trajectory ($\operatorname{ESS} \to 0$); adaptive systematic resampling at $\tau_{\mathrm{res}} = 0.5$ (solid blue) resets particle diversity, maintaining strictly bounded variance throughout transport.}{(a)~Замкнутый цикл SMC на временном интервале $k$: адаптивный триггер проверяет эффективный размер выборки ($\operatorname{ESS}_k < \tau_{\mathrm{res}} N$). При срабатывании систематический ресэмплинг с низкой дисперсией устраняет вырожденные частицы и размножает перспективные паратопы. Направленная мутация $\widetilde{M}_k$ переносит частицы под действием сноса и шума, после чего выполняются пересчёт весов $\widetilde{G}_k$, запись телеметрии и накопление несмещённой статсуммы $\widehat{Z}_k$. (b)~Динамика эффективного размера выборки $\operatorname{ESS}/N$: без ресэмплинга (пунктир) вырождение весов ведёт к коллапсу ($\operatorname{ESS} \to 0$); адаптивный ресэмплинг при $\tau_{\mathrm{res}} = 0{,}5$ (синяя линия) восстанавливает разнообразие, гарантируя ограниченную дисперсию.}}\label{fig:smc-update}
+\end{figure}
+
+\section{\bi{Resampling mechanics, ancestral collapse and Central Limit Theorems}{Механизмы ресэмплинга, коллапс предков и центральные предельные теоремы}}
+
+\bi{Without periodic resampling, the variance of the unnormalized particle weights grows exponentially with the number of time steps $K$, leading to complete weight degeneracy wherein a single particle captures all normalized probability mass ($\max_i W_k^i \approx 1$). Resampling replaces the weighted empirical measure $\sum_{i=1}^N W_k^i \delta_{X_k^i}$ with an unweighted measure $\frac{1}{N} \sum_{i=1}^N \delta_{\widetilde{X}_k^i}$ by drawing integer offspring counts $N_k^i \in \{0, 1, \dots, N\}$ such that $\sum_{i=1}^N N_k^i = N$.}{Без периодического ресэмплинга дисперсия ненормированных весов растёт экспоненциально с числом временных шагов $K$, приводя к полному вырождению, когда единственная частица аккумулирует всю массу ($\max_i W_k^i \approx 1$). Ресэмплинг заменяет взвешенную эмпирическую меру $\sum_{i=1}^N W_k^i \delta_{X_k^i}$ невзвешенной $\frac{1}{N} \sum_{i=1}^N \delta_{\widetilde{X}_k^i}$, разыгрывая целочисленные числа потомков $N_k^i \in \{0, 1, \dots, N\}$ с условием $\sum_{i=1}^N N_k^i = N$.}
+
+\bi{To prevent introducing systematic bias into downstream molecular estimators, the offspring mechanism must be \emph{conditionally unbiased}:
+\begin{equation}\label{eq:resampling-unbiasedness}
+\E\left[ N_k^i \;\Big|\; \mathcal{F}_{k-1} \right] = N W_k^i \qquad \forall i \in \{1, \dots, N\}.
+\end{equation}
+Four classical algorithms satisfy \eqref{eq:resampling-unbiasedness}, but exhibit drastically different conditional variance characteristics~\cite{resampling}:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Multinomial Resampling:} Draws $N$ ancestor indices independently from the categorical distribution $\operatorname{Multinomial}(N; W_k^1, \dots, W_k^N)$. While analytically tractable, it exhibits maximal sampling variance: $\operatorname{Var}(N_k^i \mid \mathcal{F}_{k-1}) = N W_k^i (1 - W_k^i)$.
+\item \textbf{Residual Resampling:} Allocates deterministic integer copies $\lfloor N W_k^i \rfloor$, then draws the remaining $R = N - \sum_i \lfloor N W_k^i \rfloor$ particles via multinomial sampling on residuals $N W_k^i - \lfloor N W_k^i \rfloor$. This strictly reduces variance.
+\item \textbf{Stratified Resampling:} Divides the interval $[0, 1)$ into $N$ equal strata $[(i-1)/N, i/N)$ and draws an independent uniform variable $U_i \sim \mathcal{U}[(i-1)/N, i/N)$ within each stratum to invert the cumulative weight distribution.
+\item \textbf{Systematic Resampling:} Draws a single uniform offset $U \sim \mathcal{U}[0, 1/N)$ and evaluates deterministic comb points $U_i = U + (i-1)/N$. Systematic resampling minimizes conditional variance and guarantees that $|N_k^i - N W_k^i| < 1$. Furthermore, the offspring counts satisfy negative association, suppressing catastrophic particle clustering.
+\end{enumerate}}{Для исключения систематического смещения молекулярных оценок механизм генерации потомков обязан быть \emph{условно несмещённым}:
+\begin{equation}\label{eq:resampling-unbiasedness}
+\E\left[ N_k^i \;\Big|\; \mathcal{F}_{k-1} \right] = N W_k^i \qquad \forall i \in \{1, \dots, N\}.
+\end{equation}
+Четыре классических алгоритма удовлетворяют \eqref{eq:resampling-unbiasedness}, но обладают принципиально различной дисперсией~\cite{resampling}:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Мультиномиальный ресэмплинг:} независимо разыгрывает $N$ предков из категориального распределения $\operatorname{Multinomial}(N; W_k^1, \dots, W_k^N)$. Обладает максимальной дисперсией выборки: $\operatorname{Var}(N_k^i \mid \mathcal{F}_{k-1}) = N W_k^i (1 - W_k^i)$.
+\item \textbf{Остаточный ресэмплинг:} детерминированно выделяет $\lfloor N W_k^i \rfloor$ копий, а оставшиеся $R = N - \sum_i \lfloor N W_k^i \rfloor$ частиц разыгрывает мультиномиально по остаткам. Это строго снижает дисперсию.
+\item \textbf{Стратифицированный ресэмплинг:} разбивает интервал $[0, 1)$ на $N$ равных отрезков $[(i-1)/N, i/N)$ и выбирает независимые случайные точки $U_i \sim \mathcal{U}[(i-1)/N, i/N)$ для обращения функции распределения.
+\item \textbf{Систематический ресэмплинг:} разыгрывает единственный сдвиг $U \sim \mathcal{U}[0, 1/N)$ и строит детерминированную сетку $U_i = U + (i-1)/N$. Он минимизирует дисперсию и гарантирует $|N_k^i - N W_k^i| < 1$. Числа потомков удовлетворяют свойству отрицательной ассоциации, подавляя скучивание частиц.
+\end{enumerate}}
+
+\begin{theorem}[\bi{Central Limit Theorem for particle observables}{Центральная предельная теорема для наблюдаемых частиц}]\label{thm:smc-clt}
+\bi{Under the assumptions of Theorem~\ref{thm:smc-consistency-formal}, for any bounded measurable test function $\varphi$, the normalized particle estimator satisfies an asymptotic Central Limit Theorem as $N \to \infty$:
+\begin{equation}\label{eq:smc-clt}
+\sqrt{N} \left( \eta_K^N(\varphi) - \eta_K(\varphi) \right) \xrightarrow[N \to \infty]{\mathrm{d}} \mathcal{N}\big(0, \, \sigma_K^2(\varphi)\big).
+\end{equation}
+The asymptotic variance decomposes into the cumulative sum of intermediate selection and mutation errors:
+\begin{equation}\label{eq:asymptotic-variance-decomp}
+\sigma_K^2(\varphi) = \sum_{k=0}^K \frac{Z_k^2 Z_{k:K}^2}{Z_K^2} \, \E_{\eta_k} \left[ \left( \E\big[\varphi(X_K) \mid X_k\big] - \eta_K(\varphi) \right)^2 \right],
+\end{equation}
+where $Z_{k:K}$ denotes the conditional partition function from step $k$ to horizon $K$.}{При условиях теоремы~\ref{thm:smc-consistency-formal} для любой ограниченной измеримой функции $\varphi$ нормированная оценка удовлетворяет асимптотической центральной предельной теореме при $N \to \infty$:
+\begin{equation}\label{eq:smc-clt}
+\sqrt{N} \left( \eta_K^N(\varphi) - \eta_K(\varphi) \right) \xrightarrow[N \to \infty]{\mathrm{d}} \mathcal{N}\big(0, \, \sigma_K^2(\varphi)\big).
+\end{equation}
+Асимптотическая дисперсия раскладывается в сумму ошибок селекции и мутации на промежуточных шагах:
+\begin{equation}\label{eq:asymptotic-variance-decomp}
+\sigma_K^2(\varphi) = \sum_{k=0}^K \frac{Z_k^2 Z_{k:K}^2}{Z_K^2} \, \E_{\eta_k} \left[ \left( \E\big[\varphi(X_K) \mid X_k\big] - \eta_K(\varphi) \right)^2 \right],
+\end{equation}
+где $Z_{k:K}$ обозначает условную статистическую сумму с шага $k$ до горизонта $K$.}
+\end{theorem}
+
+\section{\bi{Effective sample size, ancestral collapse and multi-tier telemetry}{Эффективный размер выборки, коллапс предков и многоуровневая телеметрия}}\label{sec:ess-telemetry}
+
+\bi{To avoid unnecessary resampling when particle weights remain evenly distributed, production algorithms employ adaptive resampling governed by the \emph{Effective Sample Size} (ESS)~\cite{smc}. Given normalized weights $W_k = (W_k^1, \dots, W_k^N)$, the standard diagnostic is defined as:
+\begin{equation}\label{eq:ess-formal}
+\operatorname{ESS}(W_k) = \frac{1}{\sum_{i=1}^N (W_k^i)^2} = \frac{N}{1 + \operatorname{CV}^2(w_k)},
+\end{equation}
+where $\operatorname{CV}(w_k) = \sigma(w_k) / \bar{w}_k$ is the empirical coefficient of variation of the unnormalized weights. The ESS statistic satisfies rigorous geometric bounds:
+\begin{equation}\label{eq:ess-bounds}
+1 \le \operatorname{ESS}(W) \le N, \qquad \frac{1}{\operatorname{ESS}(W)} \le \max_{1 \le i \le N} W^i \le \frac{1}{\sqrt{\operatorname{ESS}(W)}}.
+\end{equation}
+The lower bound $\operatorname{ESS} = 1$ is attained when a single particle carries the entire probability mass ($W^1 = 1, W^{i>1} = 0$), whereas the upper bound $\operatorname{ESS} = N$ occurs if and only if all weights are perfectly uniform ($W^i = 1/N$).}{Чтобы исключить лишние шаги ресэмплинга при равномерном распределении весов, промышленные алгоритмы используют адаптивный запуск по \emph{эффективному размеру выборки} (ESS)~\cite{smc}. Для нормированных весов $W_k = (W_k^1, \dots, W_k^N)$ стандартная диагностика определяется как:
+\begin{equation}\label{eq:ess-formal}
+\operatorname{ESS}(W_k) = \frac{1}{\sum_{i=1}^N (W_k^i)^2} = \frac{N}{1 + \operatorname{CV}^2(w_k)},
+\end{equation}
+где $\operatorname{CV}(w_k) = \sigma(w_k) / \bar{w}_k$ — выборочный коэффициент вариации ненормированных весов. Величина ESS удовлетворяет строгим геометрическим границам:
+\begin{equation}\label{eq:ess-bounds}
+1 \le \operatorname{ESS}(W) \le N, \qquad \frac{1}{\operatorname{ESS}(W)} \le \max_{1 \le i \le N} W^i \le \frac{1}{\sqrt{\operatorname{ESS}(W)}}.
+\end{equation}
+Нижняя граница $\operatorname{ESS} = 1$ достигается при концентрации всей массы на одной частице ($W^1 = 1, W^{i>1} = 0$), а верхняя граница $\operatorname{ESS} = N$ — тогда и только тогда, когда все веса строго одинаковы ($W^i = 1/N$).}
+
+\bi{Despite its ubiquity, reliance on ESS alone introduces a severe epistemic vulnerability: \textbf{ESS measures weight concentration, not particle diversity}. Immediately following any resampling event, all weights are reset to $1/N$, causing ESS to register a deceptive value of exactly $N$. However, if severe ancestral bottlenecking occurred, all $N$ particles may have descended from a single shared parent at step $k-1$. In that degenerate state, the effective biological diversity is 1, yet the weight-based ESS falsely indicates a robust ensemble of $N$.}{Несмотря на широкое применение, опора исключительно на ESS создаёт серьёзную эпистемическую уязвимость: \textbf{ESS измеряет концентрацию текущих весов, а не разнообразие частиц}. Сразу после любого шага ресэмплинга все веса сбрасываются в $1/N$, из-за чего ESS мгновенно возвращает обманчивое значение $N$. Однако если произошло бутылочное горлышко, все $N$ частиц могут происходить от единственного общего предка с шага $k-1$. В этом вырожденном состоянии реальное биологическое разнообразие равно 1, тогда как показатель ESS ложно рапортует об идеальном ансамбле из $N$ независимых частиц.}
+
+\bi{To prevent unmonitored genealogical collapse, Omniverso mandates a multi-tier telemetry ledger (\tabref{tab:particle-diagnostics}) recorded at every diffusion time step. Crucially, the genealogical lineage tracker monitors the number of distinct ancestral lineages $|\{A_{0:k}^i\}|$ persisting from initialization. If the surviving lineage count drops below $0.20 N$, an alarm is logged, and candidate diversification protocols are triggered.}{Чтобы предотвратить скрытый генеалогический коллапс, Omniverso предписывает многоуровневый регистр телеметрии (\tabref{tab:particle-diagnostics}), фиксируемый на каждом временном шаге. Трекер родословных непрерывно отслеживает число уникальных линий предков $|\{A_{0:k}^i\}|$, дошедших от инициализации. Если число выживших линий падает ниже $0{,}20 N$, фиксируется предупреждение и запускаются протоколы диверсификации.}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[\bi{Four-tier particle diagnostic ledger and failure detection thresholds}{Четырёхуровневый регистр диагностики частиц и пороги фиксации отказов}]{\bi{Comprehensive telemetry battery required for validating Sequential Monte Carlo generative runs.}{Полная батарея телеметрии, обязательная для валидации генеративных сессий методом последовательного Монте-Карло.}}\label{tab:particle-diagnostics}
+\begin{tabularx}{\textwidth}{P{.16\textwidth} P{.28\textwidth} P{.27\textwidth} X}
+\hline
+\bi{Diagnostic Dimension}{Категория диагностики} & \bi{Mathematical Formula}{Формула расчёта} & \bi{Physical Interpretation and Failure Mode}{Физический смысл и тип отказа} & \bi{Mandatory Qualification Criterion}{Критерий допуска к выпуску} \\
+\hline
+\bi{Weight ESS}{ESS весов} & $1 / \sum_{i=1}^N (W^i)^2$ & \bi{Instantaneous weight concentration; detects exponential weight explosion}{Мгновенная концентрация весов; выявляет взрывной рост дисперсии} & \bi{$\operatorname{ESS}_k \ge 0.30 N$ before resampling}{$\operatorname{ESS}_k \ge 0{,}30 N$ до ресэмплинга} \\
+\bi{Distinct Ancestors}{Число линий предков} & $|\{A_{0:k}^i : i \in \{1..N\}\}|$ & \bi{Genealogical coalescence; detects clonal takeover from a single parent}{Генеалогическое слияние линий; выявляет клональный захват одним предком} & \bi{$|\{A_{0:K}^i\}| \ge 0.20 N$ at horizon $K$}{$|\{A_{0:K}^i\}| \ge 0{,}20 N$ на горизонте $K$} \\
+\bi{Paratope Spread}{Разброс паратопов} & $\frac{2}{N(N-1)}\sum_{i<j} d_{\mathrm{CDR}}(X^i, X^j)$ & \bi{Phenotypic conformational diversity; prevents mode collapse in structure}{Фенотипическое разнообразие конформаций; исключает коллапс мод} & \bi{Mean pairwise CDR-H3 $\operatorname{RMSD} \ge 1.8\text{ \AA}$}{Попарный $\operatorname{RMSD}(\text{CDR-H3}) \ge 1{,}8\text{ \AA}$} \\
+\bi{Replicate Partition Variance}{Дисперсия статсуммы} & $\operatorname{Var}_{\mathrm{rep}}\big(\log \widehat{Z}_K^N\big)$ & \bi{Inter-run Monte Carlo stability across independent random seeds}{Межсессионная стабильность Монте-Карло по независимым повторам} & \bi{$\sigma(\log \widehat{Z}_K) \le 0.40$ across $\ge 5$ replicates}{$\sigma(\log \widehat{Z}_K) \le 0{,}40$ по $\ge 5$ повторам} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{\bi{Backward information twisting and the zero-variance limit}{Обратный наклон меры и предел нулевой дисперсии}}\label{sec:twisting}
+
+\bi{The ultimate theoretical limit of importance sampling efficiency is achieved when the proposal kernel perfectly anticipates the future likelihood of terminal success. In standard forward SMC, the proposal $\widetilde{M}_k$ operates myopically, unaware of whether an intermediate state $X_k$ can successfully reach an admissible, high-affinity endpoint at horizon $K$. This myopic blindness causes particles to wander into dead-end regions of conformation space where $G_K(X_K) \approx 0$, wasting valuable computational effort.}{Теоретический предел эффективности важностной выборки достигается тогда, когда ядро предложения идеально предвосхищает будущую вероятность терминального успеха. В стандартном прямом методе SMC предложение $\widetilde{M}_k$ действует близоруко, не зная, способно ли промежуточное состояние $X_k$ достичь высокоаффинного целевого исхода к моменту $K$. Эта близорукость приводит к блужданию частиц в тупиковых областях конфигурационного пространства, где $G_K(X_K) \approx 0$, растрачивая вычислительные ресурсы.}
+
+\bi{To formalize optimal steering, we introduce the backward information function (also known as the Doob $h$-transform potential)~\cite{wu-twisted-diffusion}:
+\begin{equation}\label{eq:backward-information-function}
+h_k(x) = \E\left[ \prod_{j=k+1}^K G_j(X_{j-1}, X_j) \;\Bigg|\; X_k = x \right] \qquad \forall k \in \{0, \dots, K-1\},
+\end{equation}
+with the boundary convention $h_K(x) \equiv 1$. The scalar $h_k(x)$ quantifies the exact expected future reward accumulated by a trajectory initiated at state $x$ at step $k$. Using $h_k$, we define the \emph{twisted Markov kernel}:
+\begin{equation}\label{eq:twisted-kernel}
+M_k^h(x_{k-1}, \dd x_k) = \frac{M_k(x_{k-1}, \dd x_k) \, G_k(x_{k-1}, x_k) \, h_k(x_k)}{h_{k-1}(x_{k-1})}.
+\end{equation}
+Integrating \eqref{eq:twisted-kernel} over $\mathcal{X}$ confirms that $M_k^h$ is a strictly normalized probability transition kernel, because:
+\[
+\int_{\mathcal{X}} M_k(x_{k-1}, \dd x_k) \, G_k(x_{k-1}, x_k) \, h_k(x_k) = h_{k-1}(x_{k-1})
+\]
+by the tower property of conditional expectation.}{Чтобы строго формализовать оптимальное управление, введём обратную информационную функцию (потенциал $h$-преобразования Дуба)~\cite{wu-twisted-diffusion}:
+\begin{equation}\label{eq:backward-information-function}
+h_k(x) = \E\left[ \prod_{j=k+1}^K G_j(X_{j-1}, X_j) \;\Bigg|\; X_k = x \right] \qquad \forall k \in \{0, \dots, K-1\},
+\end{equation}
+с граничным условием $h_K(x) \equiv 1$. Скаляр $h_k(x)$ выражает точную ожидаемую будущую полезность траектории, стартующей из точки $x$ на шаге $k$. С помощью $h_k$ определим \emph{наклонённое марковское ядро}:
+\begin{equation}\label{eq:twisted-kernel}
+M_k^h(x_{k-1}, \dd x_k) = \frac{M_k(x_{k-1}, \dd x_k) \, G_k(x_{k-1}, x_k) \, h_k(x_k)}{h_{k-1}(x_{k-1})}.
+\end{equation}
+Интегрирование \eqref{eq:twisted-kernel} по $\mathcal{X}$ подтверждает, что $M_k^h$ является строго нормированным вероятностным ядром, поскольку:
+\[
+\int_{\mathcal{X}} M_k(x_{k-1}, \dd x_k) \, G_k(x_{k-1}, x_k) \, h_k(x_k) = h_{k-1}(x_{k-1})
+\]
+по свойству башни условного математического ожидания.}
+
+\begin{theorem}[\bi{Zero-variance particle filter under perfect twisting}{Фильтр частиц с нулевой дисперсией при идеальном наклоне}]\label{thm:zero-variance}
+\bi{If an SMC sampler uses the twisted transition kernels $\widetilde{M}_k = M_k^h$ and initial law $\widetilde{M}_0(\dd x_0) \propto M_0(\dd x_0) G_0(x_0) h_0(x_0)$, then the incremental importance weights are identically constant across all particles and all time steps:
+\begin{equation}\label{eq:constant-weights}
+\widetilde{G}_k(X_{k-1}^i, X_k^i) \equiv 1 \qquad \forall i \in \{1, \dots, N\}, \quad k \in \{1, \dots, K\}.
+\end{equation}
+Consequently, the particle estimator of the normalizing constant achieves zero Monte Carlo variance:
+\begin{equation}\label{eq:zero-variance}
+\operatorname{Var}\left( \widehat{Z}_K^N \right) = 0 \qquad \forall N \ge 1.
+\end{equation}}{Если алгоритм SMC использует наклонённые переходные ядра $\widetilde{M}_k = M_k^h$ и начальный закон $\widetilde{M}_0(\dd x_0) \propto M_0(\dd x_0) G_0(x_0) h_0(x_0)$, то приращения важностных весов тождественно постоянны для всех частиц на всех шагах:
+\begin{equation}\label{eq:constant-weights}
+\widetilde{G}_k(X_{k-1}^i, X_k^i) \equiv 1 \qquad \forall i \in \{1, \dots, N\}, \quad k \in \{1, \dots, K\}.
+\end{equation}
+В результате оценка нормировочной константы достигает нулевой дисперсии Монте-Карло:
+\begin{equation}\label{eq:zero-variance}
+\operatorname{Var}\left( \widehat{Z}_K^N \right) = 0 \qquad \forall N \ge 1.
+\end{equation}}
+\end{theorem}
+\bi{The telescoping weight cancellation and zero-variance derivation are established in Supplementary Appendix~\ref{app:formal-transport-smc} (Proof of Theorem~\ref{thm:zero-variance}).}{Телескопическое сокращение весов и вывод нулевой дисперсии установлены в дополнительном Приложении~\ref{app:formal-transport-smc} (доказательство теоремы~\ref{thm:zero-variance}).}
+
+
+\bi{In practical biomolecular design, evaluating the exact conditional expectation in \eqref{eq:backward-information-function} requires integrating over all future conformational paths, which is analytically intractable. Instead, Omniverso employs the Interface-JEPA energy predictor ($a_\theta(h(X_k), c)$) trained as an amortized backward value function:
+\begin{equation}\label{eq:neural-twisting}
+\log \widehat{h}_k(x_k) = -\beta_k \, \widehat{\Delta G}_{\mathrm{bind}}(x_k, c) - \sum_j \lambda_j \Omega_j(x_k),
+\end{equation}
+where $\Omega_j$ penalizes developability liabilities. The gradient $\nabla_x \log \widehat{h}_k(x)$ is injected directly into the drift of the proposal kernel $\widetilde{M}_k$. Even when $\widehat{h}_k$ is an approximation, importance reweighting via \eqref{eq:incremental-weight-formal} guarantees that the final generated distribution asymptotically converges to the exact Feynman--Kac target $\eta_K$, preserving mathematical rigor while dramatically reducing Monte Carlo variance.}{В реальном молекулярном дизайне вычисление точного условного ожидания \eqref{eq:backward-information-function} требует интегрирования по всем будущим путям, что аналитически невозможно. Вместо этого Omniverso использует нейросетевой предиктор энергии Interface-JEPA ($a_\theta(h(X_k), c)$) как амортизированную аппроксимацию функции ценности:
+\begin{equation}\label{eq:neural-twisting}
+\log \widehat{h}_k(x_k) = -\beta_k \, \widehat{\Delta G}_{\mathrm{bind}}(x_k, c) - \sum_j \lambda_j \Omega_j(x_k),
+\end{equation}
+где $\Omega_j$ штрафуют структурные дефекты. Градиент $\nabla_x \log \widehat{h}_k(x)$ добавляется в снос ядра предложения $\widetilde{M}_k$. Даже когда $\widehat{h}_k$ приближённо, взвешивание \eqref{eq:incremental-weight-formal} гарантирует, что распределение сгенерированных молекул асимптотически сходится к точному целевому закону $\eta_K$, сохраняя математическую строгость при многократном снижении дисперсии.}
+
+\begin{interpretation}{\bi{The two distinct paradigms of transport in molecular design}{Два различных смысла транспорта в молекулярном дизайне}}
+\bi{Throughout this monograph, the term \emph{transport} appears in two fundamentally distinct mathematical contexts that must never be conflated:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Static Spatial Transport (UOT):} Solves a deterministic convex optimization problem over contact matrices $\Gamma \in \R_+^{m \times n}$. Its purpose is structural and geometric: it allocates non-covalent interaction mass between paratope and epitope residues under soft marginal penalties, avoiding unphysical forced couplings across non-contacting surfaces.
+\item \textbf{Dynamic Measure Transport (Flows and SMC):} Solves a stochastic or deterministic measure pushforward problem over continuous time $t \in [0, 1]$. Its purpose is generative and inferential: it drives a simple prior probability distribution into a complex multimodal Boltzmann-type distribution over folded protein conformations under target biophysical constraints.
+\end{enumerate}
+A contact plan $\Gamma^\star$ cannot substitute for a dynamic generative law, and a high particle ESS cannot certify convergence of the Sinkhorn scaling iterations. Both mathematical pillars are required to achieve atomically accurate, property-conditioned antibody generation.}{В этой монографии термин \emph{транспорт} возникает в двух принципиально различных математических контекстах, смешение которых недопустимо:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Статический пространственный транспорт (UOT):} решает детерминированную выпуклую задачу оптимизации контактных матриц $\Gamma \in \R_+^{m \times n}$. Его назначение структурно и геометрично: распределение массы нековалентных взаимодействий между остатками паратопа и эпитопа с мягкой релаксацией, исключающее искусственные контакты на несоприкасающихся поверхностях.
+\item \textbf{Динамический транспорт мер (потоки и SMC):} решает задачу детерминированного или стохастического переноса вероятностных мер во времени $t \in [0, 1]$. Его назначение генеративно: преобразование простого базового закона в сложное многомодальное распределение Больцмана на пространстве конформаций с учётом биофизических ограничений.
+\end{enumerate}
+План контактов $\Gamma^\star$ не заменяет динамический закон генерации, а высокий показатель ESS частиц не подтверждает сходимость итераций Синкхорна. Оба математических аппарата необходимы для точного молекулярного дизайна антител с заданными свойствами.}
+\end{interpretation}

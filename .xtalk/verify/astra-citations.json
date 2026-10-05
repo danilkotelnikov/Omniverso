@@ -1,0 +1,151 @@
+[
+  {
+    "key": "2205.14135",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "year": 2022
+  },
+  {
+    "key": "1910.02054",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+    "year": 2019
+  },
+  {
+    "key": "2002.05202",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "GLU Variants Improve Transformer",
+    "year": 2020
+  },
+  {
+    "key": "2107.03006",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "Structured Denoising Diffusion Models in Discrete State-Spaces",
+    "year": 2021
+  },
+  {
+    "key": "2302.02277",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "SE(3) diffusion model with application to protein backbone generation",
+    "year": 2023
+  },
+  {
+    "key": "2105.04906",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning",
+    "year": 2021
+  },
+  {
+    "key": "1103.4601",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "Doubly Robust Policy Evaluation and Learning",
+    "year": 2011
+  },
+  {
+    "key": "10.1002/pro.4205",
+    "kind": "doi",
+    "status": "RESOLVED",
+    "title": "Observed Antibody Space: A diverse database of cleaned, annotated, and translated unpaired and paired antibody sequences",
+    "year": 2021,
+    "venue": "Protein Science"
+  },
+  {
+    "key": "10.1093/nar/gkt1043",
+    "kind": "doi",
+    "status": "RESOLVED",
+    "title": "SAbDab: the structural antibody database",
+    "year": 2013,
+    "venue": "Nucleic Acids Research"
+  },
+  {
+    "key": "10.1073/pnas.2204569119",
+    "kind": "doi",
+    "status": "RESOLVED",
+    "title": "Conformal prediction under feedback covariate shift for biomolecular design",
+    "year": 2022,
+    "venue": "Proceedings of the National Academy of Sciences"
+  },
+  {
+    "key": "10.1093/biomet/asaf066",
+    "kind": "doi",
+    "status": "RESOLVED",
+    "title": "Model-free selective inference under covariate shift via weighted conformal\n                    <i>p</i>\n                    -values",
+    "year": 2025,
+    "venue": "Biometrika"
+  },
+  {
+    "key": "2006.04347",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "Confidence sequences for sampling without replacement",
+    "year": 2020
+  },
+  {
+    "key": "10.1080/01621459.1963.10500830",
+    "kind": "doi",
+    "status": "RESOLVED",
+    "title": "Probability Inequalities for Sums of Bounded Random Variables",
+    "year": 1963,
+    "venue": "Journal of the American Statistical Association"
+  },
+  {
+    "key": "1910.04900",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "Online control of the familywise error rate",
+    "year": 2019
+  },
+  {
+    "key": "1806.07366",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "Neural Ordinary Differential Equations",
+    "year": 2018
+  },
+  {
+    "key": "10.1038/s41587-026-03238-6",
+    "kind": "doi",
+    "status": "RESOLVED",
+    "title": "A blinded, prospective benchmark of in silico antibody discovery anchored to experimental affinity and developability",
+    "year": 2026,
+    "venue": "Nature Biotechnology"
+  },
+  {
+    "key": "10.64898/2026.06.23.733997",
+    "kind": "doi",
+    "status": "RESOLVED",
+    "title": "BoltzProt-1: Towards Efficient De Novo Binder Design with Good Developability",
+    "year": 2026,
+    "venue": "<no venue>"
+  },
+  {
+    "key": "10.1038/s41586-025-09721-5",
+    "kind": "doi",
+    "status": "RESOLVED",
+    "title": "Atomically accurate de novo design of antibodies with RFdiffusion",
+    "year": 2025,
+    "venue": "Nature"
+  },
+  {
+    "key": "10.1038/s41467-025-67361-9",
+    "kind": "doi",
+    "status": "RESOLVED",
+    "title": "De novo design of epitope-specific antibodies via a structure-driven computational workflow",
+    "year": 2025,
+    "venue": "Nature Communications"
+  },
+  {
+    "key": "0907.3740",
+    "kind": "arxiv",
+    "status": "RESOLVED",
+    "title": "Empirical Bernstein Bounds and Sample Variance Penalization",
+    "year": 2009
+  }
+]

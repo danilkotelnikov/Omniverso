@@ -1,0 +1,200 @@
+\chapter{\bi{Particle laws and unbalanced contact transport}{Законы частиц и несбалансированный контактный транспорт}}\label{app:particles}
+\section{\bi{The normalizing-constant identity}{Равенство для нормировочной константы}}
+\begin{theorem}\label{thm:smc}
+\bi{Consider the finite-horizon path measure \eqref{eq:feynman-kac}, with $K_j$ and $\Psi_j$ fixed conditional on the declared context. Proposals and resampling choices may depend predictably on the particle history. Assume target domination by proposals, exact Radon--Nikodym ratios, finite normalizing constants, independent initial particles from $p_0$, and conditionally unbiased resampling. Assume the particle normalisations are positive almost surely. Then, for every bounded measurable path function $\varphi$,}{Рассмотрим меру траекторий конечного горизонта \eqref{eq:feynman-kac}, где $K_j$ и~$\Psi_j$ фиксированы при заданном контексте. Предложения и~решения о~перевыборе могут предсказуемо зависеть от истории частиц. Предположим доминирование целевых переходов предложениями, точные производные Радона–Никодима, конечные нормировочные константы, независимые начальные частицы из $p_0$ и условно несмещённый перевыбор. Предположим также почти наверное положительные нормировки частиц. Тогда для любой ограниченной измеримой функции траектории $\varphi$}
+\[
+\E\!\left[\widehat Z_j\sum_{k=1}^{N_{\mathrm p}}\bar w_j^k
+\varphi(Q_{0:j}^k)\right]=\gamma_j(\varphi).
+\]
+\bi{In particular, $\E\widehat Z_j=Z_j$.}{В частности, $\E\widehat Z_j=Z_j$.}
+\end{theorem}
+\begin{proof}
+\bi{First prove the identity for nonnegative measurable path functions, allowing infinite expectations. Tonelli's theorem and monotone convergence justify the kernel integrals and limits. The initial empirical measure is unbiased for $p_0$. Suppose this identity holds at step $j-1$. Conditional on the weighted particles, resampling produces offspring counts $N_k$ with $\E[N_k\mid\mathcal F]=N_{\mathrm p}\bar w_{j-1}^k$; choosing not to resample leaves the weighted measure unchanged. Consequently, either adapted choice preserves its conditional expectation. For each carried parent, integrate its proposed child against $R_j$. Multiplication by $\omega_j=\Psi_j\,dK_j/dR_j$ changes that integral to $K_j\Psi_j$. Finally,}{Сначала докажем равенство для неотрицательных измеримых функций траектории, допуская бесконечные ожидания. Теорема Тонелли и~теорема о~монотонной сходимости обосновывают интегрирование по ядрам и~предельные переходы. Начальная эмпирическая мера несмещённо оценивает $p_0$. Пусть это равенство выполнено на шаге $j-1$. Условно на взвешенные частицы перевыбор создаёт числа потомков $N_k$ с $\E[N_k\mid\mathcal F]=N_{\mathrm p}\bar w_{j-1}^k$; отказ от перевыбора оставляет взвешенную меру неизменной. Поэтому любой адаптированный выбор сохраняет её условное ожидание. Для каждого переносимого родителя проинтегрируем предложенного потомка по $R_j$. Умножение на $\omega_j=\Psi_j\,dK_j/dR_j$ заменяет интеграл на $K_j\Psi_j$. Наконец,}
+\[
+\widehat Z_j\sum_k\bar w_j^k\varphi(Q^k)
+=\widehat Z_{j-1}\sum_k\beta_{j-1}^k\omega_j^k\varphi(Q^k).
+\]
+\bi{Taking conditional expectation and then applying the induction hypothesis gives $\gamma_{j-1}(K_j\Psi_j\varphi)=\gamma_j(\varphi)$. For bounded signed $\varphi$, apply the identity to its positive and negative parts and subtract; both expectations are finite because $Z_j<\infty$. Setting $\varphi=1$ proves the final statement.}{Условное ожидание и~предположение индукции дают $\gamma_{j-1}(K_j\Psi_j\varphi)=\gamma_j(\varphi)$. Для ограниченной знакопеременной $\varphi$ применим равенство к~её положительной и~отрицательной частям и~вычтем результаты; оба ожидания конечны, поскольку $Z_j<\infty$. Подстановка $\varphi=1$ доказывает последнее утверждение.}
+\end{proof}
+
+\bi{If all particle weights vanish, the normalized estimator is undefined and the run must retain that event. An unnormalized formulation can define its contribution as zero when the target construction permits it, but downstream division still needs explicit handling. Multinomial resampling satisfies the offspring expectation condition. Other schemes require their own consistency conditions; conditional unbiasedness alone is insufficient for every asymptotic claim about every ordering~\cite{smc,resampling}.}{При обнулении всех весов нормированная оценка не определена; запуск должен сохранить этот исход. Ненормированная формулировка может определить его вклад нулём, если это допускает целевая конструкция, однако последующее деление требует отдельной обработки. Мультиномиальный перевыбор удовлетворяет условию ожидания потомков. Другие схемы требуют собственных условий состоятельности; одной условной несмещённости недостаточно для всех асимптотических утверждений при любом порядке частиц~\cite{smc,resampling}.}
+
+\section{\bi{An exact finite-particle example}{Точный пример конечного числа частиц}}
+\bi{Take a binary base variable $X$ with $\Prob(X=1)=1/2$ and potential $G(0)=1$, $G(1)=3$. The normalizing constant is $Z=2$, and the tilted probability is $\pi(1)=3/4$. With $N_{\mathrm p}=n$ independent samples and $K\sim\operatorname{Bin}(n,1/2)$,}{Пусть базовая двоичная переменная $X$ имеет $\Prob(X=1)=1/2$, а потенциал равен $G(0)=1$, $G(1)=3$. Нормировочная константа $Z=2$, изменённая вероятность $\pi(1)=3/4$. При $N_{\mathrm p}=n$ независимых наблюдениях и $K\sim\operatorname{Bin}(n,1/2)$}
+\[
+\widehat Z=1+\frac{2K}{n},\qquad
+\widehat\pi(1)=\frac{3K}{n+2K}.
+\]
+\bi{Finite binomial sums give \tabref{tab:particle-bias}. The normaliser is unbiased, its logarithm is downward biased by Jensen's inequality, and the ratio estimator is also biased. The expectations sum exactly over all $n+1$ possible counts, with no molecular data or Monte Carlo estimation.}{Конечные биномиальные суммы дают \tabref{tab:particle-bias}. Нормировка несмещённа, её логарифм смещён вниз по неравенству Йенсена, а оценка отношения также имеет смещение. Математические ожидания точно суммируются по всем $n+1$ возможным числам успехов, без молекулярных данных и~оценивания Монте-Карло.}
+\begin{table}[htbp]\centering
+\caption{\bi{Exact normaliser and ratio biases}{Точные смещения нормировки и отношения}}\label{tab:particle-bias}
+\begin{tabular}{rrrr}\toprule
+$n$&$\E\widehat Z$&$\log2-\E\log\widehat Z$&$3/4-\E\widehat\pi(1)$\\\midrule
+1&2&0.143841&0.250000\\
+2&2&0.071921&0.125000\\
+4&2&0.034115&0.056250\\
+8&2&0.016364&0.025769\\
+16&2&0.007997&0.012287\\
+32&2&0.003952&0.005999\\
+64&2&0.001965&0.002964\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}
+\centering
+\textbf{\footnotesize (a) \bi{Absolute bias scaling ($O(1/n)$ decay)}{Шкалирование абсолютного смещения ($O(1/n)$)}}\\[1.5mm]
+\begin{tikzpicture}
+\begin{loglogaxis}[
+    width=\linewidth,
+    height=5.8cm,
+    axis lines=left,
+    axis line style={black!75,line width=.5pt},
+    tick style={black!65,line width=.45pt},
+    tick align=outside,
+    tick label style={font=\tiny,color=black!85},
+    label style={font=\scriptsize,color=black},
+    xlabel={\bi{Particle count $n$}{Число частиц $n$}},
+    ylabel={\bi{Absolute bias}{Абсолютное смещение}},
+    xmin=0.8, xmax=80,
+    ymin=0.001, ymax=0.45,
+    xtick={1,2,4,8,16,32,64},
+    xticklabels={1,2,4,8,16,32,64},
+    ytick={0.001,0.005,0.02,0.10,0.30},
+    yticklabels={0.001,0.005,0.02,0.10,0.30},
+    ymajorgrids=true,
+    major grid style={black!10,line width=.35pt},
+    legend style={font=\tiny,draw=black!25,fill=white,fill opacity=.95,at={(0.98,0.98)},anchor=north east,inner sep=2pt}
+]
+% Data plots
+\addplot[InkBlue,line width=1.1pt,mark=*,mark size=2pt] table[x=n,y=logbias,col sep=comma]{figures/data/particles.csv};
+\addlegendentry{$\log2-\E\log\widehat Z$}
+
+\addplot[InkTeal,line width=1.1pt,mark=square*,mark size=1.8pt] table[x=n,y=ratiobias,col sep=comma]{figures/data/particles.csv};
+\addlegendentry{$3/4-\E\widehat\pi(1)$}
+
+% Theoretical O(1/n) reference
+\addplot[DeepAmber,line width=0.85pt,dashed,domain=1:64]{0.25/x};
+\addlegendentry{\bi{Asymptotic $O(1/n)$}{Асимптотика $O(1/n)$}}
+
+% Slope annotation
+\node[font=\tiny\bfseries,text=DeepAmber,rotate=-30] at (axis cs:7,0.055) {\bi{Slope $-1.0$ ($O(n^{-1})$)}{Наклон $-1{,}0$ ($O(n^{-1})$)}};
+\end{loglogaxis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\centering
+\textbf{\footnotesize (b) \bi{Relative bias and repetition non-invariance}{Относительное смещение и эффект повторов}}\\[1.5mm]
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.8cm,
+    xmode=log,
+    log basis x=2,
+    axis lines=left,
+    axis line style={black!75,line width=.5pt},
+    tick style={black!65,line width=.45pt},
+    tick align=outside,
+    tick label style={font=\tiny,color=black!85},
+    label style={font=\scriptsize,color=black},
+    xlabel={\bi{Particle count $n$}{Число частиц $n$}},
+    ylabel={\bi{Relative bias $|\mathrm{Bias}|/\theta^\star$ (\%)}{Относительное смещение $|\mathrm{Bias}|/\theta^\star$ (\%)}},
+    xmin=0.8, xmax=80,
+    ymin=0, ymax=36,
+    xtick={1,2,4,8,16,32,64},
+    xticklabels={1,2,4,8,16,32,64},
+    ytick={0,5,10,15,20,25,30,35},
+    ymajorgrids=true,
+    major grid style={black!10,line width=.35pt},
+    legend style={font=\tiny,draw=black!25,fill=white,fill opacity=.95,at={(0.98,0.98)},anchor=north east,inner sep=2pt}
+]
+% Tolerance zone < 1%
+\addplot[draw=none,fill=PaleTeal!70] coordinates {
+    (0.8,0) (80,0) (80,1.0) (0.8,1.0)
+};
+\node[font=\tiny,text=InkTeal!90,anchor=south west] at (axis cs:1,1.1) {\bi{Acceptable bias corridor $\le 1\%$}{Допустимый коридор смещения $\le 1\%$}};
+
+% Ratio relative bias: ratiobias / 0.75 * 100
+\addplot[InkTeal,line width=1.1pt,mark=square*,mark size=1.8pt] coordinates {
+    (1, 33.333) (2, 16.667) (4, 7.500) (8, 3.436) (16, 1.638) (32, 0.800) (64, 0.395)
+};
+\addlegendentry{\bi{Ratio $\widehat{\pi}(1)$}{Отношение $\widehat{\pi}(1)$}}
+
+% Log-Z relative bias: logbias / ln(2) * 100
+\addplot[InkBlue,line width=1.1pt,mark=*,mark size=2pt] coordinates {
+    (1, 20.752) (2, 10.376) (4, 4.922) (8, 2.361) (16, 1.154) (32, 0.570) (64, 0.283)
+};
+\addlegendentry{\bi{Free energy $\log\widehat{Z}$}{Свободная энергия $\log\widehat{Z}$}}
+
+% Callout box about M independent runs
+\node[draw=BurgundySlate!60,fill=BurgundySlate!10,rounded corners=1mm,font=\tiny,text=BurgundySlate,align=left,inner sep=2pt] at (axis cs:7,22) {
+    \bi{\textbf{Particle Invariance Principle:}\\Average of $M$ runs with $n$ particles\\retains $O(1/n)$ ratio bias; only\\increasing $n$ removes bias.}{\textbf{Принцип инвариантности:}\\Среднее $M$ прогонов с $n$ частицами\\сохраняет смещение $O(1/n)$; лишь\\рост $n$ устраняет его.}
+};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption[\bi{Finite-particle logarithm and ratio biases with asymptotic rates}{Смещения логарифма и~отношения при конечном числе частиц и~их асимптотика}]{\bi{\textbf{(a)}~Exact finite-particle biases for the binary potential model ($n \in \{1, \dots, 64\}$) plotted on log-log coordinates alongside the asymptotic $O(1/n)$ Jensen decay rate. \textbf{(b)}~Relative estimator bias $|\mathrm{Bias}|/\theta^\star$ as a percentage of the ground truth. While unnormalized partition function estimates $\E\widehat{Z}=Z$ are strictly unbiased, self-normalized posterior marginals $\widehat{\pi}(1)$ and free energy $\log\widehat{Z}$ suffer non-zero finite-sample bias that scales as $O(1/n)$. Importantly, averaging $M$ independent runs cannot eliminate this ratio bias, proving that particle budgets cannot be trivially parallelized into independent small-particle streams.}{\textbf{(a)}~Точные смещения при конечном числе частиц для модели бинарного потенциала ($n \in \{1, \dots, 64\}$) в двойных логарифмических координатах в сравнении с асимптотической скоростью затухания Йенсена $O(1/n)$. \textbf{(b)}~Относительное смещение оценки $|\mathrm{Bias}|/\theta^\star$ в процентах от истинного значения. В то время как ненормированная статистическая сумма $\E\widehat{Z}=Z$ строго несмещена, самонормированные маргинальные апостериорные вероятности $\widehat{\pi}(1)$ и свободная энергия $\log\widehat{Z}$ обладают неустранимым конечным смещением порядка $O(1/n)$. Усреднение $M$ независимых прогонов не устраняет смещение отношения, что подтверждает необходимость выделения единого пула частиц, а не параллелизации малых выборок.}}\label{fig:particle-bias}
+\end{figure}
+
+\bi{Both exact biases in \figref{fig:particle-bias} shrink with particle count, but neither curve makes the finite-particle logarithm or ratio unbiased.}{Оба точных смещения на \figref{fig:particle-bias} уменьшаются с числом частиц, но ни логарифм, ни отношение при конечном числе частиц не становятся несмещёнными.}
+
+\section{\bi{Existence and uniqueness of contact transport}{Существование и единственность контактного транспорта}}\label{sec:uot-proof}
+\bi{For nonnegative vectors $u$ and positive $v$, use generalized relative entropy
+$\KL(u\mid v)=\sum_i[u_i\log(u_i/v_i)-u_i+v_i]$ with $0\log0=0$.
+Let $a,b$ be positive, $C$ finite, and $\rho,\varepsilon>0$. Define}{Для неотрицательных $u$ и положительных $v$ используем обобщённую относительную энтропию
+$\KL(u\mid v)=\sum_i[u_i\log(u_i/v_i)-u_i+v_i]$ при $0\log0=0$.
+Пусть $a,b$ положительны, $C$ конечна, а $\rho,\varepsilon>0$. Определим}
+\[
+E_\varepsilon(\Gamma)=
+\langle C,\Gamma\rangle+
+\rho\KL(\Gamma\mathbf1\mid a)+
+\rho\KL(\Gamma^\top\mathbf1\mid b)+
+\varepsilon\KL(\Gamma\mid a\otimes b).
+\]
+\begin{proposition}\label{prop:uot}
+\bi{The minimum of $E_\varepsilon$ over $\Gamma\ge0$ exists and is unique. Its entries are positive.}{Минимум $E_\varepsilon$ по $\Gamma\ge0$ существует и единственен. Все элементы решения положительны.}
+\end{proposition}
+\begin{proof}
+\bi{The objective is continuous on the closed nonnegative orthant under the entropy convention. Its entropy terms grow superlinearly with total mass, while the finite linear cost grows at most linearly, so sublevel sets are bounded and a minimum exists. The entrywise entropy is strictly convex, making the full objective strictly convex. For a zero entry $\Gamma_{ij}=0$, let $r_i$ and $c_j$ be its row and column masses and increase that entry by $t>0$.}{Критерий непрерывен на замкнутом неотрицательном ортанте при принятом соглашении об энтропии. Энтропийные слагаемые растут сверхлинейно с общей массой, а конечная линейная стоимость — не быстрее линейного роста, поэтому множества подуровня ограничены и минимум существует. Поэлементная энтропия строго выпукла, что делает весь критерий строго выпуклым. Для нулевого элемента $\Gamma_{ij}=0$ обозначим через $r_i$ и~$c_j$ массы его строки и~столбца и~увеличим этот элемент на $t>0$.}
+\[
+E_\varepsilon(\Gamma+tE^{ij})-E_\varepsilon(\Gamma)
+=\bigl[\varepsilon+\rho\mathbf1_{\{r_i=0\}}+\rho\mathbf1_{\{c_j=0\}}\bigr]t\log t+O(t),
+\]
+\bi{where $E^{ij}$ has one in entry $(i,j)$ and zero elsewhere. The coefficient of $t\log t$ is positive, so this difference is negative for sufficiently small $t$. Every minimizing entry is therefore positive.}{где $E^{ij}$ содержит единицу в~позиции $(i,j)$ и~нули в~остальных. Коэффициент при $t\log t$ положителен, поэтому при достаточно малом $t$ разность отрицательна. Следовательно, каждый элемент решения положителен.}
+\end{proof}
+
+\bi{Differentiation at the positive optimum gives the first-order condition}{Дифференцирование в положительном решении даёт условие первого порядка}
+\[
+C_{ij}+\varepsilon\log\frac{\Gamma_{ij}}{a_ib_j}
++\rho\log\frac{r_i}{a_i}+\rho\log\frac{c_j}{b_j}=0.
+\]
+\bi{With $K=(a\otimes b)\odot e^{-C/\varepsilon}$, $\Gamma=\diag(u)K\diag(v)$ and $\theta=\rho/(\rho+\varepsilon)$, the scaling equations are}{При $K=(a\otimes b)\odot e^{-C/\varepsilon}$, $\Gamma=\diag(u)K\diag(v)$ и $\theta=\rho/(\rho+\varepsilon)$ уравнения масштабирования имеют вид}
+\[
+u=\left(\frac{a}{Kv}\right)^\theta,\qquad
+v=\left(\frac{b}{K^\top u}\right)^\theta.
+\]
+\bi{Division and powers are elementwise. Under the assumptions above, generalized Sinkhorn scaling solves this entropic problem. The envelope derivative of the optimum value with respect to $C_{ij}$ is $\Gamma_{ij}^\star$. If the masses or penalties also depend on model parameters, their derivatives contribute additional terms~\cite{chizat-uot,sejourne-usinkhorn}.}{Деление и степени поэлементны. При указанных предположениях обобщённое масштабирование Синкхорна решает эту энтропийную задачу. Производная оптимального значения по $C_{ij}$ равна $\Gamma_{ij}^\star$ по теореме об огибающей. Если массы или штрафы также зависят от параметров модели, их производные добавляют отдельные слагаемые~\cite{chizat-uot,sejourne-usinkhorn}.}
+
+\begin{proposition}\label{prop:entropy-gap}
+\bi{Write $E_\varepsilon=E_0+\varepsilon H$ with $H=\KL(\Gamma\mid a\otimes b)$, and let $\Gamma_\varepsilon,\Gamma_0$ be respective minimisers. Then}{Запишем $E_\varepsilon=E_0+\varepsilon H$, где $H=\KL(\Gamma\mid a\otimes b)$, и обозначим соответствующие решения $\Gamma_\varepsilon,\Gamma_0$. Тогда}
+\[
+0\le\varepsilon H(\Gamma_\varepsilon)
+\le E_\varepsilon(\Gamma_\varepsilon)-E_0(\Gamma_0)
+\le\varepsilon H(\Gamma_0).
+\]
+\end{proposition}
+\begin{proof}
+\bi{Optimality of $\Gamma_0$ gives $E_0(\Gamma_\varepsilon)\ge E_0(\Gamma_0)$, proving the lower inequality after adding $\varepsilon H(\Gamma_\varepsilon)$. Optimality of $\Gamma_\varepsilon$ gives $E_\varepsilon(\Gamma_\varepsilon)\le E_\varepsilon(\Gamma_0)$, proving the upper inequality.}{Оптимальность $\Gamma_0$ даёт $E_0(\Gamma_\varepsilon)\ge E_0(\Gamma_0)$; добавление $\varepsilon H(\Gamma_\varepsilon)$ доказывает нижнее неравенство. Оптимальность $\Gamma_\varepsilon$ даёт $E_\varepsilon(\Gamma_\varepsilon)\le E_\varepsilon(\Gamma_0)$, что доказывает верхнее.}
+\end{proof}
+
+\bi{For a one-cell problem with $a=b=1$ and cost $c\ge0$, direct differentiation gives
+$s_\varepsilon=\exp[-c/(2\rho+\varepsilon)]$ and
+$E_\varepsilon^\star=(2\rho+\varepsilon)(1-s_\varepsilon)$.
+This closed form checks the generalized-KL constants and the regularization-gap calculation. Omitting the $-u+v$ terms would change both expressions.}{Для задачи из одной ячейки с $a=b=1$ и стоимостью $c\ge0$ прямое дифференцирование даёт
+$s_\varepsilon=\exp[-c/(2\rho+\varepsilon)]$ и
+$E_\varepsilon^\star=(2\rho+\varepsilon)(1-s_\varepsilon)$.
+Замкнутая формула проверяет константы обобщённой KL и расчёт разрыва регуляризации. Пропуск слагаемых $-u+v$ изменил бы оба выражения.}
+
+\section{\bi{Soft mass and hard contact assignments}{Мягкая масса и дискретные контакты}}
+\bi{A binary contact assignment with integer residue capacities is a bipartite $b$-matching problem. Introducing source-to-residue arcs, unit-capacity contact arcs and antigen-to-sink arcs converts it to a flow problem. Requiring an exact integer total number of contacts fixes the total flow and preserves integrality: an integral minimum-cost flow exists whenever the network is feasible.}{Двоичное назначение контактов с целочисленными ёмкостями остатков — задача двудольного $b$-сочетания. Дуги от истока к остаткам, контактные дуги единичной ёмкости и дуги от антигена к стоку превращают её в потоковую задачу. Требование точного целого числа контактов фиксирует общий поток и сохраняет целочисленность: при допустимости сети существует целочисленный поток минимальной стоимости.}
+
+\bi{The unbalanced entropic plan solves another feasible problem. A rounding guarantee needs a specified projection and an error bound relating those problems. For example, with uniform probability masses on $n$ residues per side and zero cost, the entropic optimum has $\Gamma_{ij}=1/n^2$. Its entrywise $\ell_1$ distance to an unnormalized permutation matrix is $n+1-2/n$, obtained by summing diagonal and off-diagonal differences. Diffuse mass therefore need not approximate a binary contact map even when the soft optimization is exact.}{Несбалансированный энтропийный план решает другую задачу допустимости. Гарантия округления требует заданной проекции и границы ошибки между задачами. Например, при равномерных вероятностных массах на $n$ остатках каждой стороны и нулевой стоимости энтропийное решение имеет $\Gamma_{ij}=1/n^2$. Его поэлементное расстояние $\ell_1$ до ненормированной матрицы перестановки равно $n+1-2/n$, что получается суммированием диагональных и внедиагональных разностей. Точный мягкий оптимум может оставаться далёким от двоичной карты контактов.}

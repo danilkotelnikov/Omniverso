@@ -1,0 +1,11 @@
+{
+  "section": "Formatting",
+  "style": "Vancouver",
+  "resolvers": [
+    "Local corpus (official-docs snapshots)"
+  ],
+  "verified_utc": "2026-08-26",
+  "citations": [],
+  "note": "The Formatting section carries no numbered external citations; each reference is a local wikilink into the tool documentation index or into the design-system tree. Every locally fetched implementation snapshot referenced by the section is indexed in `03 Tool documentation index.md` and hashed in `Data curation & availability/04 Original source objects.md`.",
+  "unresolvable": []
+}

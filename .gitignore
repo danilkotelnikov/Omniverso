@@ -1,0 +1,92 @@
+# Omniverso v11 — .gitignore
+# Rule of thumb: secrets and derived/transient state stay out of history.
+# Source, evidence, and decision logs stay in.
+
+# ── Secrets and credentials ────────────────────────────────────────────
+.secrets/
+*.env
+*.env.*
+!.env.example
+auth.json
+credentials.json
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# ── Python transient ───────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.venv/
+venv/
+
+# ── Build output (documentation and figures) ───────────────────────────
+build/
+dist/
+_build/
+out/
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# ── Editor / IDE / OS clutter ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# ── Obsidian: keep vault config, drop per-machine workspace state ──────
+.obsidian/workspace*
+.obsidian/cache
+.obsidian/plugins/*/data.json
+
+# ── Runtime state that must not travel with the repo ───────────────────
+state/session-*.json
+notifications/outbox.jsonl
+.omniverso/outbox.jsonl
+.omniverso/state/*.tmp
+
+# Untracked side-effect directory left by --dry-run runs of tooling/data/fetch_*.py
+# See REVIEW-reproducibility.json REP-001. Fix the scripts; then this line can go.
+/data/
+
+# clean-room session scratch (agent working files, not corpus)
+actionable_refs.json
+all_dispositions.json
+findings_all.json
+findings_groups.json
+handoff_findings_all.json
+version_refs.json
+
+# Lean toolchain fetched directly; 253MB, not tracked.
+.lean-toolchain-local/
+
+# Vendored Lean toolchain and Mathlib cache (253MB + 4GB); rebuild via the documented fetch.
+.lean-toolchain-local/
+
+# Local run outputs and machine records
+/omniverso-pkg/checkpoints/
+/omniverso-pkg/logs/
+/omniverso-pkg/status/
+/tooling/hardware/probe-result.json
+/decisions.jsonl
+/harness-ledger.jsonl
+/.omniverso/
+/_work/

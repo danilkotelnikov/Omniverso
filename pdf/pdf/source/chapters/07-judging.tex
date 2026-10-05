@@ -1,0 +1,264 @@
+\chapter{\bi{Molecular prediction and independent judging}{Молекулярное предсказание и~независимая оценка}}\label{ch:judging}
+
+\section{\bi{Four predictive head families and representation decoupling}{Четыре семейства предсказательных голов и~разделение представлений}}\label{sec:predictive-heads}
+
+\bi{A central architectural principle of Omniverso is that no single scalar score can adequately summarize the multifaceted physical reality of macromolecular recognition. An antibody candidate must satisfy orthogonal biochemical and pharmacological criteria simultaneously: it must fold into a stable tertiary conformation, form complementary atomic contacts with a targeted epitope, exhibit nanomolar binding affinity, demonstrate exquisite conformational state selectivity, and remain devoid of polyspecific self-interaction or aggregation liabilities. To prevent the conflation of distinct physical phenomena, the frozen pre-trained backbone representation $\mathbf{z}(x, c) \in \R^{N \times d}$ supports four structurally decoupled predictive head families, each calibrated against distinct experimental cohorts and restricted to specialized downstream decision consumers.}{Фундаментальный архитектурный принцип Omniverso состоит в том, что ни одна скалярная оценка не способна адекватно выразить многогранную физическую реальность макромолекулярного узнавания. Кандидатное антитело должно одновременно удовлетворять ортогональным биохимическим и фармакологическим критериям: сворачиваться в стабильную третичную конформацию, образовывать комплементарные атомные контакты с целевым эпитопом, демонстрировать наномолярную аффинность связывания, обладать строгой конформационной селективностью и быть свободным от полиспецифического самовзаимодействия и агрегационных рисков. Чтобы исключить смешение различных физических явлений, неизменяемое предобученное представление $\mathbf{z}(x, c) \in \R^{N \times d}$ питает четыре структурно изолированных семейства предсказательных голов, каждое из которых откалибровано на независимых экспериментальных когортах и предназначено для строго определённых этапов принятия решений.}
+
+\subsection{\bi{Mathematical specification of the four head families}{Математическая спецификация четырёх семейств голов}}
+
+\bi{Each head family formalizes a distinct biological question and optimizes a dedicated loss function:}{Каждое семейство голов формализует самостоятельный биологический вопрос и оптимизирует специализированную функцию потерь:}
+
+\begin{enumerate}
+\item \bi{\textbf{Residue contact and distance-bin heads}: Let $i \in \{1, \dots, N_{\mathrm{Ab}}\}$ index antibody paratope residues and $j \in \{1, \dots, N_{\mathrm{Ag}}\}$ index antigen epitope residues. Rather than predicting a single binary contact indicator, the contact head predicts a discrete probability distribution over spatial distance bins $\mathcal{D}_k = [d_{k-1}, d_k)$ for $k \in \{1, \dots, K\}$ (spanning distances from $2.0\,\text{\AA}$ to $22.0\,\text{\AA}$ with a terminal bin $[22.0\,\text{\AA}, \infty)$):
+\begin{equation}\label{eq:distogram-head}
+p_{ij}^{(k)} = \operatorname{Softmax}\Big( \mathbf{w}_k^\top \big[ \mathbf{z}_i \,\|\, \mathbf{z}_j \,\|\, Z_{ij} \big] + b_k \Big), \qquad \Prob\big( d_{ij} < 8.0\,\text{\AA} \big) = \sum_{k: d_k \le 8\,\text{\AA}} p_{ij}^{(k)},
+\end{equation}
+where $Z_{ij} \in \R^{d_{\mathrm{pair}}}$ is the invariant pairwise representation tensor. Training minimizes the multi-class cross-entropy loss regularized by the symmetrical Bhattacharyya distance between predicted and experimentally resolved contact distributions.}{\textbf{Головы межмолекулярных контактов и интервалов расстояний}: Пусть $i \in \{1, \dots, N_{\mathrm{Ab}}\}$ нумерует остатки паратопа антитела, а $j \in \{1, \dots, N_{\mathrm{Ag}}\}$ — остатки эпитопа антигена. Вместо предсказания одного бинарного индикатора контакта, контактная голова предсказывает дискретное распределение вероятностей по интервалам пространственных расстояний $\mathcal{D}_k = [d_{k-1}, d_k)$ для $k \in \{1, \dots, K\}$ (в диапазоне от $2{,}0\,\text{\AA}$ до $22{,}0\,\text{\AA}$ с замыкающим интервалом $[22{,}0\,\text{\AA}, \infty)$):
+\begin{equation}\label{eq:distogram-head-ru}
+p_{ij}^{(k)} = \operatorname{Softmax}\Big( \mathbf{w}_k^\top \big[ \mathbf{z}_i \,\|\, \mathbf{z}_j \,\|\, Z_{ij} \big] + b_k \Big), \qquad \Prob\big( d_{ij} < 8{,}0\,\text{\AA} \big) = \sum_{k: d_k \le 8\,\text{\AA}} p_{ij}^{(k)},
+\end{equation}
+где $Z_{ij} \in \R^{d_{\mathrm{pair}}}$ — тензор парных инвариантных признаков. Обучение минимизирует функцию многоклассовой кросс-энтропии с регуляризацией расстоянием Бхаттачарьи между предсказанным и экспериментальным распределением расстояний.}
+
+\item \bi{\textbf{Complex geometric ranking and interface energy heads}: Evaluates full three-dimensional co-folded structures $\mathbf{x} = (\mathbf{x}_{\mathrm{Ab}}, \mathbf{x}_{\mathrm{Ag}})$. The reranker head extracts an invariant graph representation of the assembled interface and maps it to a continuous predicted interface score $r_\eta(\mathbf{x}) \in \R$. Unlike heuristic scoring functions, the head is trained via a margin-ranking objective against ground-truth crystallographic and cryo-EM benchmarks:
+\begin{equation}\label{eq:rank-margin}
+\mathcal{L}_{\mathrm{rank}}(\eta) = \sum_{t=1}^T \sum_{(u, v): Y_{tu} > Y_{tv}} \max\Big(0, \, \gamma - \big( r_\eta(\mathbf{x}_{tu}) - r_\eta(\mathbf{x}_{tv}) \big) \Big),
+\end{equation}
+where $Y_{tu}$ is an external geometric quality metric (such as DockQ or CAPRI classification) and $\gamma > 0$ enforces an explicit margin between acceptable and decoy geometries.}{\textbf{Головы ранжирования геометрии комплекса и энергии интерфейса}: Оценивают полноатомные трёхмерные структуры $\mathbf{x} = (\mathbf{x}_{\mathrm{Ab}}, \mathbf{x}_{\mathrm{Ag}})$. Голова ранжирования извлекает инвариантный графовый эмбеддинг собранного интерфейса и отображает его в непрерывную скалярную оценку $r_\eta(\mathbf{x}) \in \R$. В отличие от эвристических потенциалов, голова обучается через функцию потерь ранжирования с отступом относительно кристаллографических и крио-ЭМ эталонов:
+\begin{equation}\label{eq:rank-margin-ru}
+\mathcal{L}_{\mathrm{rank}}(\eta) = \sum_{t=1}^T \sum_{(u, v): Y_{tu} > Y_{tv}} \max\Big(0, \, \gamma - \big( r_\eta(\mathbf{x}_{tu}) - r_\eta(\mathbf{x}_{tv}) \big) \Big),
+\end{equation}
+где $Y_{tu}$ — внешняя геометрическая метрика качества (такая как DockQ или критерий CAPRI), а $\gamma > 0$ задаёт разделяющий зазор между правильной позой и ложными конформациями (декоями).}
+
+\item \bi{\textbf{Comparative maturation and preference heads}: High-throughput screening campaigns generate paired variant measurements $(a, b)$ obtained under identical assay conditions (identical antigen lot, buffer pH, temperature, and biosensor channel). The comparative maturation head predicts the pairwise preference probability via a generalized Bradley--Terry formulation~\cite{bradley-terry}:
+\begin{equation}\label{eq:bradley-terry}
+\Prob\big( a \succ b \mid c \big) = \sigma\Big( r_\psi(a, c) - r_\psi(b, c) \Big) = \frac{1}{1 + \exp\big( - (r_\psi(a, c) - r_\psi(b, c)) \big)},
+\end{equation}
+where $a \succ b$ denotes the empirical event $K_D(a) < K_D(b)$ (higher binding affinity). Tied measurements satisfying $| \Delta \log_{10} K_D | < \delta_{\mathrm{assay}}$ are handled through a dedicated Rao--Kupper extension with an explicit indifference threshold.}{\textbf{Головы сравнительного созревания и предпочтений}: Высокопроизводительные скрининговые серии поставляют парные измерения вариантов $(a, b)$, выполненные в идентичных условиях (одна партия антигена, буфер, pH, температура и сенсорный канал). Голова сравнительного созревания предсказывает вероятность парного предпочтения по обобщённой модели Брэдли--Терри~\cite{bradley-terry}:
+\begin{equation}\label{eq:bradley-terry-ru}
+\Prob\big( a \succ b \mid c \big) = \sigma\Big( r_\psi(a, c) - r_\psi(b, c) \Big) = \frac{1}{1 + \exp\big( - (r_\psi(a, c) - r_\psi(b, c)) \big)},
+\end{equation}
+где $a \succ b$ обозначает событие $K_D(a) < K_D(b)$ (более высокая аффинность). Совпадающие исходы, удовлетворяющие $| \Delta \log_{10} K_D | < \delta_{\mathrm{assay}}$, учитываются через расширение Рао--Куппера с явным порогом неразличимости.}
+
+\item \bi{\textbf{Generic polyspecificity and developability heads}: Nonspecific binding and colloidal self-association are global phenotypic properties of the antibody surface that do not depend on the specific geometry of the target antigen. The polyspecificity head predicts continuous assay observables (e.g., Polyreactivity Score via Polyspecificity Reagent ELISA~\cite{harvey-psr}, AC-SINS wavelength shifts, or cross-interaction chromatography retention times). To prevent distortion of physical units while guaranteeing monotonic risk control, the continuous latent score $r_\omega(x)$ is mapped to predicted assay values through pool-adjacent-violators (PAV) isotonic regression:
+\begin{equation}\label{eq:isotonic-calibration}
+\widehat{m} = \argmin_{m \in \mathcal{M}} \sum_{i=1}^{N_{\mathrm{cal}}} \Big( y_i - m\big( r_\omega(x_i) \big) \Big)^2,
+\end{equation}
+where $\mathcal{M} = \{ m : \R \to \R \mid x \le x' \implies m(x) \le m(x') \}$ is the convex cone of nondecreasing univariate functions. Probabilistic classification thresholds are evaluated via the Brier score decomposition $\mathrm{BS} = \mathrm{Reliability} - \mathrm{Resolution} + \mathrm{Uncertainty}$.}{\textbf{Головы общей полиспецифичности и технологичности}: Неспецифическое связывание и коллоидная самоассоциация представляют собой глобальные фенотипические свойства поверхности антитела, не зависящие от индивидуальной геометрии целевого антигена. Голова полиспецифичности предсказывает непрерывные лабораторные отклики (например, индекс полиреактивности PSR по ИФА~\cite{harvey-psr}, спектральный сдвиг AC-SINS или время удержания в хроматографии перекрёстных взаимодействий). Чтобы исключить искажение физической шкалы и сохранить монотонный контроль риска, непрерывный латентный балл $r_\omega(x)$ преобразуется в прогноз через изотоническую регрессию методом усреднения соседних нарушителей (PAV):
+\begin{equation}\label{eq:isotonic-calibration-ru}
+\widehat{m} = \argmin_{m \in \mathcal{M}} \sum_{i=1}^{N_{\mathrm{cal}}} \Big( y_i - m\big( r_\omega(x_i) \big) \Big)^2,
+\end{equation}
+где $\mathcal{M} = \{ m : \R \to \R \mid x \le x' \implies m(x) \le m(x') \}$ — выпуклый конус неубывающих функций одного аргумента. Вероятностные пороговые классификаторы оцениваются через разложение оценки Брайера $\mathrm{BS} = \mathrm{Надёжность} - \mathrm{Разрешающая\;способность} + \mathrm{Неопределённость}$.}
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[\bi{Taxonomy of independent predictive head families}{Таксономия независимых семейств предсказательных голов}]{\bi{Formal mathematical definitions, training targets, calibration cohorts, and downstream consumers for each predictive head family in Omniverso. Shared representations do not permit endpoint exchangeability.}{Математические определения, обучающие мишени, калибровочные когорты и допустимые потребители для каждого семейства голов в Omniverso. Общее скрытое представление не делает физические показатели взаимозаменяемыми.}}\label{tab:predictive-heads}
+\begin{tabularx}{\textwidth}{P{.20\textwidth} P{.24\textwidth} P{.26\textwidth} X}
+\hline
+\bi{Head Family}{Семейство голов} & \bi{Target Observable}{Целевой показатель} & \bi{Loss and Calibration}{Функция потерь и калибровка} & \bi{Permitted Decision Scope}{Допустимая область решений} \\
+\hline
+\bi{Contact and Distogram}{Контакты и дистограммы} & \bi{Residue pairwise distance bins $\mathcal{D}_k \in [2, 22]\,\text{\AA}$}{Интервалы расстояний $\mathcal{D}_k \in [2, 22]\,\text{\AA}$} & \bi{Multi-class cross-entropy, Bhattacharyya distance}{Многоклассовая кросс-энтропия, расстояние Бхаттачарьи} & \bi{Geometric guidance, topological sanity filter}{Геометрическое управление, фильтр топологической корректности} \\
+\bi{Complex Reranker}{Ранжирование комплекса} & \bi{DockQ, CAPRI quality classes, interface iRMSD}{DockQ, классы качества CAPRI, iRMSD интерфейса} & \bi{Margin ranking loss $\mathcal{L}_{\mathrm{rank}}$, pairwise preference}{Функция потерь с отступом $\mathcal{L}_{\mathrm{rank}}$, парные предпочтения} & \bi{Pose ensemble consensus, decoy rejection}{Выбор консенсусной позы, отсев ложных геометрий (декоев)} \\
+\bi{Comparative Maturation}{Сравнительное созревание} & \bi{Relative binding affinity ordering $a \succ b$}{Относительный порядок аффинности $a \succ b$} & \bi{Bradley--Terry log-likelihood, Rao--Kupper ties}{Правдоподобие Брэдли--Терри, учёт равенств по Рао--Купперу} & \bi{Directed evolution step, variant prioritization}{Шаг направленной эволюции, приоритизация мутантов} \\
+\bi{Polyspecificity / Liability}{Поли\-специ\-фич\-ность / риски} & \bi{PSR ELISA score, AC-SINS shift, SEC oligomer \%}{Индекс PSR ИФА, сдвиг AC-SINS, \% олигомеров SEC} & \bi{Isotonic regression (PAV), Brier score decomposition}{Изотоническая регрессия (PAV), разложение Брайера} & \bi{Developability gate, developability liability penalty}{Шлюз технологичности, штрафы за агрегацию и полиреактивность} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{\bi{Pose ensembles, clustering and geometric reference labels}{Ансамбли поз, кластеризация и геометрические опорные метки}}\label{sec:pose-ensembles}
+
+\bi{Accurate physical validation requires decoupling the generation of proposed molecular conformations from the estimation of physical binding thermodynamics. In computational structural biology, a prevalent failure mode is the naive conflation of structural prediction confidence (e.g., AlphaFold-Multimer ipTM or interface pLDDT) with physical binding affinity ($K_D$ or $\Delta G_{\mathrm{bind}}$)~\cite{evans-afm,smorodina}. A neural network can predict a rigid-body binding pose with 0.95 ipTM confidence simply because the spatial geometry of shape complementarity is unambiguous, even when the underlying physical interface possesses net repulsive electrostatics or unfavorable desolvation free energy.}{Корректная физическая валидация требует строгого разделения генерации гипотетических конформаций и оценки физической термодинамики связывания. Распространённой методологической ошибкой в вычислительной биологии является отождествление структурной уверенности модели (такой как ipTM в AlphaFold-Multimer или интерфейсный pLDDT) с термодинамической аффинностью ($K_D$ или $\Delta G_{\mathrm{bind}}$)~\cite{evans-afm,smorodina}. Нейронная сеть способна предсказать позу с уверенностью ipTM 0{,}95 просто в силу геометрической безальтернативности формы интерфейса, даже если физический комплекс нестабилен из-за электростатического отталкивания или неблагоприятной энергии десольватации.}
+
+\subsection{\bi{The co-folding ensemble protocol}{Протокол генерации ансамбля поз}}
+
+\bi{To provide robust geometric representations, Omniverso establishes an immutable \emph{co-folding profile contract}. Every evaluated candidate construct is assigned a registered profile specifying neural network weights, chain definitions, MSA database depths, recycling iterations ($N_{\mathrm{recycle}} = 3$), diffusion time schedules, and numerical precision (bfloat16). Conditioned on this profile, the model draws $S$ independent stochastic pose samples using distinct pseudo-random seeds $s \in \{1, \dots, S\}$:
+\begin{equation}\label{eq:pose-samples}
+\mathbf{x}^{(s)} = \operatorname{CoFold}\Big( x_{\mathrm{Ab}}, \, c_{\mathrm{Ag}}; \, \theta_{\mathrm{fold}}, \, s \Big), \qquad s \in \{1, \dots, S\}.
+\end{equation}
+Following rigid-body alignment of the invariant antigen coordinate frame, the antibody coordinates undergo greedy leader clustering based on interface alpha-carbon root-mean-square deviation ($\mathrm{iRMSD}$):
+\begin{equation}\label{eq:irmsd}
+\mathrm{iRMSD}(\mathbf{x}^{(s)}, \mathbf{x}^{(s')}) = \sqrt{ \frac{1}{|\mathcal{I}|} \sum_{i \in \mathcal{I}} \big\| \mathbf{r}_i^{(s)} - \mathbf{r}_i^{(s')} \big\|^2 },
+\end{equation}
+where $\mathcal{I}$ denotes the set of interface residues within $10.0\,\text{\AA}$ of the antigen. Poses are partitioned into clusters $\mathcal{C}_1, \dots, \mathcal{C}_M$ with radius $\epsilon = 2.0\,\text{\AA}$. The cluster with maximum cardinality $|\mathcal{C}_m|$ is identified as the dominant binding mode. To audit conformational heterogeneity:
+\begin{itemize}
+\item Strict single-mode binding requires $|\mathcal{C}_1| > S/2$ (majority rule).
+\item If $|\mathcal{C}_1| \le S/2$, the candidate is flagged as \texttt{multimodal\_ensemble}, diagnosing structural flexibility or alternative docking modes.
+\item Intra-cluster representative selection breaks ties using the highest complex reranker score $r_\eta(\mathbf{x})$, falling back to the lowest seed index.
+\end{itemize}}{Чтобы сформировать надёжные геометрические представления, Omniverso фиксирует неизменяемый \emph{контракт профиля совместного фолдинга}. Кандидат получает профиль, задающий веса сети, идентификаторы цепей, базы MSA, число циклов рециркуляции ($N_{\mathrm{recycle}} = 3$), расписание диффузии и точность (bfloat16). На основе этого профиля генерируется выборка из $S$ независимых стохастических поз с использованием различных псевдослучайных затравок $s \in \{1, \dots, S\}$:
+\begin{equation}\label{eq:pose-samples-ru}
+\mathbf{x}^{(s)} = \operatorname{CoFold}\Big( x_{\mathrm{Ab}}, \, c_{\mathrm{Ag}}; \, \theta_{\mathrm{fold}}, \, s \Big), \qquad s \in \{1, \dots, S\}.
+\end{equation}
+После совмещения инвариантных координат антигена позы антитела группируются алгоритмом кластеризации на основе среднеквадратичного отклонения $C\alpha$-атомов интерфейса ($\mathrm{iRMSD}$):
+\begin{equation}\label{eq:irmsd-ru}
+\mathrm{iRMSD}(\mathbf{x}^{(s)}, \mathbf{x}^{(s')}) = \sqrt{ \frac{1}{|\mathcal{I}|} \sum_{i \in \mathcal{I}} \big\| \mathbf{r}_i^{(s)} - \mathbf{r}_i^{(s')} \big\|^2 },
+\end{equation}
+где $\mathcal{I}$ — множество остатков интерфейса на расстоянии ближе $10{,}0\,\text{\AA}$ от антигена. Позы разбиваются на кластеры $\mathcal{C}_1, \dots, \mathcal{C}_M$ радиуса $\epsilon = 2{,}0\,\text{\AA}$. Кластер с максимальной мощностью $|\mathcal{C}_m|$ принимается за основную моду связывания. Для контроля конформационной неоднородности:
+\begin{itemize}
+\item Строгий консенсусный режим связывания требует $|\mathcal{C}_1| > S/2$ (правило большинства).
+\item Если $|\mathcal{C}_1| \le S/2$, кандидат помечается флагом \texttt{multimodal\_ensemble}, что указывает на структурную лабильность или неоднозначность посадки на эпитоп.
+\item Выбор репрезентативной позы внутри кластера разрешает равенства по наивысшей оценке ранжировщика $r_\eta(\mathbf{x})$, а при их равенстве — по минимальному номеру затравки.
+\end{itemize}}
+
+\subsection{\bi{DockQ calibration and epitope placement metrics}{Калибровка по DockQ и метрики посадки на эпитоп}}
+
+\bi{When validating against resolved crystallographic benchmarks, the selected consensus pose is scored using the continuous DockQ index~\cite{dockq}:
+\begin{equation}\label{eq:dockq-judge}
+\operatorname{DockQ} = \frac{1}{3} \left( f_{\mathrm{nat}} + \frac{1}{1 + (\mathrm{iRMSD}/1.5)^2} + \frac{1}{1 + (\mathrm{lRMSD}/8.5)^2} \right),
+\end{equation}
+where $f_{\mathrm{nat}} = |C_{\mathrm{pred}} \cap C_{\mathrm{native}}| / |C_{\mathrm{native}}|$ is the fraction of native contacts recovered, $\mathrm{iRMSD}$ is evaluated on interface backbone atoms, and $\mathrm{lRMSD}$ measures ligand displacement after receptor superposition. Models are classified according to standard CAPRI thresholds: Incorrect ($\operatorname{DockQ} < 0.23$), Acceptable ($0.23 \le \operatorname{DockQ} < 0.49$), Medium ($0.49 \le \operatorname{DockQ} < 0.80$), and High Quality ($\operatorname{DockQ} \ge 0.80$). For de novo designs lacking native co-crystal references, placement descriptors are evaluated directly relative to the targeted epitope patch $E$:
+\begin{equation}\label{eq:epitope-precision-recall}
+P_E = \frac{|C \cap E|}{|C|}, \qquad R_E = \frac{|C \cap E|}{|E|}, \qquad F_1(E) = \frac{2 P_E R_E}{P_E + R_E},
+\end{equation}
+where $C$ is the set of antigen residues forming heavy-atom contacts ($d \le 4.5\,\text{\AA}$) with the candidate paratope.}{При валидации на кристаллографических структурах выбранная консенсусная поза оценивается непрерывным индексом DockQ~\cite{dockq}:
+\begin{equation}\label{eq:dockq-judge-ru}
+\operatorname{DockQ} = \frac{1}{3} \left( f_{\mathrm{nat}} + \frac{1}{1 + (\mathrm{iRMSD}/1{,}5)^2} + \frac{1}{1 + (\mathrm{lRMSD}/8{,}5)^2} \right),
+\end{equation}
+где $f_{\mathrm{nat}} = |C_{\mathrm{pred}} \cap C_{\mathrm{native}}| / |C_{\mathrm{native}}|$ — доля сохранённых нативных контактов, $\mathrm{iRMSD}$ вычисляется по атомам остова интерфейса, а $\mathrm{lRMSD}$ измеряет сдвиг лиганда после совмещения рецептора. Качество классифицируется по шкале CAPRI: Неудовлетворительно ($\operatorname{DockQ} < 0{,}23$), Приемлемо ($0{,}23 \le \operatorname{DockQ} < 0{,}49$), Среднее ($0{,}49 \le \operatorname{DockQ} < 0{,}80$) и Высокое качество ($\operatorname{DockQ} \ge 0{,}80$). Для молекул de novo, лишённых нативного кристаллического эталона, метрики посадки рассчитываются относительно целевого участка эпитопа $E$:
+\begin{equation}\label{eq:epitope-precision-recall-ru}
+P_E = \frac{|C \cap E|}{|C|}, \qquad R_E = \frac{|C \cap E|}{|E|}, \qquad F_1(E) = \frac{2 P_E R_E}{P_E + R_E},
+\end{equation}
+где $C$ — множество остатков антигена, образующих контакты по тяжёлым атомам ($d \le 4{,}5\,\text{\AA}$) с паратопом кандидата.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[science diagram]
+
+% Panel A: Co-Folding Ensemble Sampling
+\begin{scope}[local bounding box=panelA]
+\node[anchor=south west,font=\bfseries\sffamily\footnotesize] at (-0.2,4.6) {\textbf{\bi{(a)~Stochastic Co-Folding Ensemble Generation}{(a)~Стохастическая генерация ансамбля фолдинга}}};
+
+\node[box,fill=PaleBlue!40,draw=InkBlue,text width=22mm,align=center,inner sep=3pt] (cand) at (0.9,3.5) {\bi{Candidate\\Sequence $x$}{Последовательность\\кандидата $x$}};
+\node[box,fill=PaleTeal!40,draw=InkTeal,text width=22mm,align=center,inner sep=3pt] (antigen) at (0.9,1.5) {\bi{Target\\Antigen $c$}{Целевой\\антиген $c$}};
+
+\node[tbox,fill=PaleTeal!60,draw=InkTeal,text width=25mm,align=center,inner sep=4pt] (cofold) at (3.9,2.5) {\bi{\textbf{Co-Folding Engine}\\AF-Multimer / Chai-1\\$S$ Random Seeds}{\textbf{Модуль фолдинга}\\AF-Multimer / Chai-1\\$S$ стохаст. затравок}};
+
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=NavySlate] (cand.east) -- ++(0.5, 0) |- (cofold.west);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=NavySlate] (antigen.east) -- ++(0.5, 0) |- (cofold.west);
+
+% Poses output fan
+\node[circle,draw=InkBlue,fill=PaleBlue,inner sep=1.5pt,font=\tiny\bfseries] (s1) at (6.2,3.7) {$\mathbf{x}^{(1)}$};
+\node[circle,draw=InkBlue,fill=PaleBlue,inner sep=1.5pt,font=\tiny\bfseries] (s2) at (6.2,2.9) {$\mathbf{x}^{(2)}$};
+\node[circle,draw=InkBlue,fill=PaleBlue,inner sep=1.5pt,font=\tiny\bfseries] (s3) at (6.2,2.1) {$\mathbf{x}^{(3)}$};
+\node[font=\tiny] at (6.2,1.55) {$\vdots$};
+\node[circle,draw=InkBlue,fill=PaleBlue,inner sep=1.5pt,font=\tiny\bfseries] (sd) at (6.2,1.0) {$\mathbf{x}^{(S)}$};
+
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt,draw=InkBlue] (cofold.east) -- ++(0.4, 0) |- (s1.west);
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt,draw=InkBlue] (cofold.east) -- ++(0.4, 0) |- (s2.west);
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt,draw=InkBlue] (cofold.east) -- ++(0.4, 0) |- (s3.west);
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt,draw=InkBlue] (cofold.east) -- ++(0.4, 0) |- (sd.west);
+
+\node[font=\tiny,align=center,text=NavySlate] at (6.2,0.3) {\bi{Ensemble Poses\\$\{\mathbf{x}^{(s)}\}_{s=1}^S$}{Ансамбль поз\\$\{\mathbf{x}^{(s)}\}_{s=1}^S$}};
+\end{scope}
+
+% Panel B: Pose Clustering & Consensus Geometry
+\begin{scope}[local bounding box=panelB,xshift=7.7cm]
+\node[anchor=south west,font=\bfseries\sffamily\footnotesize] at (-0.2,4.6) {\textbf{\bi{(b)~Interface Clustering \& Consensus Mode}{(b)~Кластеризация интерфейса и консенсусная мода}}};
+
+\node[tbox,fill=PaleOchre!50,draw=DeepAmber,text width=21mm,align=center,inner sep=3pt] (cluster) at (1.0,2.5) {\bi{\textbf{Greedy Leader}\\$\mathrm{iRMSD} \le 2.0\,\text{\AA}$\\Pairwise Interface}{\textbf{Жадный лидер}\\$\mathrm{iRMSD} \le 2{,}0\,\text{\AA}$\\Попарный интерфейс}};
+
+\node[obox,fill=PaleTeal!50,draw=InkTeal,text width=22mm,align=center,minimum height=13mm,inner sep=3pt] (c1) at (3.8,3.5) {\bi{\textbf{Dominant Mode $\mathcal{C}_1$}\\$|\mathcal{C}_1|/S \ge 0.50$\\Convergent pose}{\textbf{Главная мода $\mathcal{C}_1$}\\$|\mathcal{C}_1|/S \ge 0{,}50$\\Сходящаяся поза}};
+\node[box,fill=black!5,draw=black!40,text width=22mm,align=center,minimum height=12mm,inner sep=3pt] (c2) at (3.8,1.4) {\bi{\textbf{Minority $\mathcal{C}_{2\dots M}$}\\$|\mathcal{C}_m| \ll S/2$\\Dispersed decoys}{\textbf{Меньшинство $\mathcal{C}_{2\dots M}$}\\$|\mathcal{C}_m| \ll S/2$\\Ложные декои}};
+
+\node[tbox,fill=PaleBlue!60,draw=InkBlue,text width=20mm,align=center,minimum height=14mm,inner sep=3pt] (rep) at (6.3,3.5) {\bi{\textbf{Selected Pose}\\$\mathbf{x}^\star \in \mathcal{C}_1$\\$\max r_\eta(\mathbf{x})$}{\textbf{Выбранная поза}\\$\mathbf{x}^\star \in \mathcal{C}_1$\\$\max r_\eta(\mathbf{x})$}};
+
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=NavySlate] (cluster.east) -- ++(0.4, 0) |- (c1.west);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=NavySlate] (cluster.east) -- ++(0.4, 0) |- (c2.west);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=InkTeal] (c1.east) -- (rep.west);
+
+\node[font=\tiny,align=center,text=Crimson] at (3.8,0.3) {\bi{Liability check: $|\mathcal{C}_1|/S < 0.5 \implies \text{flag}$}{Контроль: $|\mathcal{C}_1|/S < 0{,}5 \implies \text{брак}$}};
+\end{scope}
+
+% Panel C: Orthogonal Evaluation vs Wet-Lab Assay
+\begin{scope}[local bounding box=panelC,yshift=-4.6cm]
+\node[anchor=south west,font=\bfseries\sffamily\footnotesize] at (-0.2,3.8) {\textbf{\bi{(c)~Parameter-Separated Evaluators vs. Empirical Wet-Lab Validation}{(c)~Раздельные экспертные модели vs. экспериментальная валидация}}};
+
+\node[tbox,fill=PaleBlue!50,draw=InkBlue,text width=25mm,align=center,inner sep=4pt] (pose_in) at (1.3,1.9) {\bi{\textbf{Consensus Pose}\\$\mathbf{x}^\star = (\mathbf{x}_{\mathrm{Ab}}, \mathbf{x}_{\mathrm{Ag}})$\\All-atom coordinates}{\textbf{Консенсусная поза}\\$\mathbf{x}^\star = (\mathbf{x}_{\mathrm{Ab}}, \mathbf{x}_{\mathrm{Ag}})$\\Полноатомная структура}};
+
+\node[box,fill=PaleTeal!30,draw=InkTeal,text width=35mm,align=center,minimum height=11mm,inner sep=3pt] (phys) at (5.4,3.2) {\bi{\textbf{Physics Tier}\\Clashes $q_{\mathrm{clash}}$, AMBER/GB\\10 ps energy relaxation}{\textbf{Физический аудит}\\Стерика $q_{\mathrm{clash}}$, AMBER/GB\\10 ps релаксация}};
+\node[box,fill=PaleBlue!30,draw=InkBlue,text width=35mm,align=center,minimum height=11mm,inner sep=3pt] (ranker) at (5.4,1.9) {\bi{\textbf{Complex Reranker}\\DockQ, native contacts $f_{\mathrm{nat}}$\\$\mathcal{L}_{\mathrm{rank}}(\eta)$ scoring}{\textbf{Ранжировщик комплекса}\\DockQ, нативные контакты $f_{\mathrm{nat}}$\\Оценка $\mathcal{L}_{\mathrm{rank}}(\eta)$}};
+\node[box,fill=PaleOchre!30,draw=DeepAmber,text width=35mm,align=center,minimum height=11mm,inner sep=3pt] (poly) at (5.4,0.6) {\bi{\textbf{Polyspecificity Head}\\PSR ELISA / AC-SINS\\Isotonic calibration $\widehat{s}_{\mathrm{poly}}$}{\textbf{Оценка полиреактивности}\\PSR ИФА / AC-SINS\\Изотонич. калибровка $\widehat{s}_{\mathrm{poly}}$}};
+
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=NavySlate] (pose_in.east) -- ++(0.4, 0) |- (phys.west);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=NavySlate] (pose_in.east) -- (ranker.west);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=NavySlate] (pose_in.east) -- ++(0.4, 0) |- (poly.west);
+
+% Firewall / Boundary
+\draw[line width=1.2pt,Crimson,densely dashed] (7.7, -0.1) -- (7.7, 3.8);
+\node[font=\tiny\bfseries,Crimson,rotate=90,anchor=south] at (7.6, 1.9) {\bi{Zero Parameter Leakage Firewall}{Барьер отсутствия утечки параметров}};
+
+\node[obox,fill=PaleTeal!60,draw=InkTeal,text width=42mm,align=center,inner sep=4pt] (wetlab) at (11.6,1.9) {\bi{\textbf{Prospective Wet-Lab Validation}\\SPR / BLI: $k_{\mathrm{on}}, k_{\mathrm{off}}, K_D$\\nanoDSF: $T_m, T_{\mathrm{agg}}$\\Expression yield \& SEC monomer \%}{\textbf{Проспективная валидация}\\SPR / BLI: $k_{\mathrm{on}}, k_{\mathrm{off}}, K_D$\\nanoDSF: $T_m, T_{\mathrm{agg}}$\\Выход экспрессии и чистота SEC}};
+
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=InkTeal,dashed] (phys.east) -- ++(0.4, 0) |- (wetlab.west);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=InkTeal,dashed] (ranker.east) -- (wetlab.west);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=InkTeal,dashed] (poly.east) -- ++(0.4, 0) |- (wetlab.west);
+
+\end{scope}
+
+\end{tikzpicture}
+\caption[\bi{Ensemble co-folding, consensus clustering, and decoupled evaluation}{Ансамблевый фолдинг, консенсусная кластеризация и раздельная оценка}]{\textbf{\bi{Tripartite judging architecture and decoupled downstream evaluation.}{Трёхчастная архитектура экспертной оценки и раздельная валидация.}} \bi{(a)~Stochastic co-folding ensemble generation across $S$ pseudo-random seeds. (b)~Greedy leader clustering on interface RMSD ($\mathrm{iRMSD} \le 2.0\,\text{\AA}$) isolating the dominant conformational mode $\mathcal{C}_1$ and representative pose $\mathbf{x}^\star$. (c)~Orthogonal downstream evaluation through physics relaxation, complex reranking, and calibrated polyspecificity heads, isolated from prospective experimental validation by a strict parameter firewall.}{ (a)~Генерация стохастического ансамбля совместного фолдинга по $S$ независимым затравкам. (b)~Кластеризация по среднеквадратичному отклонению интерфейса ($\mathrm{iRMSD} \le 2{,}0\,\text{\AA}$) с выделением доминирующей конформационной моды $\mathcal{C}_1$ и позы $\mathbf{x}^\star$. (c)~Ортогональная оценка физической стабильности, ранжирования комплекса и изотонически калиброванной полиспецифичности, отделённая от экспериментального контроля строгим барьером параметров.}}\label{fig:judge}
+\end{figure}
+
+\section{\bi{All-atom physics, molecular dynamics relaxation and state selectivity}{Полноатомная физика, релаксация молекулярной динамики и селективность}}\label{sec:physics-and-selectivity}
+
+\bi{Geometric deep learning architectures frequently produce unphysical micro-environments that satisfy gross backbone topology but violate fundamental stereochemical laws: steric atom overlap, buried uncompensated hydrogen bond donors, exposed hydrophobic patches, or strained peptide torsions. Omniverso implements a multi-tier physics filter to audit each candidate structure prior to synthesis nomination.}{Геометрические нейросетевые модели нередко порождают нефизичные микроокружения, которые удовлетворяют общей топологии остова, но нарушают базовые законы стереохимии: стерические перекрытия атомов, погребённые некомпенсированные доноры водородных связей, экспонированные гидрофобные кластеры или напряжённые двугранные углы. Omniverso реализует многоуровневый физический фильтр для аудита каждого кандидата до передачи в синтез.}
+
+\subsection{\bi{Force field minimization and structural clash auditing}{Минимизация в силовом поле и аудит стерических столкновений}}
+
+\bi{Every selected consensus complex $\mathbf{x}^\star$ undergoes restrained all-atom minimization under the AMBER ff14SB force field~\cite{maier-amber} supplemented with the Generalized Born / Surface Area (GB/SA) implicit solvent model. The audit evaluates three key biophysical descriptors:}{Каждый отобранный консенсусный комплекс $\mathbf{x}^\star$ проходит процедуру минимизации с ограничениями в силовом поле AMBER ff14SB~\cite{maier-amber} с моделью неявного растворителя Generalized Born / Surface Area (GB/SA). Аудит вычисляет три ключевых биофизических дескриптора:}
+\begin{enumerate}
+\item \bi{\textbf{Steric clash score}: Severe steric clashes are defined as non-bonded heavy-atom pairs with interatomic distance $d_{ij} < 0.75 \times (r_i^{\mathrm{vdW}} + r_j^{\mathrm{vdW}})$, where $r^{\mathrm{vdW}}$ is the Bondi van der Waals radius. Any candidate exhibiting more than $0.25$ severe clashes per 100 residues is automatically rejected.}{\textbf{Индекс стерических столкновений}: Стерическим столкновением считается любая пара несвязанных тяжёлых атомов с расстоянием $d_{ij} < 0{,}75 \times (r_i^{\mathrm{vdW}} + r_j^{\mathrm{vdW}})$, где $r^{\mathrm{vdW}}$ — ван-дер-ваальсов радиус Бонди. Структуры с частотой столкновений свыше $0{,}25$ на 100 остатков отбраковываются автоматически.}
+\item \bi{\textbf{Buried unsatisfied hydrogen bond polar groups}: Polar nitrogen or oxygen atoms that become buried in the binding interface ($\mathrm{SASA}_{\mathrm{complex}} < 5.0\,\text{\AA}^2$) must form satisfying hydrogen bonds ($d_{\mathrm{DA}} \le 3.5\,\text{\AA}$ and angle $\theta_{\mathrm{DHA}} \ge 120^\circ$). Buried uncompensated charges incur a heavy thermodynamic desolvation penalty ($\Delta G_{\mathrm{desolv}} \approx 20\text{--}30\,\text{kJ/mol}$ per isolated charge) that universally destroys binding affinity.}{\textbf{Погребённые ненасыщенные полярные группы}: Атомы азота или кислорода, оказывающиеся погребёнными в интерфейсе ($\mathrm{SASA}_{\mathrm{complex}} < 5{,}0\,\text{\AA}^2$), обязаны образовывать компенсирующие водородные связи ($d_{\mathrm{DA}} \le 3{,}5\,\text{\AA}$ и угол $\theta_{\mathrm{DHA}} \ge 120^\circ$). Некомпенсированные заряды в гидрофобном окружении влекут колоссальный термодинамический штраф десольватации ($\Delta G_{\mathrm{desolv}} \approx 20\text{--}30\,\text{кДж/моль}$ на заряд), катастрофически снижая аффинность.}
+\item \bi{\textbf{Short molecular dynamics stability trajectory}: To detect metastabilities that appear favorable in a static frozen conformation, candidates undergo a 10--100~ps molecular dynamics relaxation in explicit TIP3P water at $T = 300\,\text{K}$. A durable binding interaction is certified by contact persistence:
+\begin{equation}\label{eq:contact-persistence}
+\mathcal{P}_{\mathrm{persist}}(i, j) = \frac{1}{T} \int_0^T \mathbb{I}\Big( d_{ij}(t) \le 4.5\,\text{\AA} \Big) \dd t \ge 0.70,
+\end{equation}
+guaranteeing that key electrostatic and hydrophobic contacts persist across dynamic thermal fluctuations.}{\textbf{Короткая траектория релаксации молекулярной динамики}: Для выявления метастабильностей, скрытых в статической конформации, кандидаты проходят релаксационную траекторию молекулярной динамики длительностью 10--100~ps в явной воде TIP3P при $T = 300\,\text{K}$. Устойчивое связывание подтверждается персистентностью контактов:
+\begin{equation}\label{eq:contact-persistence-ru}
+\mathcal{P}_{\mathrm{persist}}(i, j) = \frac{1}{T} \int_0^T \mathbb{I}\Big( d_{ij}(t) \le 4{,}5\,\text{\AA} \Big) \dd t \ge 0{,}70,
+\end{equation}
+что гарантирует сохранение ключевых гидрофобных и электростатических взаимодействий при тепловых флуктуациях.}
+\end{enumerate}
+
+\subsection{\bi{Conformational state selectivity and avidity decoupling}{Конформационная селективность и разделение авидности}}
+
+\bi{Many clinically vital therapeutic antigens exist in multiple conformational states: pre-fusion versus post-fusion viral glycoproteins (e.g., RSV F or SARS-CoV-2 spike), active versus inactive receptor tyrosine kinases (e.g., EGFR or HER2), or target oncoproteins versus highly homologous healthy counter-targets (e.g., distinguishing Claudin-18.2 from Claudin-18.1). Let $\{ A^{(1)}, \dots, A^{(M)} \}$ denote the resolved conformational states or homologue panels. The candidate's co-folding profile is evaluated independently across all $M$ states, yielding state-specific predicted energies $\widehat{G}_1(x), \dots, \widehat{G}_M(x)$. The predicted geometric selectivity margin is:
+\begin{equation}\label{eq:state-selectivity-margin}
+\Delta \Delta \widehat{G}_{\mathrm{select}}(x) = \widehat{G}_{\mathrm{counter}}(x) - \widehat{G}_{\mathrm{target}}(x) = -R T \ln \left( \frac{\widehat{K}_{D, \mathrm{target}}(x)}{\widehat{K}_{D, \mathrm{counter}}(x)} \right).
+\end{equation}
+A positive margin $\Delta \Delta \widehat{G}_{\mathrm{select}} > 2.5\,k_B T$ certifies prospective selectivity. Furthermore, experimental validation protocols must strictly segregate \emph{intrinsic monovalent affinity} ($K_D$) from \emph{multivalent avidity} ($\mathrm{EC}_{50}$). Avidity effects arising from bivalent IgG or multivalent VHH formats artificially amplify apparent binding by up to three orders of magnitude through local concentration effects, masking weak microscopic binding kinetics. Omniverso mandates that computational predictions are calibrated exclusively against monovalent Fab or monomeric VHH surface plasmon resonance (SPR) data.}{Многие терапевтические мишени существуют в нескольких конформационных состояниях: префузионная и постфузионная формы вирусных белков (RSV F, спайк SARS-CoV-2), активные и неактивные формы рецепторных тирозинкиназ (EGFR, HER2), либо целевой онкогенный антиген против близкого гомолога здоровых тканей (дифференциация Клаудина-18.2 и Клаудина-18.1). Пусть $\{ A^{(1)}, \dots, A^{(M)} \}$ обозначает панель альтернативных конформационных состояний или паралогов. Профиль совместного фолдинга кандидата рассчитывается независимо для всех $M$ состояний, давая оценки свободной энергии $\widehat{G}_1(x), \dots, \widehat{G}_M(x)$. Расчётный запас селективности определяется как:
+\begin{equation}\label{eq:state-selectivity-margin-ru}
+\Delta \Delta \widehat{G}_{\mathrm{select}}(x) = \widehat{G}_{\mathrm{counter}}(x) - \widehat{G}_{\mathrm{target}}(x) = -R T \ln \left( \frac{\widehat{K}_{D, \mathrm{target}}(x)}{\widehat{K}_{D, \mathrm{counter}}(x)} \right).
+\end{equation}
+Положительный запас $\Delta \Delta \widehat{G}_{\mathrm{select}} > 2{,}5\,k_B T$ подтверждает селективность. Кроме того, экспериментальные протоколы обязаны строго разграничивать \emph{истинную моновалентную аффинность} ($K_D$) и \emph{многовалентную авидность} ($\mathrm{EC}_{50}$). Авидность бивалентных IgG или мультимерных нанотел искусственно завышает кажущееся связывание на три порядка за счёт локальной концентрации, маскируя слабую кинетику единичного контакта. Omniverso требует, чтобы расчётные модели калибровались исключительно по моновалентным Fab или мономерным VHH данным поверхностного плазмонного резонанса (SPR).}
+
+\section{\bi{Surrogate independence audits and multi-stage triage}{Аудит независимости суррогатов и многостадийный отбор}}\label{sec:independence-audits}
+
+\bi{A pervasive failure mode in AI-driven molecular discovery is \emph{circular validation}: when the evaluator or reranker model shares neural network parameters, embedding backbones, training data splits, or optimization heuristics with the generative surrogate that steered candidate sampling. In such circular setups, the evaluator merely confirms the generative model's own inductive hallucinations, yielding artificially inflated computational success rates that catastrophically collapse during wet-lab synthesis.}{Систематической ошибкой в проектировании биомолекул с помощью ИИ является \emph{порочный круг валидации (circular validation)}: ситуация, когда экспертная модель разделяет веса, эмбеддинги, обучающие выборки или эвристики с генеративным суррогатом, управлявшим генерацией. В таком контуре оценивающая модель лишь подтверждает собственные галлюцинации генератора, демонстрируя мнимые 90\%-е вычислительные успехи, которые полностью проваливаются в физическом эксперименте.}
+
+\subsection{\bi{Parameter separation and residual independence diagnostics}{Разделение параметров и диагностика независимости остатков}}
+
+\bi{To enforce genuine epistemic independence, Omniverso establishes a strict surrogate decoupling protocol:}{Для обеспечения подлинной эпистемической независимости Omniverso реализует строгий протокол разделения суррогатов:}
+\begin{enumerate}
+\item \textbf{\bi{Disjoint parameter tensors}{Непересекающиеся тензоры параметров}}: $\Theta_{\mathrm{steer}} \cap \Theta_{\mathrm{judge}} = \emptyset$. The judging heads must not share hidden activations, backbone weights, or fine-tuning updates with the generative diffusion model.
+\item \textbf{\bi{Orthogonal training provenance}{Ортогональное происхождение обучающих данных}}: The calibration cohort for the judge $P_{\mathrm{cal}}^{\mathrm{judge}}$ is strictly disjoint from the generative training distribution $P_{\mathrm{train}}^{\mathrm{gen}}$ at the target cluster level (sequence homology $< 30\%$).
+\item \textbf{\bi{Residual dependence auditing}{Аудит зависимости остатков}}: Let $e_{\mathrm{steer}}(x) = y(x) - \widehat{f}_{\mathrm{steer}}(x)$ and $e_{\mathrm{judge}}(x) = y(x) - \widehat{f}_{\mathrm{judge}}(x)$ denote the prediction residuals on a held-out benchmark panel. A low linear Pearson correlation is insufficient to establish independence because non-linear couplings can persist. The audit evaluates the distance correlation $\mathrm{dCor}(e_{\mathrm{steer}}, e_{\mathrm{judge}})$ and the Hilbert--Schmidt Independence Criterion (HSIC):
+\begin{equation}\label{eq:hsic-audit}
+\mathrm{HSIC}(e_{\mathrm{steer}}, e_{\mathrm{judge}}) = \frac{1}{N^2} \operatorname{tr}\big( K H L H \big),
+\end{equation}
+where $K$ and $L$ are Gaussian kernel Gram matrices for the two residual vectors, and $H = I - \frac{1}{N}\mathbf{1}\mathbf{1}^\top$ is the centering matrix. Any candidate pool exhibiting $\mathrm{HSIC} > \tau_{\mathrm{indep}}$ triggers an immediate audit for shared feature leakage.
+\end{enumerate}
+
+\subsection{\bi{Multi-stage triage filtering and finite-sample hit recall}{Многостадийный предварительный отбор и полнота хитов}}
+
+\bi{Comprehensive evaluation through all-atom molecular dynamics and 30-seed co-folding is computationally demanding, requiring up to 2 GPU-hours per candidate. To process libraries of $10^5$ de novo designs, Omniverso implements a multi-tier triage filter that screens intermediate pools:}{Полная оценка с молекулярной динамикой и ансамблем из 30 поз вычислительно затратна (до 2 GPU-часов на кандидата). Для обработки библиотек из $10^5$ вариантов Omniverso применяет многостадийный каскадный фильтр:}
+
+\bi{The reference triage protocol retains a top-tier cohort of 15\% of $1{,}500$ survivors ($N = 225$) for expensive judging. To qualify as an admissible triage filter, the screening policy must certify a rigorous finite-sample lower confidence bound on hit recall:
+\begin{equation}\label{eq:triage-recall}
+\Prob\Big( \mathrm{Recall}(\mathrm{Triage}) \ge 0.90 \Big) \ge 0.95,
+\end{equation}
+alongside a verified improvement $\Delta \mathrm{Recall} \ge 0.10$ over both uncertainty-blind greedy selection and random subsampling. For sorted seed scores $r_{(1)} \le \dots \le r_{(S)}$, the lower empirical tail quantile $r_{(\lceil \alpha S \rceil)}$ serves as a conservative worst-case robustness descriptor for the pose roster, eliminating candidates whose binding poses disintegrate under adverse initialization seeds. By structuring prediction, physics auditing, and statistical calibration into strictly separated stages, Omniverso guarantees that nominated candidates carry rigorous, reproducible, and verifiable physical validity.}{Опорный протокол предварительного отбора оставляет верхние 15\% из $1\,500$ кандидатов ($N = 225$) для глубокой оценки. Фильтр признаётся валидным только при строгом подтверждении нижней доверительной границы полноты выявления хитов:
+\begin{equation}\label{eq:triage-recall-ru}
+\Prob\Big( \mathrm{Recall}(\mathrm{Triage}) \ge 0{,}90 \Big) \ge 0{,}95,
+\end{equation}
+вместе с доказанным приростом $\Delta \mathrm{Recall} \ge 0{,}10$ над жадным отбором без учёта неопределённости и случайной выборкой. Для упорядоченных по затравкам оценок $r_{(1)} \le \dots \le r_{(S)}$ нижний эмпирический квантиль $r_{(\lceil \alpha S \rceil)}$ служит консервативной мерой устойчивости, отсеивая молекулы, чья геометрия распадается при неблагоприятных случайных инициализациях. Разделение прогноза, физического аудита и статистической калибровки на изолированные фазы гарантирует физическую воспроизводимость отобранных кандидатов.}

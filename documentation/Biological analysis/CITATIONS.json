@@ -1,0 +1,422 @@
+[
+  {
+    "n": 1,
+    "key": "vhh-review",
+    "title": "The Therapeutic Potential of Nanobodies.",
+    "authors": [
+      "Jov\u010devska I",
+      "Muyldermans S"
+    ],
+    "year": "2020",
+    "doi": "10.1007/s40259-019-00392-z",
+    "arxiv": null,
+    "pmc": "PMC6985073",
+    "container": "BioDrugs : clinical immunotherapeutics, biopharmaceuticals and gene therapy",
+    "local_path": "literature/full-text/PMC6985073.xml",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 2,
+    "key": "anarci",
+    "title": "ANARCI: antigen receptor numbering and receptor classification.",
+    "authors": [
+      "Dunbar J",
+      "Deane CM"
+    ],
+    "year": "2016",
+    "doi": "10.1093/bioinformatics/btv552",
+    "arxiv": null,
+    "pmc": "PMC4708101",
+    "container": "Bioinformatics (Oxford, England)",
+    "local_path": "literature/full-text/PMC4708101.xml",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 3,
+    "key": "igblast",
+    "title": "IgBLAST: an immunoglobulin variable domain sequence analysis tool.",
+    "authors": [
+      "Ye J",
+      "Ma N",
+      "Madden TL",
+      "Ostell JM"
+    ],
+    "year": "2013",
+    "doi": "10.1093/nar/gkt382",
+    "arxiv": null,
+    "pmc": "PMC3692102",
+    "container": "Nucleic acids research",
+    "local_path": "literature/full-text/PMC3692102.xml",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 4,
+    "key": "biophi",
+    "title": "BioPhi: A platform for antibody design, humanization, and humanness evaluation based on natural antibody repertoires and deep learning.",
+    "authors": [
+      "Prihoda D",
+      "Maamary J",
+      "Waight A",
+      "Juan V",
+      "Fayadat-Dilman L",
+      "Svozil D",
+      "Bitton DA"
+    ],
+    "year": "2022",
+    "doi": "10.1080/19420862.2021.2020203",
+    "arxiv": null,
+    "pmc": "PMC8837241",
+    "container": "mAbs",
+    "local_path": "literature/full-text/PMC8837241.xml",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 5,
+    "key": "yaari-s5f",
+    "title": "Models of Somatic Hypermutation Targeting and Substitution Based on Synonymous Mutations from High-Throughput Immunoglobulin Sequencing Data",
+    "authors": [
+      "Yaari, Gur",
+      "Vander Heiden, Jason A.",
+      "Uduman, Mohamed",
+      "Gadala-Maria, Daniel",
+      "Gupta, Namita",
+      "Stern, Joel N. H.",
+      "O\u2019Connor, Kevin C.",
+      "Hafler, David A.",
+      "Laserson, Uri",
+      "Vigneault, Francois",
+      "Kleinstein, Steven H."
+    ],
+    "year": 2013,
+    "doi": "10.3389/fimmu.2013.00358",
+    "arxiv": null,
+    "pmc": null,
+    "container": "Frontiers in Immunology",
+    "local_path": "literature/full-text/yaari-s5f-shm-targeting.md",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 6,
+    "key": "immunomatch",
+    "title": "ImmunoMatch learns and predicts cognate pairing of heavy and light immunoglobulin chains",
+    "authors": [
+      "Guo, Dongjun",
+      "Dunn-Walters, Deborah K.",
+      "Fraternali, Franca",
+      "Ng, Joseph C. F."
+    ],
+    "year": 2026,
+    "doi": "10.1038/s41592-025-02913-x",
+    "arxiv": null,
+    "pmc": null,
+    "container": "Nature Methods",
+    "local_path": "literature/full-text/immunomatch-vh-vl-pairing.md",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 7,
+    "key": "abdiche-binning",
+    "title": "Antibodies Targeting Closely Adjacent or Minimally Overlapping Epitopes Can Displace One Another.",
+    "authors": [
+      "Abdiche YN",
+      "Yeung AY",
+      "Ni I",
+      "Stone D",
+      "Miles A",
+      "Morishige W",
+      "Rossi A",
+      "Strop P"
+    ],
+    "year": "2017",
+    "doi": "10.1371/journal.pone.0169535",
+    "arxiv": null,
+    "pmc": "PMC5218414",
+    "container": "PloS one",
+    "local_path": "literature/full-text/PMC5218414.xml",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 8,
+    "key": "chimera-bench",
+    "title": "CHIMERA-Bench: A Benchmark Dataset for Epitope-Specific Antibody Design",
+    "authors": [
+      "Mansoor Ahmed",
+      "Nadeem Taj",
+      "Imdad Ullah Khan",
+      "Hemanth Venkateswara",
+      "Murray Patterson"
+    ],
+    "year": "2026",
+    "doi": null,
+    "arxiv": "2603.13431",
+    "pmc": null,
+    "container": null,
+    "local_path": "literature/full-text/chimera-bench_2603.13431.md",
+    "resolver": "arxiv",
+    "resolved": true
+  },
+  {
+    "n": 9,
+    "key": "foldbench",
+    "title": "FoldBench: A low-homology structure benchmark",
+    "authors": [
+      "(authors as recorded in local corpus header)"
+    ],
+    "year": null,
+    "doi": null,
+    "arxiv": null,
+    "pmc": null,
+    "container": null,
+    "local_path": "literature/full-text/foldbench.md",
+    "resolver": "local",
+    "resolved": false,
+    "note": "locally held preprint; external DOI unresolved (Zenodo denied by allowlist or no DOI in header)"
+  },
+  {
+    "n": 10,
+    "key": "snac-db",
+    "title": "SNAC-DB: A structural nanobody and antibody complex database",
+    "authors": [
+      "(authors as recorded in local corpus header)"
+    ],
+    "year": null,
+    "doi": "10.5281/zenodo.15870002",
+    "arxiv": null,
+    "pmc": null,
+    "container": null,
+    "local_path": "literature/full-text/snac-db.md",
+    "resolver": "crossref",
+    "resolved": false,
+    "note": "locally held preprint; external DOI unresolved (Zenodo denied by allowlist or no DOI in header)"
+  },
+  {
+    "n": 11,
+    "key": "smorodina-iptm",
+    "title": "Discriminating cognate and shuffled antibody-antigen pairs by ipTM",
+    "authors": [
+      "(authors as recorded in local corpus header)"
+    ],
+    "year": null,
+    "doi": null,
+    "arxiv": null,
+    "pmc": null,
+    "container": null,
+    "local_path": "literature/full-text/smorodina-iptm-cognate-discrimination.md",
+    "resolver": "local",
+    "resolved": false,
+    "note": "locally held preprint; external DOI unresolved (Zenodo denied by allowlist or no DOI in header)"
+  },
+  {
+    "n": 12,
+    "key": "fromm-elofsson",
+    "title": "Antibody-antigen structure prediction: pose recovery vs pose ranking",
+    "authors": [
+      "(authors as recorded in local corpus header)"
+    ],
+    "year": null,
+    "doi": "10.5281/zenodo.17978681",
+    "arxiv": null,
+    "pmc": null,
+    "container": null,
+    "local_path": "literature/full-text/fromm-elofsson-abag-structure-prediction.md",
+    "resolver": "crossref",
+    "resolved": false,
+    "note": "locally held preprint; external DOI unresolved (Zenodo denied by allowlist or no DOI in header)"
+  },
+  {
+    "n": 13,
+    "key": "abbibench",
+    "title": "AbBiBench: A Benchmark for Antibody Binding Affinity Maturation and Design",
+    "authors": [
+      "Xinyan Zhao",
+      "Yi-Ching Tang",
+      "Akshita Singh",
+      "Victor J Cantu",
+      "KwanHo An",
+      "Junseok Lee",
+      "Adam E Stogsdill",
+      "Ibraheem M Hamdi",
+      "Ashwin Kumar Ramesh",
+      "Zhiqiang An",
+      "Xiaoqian Jiang",
+      "Yejin Kim"
+    ],
+    "year": "2025",
+    "doi": null,
+    "arxiv": "2506.04235",
+    "pmc": null,
+    "container": null,
+    "local_path": "literature/full-text/abbibench_2506.04235.md",
+    "resolver": "arxiv",
+    "resolved": true
+  },
+  {
+    "n": 14,
+    "key": "tap-raybould",
+    "title": "Five computational developability guidelines for therapeutic antibody profiling.",
+    "authors": [
+      "Raybould MIJ",
+      "Marks C",
+      "Krawczyk K",
+      "Taddese B",
+      "Nowak J",
+      "Lewis AP",
+      "Bujotzek A",
+      "Shi J",
+      "Deane CM"
+    ],
+    "year": "2019",
+    "doi": "10.1073/pnas.1810576116",
+    "arxiv": null,
+    "pmc": "PMC6410772",
+    "container": "Proceedings of the National Academy of Sciences of the United States of America",
+    "local_path": "literature/full-text/PMC6410772.xml",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 15,
+    "key": "harvey-psr",
+    "title": "Polyreactivity assay reagent for antibody profiling",
+    "authors": [
+      "(authors as recorded in local corpus header)"
+    ],
+    "year": null,
+    "doi": null,
+    "arxiv": null,
+    "pmc": null,
+    "container": null,
+    "local_path": "literature/full-text/harvey-psr-polyreactivity.md",
+    "resolver": "local",
+    "resolved": false,
+    "note": "locally held preprint; external DOI unresolved (Zenodo denied by allowlist or no DOI in header)"
+  },
+  {
+    "n": 16,
+    "key": "sydow-asn-asp",
+    "title": "Structure-Based Prediction of Asparagine and Aspartate Degradation Sites in Antibody Variable Regions",
+    "authors": [
+      "Sydow, Jasmin F.",
+      "Lipsmeier, Florian",
+      "Larraillet, Vincent",
+      "Hilger, Maximiliane",
+      "Mautz, Bjoern",
+      "M\u00f8lh\u00f8j, Michael",
+      "Kuentzer, Jan",
+      "Klostermann, Stefan",
+      "Schoch, Juergen",
+      "Voelger, Hans R.",
+      "Regula, Joerg T.",
+      "Cramer, Patrick",
+      "Papadimitriou, Apollon",
+      "Kettenberger, Hubert"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0100736",
+    "arxiv": null,
+    "pmc": null,
+    "container": "PLoS ONE",
+    "local_path": "literature/full-text/sydow-asn-asp-degradation-sites.md",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 17,
+    "key": "variable-glycan",
+    "title": "Adaptive antibody diversification through N-linked glycosylation of the immunoglobulin variable region.",
+    "authors": [
+      "van de Bovenkamp FS",
+      "Derksen NIL",
+      "Ooijevaar-de Heer P",
+      "van Schie KA",
+      "Kruithof S",
+      "Berkowska MA",
+      "van der Schoot CE",
+      "IJspeert H",
+      "van der Burg M",
+      "Gils A",
+      "Hafkenscheid L",
+      "Toes REM",
+      "Rombouts Y",
+      "Plomp R",
+      "Wuhrer M",
+      "van Ham SM",
+      "Vidarsson G",
+      "Rispens T"
+    ],
+    "year": "2018",
+    "doi": "10.1073/pnas.1711720115",
+    "arxiv": null,
+    "pmc": "PMC5828577",
+    "container": "Proceedings of the National Academy of Sciences of the United States of America",
+    "local_path": "literature/full-text/PMC5828577.html",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 18,
+    "key": "glycoshield",
+    "title": "GlycoSHIELD: grafting sampled glycan conformers onto protein structures",
+    "authors": [
+      "(authors as recorded in local corpus header)"
+    ],
+    "year": null,
+    "doi": null,
+    "arxiv": null,
+    "pmc": null,
+    "container": null,
+    "local_path": "literature/full-text/glycoshield-preprint.md",
+    "resolver": "local",
+    "resolved": false,
+    "note": "locally held preprint; external DOI unresolved (Zenodo denied by allowlist or no DOI in header)"
+  },
+  {
+    "n": 19,
+    "key": "netmhciipan-40",
+    "title": "NetMHCpan-4.1 and NetMHCIIpan-4.0: improved predictions of MHC antigen presentation by concurrent motif deconvolution and integration of MS MHC eluted ligand data.",
+    "authors": [
+      "Reynisson B",
+      "Alvarez B",
+      "Paul S",
+      "Peters B",
+      "Nielsen M"
+    ],
+    "year": "2020",
+    "doi": "10.1093/nar/gkaa379",
+    "arxiv": null,
+    "pmc": "PMC7319546",
+    "container": "Nucleic acids research",
+    "local_path": "literature/full-text/PMC7319546.xml",
+    "resolver": "crossref",
+    "resolved": true
+  },
+  {
+    "n": 20,
+    "key": "netmhciipan-43",
+    "title": "Accurate prediction of HLA class II antigen presentation across all loci using tailored data acquisition and refined machine learning.",
+    "authors": [
+      "Nilsson JB",
+      "Kaabinejadian S",
+      "Yari H",
+      "Kester MGD",
+      "van Balen P",
+      "Hildebrand WH",
+      "Nielsen M"
+    ],
+    "year": "2023",
+    "doi": "10.1126/sciadv.adj6367",
+    "arxiv": null,
+    "pmc": "PMC10672173",
+    "container": "Science advances",
+    "local_path": "literature/full-text/PMC10672173.xml",
+    "resolver": "crossref",
+    "resolved": true
+  }
+]

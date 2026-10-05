@@ -1,0 +1,373 @@
+\chapter{\bi{Software construction and component boundaries}{Построение программы и~границы компонентов}}\label{ch:software-construction}
+
+\section{\bi{One record graph, two execution planes}{Один граф записей и~два контура исполнения}}
+
+\bi{At its core, the software architecture strictly separates the control plane from the compute plane~\cite{saltzer,linearizability}. The control plane operates as the administrative backbone: it validates identities, persists canonical records, enforces capability admission, schedules tasks, and safely gathers evidence. In contrast, the compute plane serves as the scientific engine, focusing entirely on curating data, training neural network models, sampling molecular states, decoding structural constructs, and executing judge models. Both planes coordinate seamlessly by exchanging immutable records sourced from a unified schema registry. This strict boundary guarantees that a worker node cannot unilaterally alter campaign policies, and an API process cannot synthetically forge a scientific result.}{Архитектура программного обеспечения строго разделяет контур управления и~вычислительный контур~\cite{saltzer,linearizability}. Контур управления выступает административным остовом: он проверяет идентичности, сохраняет канонические записи, регулирует допуск возможностей, планирует задачи и~надежно собирает свидетельства. Вычислительный контур, напротив, служит научным ядром, сосредоточенным исключительно на курировании данных, обучении нейросетевых моделей, генерации молекулярных состояний, декодировании структурных конструкций и~запуске оценочных алгоритмов. Оба контура слаженно координируются, обмениваясь неизменяемыми записями из~единого реестра схем. Такая строгая граница гарантирует, что рабочий узел не может в~одностороннем порядке изменить политику кампании, а~процесс API не способен синтетически подделать научный результат.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[
+    scale=0.86, transform shape,
+    node distance=7mm and 9mm,
+    font=\sffamily\footnotesize,
+    plane_band/.style={
+        draw=RuleGray!70, rounded corners=2mm, line width=0.55pt
+    },
+    plane_node/.style={
+        draw=InkBlue!85, fill=PaleBlue!45, line width=0.65pt,
+        rounded corners=1.2mm, align=center, text=black,
+        minimum height=12mm, text width=40mm, inner sep=3pt,
+        font=\sffamily\scriptsize
+    },
+    rec_node/.style={
+        plane_node, draw=InkTeal!85, fill=PaleTeal!50
+    },
+    gate_node/.style={
+        plane_node, draw=InkOchre!90, fill=PaleOchre!55
+    },
+    plane_arr/.style={
+        -{Stealth[length=2mm,width=1.5mm]},
+        draw=InkBlue!85, line width=0.8pt
+    },
+    cross_arr/.style={
+        -{Stealth[length=2mm,width=1.5mm]},
+        draw=BurgundySlate!85, line width=0.85pt
+    }
+]
+
+% Background Planes
+\draw[plane_band, fill=PaleBlue!14] (-0.3, 2.3) rectangle (16.2, -1.8);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=InkBlue!90] at (-0.1, 2.2) {
+    \bi{Control Plane: Administrative Governance \& Task Scheduling}{Контур управления: Административное руководство и планирование}
+};
+
+\draw[plane_band, fill=PaleTeal!14] (-0.3, -2.4) rectangle (16.2, -6.5);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=InkTeal!90] at (-0.1, -2.5) {
+    \bi{Compute Plane: Isolated Scientific Execution \& Storage}{Вычислительный контур: Изолированное научное исполнение}
+};
+
+% Nodes - Control Plane
+\node[gate_node] (ingress) at (2.2, 0.8) {
+    \iconshieldcheck\quad\textbf{\bi{Admission Gate}{Шлюз допуска}}\\
+    \tiny\bi{Auth, rate limits, schema validation}{Аутентификация, валидация}\\
+    \tiny\color{black!70}\bi{Rejects unauthorized requests}{Отказ недоверенным}
+};
+
+\node[plane_node] (campaign) at (7.8, 0.8) {
+    \textbf{\bi{Campaign Service}{Сервис кампаний}}\\
+    \tiny\bi{Workflow management, outbox}{Управление процессами}\\
+    \tiny\bi{State transitions \& leases}{Переходы состояний}
+};
+
+\node[gate_node] (scheduler) at (13.6, 0.8) {
+    \iconnetwork\quad\textbf{\bi{Fair Share Scheduler}{Планировщик}}\\
+    \tiny\bi{Weighted fair queues (WFQ)}{Взвешенные очереди}\\
+    \tiny\color{black!70}\bi{Resource class qualification}{Квалификация ресурсов}
+};
+
+\node[rec_node] (registry) at (7.8, -0.9) {
+    \icondatabase\quad\textbf{\bi{Schema Registry}{Реестр схем}}\\
+    \tiny\bi{Canonical JSON serializations}{Каноническая сериализация}\\
+    \tiny\bi{Typed absence algebra}{Алгебра отсутствия}
+};
+
+% Nodes - Compute Plane
+\node[rec_node] (objects) at (2.2, -4.8) {
+    \icondatabase\quad\textbf{\bi{Object Storage (CAS)}{Объектное хранилище}}\\
+    \tiny\bi{Immutable content-addressed bytes}{Неизменяемые байты CAS}\\
+    \tiny\color{black!70}\bi{Read-only shards \& models}{Шарды только для чтения}
+};
+
+\node[plane_node] (worker) at (7.8, -4.8) {
+    \iconserver\quad\textbf{\bi{Sandboxed Compute Worker}{Вычислительный воркер}}\\
+    \tiny\bi{Sampling, judging, transport}{Генерация, оценка, перенос}\\
+    \tiny\color{black!70}\bi{Ephemeral execution lease}{Краткосрочная аренда}
+};
+
+\node[rec_node] (audit) at (13.6, -4.8) {
+    \textbf{\bi{Evidence \& Lineage Ledger}{Реестр свидетельств}}\\
+    \tiny\bi{Immutable cryptographic audit}{Неизменяемый аудит}\\
+    \tiny\color{black!70}\bi{Candidate-bound test traces}{Связанные трассы тестов}
+};
+
+% Control Plane Internal Flows
+\draw[plane_arr] (ingress) -- (campaign);
+\draw[plane_arr] (campaign) -- (scheduler);
+\draw[plane_arr] (campaign) -- (registry);
+\draw[plane_arr] (registry) -- (scheduler);
+
+% Cross-Plane Coordination (Digest & Job Token Exchanged Exclusively)
+\draw[cross_arr] (scheduler.south) -- ++(0, -1.8) -| 
+    node[pos=0.25, above, font=\tiny\sffamily, text=BurgundySlate!90]{\bi{dispatch job manifest}{манифест задания}} (worker.north east);
+
+\draw[cross_arr] (worker.west) -- node[above, font=\tiny\sffamily, text=InkTeal!90]{\bi{commit CAS}{запись CAS}} (objects.east);
+\draw[cross_arr] (worker.east) -- node[above, font=\tiny\sffamily, text=InkTeal!90]{\bi{seal evidence $e_t$}{свидетельства}} (audit.west);
+\draw[cross_arr] (audit.north) -- ++(0, 1.8) -| 
+    node[pos=0.25, below, font=\tiny\sffamily, text=BurgundySlate!90]{\bi{attest completion}{подтверждение}} (campaign.south east);
+
+\end{tikzpicture}
+\caption[\bi{Separation of control and compute planes}{Разделение контуров управления и вычислений}]{\bi{Architectural separation between the Control Plane (request admission, schema validation, task scheduling) and the Compute Plane (sandboxed scientific execution, content-addressed CAS storage, and evidence attestation). Communication across the boundary is strictly mediated by immutable cryptographic digests, preventing untrusted workers from altering governance rules or the control plane from synthesizing computational results.}{Архитектурное разделение между контуром управления (допуск запросов, проверка схем, планирование) и вычислительным контуром (изолированное исполнение, хранилище CAS, фиксация свидетельств). Взаимодействие через границу строго опосредовано неизменяемыми криптографическими хешами, что исключает модификацию политик воркерами или синтез результатов шлюзом.}}\label{fig:software-planes}
+\end{figure}
+
+\bi{The target package uses the namespace \codeid{omniverso}. Subpackages follow ownership rather than a generic controller--service--utility split. \codeid{records} owns schema and canonical serialization; \codeid{provenance} owns digests, signatures and lineage; \codeid{workflow} owns state transitions and dispatch; \codeid{data} owns acquisition and curation; \codeid{model} owns state, decoder and learned fields; \codeid{numerics} owns solvers and transport; \codeid{infer} owns sampling, judging and selection; \codeid{evidence} owns claim records and gates; \codeid{hoh} owns agent-session orchestration; \codeid{service} owns HTTP and identity adapters. A module imports contracts across these boundaries but does not reach into another package's storage tables.}{Целевой пакет использует пространство имён \codeid{omniverso}. Подпакеты следуют владельцам сущностей, а~не общему делению на контроллеры, сервисы и~утилиты. \codeid{records} владеет схемами и~канонической сериализацией; \codeid{provenance} --- хешами, подписями и~родословной; \codeid{workflow} --- переходами состояния и~диспетчеризацией; \codeid{data} --- получением и~курированием; \codeid{model} --- состоянием, декодером и~обучаемыми полями; \codeid{numerics} --- решателями и~транспортом; \codeid{infer} --- генерацией, оценкой и~выбором; \codeid{evidence} --- записями утверждений и~шлюзами; \codeid{hoh} --- оркестрацией агентных сеансов; \codeid{service} --- HTTP и~адаптерами идентификации. Модуль импортирует контракты через эти границы, но не обращается напрямую к~таблицам хранения другого пакета.}
+
+\section{\bi{Canonical domain records}{Канонические предметные записи}}
+
+\bi{Every durable record begins with \codeid{schema_id}, \codeid{schema_version}, \codeid{record_id}, \codeid{content_digest}, \codeid{parent_digests} and \codeid{provenance_ref}. The record identifier is opaque and stable; the content digest changes with content. A mutable display name may aid a user but never identifies an input to computation. Unknown fields are rejected until a schema migration declares their interpretation.}{Каждая устойчивая запись начинается полями \codeid{schema_id}, \codeid{schema_version}, \codeid{record_id}, \codeid{content_digest}, \codeid{parent_digests} и~\codeid{provenance_ref}. Идентификатор записи непрозрачен и~устойчив; хеш содержимого меняется вместе с~содержимым. Изменяемое отображаемое имя помогает пользователю, но никогда не идентифицирует вычислительный вход. Неизвестные поля отвергаются, пока миграция схемы не определит их смысл.}
+
+\begin{longtable}{@{}P{.18\linewidth}P{.31\linewidth}P{.43\linewidth}@{}}
+\caption{\bi{Canonical record ownership}{Владение каноническими записями}}\label{tab:canonical-ownership}\\\toprule
+\bi{Owner}{Владелец}&\bi{Records}{Записи}&\bi{Invariant}{Инвариант}\\\midrule\endfirsthead
+\toprule\bi{Owner}{Владелец}&\bi{Records}{Записи}&\bi{Invariant}{Инвариант}\\\midrule\endhead
+\codeid{records}&\codeid{CampaignSpec}, \codeid{ArtifactRef}, \codeid{StateSchema}&\bi{Serialization and validation produce the same bytes on every qualified runtime.}{Сериализация и~проверка дают одни байты во всех проверенных средах.}\\
+\codeid{data}&\codeid{SourceReceipt}, \codeid{TransformManifest}, \codeid{SplitManifest}, \codeid{ShardManifest}&\bi{Each derived object cites all source digests, transform parameters, exclusions and split membership.}{Каждый производный объект ссылается на все хеши источников, параметры преобразования, исключения и~принадлежность разбиению.}\\
+\codeid{model}&\codeid{TrainingLock}, \codeid{CheckpointCursor}, \codeid{ModelBundle}&\bi{Weights cannot be loaded without the matching state schema, decoder and training lock.}{Веса не загружаются без соответствующих схемы состояния, декодера и~фиксации обучения.}\\
+\codeid{infer}&\codeid{SamplingProfile}, \codeid{CandidateRecord}, \codeid{JudgeRecord}, \codeid{SelectionRecord}&\bi{Each output preserves exact input identities, random state, numerical profile and terminal disposition.}{Каждый выход сохраняет точные идентичности входов, случайное состояние, численный профиль и~конечное решение.}\\
+\codeid{workflow}&\codeid{JobRecord}, \codeid{RunRecord}, \codeid{RunCard}, \codeid{CapabilityManifest}&\bi{Terminal states are append-only; retries create descendants.}{Конечные состояния дописываются; повторы создают потомков.}\\
+\codeid{evidence}&\codeid{ClaimRecord}, \codeid{GateRecord}, \codeid{EvidencePackage}&\bi{Every status names the candidate digest, observation and scope that support it.}{Каждый статус указывает хеш кандидата, наблюдение и~область, которые его поддерживают.}\\
+\codeid{hoh}&\codeid{SessionSpec}, \codeid{DevelopmentDocument}, \codeid{CandidateFreeze}, \codeid{LoopDecision}&\bi{One loop has one objective, one frozen candidate and one candidate-bound QA bundle.}{Одна итерация имеет одну цель, одного фиксированного кандидата и~один связанный с~ним пакет контроля.}\\\bottomrule
+\end{longtable}
+
+\bi{Records use an explicit absence algebra. \codeid{null} is accepted only when the schema assigns a single meaning. Scientific results otherwise use tagged states: \codeid{measured}, \codeid{predicted}, \codeid{not_measured}, \codeid{not_applicable}, \codeid{unavailable} or \codeid{failed}. A missing judge binary yields \codeid{unavailable}; it does not yield a zero score. An inapplicable paired-chain metric on a VHH construct yields \codeid{not_applicable}; it does not enter a mean.}{Записи используют явную алгебру отсутствия. \codeid{null} разрешён только тогда, когда схема приписывает ему один смысл. Научные результаты иначе используют помеченные состояния: \codeid{measured}, \codeid{predicted}, \codeid{not_measured}, \codeid{not_applicable}, \codeid{unavailable} или \codeid{failed}. Отсутствующая программа оценки даёт \codeid{unavailable}, а~не нулевую оценку. Неприменимая парно-цепочечная величина для конструкции VHH даёт \codeid{not_applicable} и~не входит в~среднее.}
+
+\section{\bi{Serialization and digest law}{Закон сериализации и~хеширования}}
+
+\bi{Let $J$ be a typed record and $\operatorname{enc}(J)$ its UTF-8 canonical JSON encoding. The canonicalization process enforces strict determinism: it sorts object keys alphabetically, preserves array order, normalizes Unicode strings to NFC, explicitly forbids non-finite floating-point values, mandates that units are encoded in fields rather than labels, and serializes quantities as decimal strings when binary floating-point representations risk round-trip deviations. The content identity is defined as:
+\[
+h(J)=\operatorname{SHA256}\bigl(\texttt{schema-id}\,\Vert\,\texttt{0x00}\,\Vert\,\operatorname{enc}(J\setminus\{\texttt{content\_digest}\})\bigr).
+\]
+By including the schema identifier in the preimage, the system actively prevents a scenario where identical field bytes under two different schemas share the same semantic interpretation.}{Пусть $J$ --- типизированная запись, а~$\operatorname{enc}(J)$ --- её каноническое кодирование JSON в~UTF-8. Процесс канонизации обеспечивает строгий детерминизм: он сортирует ключи объектов, сохраняет порядок массивов, нормализует строки Unicode в~NFC, запрещает нечисловые значения с~плавающей точкой, требует указывать единицы измерения в~полях, а~не в~метках, и~использует десятичные строки для величин, где двоичная арифметика грозит потерей точности. Идентичность содержимого определяется как:
+\[
+h(J)=\operatorname{SHA256}\bigl(\texttt{schema-id}\,\Vert\,\texttt{0x00}\,\Vert\,\operatorname{enc}(J\setminus\{\texttt{content\_digest}\})\bigr).
+\]
+Включение идентификатора схемы в~прообраз исключает ситуацию, когда одинаковые байты полей двух разных схем получают одну семантическую интерпретацию.}
+
+\begin{codebox}{\bi{Example Canonical Encoding}{Пример канонического кодирования}}
+\begin{verbatim}
+{
+  "schema_id": "core.StateSchema",
+  "schema_version": 2,
+  "record_id": "rec_01H...",
+  "parent_digests": ["sha256:abc..."],
+  "provenance_ref": "job_01H...",
+  "content": {
+    "temperature_K": "298.15",
+    "pH": "7.4"
+  }
+}
+\end{verbatim}
+\end{codebox}
+
+\begin{proposition}[\bi{Replay identity}{Идентичность повтора}]\label{prop:replay-identity}
+\bi{If two qualified runtimes implement the same schema, canonical encoder, and digest function, then equal typed records yield equal content digests. The converse is conditional on collision resistance and exact equality of canonical byte strings.}{Если две проверенные среды реализуют одну схему, канонический кодировщик и~функцию хеширования, равные типизированные записи дают равные хеши содержимого. Обратное верно при условии устойчивости к~коллизиям и~строгого равенства канонических строк байтов.}
+\end{proposition}
+\bi{The deterministic canonical serialization proof is established in Supplementary Appendix~\ref{app:verification-traceability} (Proof of Proposition~\ref{prop:replay-identity}).}{Доказательство детерминированной канонической сериализации установлено в дополнительном Приложении~\ref{app:verification-traceability} (доказательство утверждения~\ref{prop:replay-identity}).}
+
+
+\section{\bi{Repository and package structure}{Структура репозитория и~пакета}}
+
+\begin{longtable}{@{}P{.33\linewidth}P{.59\linewidth}@{}}
+\caption{\bi{Target package structure}{Целевая структура пакета}}\label{tab:target-package}\\\toprule
+\bi{Path}{Путь}&\bi{Single responsibility}{Единственная ответственность}\\\midrule\endfirsthead
+\toprule\bi{Path}{Путь}&\bi{Single responsibility}{Единственная ответственность}\\\midrule\endhead
+\codeid{omniverso/records/}&\bi{Typed record models, schema versions, validators and canonical encoders.}{Типизированные модели записей, версии схем, проверяющие и~канонические кодировщики.}\\
+\codeid{omniverso/provenance/}&\bi{Digest computation, signature verification, lineage queries and immutable manifests.}{Вычисление хешей, проверка подписей, запросы родословной и~неизменяемые манифесты.}\\
+\codeid{omniverso/workflow/}&\bi{Gate-aware DAG construction, state transitions, idempotency, outbox dispatch and resume.}{Построение графа с~учётом шлюзов, переходы состояния, идемпотентность, исходящая очередь и~возобновление.}\\
+\codeid{omniverso/data/}&\bi{Source admission, parsing, biological-unit grouping, clustering, splitting and shard publication.}{Допуск источников, разбор, группирование биологических единиц, кластеризация, разбиение и~публикация шардов.}\\
+\codeid{omniverso/model/}&\bi{State schema, coordinate profiles, decoder, conditioning, learned vector fields and checkpoint assembly.}{Схема состояния, координатные профили, декодер, обусловливание, обучаемые векторные поля и~сборка контрольной точки.}\\
+\codeid{omniverso/numerics/}&\bi{ODE integration, divergence, conjugate gradients, unbalanced transport, resampling and numerical diagnostics.}{Интегрирование ОДУ, дивергенция, сопряжённые градиенты, несбалансированный транспорт, ресемплирование и~численная диагностика.}\\
+\codeid{omniverso/infer/}&\bi{Sampling, maturation, liability evaluation, structural judging, calibration and portfolio selection.}{Генерация, созревание, оценка дефектов, структурное ранжирование, калибровка и~выбор портфеля.}\\
+\codeid{omniverso/evidence/}&\bi{Claim registry, fixed-horizon tests, gate evaluation, evidence packaging and report projections.}{Реестр утверждений, проверки фиксированного горизонта, оценка шлюзов, упаковка свидетельств и~проекции отчёта.}\\
+\codeid{omniverso/hoh/}&\bi{Role contracts, planner index, workspace isolation, candidate freezing, QA normalization and loop state.}{Контракты ролей, индекс планировщика, изоляция рабочих пространств, фиксация кандидата, нормализация контроля и~состояние итерации.}\\
+\codeid{omniverso/service/}&\bi{HTTP resources, authentication, authorization, quotas, tenant context and download grants.}{HTTP-ресурсы, аутентификация, авторизация, квоты, контекст арендатора и~разрешения на скачивание.}\\
+\codeid{omniverso/cli/}&\bi{Stable command surface and machine-readable output; no scientific logic.}{Устойчивая поверхность команд и~машиночитаемый вывод; без научной логики.}\\
+\codeid{tests/contracts/}&\bi{Schema, serialization, refusal, compatibility and mutation fixtures.}{Примеры схем, сериализации, отказов, совместимости и~мутаций.}\\
+\codeid{tests/scenarios/}&\bi{End-to-end campaign, interruption, isolation and evidence-reconstruction scenarios.}{Сценарии кампании, прерывания, изоляции и~восстановления свидетельств от начала до конца.}\\\bottomrule
+\end{longtable}
+
+\bi{Rather than adopting a generic controller-service-utility split, the target package structure is strictly organized by entity ownership within the \codeid{omniverso} namespace. Existing stage scripts temporarily remain as compatibility adapters until their commands fully delegate to the new package API and their output fixtures match perfectly. Crucially, this migration avoids duplicating business logic across two implementations. Each legacy adapter simply parses the old arguments, constructs the new canonical request, and invokes a single package entry point. An adapter is safely removed only after its command, status, and resume fixtures flawlessly pass through the updated replacement path.}{Вместо стандартного деления на контроллеры, сервисы и~утилиты, целевая структура пакета в~пространстве имён \codeid{omniverso} строго организована по владению сущностями. Существующие скрипты стадий временно остаются в~роли адаптеров совместимости, пока их команды не начнут полностью делегировать задачи новому API пакета, а~их выходные данные не совпадут идеально. Важно, что эта миграция избегает дублирования бизнес-логики в~двух реализациях. Каждый старый адаптер лишь разбирает прежние аргументы, формирует новый канонический запрос и~вызывает единственную точку входа пакета. Адаптер безопасно удаляется только после того, как его примеры команд, статусов и~возобновления безупречно пройдут через новый путь.}
+
+\section{\bi{Workflow controller}{Контроллер процесса}}
+
+\bi{The workflow controller receives a desired target stage and dynamically constructs a minimal dependency subgraph using immutable records. Prior to dispatch, it rigorously validates the capability manifest, record schemas, input digests, platform qualification, and available resource ceilings. Crucially, the controller avoids inspecting internal model tensors to deduce compatibility; instead, it delegates this decision entirely to the explicit declarations within \codeid{ModelBundle} and \codeid{StateSchema}. If an execution edge is missing, the controller generates a typed refusal that precisely identifies the absent record.}{Контроллер процесса принимает требуемую целевую стадию и~динамически строит минимальный подграф зависимостей из~неизменяемых записей. До отправки он строго проверяет манифест возможностей, схемы записей, хеши входов, квалификацию платформы и~предел доступных ресурсов. Важно, что контроллер избегает анализа внутренних тензоров модели для вывода совместимости; вместо этого он полностью делегирует решение явным декларациям внутри \codeid{ModelBundle} и~\codeid{StateSchema}. При отсутствии вычислительного ребра контроллер выдаёт типизированный отказ с~точным указанием недостающей записи.}
+
+\bi{A job state transition operates as an atomic compare-and-swap mechanism over the \codeid{state_version} field. Permitted state transitions form a strict unidirectional flow:
+\[
+\texttt{queued}\rightarrow\texttt{leased}\rightarrow\texttt{running}
+\rightarrow\{\texttt{succeeded},\texttt{failed},\texttt{interrupted},\texttt{budget\_exceeded}\}.
+\]
+When a lease expires, an incomplete job may revert to \codeid{queued}, but only after the controller permanently logs the abandoned attempt. Once a job reaches a terminal state, it can never return to \codeid{running}; any retry necessitates the creation of a child \codeid{JobRecord} featuring a novel identifier but retaining the original logical-operation key.}{Переход состояния задания работает как атомарный механизм compare-and-swap по~полю \codeid{state_version}. Разрешённые переходы образуют строгий однонаправленный поток:
+\[
+\texttt{queued}\rightarrow\texttt{leased}\rightarrow\texttt{running}
+\rightarrow\{\texttt{succeeded},\texttt{failed},\texttt{interrupted},\texttt{budget\_exceeded}\}.
+\]
+По истечении аренды незавершённое задание может вернуться в~\codeid{queued}, но только после того, как контроллер навсегда зафиксирует брошенную попытку. Достигнув конечного состояния, задание больше не возвращается в~\codeid{running}; любой повтор требует создания дочерней \codeid{JobRecord} с~новым идентификатором, но тем же ключом логической операции.}
+
+\begin{proposition}[\bi{Single durable result under repeated delivery}{Один устойчивый результат при повторной доставке}]\label{prop:repeated-delivery}
+\bi{Assume that the request row and outbox event commit atomically, workers may receive an event repeatedly, and the result pointer is installed via a conditional transition on the logical-operation key. Under these conditions, repeated delivery might physically execute the computation more than once, but it is mathematically guaranteed to install at most one result pointer for that logical operation.}{Пусть строка запроса и~событие исходящей очереди фиксируются атомарно, исполнители могут получать событие повторно, а~указатель результата устанавливается условным переходом по~ключу логической операции. При этих условиях повторная доставка может физически выполнить вычисления более одного раза, но математически гарантирует установку не более одного указателя результата для данной логической операции.}
+\end{proposition}
+\bi{The application-level idempotency and conditional-predicate proof is established in Supplementary Appendix~\ref{app:verification-traceability} (Proof of Proposition~\ref{prop:repeated-delivery}).}{Доказательство прикладной идемпотентности через условный предикат установлено в дополнительном Приложении~\ref{app:verification-traceability} (доказательство утверждения~\ref{prop:repeated-delivery}).}
+
+
+\section{\bi{Data-plane construction}{Построение контура данных}}
+
+\bi{The data architecture spans two isolated environments. Cluster A manages external acquisition, license compliance, source-object storage, parsing, biological curation, clustering, split construction, shard publication, and final image signing. Cluster B operates in an air-gapped capacity without public network access, handling qualification, model training, inference, simulation, evaluation, and reporting. A secure transfer bundle bridges the two, packaging an ordered manifest, source and transform digests, media types, permissions, destination routing, and a detached cryptographic signature. Consequently, Cluster B meticulously verifies the integrity of every object before admitting it into its secured namespace.}{Архитектура данных охватывает две изолированные среды. Кластер A управляет внешним получением, соблюдением лицензий, хранением исходных объектов, разбором, биологическим курированием, кластеризацией, построением разбиений, публикацией шардов и~финальным подписанием образов. Кластер B работает в~воздушно-изолированном режиме без доступа к~публичной сети, выполняя квалификацию, обучение моделей, логический вывод, симуляции, оценку и~составление отчётов. Безопасный транспортный пакет соединяет их, включая упорядоченный манифест, хеши источников и~преобразований, типы носителей, права доступа, маршрутизацию и~отсоединённую криптографическую подпись. Как следствие, Кластер B скрупулёзно проверяет целостность каждого объекта перед его допуском в~своё защищённое пространство имён.}
+
+\bi{The curation pipeline systematically materializes five cascading layers: immutable source bytes, parsed and normalized records, biologically grouped entities, deduplicated clusters with leakage-safe split assignments, and model-ready shards. Each layer explicitly cites its direct predecessor and the specific transform identity used to generate it. Any corrections in logic simply yield a new transform manifest rather than retroactively overwriting source objects or previous shards. To absolutely prevent data leakage, the split builder groups records by their declared biological unit \emph{before} performing random assignment, using homology-partitioning algorithms~\cite{mmseqs} to ensure that sequences or complexes from a single biological family are never separated across train, validation, and test splits.}{Конвейер курирования последовательно материализует пять каскадных слоёв: неизменяемые исходные байты, разобранные нормализованные записи, биологически сгруппированные сущности, дедуплицированные кластеры с~безопасным распределением по разбиениям и~готовые для модели шарды. Каждый слой явно ссылается на своего прямого предшественника и~на конкретную идентичность преобразования. Любые исправления логики просто создают новый манифест преобразования, не переписывая задним числом исходные объекты или прежние шарды. Чтобы абсолютно исключить утечку данных, построитель разбиений группирует записи по заявленной биологической единице \emph{до} случайного распределения, применяя алгоритмы гомологического разбиения~\cite{mmseqs}, гарантируя, что последовательности или комплексы одного семейства никогда не окажутся разделёнными между обучающим, валидационным и тестовым наборами.}
+
+\section{\bi{Model and numerical boundary}{Граница модели и~численных методов}}
+
+\bi{A sharp boundary separates learning from integration. The model package exclusively produces continuous fields and decoded probability distributions. Conversely, the numerics package is tasked with integrating these fields, solving linear systems, estimating traces, and transporting measures. This separation intentionally isolates model parameters from solver state, preventing numerical tolerances from implicitly polluting the learned architecture. The \codeid{SamplingProfile} serves as the sole bridge between them, explicitly declaring the model bundle, integration schedules, endpoint rules, precision profiles, guidance modes, and computational limits.}{Строгая граница разделяет обучение и~интегрирование. Пакет модели исключительно создаёт непрерывные поля и~декодированные вероятностные распределения. И наоборот, пакет численных методов отвечает за интегрирование этих полей, решение линейных систем, оценку следов и~перенос мер. Такое разделение намеренно изолирует параметры модели от состояния решателя, предотвращая неявное влияние численных допусков на обученную архитектуру. \codeid{SamplingProfile} служит единственным мостом между ними, явно декларируя пакет модели, расписания интегрирования, правила для граничных точек, профили точности, режимы управления и~вычислительные ограничения.}
+
+\bi{Each numerical subroutine returns both a calculated value and a comprehensive diagnostic record. This diagnostic explicitly logs dimensions, units, applied methods, tolerances, total iterations, realized function evaluations, numerical residuals, finite-value status, fallback branches, and input digests. A caller is only permitted to consume the returned value if the diagnostic status falls within the method's explicitly admitted set. For instance, if a conjugate-gradient solver exceeds its residual tolerance, this failure cannot be hidden by discarding the diagnostic; it must either trigger a registered fallback mechanism or outright halt the candidate generation.}{Каждая численная подпрограмма возвращает как вычисленное значение, так и~подробную диагностическую запись. Эта диагностика явно фиксирует размерности, единицы измерения, применённые методы, допуски, общее число итераций, фактическое количество вычислений функции, численные невязки, статус конечности, ветви резервирования и~хеши входов. Вызывающей стороне разрешается использовать возвращённое значение только в~том случае, если статус диагностики входит в~явно допущенное множество метода. Например, если решатель сопряжённых градиентов превышает допуск по невязке, этот сбой нельзя скрыть отбрасыванием диагностики; он должен либо активировать зарегистрированный резервный механизм, либо полностью остановить генерацию кандидата.}
+
+\section{\bi{Inference and evidence boundary}{Граница вывода и~свидетельств}}
+
+\bi{The inference pipeline proposes physical candidates and generates computational judgments. Independently, the evidence pipeline evaluates explicit scientific claims against these records, as well as against experimental observations ingested via a specialized adapter. Once assembled, a \codeid{CandidateRecord} becomes strictly immutable. Each evaluator function writes its findings into an isolated \codeid{JudgeRecord}, strictly preventing any judge from retroactively mutating the core candidate data. The final selection process consumes a predefined projection of candidate and judge fields, ultimately emitting terminal dispositions accompanied by formal reasoning.}{Конвейер вывода предлагает физические кандидаты и~формирует вычислительные оценки. Независимо от него конвейер свидетельств оценивает явные научные утверждения на основе этих записей, а~также экспериментальных наблюдений, полученных через специализированный адаптер. После сборки \codeid{CandidateRecord} становится строго неизменяемой. Каждая оценочная функция записывает свои результаты в~изолированную \codeid{JudgeRecord}, что строго запрещает любому судье изменять базовые данные кандидата задним числом. Финальный процесс отбора потребляет заранее определённую проекцию полей кандидата и~оценок, в~конечном итоге выдавая окончательные решения с~формальным обоснованием.}
+
+\bi{To maintain rigor, the experimental adapter processes only structured material identities, protocol schemas, raw observations, and assay metadata. It strictly rejects free-text claims masquerading as observations. While the evidence package may co-locate a model prediction alongside a physical measurement for comparison, their underlying semantic classes remain permanently distinct. The resulting agreement between a model and an assay constitutes a completely new calculated record—complete with its own population statistics and uncertainty bounds~\cite{bland-altman-agreement,linnet-method-comparison}—without ever rewriting its inputs.}{Для поддержания строгости экспериментальный адаптер обрабатывает только структурированные идентичности материалов, схемы протоколов, сырые наблюдения и~метаданные анализов. Он категорически отвергает свободные текстовые утверждения, маскирующиеся под наблюдения. Хотя пакет свидетельств может расположить прогноз модели рядом с~физическим измерением для сравнения, их базовые семантические классы остаются навсегда различными. Итоговое совпадение модели и~анализа образует совершенно новую расчётную запись --- со своей собственной популяционной статистикой и~границами неопределённости~\cite{bland-altman-agreement,linnet-method-comparison} --- никогда не переписывая исходные данные.}
+
+\section{\bi{Service boundary and adapters}{Граница сервиса и~адаптеры}}
+
+\bi{The logical service layer exposes highly structured domain resources rather than internal implementation classes. Resources such as campaigns, artifacts, models, jobs, candidates, evidence bundles, and Harness-of-Harness (HoH) sessions~\cite{harness-of-harness} possess stable identifiers and heavily typed states. Adapters across HTTP, CLI, and TUI boundaries interface with the exact same application functions and serialize identical records. Crucially, the TUI never relies on brittle console scraping to infer progress; instead, it subscribes directly to structured job events. Similarly, the CLI defaults to JSON output for robust automation while offering an optional textual projection for human operators.}{Логический сервисный слой предоставляет высокоструктурированные предметные ресурсы, а~не внутренние классы реализации. Ресурсы, такие как кампании, артефакты, модели, задания, кандидаты, пакеты свидетельств и~сеансы Harness-of-Harness (HoH)~\cite{harness-of-harness}, обладают стабильными идентификаторами и~строго типизированными состояниями. Адаптеры на границах HTTP, CLI и~TUI взаимодействуют с~одними и теми же функциями приложения и~сериализуют идентичные записи. Важно отметить, что TUI никогда не полагается на хрупкий анализ консольного вывода для определения прогресса; вместо этого он подписывается непосредственно на структурированные события заданий. Аналогично, CLI по умолчанию использует вывод в~формате JSON для надёжной автоматизации, предлагая при этом опциональную текстовую проекцию для операторов.}
+
+\begin{table}[htbp]\centering\small
+\caption{\bi{Stable command surface}{Устойчивая поверхность команд}}
+\begin{tabularx}{\linewidth}{@{}P{.25\linewidth}P{.31\linewidth}X@{}}\toprule
+\bi{Command family}{Семейство команд}&\bi{Input record}{Входная запись}&\bi{Durable output}{Устойчивый выход}\\\midrule
+\codeid{acquire, curate, pack-shards}&\codeid{ArtifactRef}, \codeid{SourceReceipt}&\codeid{TransformManifest}, \codeid{ShardManifest}\\
+\codeid{build-image, verify-image}&\bi{Dependency and image lock}{Фиксация зависимостей и~образа}&\bi{Signed image reference and qualification}{Ссылка на подписанный образ и~квалификация}\\
+\codeid{train, resume, test}&\codeid{TrainingLock}, \codeid{ModelBundle}&\codeid{RunRecord}, \codeid{CheckpointCursor}\\
+\codeid{assemble, sample}&\codeid{CampaignSpec}, \codeid{SamplingProfile}&\codeid{CandidateRecord}\\
+\codeid{judge, select}&\codeid{CandidateRecord}, \bi{selection policy}{политика выбора}&\codeid{JudgeRecord}, \codeid{SelectionRecord}\\
+\codeid{benchmark, report}&\bi{Evidence protocol and records}{Протокол и~записи свидетельств}&\codeid{EvidencePackage}\\
+\codeid{session plan, develop, qa}&\codeid{SessionSpec}, \codeid{DevelopmentDocument}&\codeid{LoopDecision}, \codeid{ClaimRecord}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{\bi{Dependency direction}{Направление зависимостей}}
+
+\bi{All compile-time dependencies strictly point inward, anchored on immutable records and pure domain functions. The \codeid{service} and \codeid{cli} layers depend solely on abstract application ports, while specific adapters implement the concrete storage, queue, identity, and scheduler logic. Crucially, domain packages never import a web framework, database driver, or queue client. While scientific compute kernels may legitimately depend on optimized tensor and numerical libraries (pinned via the stack lock), their public interfaces enforce inputs and outputs as typed arrays with explicit units and masks.}{Все зависимости времени компиляции строго направлены внутрь, опираясь на неизменяемые записи и~чистые предметные функции. Слои \codeid{service} и~\codeid{cli} зависят исключительно от абстрактных портов приложения, тогда как конкретные адаптеры реализуют логику хранения, очередей, идентификации и~планирования. Принципиально важно, что предметные пакеты никогда не импортируют веб-фреймворки, драйверы баз данных или клиенты очередей. Хотя ядра научных вычислений могут обоснованно зависеть от оптимизированных тензорных и~численных библиотек (зафиксированных в~блокировке стека), их публичные интерфейсы строго требуют, чтобы входные и~выходные данные представляли собой типизированные массивы с~явными единицами измерения и~масками.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[
+    scale=0.86, transform shape,
+    font=\sffamily\footnotesize,
+    layer_rect/.style={
+        draw=RuleGray!75, line width=0.6pt, rounded corners=2.5mm
+    },
+    pkg_node/.style={
+        draw=InkBlue!85, fill=PaleBlue!50, line width=0.65pt,
+        rounded corners=1.2mm, align=center, text=black,
+        minimum height=11mm, text width=38mm, inner sep=3pt,
+        font=\sffamily\scriptsize
+    },
+    domain_node/.style={
+        pkg_node, draw=InkTeal!85, fill=PaleTeal!50
+    },
+    core_node/.style={
+        pkg_node, draw=BurgundySlate!85, fill=BurgundySlate!15
+    },
+    ext_node/.style={
+        pkg_node, draw=InkOchre!90, fill=PaleOchre!55
+    },
+    dep_arr/.style={
+        -{Stealth[length=2mm,width=1.5mm]},
+        draw=InkBlue!85, line width=0.8pt
+    }
+]
+
+% Concentric Boxes (Clean Architecture / Onion)
+\draw[layer_rect, fill=PaleOchre!12] (-0.5, 3.2) rectangle (16.5, -4.8);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=InkOchre!90] at (-0.3, 3.1) {
+    \bi{Tier 4: External Adapters \& Infrastructure (\codeid{service, cli, storage, db})}{Уровень 4: Внешние адаптеры и инфраструктура}
+};
+
+\draw[layer_rect, fill=PaleBlue!15] (0.8, 2.3) rectangle (15.2, -4.0);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=InkBlue!90] at (1.0, 2.2) {
+    \bi{Tier 3: Application Coordination (\codeid{workflow, hoh, evidence})}{Уровень 3: Прикладная координация}
+};
+
+\draw[layer_rect, fill=PaleTeal!18] (2.1, 1.4) rectangle (13.9, -3.2);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=InkTeal!90] at (2.3, 1.3) {
+    \bi{Tier 2: Pure Scientific Domain \& Numerics (\codeid{data, model, infer, numerics})}{Уровень 2: Научная предметная область}
+};
+
+\draw[layer_rect, fill=BurgundySlate!15, line width=0.8pt] (3.4, 0.5) rectangle (12.6, -2.4);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=BurgundySlate!90] at (3.6, 0.4) {
+    \bi{Tier 1 Core: Canonical Records \& Provenance (\codeid{records, provenance})}{Уровень 1 (Ядро): Канонические записи}
+};
+
+% Nodes - Tier 1 Core
+\node[core_node, text width=38mm] (rec) at (5.7, -1.2) {
+    \textbf{\codeid{omniverso.records}}\\
+    \tiny\bi{Canonical JSON schemas, units}{Канонические схемы, единицы}
+};
+
+\node[core_node, text width=38mm] (prov) at (10.3, -1.2) {
+    \textbf{\codeid{omniverso.provenance}}\\
+    \tiny\bi{SHA-256 digests, signatures, DAG}{Хеши, подписи, DAG}
+};
+
+% Nodes - Tier 2 Domain
+\node[domain_node, text width=34mm] (data) at (3.6, 0.1) {
+    \textbf{\codeid{omniverso.data}}\\
+    \tiny\bi{Curation, alignment}{Выравнивание}
+};
+
+\node[domain_node, text width=34mm] (model) at (7.3, 0.1) {
+    \textbf{\codeid{omniverso.model}}\\
+    \tiny\bi{Atom37, decoder}{Декодер}
+};
+
+\node[domain_node, text width=34mm] (infer) at (11.0, 0.1) {
+    \textbf{\codeid{omniverso.infer}}\\
+    \tiny\bi{Sampling, judges}{Генерация}
+};
+
+\node[domain_node, text width=34mm] (num) at (8.0, -2.7) {
+    \textbf{\codeid{omniverso.numerics}}\\
+    \tiny\bi{UOT, CG solvers, flows}{Численные методы}
+};
+
+% Nodes - Tier 3 Application
+\node[pkg_node, text width=36mm] (wf) at (2.2, 1.9) {
+    \textbf{\codeid{omniverso.workflow}}\\
+    \tiny\bi{State transitions, leases}{Переходы}
+};
+
+\node[pkg_node, text width=36mm] (hoh) at (8.0, 1.9) {
+    \textbf{\codeid{omniverso.hoh}}\\
+    \tiny\bi{Agent harness, roles}{Агентный контур}
+};
+
+\node[pkg_node, text width=36mm] (evid) at (13.8, 1.9) {
+    \textbf{\codeid{omniverso.evidence}}\\
+    \tiny\bi{Gate checks, claims}{Шлюзы}
+};
+
+% Inward Dependency Arrows
+\draw[dep_arr] (wf) -- (data);
+\draw[dep_arr] (hoh) -- (model);
+\draw[dep_arr] (evid) -- (infer);
+
+\draw[dep_arr] (data) -- (rec);
+\draw[dep_arr] (model) -- (rec);
+\draw[dep_arr] (infer) -- (prov);
+\draw[dep_arr] (num) -- (rec);
+\draw[dep_arr] (num) -- (prov);
+
+% Prominent Invariant Annotation
+\node[anchor=south, font=\scriptsize\bfseries\sffamily, text=BurgundySlate!90] at (8.0, -4.6) {
+    \bi{Rule: Zero outbound dependencies. Domain packages NEVER import web frameworks, SQL drivers, or queues.}{Правило: Зависимости строго внутрь. Предметные пакеты НЕ импортируют фреймворки, БД или очереди.}
+};
+
+\end{tikzpicture}
+\caption[\bi{Concentric inbound dependency direction}{Концентрическое направление зависимостей внутрь}]{\bi{Strict inbound dependency hierarchy based on the clean-architecture onion model. External adapters and transport drivers (Tier~4) depend on application orchestration services (Tier~3), which invoke pure scientific domain packages (Tier~2). All domain operations converge on immutable canonical records and cryptographic provenance (Tier~1 Core). The core and domain layers remain completely decoupled from external database, network, and execution frameworks.}{Иерархия зависимостей по концентрической луковичной модели чистой архитектуры. Внешние адаптеры (Уровень~4) зависят от прикладных сервисов (Уровень~3), вызывающих чистые научные пакеты (Уровень~2). Все операции опираются на канонические записи и криптографическое происхождение (Уровень~1, Ядро). Ядро и предметная область полностью изолированы от баз данных, сетей и фреймворков.}}\label{fig:dependency-direction}
+\end{figure}
+
+\section{\bi{Construction invariants}{Инварианты построения}}
+
+\bi{Ten absolute invariants govern all implementation work within the platform:
+one canonical serializer; a single explicit owner for every record type; one unified artifact identity for any computational input; only one writer authorized for each state transition; exactly one terminal status assigned per execution attempt; explicit, typed representation of absence states; strictly immutable scientific thresholds within a single run; complete separation of model prediction and empirical measurement channels; all evidence is irrefutably bound to a specific candidate; and the system strictly issues typed refusals in place of silent fallback substitution. A work package or pull request cannot be merged if its mutation tests reveal that any of these invariants can be bypassed.}{Все работы по реализации внутри платформы подчиняются десяти абсолютным инвариантам: один канонический сериализатор; один явный владелец для каждого типа записи; единая идентичность артефакта для любого вычислительного входа; только один авторизованный писатель для каждого перехода состояния; ровно один конечный статус, назначаемый на каждую попытку выполнения; явное типизированное представление состояний отсутствия; строго неизменяемые научные пороги в~рамках одного запуска; полное разделение каналов прогнозирования модели и~эмпирических измерений; все свидетельства неопровержимо привязаны к~конкретному кандидату; система строго выдаёт типизированные отказы вместо молчаливой резервной подмены. Пакет работ или pull request не может быть принят, если мутационные тесты показывают, что любой из~этих инвариантов можно обойти.}
+
+\bi{Importantly, this architecture does not inherently demand that every component must run as a distributed network service. A localized research deployment can simply realize the record registry via a local filesystem, handle execution dispatch using a basic process runner, and mount artifacts via a standard object directory. Conversely, a large-scale hosted environment may seamlessly swap in a distributed relational database, messaging queue, and cloud object store. Regardless of scale, both implementations must pass the exact same contract suite, preserve identical record identities, and reliably expose the identical set of failure states.}{Важно отметить, что эта архитектура не требует, чтобы каждый компонент обязательно работал как распределённая сетевая служба. Локальная исследовательская установка может просто реализовать реестр записей через локальную файловую систему, обрабатывать диспетчеризацию выполнения с~помощью базового средства запуска процессов и~монтировать артефакты через стандартный каталог объектов. И наоборот, крупномасштабная облачная среда может беспрепятственно использовать распределённую реляционную базу данных, очередь сообщений и~облачное объектное хранилище. Независимо от масштаба, обе реализации должны проходить один и тот же набор контрактов, сохранять идентичные идентификаторы записей и~надёжно предоставлять идентичный набор состояний сбоев.}

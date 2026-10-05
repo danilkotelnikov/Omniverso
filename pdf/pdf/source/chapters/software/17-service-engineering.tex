@@ -1,0 +1,261 @@
+\chapter{\bi{Service engineering, storage and scheduling}{Сервисная инженерия, хранение и~планирование}}\label{ch:service-engineering}
+
+\section{\bi{Resource model}{Модель ресурсов}}
+
+\bi{A robust computational service acts as the backbone for modern scientific discovery, and its resource model sets the foundation for everything that follows. The hosted service is built around seven resource families: tenants, campaigns, artifacts, model bundles, jobs, evidence packages, and agent sessions. We design each resource to have a stable opaque identifier, a tenant identity, a schema version, a state version, and an immutable creation record.}{Надёжный вычислительный сервис служит основой для современных научных открытий, а~его модель ресурсов закладывает фундамент для всего остального. Размещённый сервис построен вокруг семи семейств ресурсов: арендаторы, кампании, артефакты, пакеты моделей, задания, пакеты свидетельств и~агентные сеансы. Мы проектируем каждый ресурс так, чтобы он имел устойчивый непрозрачный идентификатор, идентичность арендатора, версию схемы, версию состояния и~неизменяемую запись создания.}
+
+\bi{Why immutable records? Because mutable projections---like a campaign title or a job's progress estimate---are highly fluid and should never enter a scientific digest. Every state-changing request carries an idempotency key and an expected state version to ensure distributed consistency without locking overhead.}{Почему записи неизменяемые? Потому что изменяемые проекции --- например, название кампании или оценка хода задания --- весьма подвижны и~никогда не должны попадать в~научный хеш. Каждый запрос на изменение состояния несёт ключ идемпотентности и~ожидаемую версию состояния, что обеспечивает распределённую согласованность без накладных расходов на блокировки.}
+
+\begin{longtable}{@{}P{.25\linewidth}P{.27\linewidth}P{.40\linewidth}@{}}
+\caption{\bi{HTTP resource contract}{Контракт ресурсов HTTP}}\label{tab:http-contract}\\\toprule
+\bi{Operation}{Операция}&\bi{Success}{Успех}&\bi{Required refusal}{Обязательный отказ}\\\midrule\endfirsthead
+\toprule\bi{Operation}{Операция}&\bi{Success}{Успех}&\bi{Required refusal}{Обязательный отказ}\\\midrule\endhead
+\codeid{POST /v1/campaigns}&\bi{201 and admitted draft}{201 и~допущенный черновик}&\bi{422 for invalid scientific schema; 409 for reused key with another payload}{422 при недопустимой научной схеме; 409 при повторе ключа с~другим содержимым}\\
+\codeid{POST /v1/campaigns/}\newline\codeid{\{id\}/jobs}&\bi{202 and durable job identity}{202 и~устойчивый идентификатор задания}&\bi{409 for wrong campaign state; 422 for inactive capability; 429 for quota}{409 при неверном состоянии кампании; 422 при неактивной возможности; 429 при квоте}\\
+\codeid{GET /v1/jobs/\{id\}}&\bi{200 with typed state and version}{200 с~типизированным состоянием и~версией}&\bi{404 without revealing another tenant's existence}{404 без раскрытия существования ресурса другого арендатора}\\
+\codeid{POST /v1/jobs/}\newline\codeid{\{id\}/cancel}&\bi{202 for a cancellation request}{202 для запроса отмены}&\bi{409 for a terminal job or stale version}{409 для завершённого задания или устаревшей версии}\\
+\codeid{POST /v1/artifacts}&\bi{201 upload grant or completed reference}{201 с~разрешением загрузки или готовой ссылкой}&\bi{413 for declared size ceiling; 422 for media or digest mismatch}{413 при пределе размера; 422 при несовпадении типа или хеша}\\
+\codeid{GET /v1/evidence/\{id\}}&\bi{200 manifest; scoped grants for objects}{200 с~манифестом; ограниченные разрешения объектов}&\bi{403 for missing evidence scope; 409 while package is unsealed}{403 при отсутствии права на свидетельства; 409 для незапечатанного пакета}\\
+\codeid{POST /v1/sessions}&\bi{201 \codeid{SessionSpec}}{201 с~\codeid{SessionSpec}}&\bi{422 for unresolved authority; 403 for prohibited capability}{422 при неразрешённых полномочиях; 403 для запрещённой возможности}\\\bottomrule
+\end{longtable}
+
+\bi{To offer developers a transparent debugging experience, error responses use the \codeid{application/problem+json} format. The response body always contains a stable error code, a human-readable summary, the failed field paths, and a retry class. Crucially, a stack trace, secret, local path, or unredacted external payload never enters a client response. This guarantees security while keeping errors meaningful across HTTP, CLI, and TUI projections.}{Чтобы предложить разработчикам прозрачный процесс отладки, ответы об~ошибках используют формат \codeid{application/problem+json}. Тело ответа всегда содержит устойчивый код ошибки, понятное описание, пути ошибочных полей и~класс повтора. Важно отметить, что трассировка стека, секрет, локальный путь или неотредактированное внешнее содержимое никогда не попадают в~ответ клиенту. Это гарантирует безопасность, сохраняя ошибки осмысленными в~проекциях HTTP, CLI и~TUI.}
+
+\begin{codebox}{\bi{Error response structure}{Структура ответа об ошибке}}
+\begin{lstlisting}[language=json, frame=none, backgroundcolor=]
+{
+  "type": "https://api.omniverso.org/errors/quota_exceeded",
+  "title": "Tenant quota exceeded for accelerator hours",
+  "status": 429,
+  "detail": "Cannot admit job; 500 requested, 120 available.",
+  "instance": "urn:uuid:123e4567-e89b-12d3-a456-426614174000"
+}
+\end{lstlisting}
+\end{codebox}
+
+\section{\bi{Authentication and authorization}{Аутентификация и~авторизация}}
+
+\bi{Security in Omniverso starts with two foundational steps: authentication and authorization. Authentication establishes a principal and tenant context before we even attempt to look up a resource. Authorization then evaluates the principal, tenant, action, resource state, and scientific role.}{Безопасность в~Omniverso начинается с~двух фундаментальных шагов: аутентификации и~авторизации. Аутентификация устанавливает участника и~контекст арендатора до того, как мы вообще попытаемся найти ресурс. Затем авторизация оценивает участника, арендатора, действие, состояние ресурса и~научную роль.}
+
+\bi{We divide access into four base roles: viewer, scientist, signer, and tenant administrator. A scientist may create campaigns and jobs; a signer may attach an approval receipt to the exact evidence-package digest; an administrator manages membership and credentials. Notably, administrative authority alone does not grant scientific signing or compute dispatch. This separation strictly follows the principles of least privilege and complete mediation\cite{saltzer}.}{Мы делим доступ на четыре базовые роли: наблюдатель, исследователь, подписант и~администратор арендатора. Исследователь может создавать кампании и~задания; подписант может прикрепить квитанцию одобрения к~точному хешу пакета свидетельств; администратор управляет участниками и~удостоверениями. Примечательно, что административные полномочия сами по себе не дают права научной подписи или запуска вычислений. Такое разделение строго следует принципам минимальных полномочий и~полного посредничества\cite{saltzer}.}
+
+\begin{table}[htbp]\centering\small
+\caption{\bi{Authorization decision inputs}{Входы решения о~полномочиях}}
+\begin{tabularx}{\linewidth}{@{}P{.20\linewidth}XX@{}}\toprule
+\bi{Input}{Вход}&\bi{Example}{Пример}&\bi{Failure consequence}{Последствие отказа}\\\midrule
+\bi{Principal}{Участник}&\bi{User or workload subject}{Пользователь или рабочий субъект}&\bi{Unauthenticated request is rejected before lookup}{Неаутентифицированный запрос отвергается до поиска}\\
+\bi{Tenant}{Арендатор}&\bi{Verified membership identity}{Проверенная идентичность членства}&\bi{Cross-tenant lookup returns no object detail}{Межарендаторский поиск не раскрывает объект}\\
+\bi{Scope}{Область права}&\codeid{campaign:write}, \codeid{evidence:sign}&\bi{Insufficient scope returns a stable denial}{Недостаточное право даёт устойчивый отказ}\\
+\bi{Resource state}{Состояние ресурса}&\codeid{draft}, \codeid{sealed}, \codeid{superseded}&\bi{Invalid transition returns a conflict}{Недопустимый переход даёт конфликт}\\
+\bi{Risk gate}{Шлюз риска}&\bi{R0--R3 action class}{Класс действия R0--R3}&\bi{R3 requires a digest-bound human receipt}{R3 требует квитанцию человека, связанную с~хешем}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{Under the hood, an access token carries claims such as issuer, audience, subject, tenant, scopes, and a unique identifier. The gateway verifies these signatures and dynamically resolves revocation and membership states. To prevent spoofing, tenant identity is never derived from a request path or body.}{Под капотом маркер доступа несёт такие утверждения, как издатель, аудитория, субъект, арендатор, области прав и~уникальный идентификатор. Шлюз проверяет эти подписи и~динамически разрешает состояния отзыва и~членства. Для предотвращения подмены идентичность арендатора никогда не извлекается из пути или тела запроса.}
+
+\section{\bi{Transactional request admission}{Транзакционный допуск запроса}}
+
+\bi{Once a request is authenticated and authorized, it must be admitted safely. The request-admission transaction is highly choreographed and performs six ordered checks: authenticate the caller, authorize the action, validate the request schema, resolve and verify referenced digests, reserve quota, and finally insert the resource along with an outbox event. The resource row and the event commit atomically.}{Как только запрос аутентифицирован и~авторизован, он должен быть безопасно допущен. Транзакция допуска запроса тщательно срежиссирована и~выполняет шесть проверок по порядку: аутентификация вызывающего, авторизация действия, проверка схемы запроса, разрешение и~проверка указанных хешей, резервирование квоты и, наконец, вставка ресурса вместе с~событием исходящей очереди. Строка ресурса и~событие фиксируются атомарно.}
+
+\bi{If a failure occurs before commit, neither is saved. If it fails after commit, delivery might be delayed, but the durable request is never lost because an outbox dispatcher simply resumes from the committed row. This robust idempotency relies on a table keyed by $(u,e,k)$, where $u$ is the tenant, $e$ the endpoint, and $k$ the client key. The system returns the original resource if the request digest matches, or throws a conflict if the payload changed.}{Если сбой происходит до фиксации, не сохраняется ни то, ни другое. Если после фиксации --- доставка может задержаться, но устойчивый запрос никогда не теряется, так как диспетчер исходящей очереди просто возобновляет работу с~зафиксированной строки. Эта надёжная идемпотентность опирается на таблицу с ключом $(u,e,k)$, где $u$ --- арендатор, $e$ --- метод, а~$k$ --- ключ клиента. Система возвращает исходный ресурс при совпадении хеша запроса или выдаёт конфликт при изменении содержимого.}
+
+\section{\bi{Relational metadata and object storage}{Реляционные метаданные и~объектное хранилище}}
+
+\bi{To handle massive scale efficiently, Omniverso uses a strict separation between metadata and data. A relational store acts as the single source of truth for identifiers, tenant scopes, schema versions, digests, state transitions, and audit events. Meanwhile, the actual large immutable bytes reside comfortably in an object store.}{Для эффективной работы в~огромных масштабах Omniverso использует строгое разделение между метаданными и~данными. Реляционное хранилище служит единственным источником истины для идентификаторов, областей арендаторов, версий схем, хешей, переходов состояний и~событий аудита. В~то же время сами крупные неизменяемые байты удобно располагаются в~объектном хранилище.}
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\textbf{\footnotesize (a) \bi{Transactional Request Admission}{Транзакционный допуск запроса}}\\[1mm]
+\begin{tikzpicture}[
+    scale=0.80, transform shape,
+    node distance=7mm and 8mm,
+    font=\sffamily\scriptsize,
+    step_node/.style={
+        draw=InkBlue!85, fill=PaleBlue!45, line width=0.65pt,
+        rounded corners=1.2mm, align=center, text=black,
+        minimum height=11mm, text width=42mm, inner sep=3pt
+    },
+    gate_node/.style={
+        step_node, draw=InkOchre!90, fill=PaleOchre!55
+    },
+    db_node/.style={
+        step_node, draw=InkTeal!85, fill=PaleTeal!50
+    },
+    flow_arr/.style={
+        -{Stealth[length=1.8mm,width=1.4mm]},
+        draw=InkBlue!85, line width=0.75pt
+    },
+    err_arr/.style={
+        -{Stealth[length=1.8mm,width=1.4mm]},
+        draw=Crimson!85, line width=0.75pt, dashed
+    }
+]
+
+\node[step_node] (auth) {
+    \textbf{\bi{1. Auth \& Caller Scope}{1. Аутентификация и права}}\\
+    \tiny\bi{Verify JWT token, tenant context $u$}{Проверка JWT, контекст арендатора $u$}\\
+    \tiny\color{black!70}\bi{Role authorization check}{Проверка роли пользователя}
+};
+
+\node[gate_node, below=of auth] (idemp) {
+    \iconshieldcheck\quad\textbf{\bi{2. Idempotency Key $(u,e,k)$}{2. Проверка ключа $(u,e,k)$}}\\
+    \tiny\bi{Match digest $H(\text{req})$ against cache}{Сверка хеша запроса с кэшем}\\
+    \tiny\color{black!70}\bi{Detects duplicate / conflicting calls}{Защита от дублей}
+};
+
+\node[step_node, below=of idemp] (schema) {
+    \textbf{\bi{3. Schema \& Quota Check}{3. Схема и квота ресурсов}}\\
+    \tiny\bi{Validate canonical JSON payload}{Валидация канонического JSON}\\
+    \tiny\bi{Reserve virtual finish budget $s_{ij}$}{Резервирование квоты}
+};
+
+\node[db_node, below=of schema] (commit) {
+    \icondatabase\quad\textbf{\bi{4. Atomic Relational Commit}{4. Атомарная фиксация}}\\
+    \tiny\codeid{BEGIN;}\\
+    \tiny\codeid{INSERT INTO jobs (id, tenant, ...);}\\
+    \tiny\codeid{INSERT INTO outbox (event, ...);}\\
+    \tiny\codeid{COMMIT;}
+};
+
+\draw[flow_arr] (auth) -- (idemp);
+\draw[flow_arr] (idemp) -- node[right, font=\tiny\sffamily]{\bi{valid}{успех}} (schema);
+\draw[flow_arr] (schema) -- node[right, font=\tiny\sffamily]{\bi{pass}{допуск}} (commit);
+
+% Idempotency Conflict Branch
+\node[draw=Crimson!85, fill=Crimson!10, rounded corners=1mm, line width=0.6pt, left=of idemp, xshift=2mm, text width=26mm, font=\tiny\sffamily, align=center] (conf) {
+    \textbf{\bi{HTTP 409 Conflict}{409 Конфликт}}\\
+    \bi{Payload altered}{Тело изменено}
+};
+\draw[err_arr] (idemp) -- (conf);
+
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\centering
+\textbf{\footnotesize (b) \bi{Two-Phase Object Ingestion}{Двухфазный приём объектов}}\\[1mm]
+\begin{tikzpicture}[
+    scale=0.80, transform shape,
+    node distance=7mm and 8mm,
+    font=\sffamily\scriptsize,
+    obj_node/.style={
+        draw=InkBlue!85, fill=PaleBlue!45, line width=0.65pt,
+        rounded corners=1.2mm, align=center, text=black,
+        minimum height=11mm, text width=44mm, inner sep=3pt
+    },
+    rec_node/.style={
+        obj_node, draw=InkTeal!85, fill=PaleTeal!50
+    },
+    gate_node/.style={
+        obj_node, draw=InkOchre!90, fill=PaleOchre!55
+    },
+    err_node/.style={
+        obj_node, draw=Crimson!85, fill=Crimson!10
+    },
+    pipe_arr/.style={
+        -{Stealth[length=1.8mm,width=1.4mm]},
+        draw=InkBlue!85, line width=0.75pt
+    },
+    fail_arr/.style={
+        -{Stealth[length=1.8mm,width=1.4mm]},
+        draw=Crimson!85, line width=0.75pt, dashed
+    }
+]
+
+\node[obj_node] (grant) {
+    \textbf{\bi{1. Issue Signed Grant}{1. Выдача разрешения}}\\
+    \tiny\bi{Scoped token $(h, n, m, \tau_{\mathrm{exp}})$}{Токен доступа $(h, n, m, \tau_{\mathrm{exp}})$}\\
+    \tiny\color{black!70}\bi{Target digest $h$, byte size $n$}{Хеш $h$, размер $n$}
+};
+
+\node[obj_node, below=of grant] (stream) {
+    \textbf{\bi{2. Streaming Ingestion}{2. Потоковая загрузка}}\\
+    \tiny\bi{Stream upload to isolated staging area}{Поток во временную область}\\
+    \tiny\color{black!70}\bi{Compute SHA-256 on the fly}{Расчёт SHA-256 на лету}
+};
+
+\node[gate_node, below=of stream] (verify) {
+    \iconshieldcheck\quad\textbf{\bi{3. Digest Verification Gate}{3. Шлюз проверки хеша}}\\
+    \tiny $H(\text{stream}) \stackrel{?}{=} h \quad \land \quad \text{bytes} == n$\\
+    \tiny\color{black!70}\bi{Media type MIME validation}{Проверка MIME-типа}
+};
+
+\node[rec_node, below left=of verify, xshift=2mm] (visible) {
+    \icondatabase\quad\textbf{\bi{Atomic CAS Visibility}{Фиксация CAS}}\\
+    \tiny\codeid{UPDATE objects SET visible=true;}\\
+    \tiny\bi{Admitted to scientific engine}{Допуск к вычислениям}
+};
+
+\node[err_node, below right=of verify, xshift=-2mm] (quarantine) {
+    \textbf{\bi{Quarantine Isolation}{Карантин}}\\
+    \tiny\bi{Digest mismatch detected}{Несовпадение хеша}\\
+    \tiny\bi{Purge chunk \& log incident}{Удаление и аудит}
+};
+
+\draw[pipe_arr] (grant) -- (stream);
+\draw[pipe_arr] (stream) -- (verify);
+\draw[pipe_arr] (verify) -| node[above, font=\tiny\sffamily, text=InkTeal!90, pos=0.3]{\bi{Match}{Совпадение}} (visible);
+\draw[fail_arr] (verify) -| node[above, font=\tiny\sffamily, text=Crimson!90, pos=0.3]{\bi{Mismatch}{Несовпадение}} (quarantine);
+
+\end{tikzpicture}
+\end{minipage}
+\caption[\bi{Transactional request admission and object ingestion protocol}{Транзакционный допуск запроса и протокол приёма объектов}]{\bi{Two-tier admission architecture. (a) Six-step transactional request admission pipeline enforcing JWT authentication, idempotency cache $(u,e,k)$ conflict traps, and atomic outbox commits. (b) Two-phase content-addressed object admission: streaming on-the-fly digest computation guarantees corrupted or modified files are quarantined and never made visible to downstream compute workers.}{Двухуровневая архитектура допуска. (a) Транзакционный конвейер допуска запросов с проверкой JWT, кэшем идемпотентности $(u,e,k)$ и атомарной записью в outbox. (b) Двухфазный протокол приёма объектов с вычислением SHA-256 на лету: повреждённые или подменённые файлы немедленно изолируются в карантине и не попадают к воркерам.}}\label{fig:object-admission}
+\end{figure}
+
+\bi{Crucially, database rows contain object digests and sizes---we never trust a bucket key as a reliable content identity. An object becomes officially readable through the service only after a rigorous process: upload, digest verification, media validation, and an atomic metadata commit. This guarantees that corrupted or incomplete uploads are never exposed to scientific processes.}{Критически важно, что строки базы данных содержат хеши и~размеры объектов --- мы никогда не доверяем ключу корзины как надёжной идентичности содержимого. Объект становится официально доступным для чтения через сервис только после строгого процесса: загрузки, проверки хеша, проверки типа и~атомарной фиксации метаданных. Это гарантирует, что повреждённые или неполные загрузки никогда не попадут в~научные процессы.}
+
+\section{\bi{Queueing, leases and resource classes}{Очереди, аренды и~классы ресурсов}}
+
+\bi{Scheduling complex workloads demands predictability. A job explicitly declares one resource class, such as CPU curation, multi-accelerator training, or report assembly. The declaration defines exact needs: CPU count, memory, accelerator type, and wall-time ceilings. The scheduler only assigns workers whose current qualification explicitly matches the class. A worker will never quietly downgrade an accelerator job to CPU or swap out the requested predictor.}{Планирование сложных рабочих нагрузок требует предсказуемости. Задание явно объявляет один класс ресурсов, например, курирование на CPU, обучение на нескольких ускорителях или сборку отчёта. Объявление определяет точные потребности: число CPU, память, тип ускорителя и~лимиты времени. Планировщик назначает только тех исполнителей, чья текущая квалификация точно соответствует классу. Исполнитель никогда втихую не понизит задание ускорителя до CPU и~не подменит запрошенную модель.}
+
+\bi{To ensure fair access across tenants, each queue is tenant-scoped. The scheduler uses a weighted fair sharing algorithm within each resource class, maintaining FIFO order when virtual finish times are equal. The core intuition is to assign a "virtual finish tag" to every job based on how much resource it consumes relative to its tenant's allowed weight. For a job $j$ of tenant $i$, if the estimated normalized service is $s_{ij}$ and the tenant weight is $w_i>0$, we define the virtual finish tag $F_{ij}$ mathematically as:}{Чтобы обеспечить справедливый доступ для всех арендаторов, каждая очередь привязана к~арендатору. Планировщик использует алгоритм взвешенного справедливого разделения внутри каждого класса ресурсов, сохраняя порядок FIFO при равных виртуальных моментах завершения. Основная идея --- назначить каждому заданию «виртуальную метку завершения» в~зависимости от~того, сколько ресурсов оно потребляет относительно разрешённого веса арендатора. Для задания $j$ арендатора $i$, если оценённая нормализованная работа равна $s_{ij}$, а~вес арендатора $w_i>0$, мы математически определяем виртуальную метку завершения $F_{ij}$ как:}
+
+\[
+F_{ij}=\max\{V(a_{ij}),F_{i,j-1}\}+\frac{s_{ij}}{w_i},
+\]
+
+\bi{where $V(a_{ij})$ is the virtual time at admission. The scheduler picks the next eligible job with the smallest tag, factoring in capabilities, data locality, and active reservations. Importantly, while this formula defines the policy, achieving true fairness in production requires continuously measuring realized service, not just what was requested\cite{fairqueue}.}{где $V(a_{ij})$ --- виртуальное время допуска. Планировщик выбирает следующее допустимое задание с~наименьшей меткой, учитывая возможности, локальность данных и~активные резервирования. Важно отметить, что хотя эта формула определяет политику, достижение истинной справедливости в~производстве требует постоянного измерения фактического обслуживания, а~не только запрошенного\cite{fairqueue}.}
+
+\bi{Once dispatched, a lease binds the job attempt to a worker identity and sets an expiry. The worker must send heartbeats to extend the lease. If a worker loses its lease, it must stop committing outputs and clean up. Another worker will then safely pick up from the last committed checkpoint.}{После диспетчеризации аренда связывает попытку задания с~идентичностью исполнителя и~устанавливает срок действия. Исполнитель должен посылать сигналы жизни для продления аренды. Если исполнитель теряет аренду, он обязан прекратить фиксацию выходов и~выполнить очистку. Затем другой исполнитель безопасно продолжит работу с~последней зафиксированной контрольной точки.}
+
+\section{\bi{Quota and metering}{Квоты и~учёт}}
+
+\bi{Resources are finite, and strict metering enforces boundaries. Quota admission reserves declared ceilings before dispatch. This covers dimensions like concurrent jobs, accelerator-hours, and egress bytes. The reservation proactively prevents an admitted job from violating a tenant's limit just because another job started concurrently.}{Ресурсы конечны, и~строгий учёт обеспечивает соблюдение границ. Допуск по квоте резервирует заявленные пределы до диспетчеризации. Это охватывает такие измерения, как одновременные задания, часы ускорителей и~исходящий трафик. Резервирование превентивно не позволяет допущенному заданию нарушить лимит арендатора только потому, что параллельно началось другое задание.}
+
+\bi{Interestingly, a compute ceiling is also a vital scientific control. If a sampling comparison tunes one arm after observing another, it expends unequal search effort. Thus, a \codeid{SamplingProfile} fixes not just the compute limits but the entire scientific budget: solver evaluations, random seeds, and accelerator-hours. Upon job completion, the service converts the reservation to realized usage. Missing telemetry simply keeps the reservation charged; the system never guesses a lower usage.}{Интересно, что вычислительный предел также является жизненно важным научным контролем. Если при выборочном сравнении один вариант настраивается после наблюдения за другим, затрачиваются неравные поисковые усилия. Таким образом, \codeid{SamplingProfile} фиксирует не только вычислительные лимиты, но и~весь научный бюджет: оценки решателя, случайные затравки и~часы ускорителей. По завершении задания сервис переводит резерв в~фактическое использование. Отсутствующая телеметрия просто оставляет резерв списанным; система никогда не угадывает меньшее использование.}
+
+\section{\bi{Checkpoint and resume protocol}{Протокол контрольной точки и~возобновления}}
+
+\bi{A resilient system expects failures and plans for them. A checkpoint is fundamentally a committed generation, not merely a file path. The writer uploads model shards and state objects to a staging area, verifies their digests, writes the generation manifest, and only then atomically advances the checkpoint pointer.}{Отказоустойчивая система ожидает сбои и~планирует их. Контрольная точка --- это фундаментально зафиксированное поколение, а~не просто путь к~файлу. Писатель загружает шарды модели и~объекты состояния во временную область, проверяет их хеши, записывает манифест поколения и~только затем атомарно сдвигает указатель контрольной точки.}
+
+\bi{When resuming, the service strictly verifies every checkpoint object, runtime identity, state schema, and data cursor. The resumed run must execute a registered parity window to compare loss and parameters against an uninterrupted control run. A successful file load does not automatically prove resume parity. If the check fails, the system yields a failed qualification record and keeps both runs available for debugging.}{При возобновлении сервис строго проверяет каждый объект точки, идентичность среды выполнения, схему состояния и~курсор данных. Возобновлённый запуск должен выполнить зарегистрированное окно чётности для сравнения функции потерь и~параметров с~непрерывным контрольным запуском. Успешная загрузка файла не доказывает автоматически равенство возобновления. Если проверка не проходит, система выдаёт запись о неудачной квалификации и~сохраняет оба запуска для отладки.}
+
+\section{\bi{Event stream and observability}{Поток событий и~наблюдаемость}}
+
+\bi{Observability is critical for diagnosing complex distributed issues. Every service and worker emits a standardized event envelope containing an identifier, severity, tenant context, monotonic sequence number, and redaction class. The central event bus is strictly append-only, while the console, TUI, metrics, and notification adapters act as simple projections over it.}{Наблюдаемость критически важна для диагностики сложных распределённых проблем. Каждый сервис и~исполнитель выпускает стандартизированный конверт события, содержащий идентификатор, серьёзность, контекст арендатора, монотонный номер последовательности и~класс редактирования. Центральная шина событий строго дописываемая, в~то время как консоль, TUI, метрики и~адаптеры уведомлений действуют как простые проекции над ней.}
+
+\begin{table}[htbp]\centering\small
+\caption{\bi{Metric families and labels}{Семейства метрик и~метки}}
+\begin{tabularx}{\linewidth}{@{}P{.25\linewidth}P{.29\linewidth}X@{}}\toprule
+\bi{Metric family}{Семейство метрик}&\bi{Bounded labels}{Ограниченные метки}&\bi{Purpose}{Назначение}\\\midrule
+\codeid{request_duration_}\newline\codeid{seconds}&\bi{route template, method, status class}{шаблон маршрута, метод, класс статуса}&\bi{API latency without resource identifiers}{Задержка API без идентификаторов ресурсов}\\
+\codeid{job_state_}\newline\codeid{transitions_total}&\bi{resource class, from, to}{класс ресурса, откуда, куда}&\bi{Queue and failure dynamics}{Динамика очереди и~сбоев}\\
+\codeid{worker_resource_usage}&\bi{qualified worker class, resource kind}{проверенный класс исполнителя, вид ресурса}&\bi{CPU, memory, device and I/O use}{CPU, память, устройство и~ввод-вывод}\\
+\codeid{gate_decisions_total}&\bi{gate id, status}{идентификатор шлюза, статус}&\bi{Admission and regression counts}{Число допусков и~регрессий}\\
+\codeid{hoh_loop_duration_}\newline\codeid{seconds}&\bi{role, terminal state, risk class}{роль, конечное состояние, класс риска}&\bi{Session throughput and blocked work}{Пропускная способность сеансов и~блокировки}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{Crucially, high-cardinality values like resource identifiers or user identities do not become metric labels, as they would overwhelm the metrics store and risk exposing sensitive data. Instead, they remain securely within access-controlled structured logs. Any secrets, signed download addresses, or unrestricted model prompts are aggressively redacted before persistence.}{Важно отметить, что значения с высокой кардинальностью, такие как идентификаторы ресурсов или личности пользователей, не становятся метками метрик, так как они перегрузили бы хранилище и~создали риск утечки чувствительных данных. Вместо этого они надёжно хранятся в~структурированных журналах с~контролем доступа. Любые секреты, подписанные адреса скачивания или неограниченные подсказки модели агрессивно удаляются перед сохранением.}
+
+\section{\bi{Backup, recovery and disaster boundaries}{Резервирование, восстановление и~границы аварии}}
+
+\bi{True resilience comes from verifiable recovery procedures. The recovery unit is the entire record graph paired with its referenced objects. A database backup without object versions might point to missing bytes, and replicating objects without metadata loses tenant scopes. Therefore, a valid recovery point binds a database snapshot identifier tightly with object-version inventories.}{Истинная устойчивость исходит из проверяемых процедур восстановления. Единицей восстановления является весь граф записей в~паре с~указанными на него объектами. Резервная копия базы без версий объектов может указывать на отсутствующие байты, а~репликация объектов без метаданных теряет области видимости арендаторов. Поэтому валидная точка восстановления жёстко связывает идентификатор снимка базы с~перечнями версий объектов.}
+
+\bi{Recovery objectives are measured strictly by live drills rather than stated as aspirational adjectives. Each drill meticulously records the injected loss, restored records, elapsed time, and operator decisions. Until repeated drills establish a solid historical distribution, the service makes no universal recovery-time promises.}{Цели восстановления измеряются строго с~помощью живых учений, а~не заявляются как желаемые характеристики. Каждое учение тщательно фиксирует внесённую потерю, восстановленные записи, затраченное время и~решения операторов. Пока регулярные учения не установят надёжное историческое распределение, сервис не даёт универсальных обещаний по времени восстановления.}
+
+\section{\bi{Local and hosted equivalence}{Эквивалентность локальной и~размещённой установки}}
+
+\bi{Finally, ensuring that development translates seamlessly to production requires local and hosted equivalence. The local profile replaces complex network adapters with simple filesystem and process adapters, while retaining the exact same resource identifiers, schemas, and attempt lineage.}{Наконец, обеспечение плавного перехода от разработки к~производству требует эквивалентности локальной и~размещённой установок. Локальный профиль заменяет сложные сетевые адаптеры простыми файловыми и~процессными, сохраняя при этом абсолютно те же идентификаторы ресурсов, схемы и~родословную попыток.}
+
+\bi{The hosted profile seamlessly adds tenant identity, queue leases, and object grants. To prevent bypasses, contract tests run constantly against both profiles. A result created locally can enter the hosted service solely through structured artifact admission; manually copying a working directory into service storage entirely bypasses the record graph and is strictly refused.}{Размещённый профиль органично добавляет идентичность арендатора, аренды очередей и~разрешения объектов. Для предотвращения обходов контрактные тесты постоянно запускаются для обоих профилей. Результат, созданный локально, может попасть в~размещённый сервис исключительно через структурированный допуск артефактов; ручное копирование рабочего каталога в~хранилище сервиса полностью обходит граф записей и~строго отклоняется.}

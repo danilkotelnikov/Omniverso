@@ -1,0 +1,336 @@
+\chapter{\bi{Constrained multiobjective decisions, calibration and experimental power}{Многокритериальные решения с ограничениями, калибровка и мощность эксперимента}}\label{ch:formal-decisions}
+\chaptermark{\bi{Decisions, calibration and power}{Решения, калибровка и мощность}}
+
+\section{\bi{Pareto optimality, scalarization geometry and normalization}{Оптимальность по Парето, геометрия скаляризации и нормализация}}
+
+\bi{The qualification of an engineered antibody candidate is fundamentally a vector-valued decision problem. A viable therapeutic lead must simultaneously minimize target binding free energy ($\Delta G_{\mathrm{bind}}$), off-target cross-reactivity, hydrophobic surface area, and sequence immunogenicity, while maximizing thermal denaturation temperature ($T_m$) and expression yield. Let $\mathcal{Q} \subset \R^D$ denote the feasible set of decoded molecular conformations, and let $F(q) = (f_1(q), \dots, f_m(q))^\top \in \R^m$ denote a vector of $m$ differentiable biophysical loss functions.}{Квалификация сконструированного антитела представляет собой векторную задачу принятия решений. Перспективный терапевтический кандидат должен одновременно минимизировать свободную энергию связывания целевого антигена ($\Delta G_{\mathrm{bind}}$), внецелевую перекрёстную реактивность, площадь гидрофобных пятен и иммуногенность, при этом максимизируя температуру денатурации ($T_m$) и выход экспрессии. Пусть $\mathcal{Q} \subset \R^D$ обозначает допустимое множество конформаций, а $F(q) = (f_1(q), \dots, f_m(q))^\top \in \R^m$ — вектор $m$ дифференцируемых функций биофизических потерь.}
+
+\bi{A candidate state $q^\star \in \mathcal{Q}$ is \emph{Pareto optimal} (strictly non-dominated) if there exists no alternative feasible state $q \in \mathcal{Q}$ such that $f_i(q) \le f_i(q^\star)$ for all $i \in \{1, \dots, m\}$ with at least one strict inequality $f_j(q) < f_j(q^\star)$. A point $q^\star$ is \emph{weakly Pareto optimal} if there exists no $q \in \mathcal{Q}$ satisfying $f_i(q) < f_i(q^\star)$ for all $i \in \{1, \dots, m\}$. The collection of all Pareto optimal points forms the Pareto set $\mathcal{P} \subset \mathcal{Q}$, and its image $F(\mathcal{P}) \subset \R^m$ constitutes the Pareto frontier.}{Состояние кандидата $q^\star \in \mathcal{Q}$ называется \emph{оптимальным по Парето} (строго недоминируемым), если не существует альтернативного допустимого состояния $q \in \mathcal{Q}$, для которого $f_i(q) \le f_i(q^\star)$ для всех $i \in \{1, \dots, m\}$ и хотя бы для одного критерия $f_j(q) < f_j(q^\star)$. Точка $q^\star$ называется \emph{слабо оптимальной по Парето}, если нет такого $q \in \mathcal{Q}$, что $f_i(q) < f_i(q^\star)$ одновременно для всех $i \in \{1, \dots, m\}$. Совокупность всех оптимальных по Парето точек образует множество Парето $\mathcal{P} \subset \mathcal{Q}$, а его образ $F(\mathcal{P}) \subset \R^m$ формирует фронт Парето.}
+
+\begin{proposition}[\bi{Characterization of positive linear scalarization}{Характеризация положительной линейной скаляризации}]\label{prop:positive-scalarization}
+\bi{Let $\lambda = (\lambda_1, \dots, \lambda_m)^\top$ be a vector of non-negative scalarization weights.
+\begin{enumerate}[leftmargin=*]
+\item If $\lambda_i > 0$ strictly for all $i \in \{1, \dots, m\}$, and $q^\star$ is a global minimizer of the scalar surrogate $\sum_{i=1}^m \lambda_i f_i(q)$ over $\mathcal{Q}$, then $q^\star$ is strictly Pareto optimal.
+\item If $\lambda_i \ge 0$ with at least one zero weight ($\lambda_j = 0$), global minimization of $\sum_{i=1}^m \lambda_i f_i(q)$ guarantees only weak Pareto optimality in general.
+\item If the image set $F(\mathcal{Q}) + \R_+^m$ is non-convex, there exist strictly Pareto optimal points that cannot be obtained as the minimizer of any linear scalarization $\sum_i \lambda_i f_i(q)$, regardless of the choice of $\lambda \ge 0$.
+\end{enumerate}}{Пусть $\lambda = (\lambda_1, \dots, \lambda_m)^\top$ — вектор неотрицательных весов скаляризации.
+\begin{enumerate}[leftmargin=*]
+\item Если $\lambda_i > 0$ строго для всех $i \in \{1, \dots, m\}$, а точка $q^\star$ доставляет глобальный минимум скалярной функции $\sum_{i=1}^m \lambda_i f_i(q)$ на $\mathcal{Q}$, то $q^\star$ строго оптимальна по Парето.
+\item Если $\lambda_i \ge 0$ и хотя бы один вес равен нулю ($\lambda_j = 0$), то глобальная минимизация $\sum_{i=1}^m \lambda_i f_i(q)$ гарантирует лишь слабую оптимальность по Парето.
+\item Если множество образов $F(\mathcal{Q}) + \R_+^m$ невыпукло, существуют строго оптимальные по Парето точки, которые не могут быть получены как минимум никакой линейной скаляризации $\sum_i \lambda_i f_i(q)$ ни при каком выборе весов $\lambda \ge 0$.
+\end{enumerate}}
+\end{proposition}
+\bi{The Pareto optimality characterizations and non-convex geometric duality boundaries are proved in Supplementary Appendix~\ref{app:formal-decisions} (Proof of Proposition~\ref{prop:positive-scalarization}).}{Свойства оптимальности по Парето и геометрия двойственности на невыпуклых границах доказаны в дополнительном Приложении~\ref{app:formal-decisions} (доказательство утверждения~\ref{prop:positive-scalarization}).}
+
+
+\bi{Linear scalarization also exhibits extreme sensitivity to measurement units. Replacing $f_i$ by $a f_i + b$ scales its gradient by $a$, unpredictably shifting the effective tradeoff. To establish scale invariance, Omniverso standardizes every objective via a calibrated offset $b_i$ and strictly positive scale $r_i > 0$: $\widetilde{f}_i(q) = (f_i(q) - b_i) / r_i$. These scaling parameters are derived from reference natural human antibody repertoires (OAS and Thera-SAbDab) and held strictly constant throughout optimization.}{Линейная скаляризация также крайне чувствительна к единицам измерения. Замена $f_i$ на $a f_i + b$ умножает её градиент на $a$, неконтролируемо сдвигая баланс критериев. Для масштабной инвариантности Omniverso стандартизирует каждый критерий через калиброванный сдвиг $b_i$ и положительный масштаб $r_i > 0$: $\widetilde{f}_i(q) = (f_i(q) - b_i) / r_i$. Эти параметры вычисляются по распределению природных антител человека (базы OAS и Thera-SAbDab) и фиксируются неизменными.}
+
+\section{\bi{Metric Multiple-Gradient Descent Algorithm (MGDA)}{Многоградиентный спуск в римановой метрике (MGDA)}}\label{sec:metric-mgda-formal}
+
+\bi{To navigate non-convex Pareto frontiers without arbitrary scalar weights, Omniverso formulates gradient descent directly on the Riemannian manifold $(\R^D, G_\phi)$ induced by the decoder feature metric \eqref{eq:metric}. Let $g_i(q) = \nabla_q \widetilde{f}_i(q)$ denote the gradient of the $i$-th standardized biophysical loss, and let $a_i(q) = G_\phi(q)^{-1} g_i(q)$ denote its preconditioned natural gradient. The metric MGDA problem searches for the minimum-norm direction in the convex hull of the preconditioned gradients~\cite{desideri-mgda,sener-koltun}:
+\begin{equation}\label{eq:mgda-qp-formal}
+\lambda^\star = \argmin_{\lambda \in \Delta_m} \frac{1}{2} \left\| \sum_{i=1}^m \lambda_i a_i(q) \right\|_{G_\phi}^2 = \argmin_{\lambda \in \Delta_m} \frac{1}{2} \lambda^\top H(q) \lambda, \qquad w = \sum_{i=1}^m \lambda_i^\star a_i(q),
+\end{equation}
+where $\Delta_m = \{ \lambda \in \R_+^m : \mathbf{1}^\top \lambda = 1 \}$ is the probability simplex, and $H_{ij}(q) = \langle a_i, a_j \rangle_{G_\phi} = g_i^\top G_\phi^{-1} g_j$ is the Gramian matrix.}{Чтобы находить точки на невыпуклом фронте Парето без назначения априорных весов, Omniverso строит градиентный спуск непосредственно на римановом многообразии $(\R^D, G_\phi)$, индуцированном метрикой декодера \eqref{eq:metric}. Пусть $g_i(q) = \nabla_q \widetilde{f}_i(q)$ — градиент $i$-й функции потерь, а $a_i(q) = G_\phi(q)^{-1} g_i(q)$ — её естественный градиент. Задача MGDA в заданной метрике ищет вектор минимальной нормы в выпуклой оболочке предобусловленных градиентов~\cite{desideri-mgda,sener-koltun}:
+\begin{equation}\label{eq:mgda-qp-formal-ru}
+\lambda^\star = \argmin_{\lambda \in \Delta_m} \frac{1}{2} \left\| \sum_{i=1}^m \lambda_i a_i(q) \right\|_{G_\phi}^2 = \argmin_{\lambda \in \Delta_m} \frac{1}{2} \lambda^\top H(q) \lambda, \qquad w = \sum_{i=1}^m \lambda_i^\star a_i(q),
+\end{equation}
+где $\Delta_m = \{ \lambda \in \R_+^m : \mathbf{1}^\top \lambda = 1 \}$ — единичный симплекс, а $H_{ij}(q) = \langle a_i, a_j \rangle_{G_\phi} = g_i^\top G_\phi^{-1} g_j$ — матрица Грама.}
+
+\begin{proposition}[\bi{Closed-form solution for two biophysical objectives}{Аналитическое решение для двух биофизических критериев}]\label{prop:two-objective-mgda}
+\bi{For $m=2$ competing objectives (e.g., binding affinity vs sequence humanness), let $d = a_1 - a_2$. If $d \ne 0$, the exact global solution to the quadratic program \eqref{eq:mgda-qp-formal} is:
+\begin{equation}\label{eq:two-mgda-weight}
+\lambda_1^\star = \Pi_{[0,1]} \left( \frac{\langle a_2, a_2 - a_1 \rangle_{G_\phi}}{\|a_1 - a_2\|_{G_\phi}^2} \right) = \Pi_{[0,1]} \left( \frac{H_{22} - H_{12}}{H_{11} + H_{22} - 2H_{12}} \right), \qquad \lambda_2^\star = 1 - \lambda_1^\star,
+\end{equation}
+where $\Pi_{[0,1]}(x) = \max(0, \min(1, x))$ denotes projection onto the unit interval. If $a_1 = a_2$, any $\lambda \in \Delta_2$ yields the identical direction $w = a_1$.}{Для $m=2$ конкурирующих критериев (например, аффинность и гуманизированность) положим $d = a_1 - a_2$. Если $d \ne 0$, точное глобальное решение квадратичной задачи \eqref{eq:mgda-qp-formal-ru} имеет вид:
+\begin{equation}\label{eq:two-mgda-weight}
+\lambda_1^\star = \Pi_{[0,1]} \left( \frac{\langle a_2, a_2 - a_1 \rangle_{G_\phi}}{\|a_1 - a_2\|_{G_\phi}^2} \right) = \Pi_{[0,1]} \left( \frac{H_{22} - H_{12}}{H_{11} + H_{22} - 2H_{12}} \right), \qquad \lambda_2^\star = 1 - \lambda_1^\star,
+\end{equation}
+где $\Pi_{[0,1]}(x) = \max(0, \min(1, x))$ обозначает оператор проекции на отрезок $[0, 1]$. Если $a_1 = a_2$, любая точка $\lambda \in \Delta_2$ задаёт тождественное направление $w = a_1$.}
+\end{proposition}
+
+\bi{To convert first-order descent directions into accepted finite steps, Omniverso executes a backtracking line search along the geodesic increment $q(\alpha) = q - \alpha w$. The step size $\alpha > 0$ is accepted only if it satisfies the common Armijo condition across \emph{all} active criteria simultaneously:
+\begin{equation}\label{eq:common-armijo}
+\widetilde{f}_i(q - \alpha w) \le \widetilde{f}_i(q) - c_1 \alpha \|w\|_{G_\phi}^2 \qquad \forall i \in \{1, \dots, m\},
+\end{equation}
+where $c_1 \in (0, 1/2)$ is the Armijo parameter. If no $\alpha \ge \alpha_{\min}$ satisfies \eqref{eq:common-armijo}, the state is flagged as locally Pareto-stationary within numerical tolerance.}{Для преобразования инфинитезимального спуска в конечный шаг Omniverso выполняет одномерный поиск вдоль геодезической $q(\alpha) = q - \alpha w$. Шаг $\alpha > 0$ принимается только при одновременном выполнении условия Армихо для \emph{всех} активных критериев:
+\begin{equation}\label{eq:common-armijo}
+\widetilde{f}_i(q - \alpha w) \le \widetilde{f}_i(q) - c_1 \alpha \|w\|_{G_\phi}^2 \qquad \forall i \in \{1, \dots, m\},
+\end{equation}
+где $c_1 \in (0, 1/2)$ — константа Армихо. Если ни один $\alpha \ge \alpha_{\min}$ не удовлетворяет \eqref{eq:common-armijo}, состояние объявляется локально стационарным по Парето с заданной точностью.}
+
+\section{\bi{Feasible directions under active physical constraints}{Допустимые направления при активных физических ограничениях}}\label{sec:active-constraints}
+
+\bi{In therapeutic antibody engineering, optimization is subject to strict physical and stereochemical constraints: absence of severe steric clashes, maximum allowable CDR loop lengths, and minimum solvent exposure for catalytic or binding paratopes. Let the feasible set be defined by $p$ smooth inequality constraints $c_j(q) \le 0$ ($j \in \{1, \dots, p\}$) and $k$ equality constraints $h_l(q) = 0$ ($l \in \{1, \dots, k\}$). At a feasible point $q \in \mathcal{Q}$, let $\mathcal{A}(q) = \{ j : c_j(q) = 0 \}$ denote the set of active inequality constraints. The linearized tangent cone of feasible directions is:
+\begin{equation}\label{eq:linearized-cone}
+\mathcal{T}_{\mathrm{lin}}(q) = \left\{ d \in \R^D : \nabla c_j(q)^\top d \le 0 \;\; \forall j \in \mathcal{A}(q), \quad \nabla h_l(q)^\top d = 0 \;\; \forall l \in \{1, \dots, k\} \right\}.
+\end{equation}}{При проектировании антител оптимизация подчиняется строгим физическим и стереохимическим ограничениям: исключению стерических столкновений, пределам длин петель CDR и минимальной площади экспонирования паратопа. Пусть допустимое множество задано $p$ гладкими неравенствами $c_j(q) \le 0$ ($j \in \{1, \dots, p\}$) и $k$ равенствами $h_l(q) = 0$ ($l \in \{1, \dots, k\}$). В допустимой точке $q \in \mathcal{Q}$ пусть $\mathcal{A}(q) = \{ j : c_j(q) = 0 \}$ обозначает множество активных неравенств. Линеаризованный конус допустимых направлений имеет вид:
+\begin{equation}\label{eq:linearized-cone}
+\mathcal{T}_{\mathrm{lin}}(q) = \left\{ d \in \R^D : \nabla c_j(q)^\top d \le 0 \;\; \forall j \in \mathcal{A}(q), \quad \nabla h_l(q)^\top d = 0 \;\; \forall l \in \{1, \dots, k\} \right\}.
+\end{equation}}
+
+\bi{A constrained common descent direction is obtained by solving the min-max quadratic program:
+\begin{align}\label{eq:constrained-mgda}
+\min_{d \in \R^D, \, \zeta \in \R} \quad &\frac{1}{2} d^\top G_\phi(q) d + \zeta \\
+\text{subject to} \quad &g_i(q)^\top d \le \zeta \qquad (i = 1, \dots, m), \notag \\
+&d \in \mathcal{T}_{\mathrm{lin}}(q), \qquad \|d\|_{G_\phi} \le \Delta_{\mathrm{trust}}. \notag
+\end{align}
+If the optimal value satisfies $\zeta^\star < 0$, then $d^\star$ is a feasible first-order descent direction for every biophysical loss, while remaining strictly tangent to all active physical constraints. If $\zeta^\star \ge 0$, no strict common descent direction exists within the trust region, signaling a constrained Pareto-critical point.}{Направление допустимого совместного спуска находится из минимаксной квадратичной задачи:
+\begin{align}\label{eq:constrained-mgda}
+\min_{d \in \R^D, \, \zeta \in \R} \quad &\frac{1}{2} d^\top G_\phi(q) d + \zeta \\
+\text{при условиях} \quad &g_i(q)^\top d \le \zeta \qquad (i = 1, \dots, m), \notag \\
+&d \in \mathcal{T}_{\mathrm{lin}}(q), \qquad \|d\|_{G_\phi} \le \Delta_{\mathrm{trust}}. \notag
+\end{align}
+Если оптимальное значение удовлетворяет $\zeta^\star < 0$, то $d^\star$ — допустимое направление спуска первого порядка для всех критериев потерь, касательное к активным физическим ограничениям. Если $\zeta^\star \ge 0$, строгого общего спуска в доверительной области не существует, что указывает на условную стационарность по Парето.}
+
+\section{\bi{Propagation of predictive uncertainty and variance decomposition}{Распространение предсказательной неопределённости и разложение дисперсии}}\label{sec:uncertainty-propagation}
+
+\bi{Biophysical predictors deployed during in silico candidate selection (e.g., neural estimates of binding free energy $\Delta\widehat{G}$, melting temperature $\widehat{T}_m$, and polyreactivity scores) are subject to significant epistemic and aleatoric uncertainty. Evaluating downstream decision thresholds on raw point predictions without rigorous uncertainty propagation produces high rates of clinical failure.}{Биофизические модели, применяемые при компьютерном отборе кандидатов (нейросетевые оценки $\Delta\widehat{G}$, температуры плавления $\widehat{T}_m$, показатели полиреактивности), подвержены существенной эпистемической и алеаторной неопределённости. Принятие решений по точечным предсказаниям без учёта неопределённости ведёт к высокой доле брака в эксперименте.}
+
+\bi{Let $\widehat{\theta} \in \R^p$ denote a vector of calibrated biophysical model parameters with estimated asymptotic covariance $\Sigma_\theta$, and let $g(\theta): \R^p \to \R$ denote a downstream scalar functional (e.g., predicted percentage binding retention at equilibrium). By the multivariate delta method, the first-order propagated variance is:
+\begin{equation}\label{eq:delta-method}
+\operatorname{Var}\big(g(\widehat{\theta})\big) \approx \nabla_\theta g(\theta)^\top \Sigma_\theta \, \nabla_\theta g(\theta).
+\end{equation}
+When $g$ exhibits strong local curvature (e.g., cooperative Hill-type sigmoidal binding transitions), the second-order bias correction must be incorporated:
+\begin{equation}\label{eq:second-order-delta}
+\E\big[g(\widehat{\theta})\big] \approx g(\theta) + \frac{1}{2} \operatorname{tr}\big( H_g(\theta) \, \Sigma_\theta \big),
+\end{equation}
+where $H_g(\theta) = \nabla_\theta^2 g(\theta)$ is the Hessian matrix.}{Пусть $\widehat{\theta} \in \R^p$ обозначает вектор параметров модели с оценённой ковариацией $\Sigma_\theta$, а $g(\theta): \R^p \to \R$ — конечный скалярный функционал (например, доля связанного антигена при равновесии). По многомерному дельта-методу дисперсия в первом порядке равна:
+\begin{equation}\label{eq:delta-method}
+\operatorname{Var}\big(g(\widehat{\theta})\big) \approx \nabla_\theta g(\theta)^\top \Sigma_\theta \, \nabla_\theta g(\theta).
+\end{equation}
+Если функция $g$ обладает сильной локальной кривизной (например, сигмоидальное кооперативное связывание Хилла), необходимо учитывать поправку смещения второго порядка:
+\begin{equation}\label{eq:second-order-delta}
+\E\big[g(\widehat{\theta})\big] \approx g(\theta) + \frac{1}{2} \operatorname{tr}\big( H_g(\theta) \, \Sigma_\theta \big),
+\end{equation}
+где $H_g(\theta) = \nabla_\theta^2 g(\theta)$ — матрица Гессе.}
+
+\begin{proposition}[\bi{Non-asymptotic Lipschitz uncertainty propagation}{Неасимптотический перенос неопределённости по Липшицу}]\label{prop:lipschitz-propagation}
+\bi{Let $g: \R^p \to \R$ be $L$-Lipschitz continuous with respect to the Euclidean norm: $|g(\theta_1) - g(\theta_2)| \le L \|\theta_1 - \theta_2\|_2$. If $S \subset \R^p$ is a confidence region satisfying $\Prob(\theta \in S) \ge 1 - \alpha$, then for any fixed reference point $\theta_0 \in S$:
+\begin{equation}\label{eq:lipschitz-interval}
+\Prob\left( |g(\theta) - g(\theta_0)| \le L \sup_{z \in S} \|z - \theta_0\|_2 \right) \ge 1 - \alpha.
+\end{equation}}{Пусть функция $g: \R^p \to \R$ удовлетворяет условию Липшица с константой $L$ в евклидовой норме: $|g(\theta_1) - g(\theta_2)| \le L \|\theta_1 - \theta_2\|_2$. Если $S \subset \R^p$ — доверительная область с уровнем покрытия $\Prob(\theta \in S) \ge 1 - \alpha$, то для любой фиксированной опорной точки $\theta_0 \in S$:
+\begin{equation}\label{eq:lipschitz-interval}
+\Prob\left( |g(\theta) - g(\theta_0)| \le L \sup_{z \in S} \|z - \theta_0\|_2 \right) \ge 1 - \alpha.
+\end{equation}}
+\end{proposition}
+
+\bi{To distinguish between model uncertainty (reducible via additional structural training data) and intrinsic biochemical noise (irreducible assay variance), Omniverso mandates an explicit variance decomposition evaluated via nested bootstrap replicates:
+\begin{equation}\label{eq:variance-decomp}
+\operatorname{Var}(Y) = \underbrace{\operatorname{Var}_{\mathcal{D}} \big\{ \E[Y \mid \mathcal{D}] \big\}}_{\text{Epistemic (Model) Uncertainty}} + \underbrace{\E_{\mathcal{D}} \big\{ \operatorname{Var}(Y \mid \mathcal{D}) \big\}}_{\text{Aleatoric (Physical Assay) Noise}},
+\end{equation}
+where $\mathcal{D}$ indexes model training splits or checkpoint replicas. Candidates qualify for wet-lab synthesis only if their epistemic variance satisfies $\sigma_{\mathrm{epistemic}}^2 \le 0.25 \operatorname{Var}(Y)$, ensuring that selection decisions are not driven by uncalibrated neural hallucinations.}{Для разделения неопределённости модели (устранимой при добавлении структурных обучающих данных) и физического шума эксперимента (неустранимой измерительной дисперсии) Omniverso предписывает двухуровневое разложение дисперсии через вложенный бутстреп:
+\begin{equation}\label{eq:variance-decomp}
+\operatorname{Var}(Y) = \underbrace{\operatorname{Var}_{\mathcal{D}} \big\{ \E[Y \mid \mathcal{D}] \big\}}_{\text{Эпистемическая неопределённость (модель)}} + \underbrace{\E_{\mathcal{D}} \big\{ \operatorname{Var}(Y \mid \mathcal{D}) \big\}}_{\text{Алеаторный шум (измерение)}},
+\end{equation}
+где $\mathcal{D}$ индексирует выборки обучения или реплики модели. Кандидаты допускаются к синтезу только при условии $\sigma_{\mathrm{epistemic}}^2 \le 0{,}25 \operatorname{Var}(Y)$, что гарантирует устойчивость решения относительно модельных артефактов.}
+
+\section{\bi{Finite-sample conformal calibration under covariate shift}{Конформная калибровка при конечной выборке и сдвиге ковариат}}\label{sec:conformal-calibration-formal}
+
+\bi{Point predictors of binding affinity cannot provide statistical guarantees against false positive lead candidate selection. To establish distribution-free, finite-sample coverage guarantees, Omniverso employs \emph{Conformal Prediction}~\cite{conformal-risk}. Let $\{(X_i, Y_i)\}_{i=1}^n$ denote an independent calibration dataset of $n$ antibody-antigen complexes with experimentally validated binding affinities $Y_i \in \R$. Let $\widehat{\mu}(X)$ and $\widehat{\sigma}(X)$ denote the predicted mean and heuristic standard deviation from the Interface-JEPA ensemble.}{Точечные оценки аффинности не дают статистических гарантий от ложноположительного отбора кандидатов. Для формирования непараметрических доверительных интервалов с конечной выборкой Omniverso использует \emph{конформное предсказание}~\cite{conformal-risk}. Пусть $\{(X_i, Y_i)\}_{i=1}^n$ обозначает калибровочную выборку из $n$ комплексов с экспериментально измеренными аффинностями $Y_i \in \R$. Пусть $\widehat{\mu}(X)$ и $\widehat{\sigma}(X)$ — предсказанное среднее и эвристическое стандартное отклонение ансамбля Interface-JEPA.}
+
+\bi{We define the normalized nonconformity score for complex $i$ as:
+\begin{equation}\label{eq:nonconformity-score}
+S_i = \frac{|Y_i - \widehat{\mu}(X_i)|}{\widehat{\sigma}(X_i)}.
+\end{equation}
+Under the assumption that the calibration data and a new test candidate $(X_{n+1}, Y_{n+1})$ are exchangeable random variables, the conformal quantile threshold at target significance level $\alpha \in (0, 1)$ is defined as:
+\begin{equation}\label{eq:conformal-quantile}
+k = \min\Big(n, \, \lceil (n + 1)(1 - \alpha) \rceil\Big), \qquad \widehat{q} = S_{(k)},
+\end{equation}
+where $S_{(1)} \le S_{(2)} \le \dots \le S_{(n)}$ are the sorted order statistics of the calibration scores. The resulting conformal prediction interval for test candidate $X_{n+1}$ is:
+\begin{equation}\label{eq:conformal-interval}
+C(X_{n+1}) = \left[ \widehat{\mu}(X_{n+1}) - \widehat{q} \, \widehat{\sigma}(X_{n+1}), \;\; \widehat{\mu}(X_{n+1}) + \widehat{q} \, \widehat{\sigma}(X_{n+1}) \right].
+\end{equation}
+By exchangeability, the marginal coverage guarantee holds exactly in finite samples:
+\begin{equation}\label{eq:conformal-coverage}
+1 - \alpha \le \Prob\Big( Y_{n+1} \in C(X_{n+1}) \Big) \le 1 - \alpha + \frac{1}{n+1}.
+\end{equation}}{Определим нормированную оценку несоответствия для комплекса $i$ формулой:
+\begin{equation}\label{eq:nonconformity-score}
+S_i = \frac{|Y_i - \widehat{\mu}(X_i)|}{\widehat{\sigma}(X_i)}.
+\end{equation}
+В предположении перестановочности калибровочной выборки и нового кандидата $(X_{n+1}, Y_{n+1})$ конформный квантиль на уровне значимости $\alpha \in (0, 1)$ равен:
+\begin{equation}\label{eq:conformal-quantile-ru}
+k = \min\Big(n, \, \lceil (n + 1)(1 - \alpha) \rceil\Big), \qquad \widehat{q} = S_{(k)},
+\end{equation}
+где $S_{(1)} \le S_{(2)} \le \dots \le S_{(n)}$ — порядковые статистики оценок несоответствия. Итоговый конформный доверительный интервал для кандидата $X_{n+1}$ имеет вид:
+\begin{equation}\label{eq:conformal-interval}
+C(X_{n+1}) = \left[ \widehat{\mu}(X_{n+1}) - \widehat{q} \, \widehat{\sigma}(X_{n+1}), \;\; \widehat{\mu}(X_{n+1}) + \widehat{q} \, \widehat{\sigma}(X_{n+1}) \right].
+\end{equation}
+В силу перестановочности гарантия покрытия выполняется точно для конечных выборок:
+\begin{equation}\label{eq:conformal-coverage-ru}
+1 - \alpha \le \Prob\Big( Y_{n+1} \in C(X_{n+1}) \Big) \le 1 - \alpha + \frac{1}{n+1}.
+\end{equation}}
+
+\bi{A critical breakdown of standard conformal validity arises in generative design workflows due to \emph{feedback covariate shift}: candidates generated via guided diffusion are explicitly optimized to maximize predicted affinity, shifting their distribution $Q(X)$ away from the historical training distribution $P(X)$~\cite{fannjiang}. Exchangeability between calibration and generated candidates is violated.}{Критическое нарушение конформных гарантий в генеративном пайплайне возникает из-за \emph{сдвига ковариат при обратной связи}: сгенерированные кандидаты оптимизируются под максимальную аффинность, что сдвигает их распределение $Q(X)$ относительно обучающего распределения $P(X)$~\cite{fannjiang}. Перестановочность между калибровкой и сгенерированными молекулами нарушается.}
+
+\begin{proposition}[\bi{Risk transfer under bounded density ratios}{Перенос риска при ограниченном отношении плотностей}]\label{prop:density-ratio-transfer-formal}
+\bi{Let $P$ and $Q$ denote the nominal calibration distribution and the shifted generated distribution on $\mathcal{X}$, respectively, with $Q \ll P$. Assume the Radon--Nikodym likelihood ratio is bounded almost surely: $0 \le w(X) = \frac{\dd Q}{\dd P}(X) \le W < \infty$. Let $L(X, Y) \in [0, B]$ denote any bounded biophysical loss function. If the nominal calibration risk satisfies $\E_P[L(X, Y)] \le \alpha$, then the transferred risk under the generated distribution satisfies:
+\begin{equation}\label{eq:density-ratio-transfer-formal}
+\E_Q[L(X, Y)] \le \min\big( W \alpha, \, B \big).
+\end{equation}
+When the density ratio $w(X)$ is known or estimated via a discriminator, weighted conformal prediction restores exact distribution-free coverage under covariate shift by replacing the uniform empirical quantile with likelihood-weighted probabilities:
+\begin{equation}\label{eq:weighted-conformal-prob}
+p_i(X_{n+1}) = \frac{w(X_i)}{\sum_{j=1}^n w(X_j) + w(X_{n+1})}.
+\end{equation}}{Пусть $P$ и $Q$ обозначают калибровочное и сдвинутое генеративное распределения на $\mathcal{X}$ соответственно, причём $Q \ll P$. Предположим, что производная Радона--Никодима ограничена почти наверное: $0 \le w(X) = \frac{\dd Q}{\dd P}(X) \le W < \infty$. Пусть $L(X, Y) \in [0, B]$ — ограниченная функция биофизических потерь. Если номинальный калибровочный риск удовлетворяет $\E_P[L(X, Y)] \le \alpha$, то перенесённый риск на сгенерированном распределении удовлетворяет неравенству:
+\begin{equation}\label{eq:density-ratio-transfer-formal-ru}
+\E_Q[L(X, Y)] \le \min\big( W \alpha, \, B \big).
+\end{equation}
+Если отношение плотностей $w(X)$ известно или оценено дискриминатором, взвешенное конформное предсказание восстанавливает точное покрытие при сдвиге ковариат заменой равномерных весов квантиля вероятностями:
+\begin{equation}\label{eq:weighted-conformal-prob}
+p_i(X_{n+1}) = \frac{w(X_i)}{\sum_{j=1}^n w(X_j) + w(X_{n+1})}.
+\end{equation}}
+\end{proposition}
+
+\section{\bi{Statistical power for independent and clustered experimental designs}{Статистическая мощность независимых и кластерных схем эксперимента}}\label{sec:experimental-power-formal}
+
+\bi{Prospective experimental validation in wet-lab assays (Surface Plasmon Resonance, Bio-Layer Interferometry, or Differential Scanning Fluorimetry) is resource-constrained. Sizing an experimental candidate panel requires formal statistical power calculations to ensure that genuine affinity improvements can be distinguished from experimental noise with high probability.}{Экспериментальная валидация в лаборатории (SPR, BLI или DSF) ограничена ресурсами. Расчёт размера панели кандидатов требует анализа статистической мощности, гарантирующего достоверное обнаружение эффекта на фоне экспериментального шума.}
+
+\bi{For a two-sample comparison between an engineered variant and a benchmark control with equal sample size $n$ per group and common measurement variance $\sigma^2$, the required sample size to detect a true binding affinity difference $\Delta = |\mu_{\mathrm{variant}} - \mu_{\mathrm{control}}|$ at significance level $\alpha$ with power $1 - \beta$ under Gaussian asymptotics is:
+\begin{equation}\label{eq:two-sample-size}
+n \approx \frac{2 \sigma^2 \left( z_{1 - \alpha/2} + z_{1 - \beta} \right)^2}{\Delta^2} = \frac{2 \left( z_{1 - \alpha/2} + z_{1 - \beta} \right)^2}{d^2}, \qquad d = \frac{\Delta}{\sigma},
+\end{equation}
+where $d$ is Cohen's standardized effect size, and $z_p = \Phi^{-1}(p)$ is the standard normal quantile.}{Для двухвыборочного сравнения сконструированного варианта с контролем при равном размере групп $n$ и дисперсии $\sigma^2$ необходимый объём выборки для обнаружения истинной разности аффинности $\Delta = |\mu_{\mathrm{variant}} - \mu_{\mathrm{control}}|$ на уровне значимости $\alpha$ с мощностью $1 - \beta$ равен:
+\begin{equation}\label{eq:two-sample-size-ru}
+n \approx \frac{2 \sigma^2 \left( z_{1 - \alpha/2} + z_{1 - \beta} \right)^2}{\Delta^2} = \frac{2 \left( z_{1 - \alpha/2} + z_{1 - \beta} \right)^2}{d^2}, \qquad d = \frac{\Delta}{\sigma},
+\end{equation}
+где $d$ — стандартизованный размер эффекта Коэна, а $z_p = \Phi^{-1}(p)$ — квантиль стандартного нормального закона.}
+
+\bi{Crucially, antibody assay measurements frequently violate independence due to shared experimental clustering: multiple antibody candidates are tested against common antigen preparation batches, common biosensor sensor chips, or shared cell culture plates. Let $m$ denote the number of measurements per antigen cluster, and let $\rho_c \in [0, 1)$ denote the intracluster correlation coefficient (ICC). The variance of the cluster sample mean $\bar{Y}_c$ is inflated by the \emph{design effect} $D$:
+\begin{equation}\label{eq:design-effect}
+\operatorname{Var}(\bar{Y}_c) = \frac{\sigma^2}{m} \Big( 1 + (m - 1)\rho_c \Big) = \frac{\sigma^2}{m} D, \qquad D = 1 + (m - 1)\rho_c.
+\end{equation}
+Treating $C \cdot m$ clustered measurements as mutually independent severely understates variance, producing artificially narrow confidence intervals and inflated false-discovery rates. Sizing clustered campaigns requires adjusting the effective sample size to $n_{\mathrm{eff}} = \frac{C m}{D}$.}{Принципиально важно, что измерения антител часто нарушают независимость из-за кластеризации: кандидаты тестируются на одной партии антигена, одном сенсорном чипе или планшете. Пусть $m$ — число измерений в кластере антигена, а $\rho_c \in [0, 1)$ — коэффициент внутрикластерной корреляции (ICC). Дисперсия среднего по кластеру $\bar{Y}_c$ возрастает на величину \emph{дизайн-эффекта} $D$:
+\begin{equation}\label{eq:design-effect-ru}
+\operatorname{Var}(\bar{Y}_c) = \frac{\sigma^2}{m} \Big( 1 + (m - 1)\rho_c \Big) = \frac{\sigma^2}{m} D, \qquad D = 1 + (m - 1)\rho_c.
+\end{equation}
+Интерпретация $C \cdot m$ кластерных измерений как независимых занижает истинную дисперсию, формируя ложно узкие интервалы и высокий уровень ложных открытий. Расчёт выборки требует использования эффективного объёма $n_{\mathrm{eff}} = \frac{C m}{D}$.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[science diagram]
+
+% Panel A: Power vs Effect Size
+\begin{scope}[local bounding box=panelA]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.7) {\bi{(a) Power vs effect size $d$}{(a) Мощность vs эффект $d$}};
+\begin{axis}[
+  at={(0,0)},
+  width=70mm,
+  height=45mm,
+  xlabel={$d = \Delta / \sigma$ \bi{(standardized effect)}{(размер эффекта)}},
+  ylabel={\bi{statistical power $1-\beta$}{статистическая мощность $1-\beta$}},
+  xmin=0.1, xmax=1.2, ymin=0, ymax=1.05,
+  legend pos=south east,
+  legend style={font=\tiny,fill=white,fill opacity=0.92,draw=gray!30},
+  grid=major, grid style={dotted,gray!30}
+]
+\addplot[InkBlue,very thick] coordinates{
+  (0.1,0.06153)(0.2,0.09693)(0.3,0.15775)(0.4,0.24413)(0.5,0.35259)(0.6,0.47509)
+  (0.7,0.60011)(0.8,0.71560)(0.9,0.81221)(1.0,0.88537)(1.1,0.93556)(1.2,0.96673)
+};
+\addlegendentry{$n=20$}
+
+\addplot[InkTeal,very thick,dashed] coordinates{
+  (0.1,0.07909)(0.2,0.17007)(0.3,0.32303)(0.4,0.51599)(0.5,0.70541)(0.6,0.85083)
+  (0.7,0.93822)(0.8,0.97932)(0.9,0.99446)(1.0,0.99882)(1.1,0.99980)(1.2,0.99997)
+};
+\addlegendentry{$n=50$}
+
+\addplot[InkOchre,very thick,densely dotted] coordinates{
+  (0.1,0.10895)(0.2,0.29298)(0.3,0.56410)(0.4,0.80742)(0.5,0.94243)(0.6,0.98877)
+  (0.7,0.99860)(0.8,0.99989)(0.9,0.99999)(1.0,1.00000)(1.1,1.00000)(1.2,1.00000)
+};
+\addlegendentry{$n=100$}
+
+\draw[densely dashed,red!80,thick] (axis cs:0.1,0.80) -- (axis cs:1.2,0.80);
+\node[font=\tiny\bfseries,anchor=south west,text=red!80] at (axis cs:0.12,0.815) {$80\%$ \bi{target power}{порог мощности}};
+\end{axis}
+\end{scope}
+
+% Panel B: Design Effect and Intracluster Correlation
+\begin{scope}[shift={(7.8,0)},local bounding box=panelB]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.7) {\bi{(b) Design effect $D$ vs $\rho_c$}{(b) Дизайн-эффект $D$ vs $\rho_c$}};
+\begin{axis}[
+  at={(0,0)},
+  width=70mm,
+  height=45mm,
+  xlabel={$\rho_c$ \bi{(intracluster correlation)}{(внутрикластерная корреляция)}},
+  ylabel={\bi{design effect $D = 1 + (m-1)\rho_c$}{дизайн-эффект $D$}},
+  xmin=0, xmax=0.5, ymin=1, ymax=9,
+  legend pos=north west,
+  legend style={font=\tiny,fill=white,fill opacity=0.92,draw=gray!30},
+  grid=major, grid style={dotted,gray!30}
+]
+\addplot[BurgundySlate,very thick,domain=0:0.5,samples=51]{1 + (4 - 1)*x};
+\addlegendentry{$m=4$ \bi{per cluster}{на кластер}}
+
+\addplot[ForestGreen,very thick,dashed,domain=0:0.5,samples=51]{1 + (8 - 1)*x};
+\addlegendentry{$m=8$ \bi{per cluster}{на кластер}}
+
+\addplot[DeepAmber,very thick,dashdotted,domain=0:0.5,samples=51]{1 + (16 - 1)*x};
+\addlegendentry{$m=16$ \bi{per cluster}{на кластер}}
+
+\draw[densely dotted,gray!80,thick] (axis cs:0,2.0) -- (axis cs:0.5,2.0);
+\node[font=\tiny\bfseries,anchor=south east,text=gray!80] at (axis cs:0.48,2.1) {$2\times$ \bi{variance inflation}{рост дисперсии}};
+\end{axis}
+\end{scope}
+
+\end{tikzpicture}
+\caption[\bi{Statistical power and clustered experimental design effect}{Статистическая мощность и дизайн-эффект кластерного эксперимента}]{\textbf{\bi{Statistical power and clustered experimental design effect.}{Статистическая мощность и дизайн-эффект кластерного эксперимента.}} \bi{(a)~Two-sided normal-approximation power at $\alpha=0.05$ as a function of standardized effect size $d = \Delta/\sigma$ across group sizes $n \in \{20, 50, 100\}$. The horizontal red line marks the 80\% qualification threshold. (b)~Variance inflation factor (design effect $D = 1 + (m-1)\rho_c$) induced by hierarchical antigen or plate clustering as a function of intracluster correlation $\rho_c$ for cluster sizes $m \in \{4, 8, 16\}$. Clustered campaign designs must size candidate panels according to effective sample size $n_{\mathrm{eff}} = C m / D$.}{(a)~Двусторонняя статистическая мощность нормального приближения при $\alpha=0{,}05$ как функция размера эффекта $d = \Delta/\sigma$ для размеров групп $n \in \{20, 50, 100\}$. Красная линия отмечает стандартный порог мощности 80\%. (b)~Коэффициент раздувания дисперсии (дизайн-эффект $D = 1 + (m-1)\rho_c$) при кластеризации измерений по антигенам или планшетам в зависимости от корреляции $\rho_c$ при размерах кластеров $m \in \{4, 8, 16\}$. Планирование кластерных серий требует расчёта объёма по эффективному размеру $n_{\mathrm{eff}} = C m / D$.}}\label{fig:power-curves}
+\end{figure}
+
+\section{\bi{Multiplicity control and anytime-valid sequential evidence}{Контроль множественности гипотез и непрерывные мартингальные свидетельства}}\label{sec:multiplicity-formal}
+
+\bi{When screening large candidate libraries ($K \ge 10^3$ variants) against panels of target antigens and off-target homologs, evaluating unadjusted $p$-values leads to catastrophic false discovery inflation. If $K$ independent null hypotheses are tested at nominal level $\alpha = 0.05$, the probability of at least one false positive lead is $1 - (1 - 0.05)^K \to 1.0$. To maintain rigorous error control, Omniverso enforces distinct multiplicity protocols depending on the confirmatory phase:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Familywise Error Rate (FWER):} For definitive lead candidate release, the probability of admitting even a single false-positive candidate must not exceed $\alpha_{\mathrm{FWER}} = 0.05$. In the absence of positive dependency guarantees, the Holm--Bonferroni step-down procedure is enforced: ordered $p$-values $p_{(1)} \le \dots \le p_{(K)}$ are compared against adjusted thresholds $\alpha / (K - i + 1)$.
+\item \textbf{False Discovery Rate (FDR):} During high-throughput exploratory screening, controlling FWER is excessively conservative. Omniverso regulates the False Discovery Rate $\operatorname{FDR} = \E[\text{FP} / \max(1, \text{R})] \le q^\star = 0.10$ via the Benjamini--Hochberg procedure, valid under positive regression dependency on subsets (PRDS).
+\end{enumerate}}{При скрининге обширных библиотек кандидатов ($K \ge 10^3$ вариантов) по панели мишеней проверка нескорректированных $p$-значений порождает взрывной рост ложных открытий. При $K$ независимых гипотезах на уровне $\alpha = 0{,}05$ вероятность хотя бы одной ложной ассоциации равна $1 - (1 - 0{,}05)^K \to 1{,}0$. Для строгого контроля ошибок Omniverso применяет раздельные протоколы в зависимости от стадии отбора:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Групповая вероятность ошибки первого рода (FWER):} для окончательного допуска терапевтического кандидата вероятность пропуска хотя бы одного ложноположительного варианта не должна превышать $\alpha_{\mathrm{FWER}} = 0{,}05$. Применяется пошаговая процедура Холма--Бонферрони: упорядоченные $p$-значения $p_{(1)} \le \dots \le p_{(K)}$ сравниваются с порогами $\alpha / (K - i + 1)$.
+\item \textbf{Доля ложных открытий (FDR):} на этапе высокопроизводительного первичного отбора контроль FWER избыточно консервативен. Omniverso контролирует FDR на уровне $q^\star = 0{,}10$ процедурой Бенджамини--Хохберга, корректной при положительной регрессионной зависимости (PRDS).
+\end{enumerate}}
+
+\bi{In active online discovery campaigns, laboratory assays are executed sequentially, and operators inspect accumulating evidence continuously. Traditional fixed-horizon hypothesis testing becomes entirely invalid under continuous monitoring: stopping an experiment as soon as a $p$-value dips below $0.05$ inflates false positive rates to $> 30\%$. To enable rigorous anytime-valid stopping, Omniverso employs non-negative test supermartingales~\cite{betting-cs,game-stats}. Let $E_t \ge 0$ denote a sequence of random variables satisfying $\E[E_t \mid \mathcal{F}_{t-1}] \le E_{t-1}$ under the null hypothesis $H_0$, with initial value $E_0 \le 1$. By Ville's maximal inequality:
+\begin{equation}\label{eq:ville-formal}
+\Prob_{H_0}\left( \sup_{t \ge 0} E_t \ge \frac{1}{\alpha} \right) \le \alpha.
+\end{equation}
+Ville's inequality licenses stopping at any data-dependent stopping time $\tau$ without inflating type-I error, providing a rock-solid mathematical foundation for autonomous closed-loop campaign operation.}{В автоматизированных кампаниях лабораторные измерения проводятся последовательно, и операторы анализируют поступающие данные непрерывно. Классическая проверка гипотез с фиксированным объёмом выборки полностью теряет силу при непрерывном мониторинге: остановка эксперимента в момент, когда $p < 0{,}05$, раздувает вероятность ошибки первого рода до $> 30\%$. Для корректной остановки в любой момент Omniverso использует неотрицательные тестовые супермартингалы~\cite{betting-cs,game-stats}. Пусть $E_t \ge 0$ — последовательность случайных величин, удовлетворяющих условию $\E[E_t \mid \mathcal{F}_{t-1}] \le E_{t-1}$ при нулевой гипотезе $H_0$, с $E_0 \le 1$. По максимальному неравенству Вилля:
+\begin{equation}\label{eq:ville-formal}
+\Prob_{H_0}\left( \sup_{t \ge 0} E_t \ge \frac{1}{\alpha} \right) \le \alpha.
+\end{equation}
+Неравенство Вилля разрешает остановку в любой случайный момент $\tau$ без завышения вероятности ошибки первого рода, создавая строгую математическую основу для автономных исследовательских кампаний.}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[\bi{Decision claims and required evidence qualification ledger}{Регистр решений и обязательных свидетельств}]{\bi{Formal evidentiary requirements mandatory for certifying each class of computational and experimental decision claim in Omniverso.}{Формальные требования к свидетельствам, обязательные для сертификации каждого класса вычислительных и экспериментальных решений в Omniverso.}}\label{tab:decision-evidence}
+\begin{tabularx}{\textwidth}{P{.24\textwidth} P{.34\textwidth} X}
+\hline
+\bi{Decision Claim}{Класс решения} & \bi{Required Mathematical Evidence}{Обязательное математическое свидетельство} & \bi{Prohibited Unlicensed Statement}{Запрещённый некорректный вывод} \\
+\hline
+\bi{Pareto Common Descent}{Совместный спуск Парето} & \bi{Verified $g_i^\top w > 0$ and Armijo step acceptance \eqref{eq:common-armijo}}{Подтверждённые $g_i^\top w > 0$ и шаг по Армихо \eqref{eq:common-armijo}} & \bi{Claiming global Pareto optimality of the candidate state}{Утверждение о глобальной оптимальности по Парето} \\
+\bi{Conformal Lead Coverage}{Конформное покрытие кандидата} & \bi{Exchangeable calibration score quantile $\widehat{q}$ under matching protocol}{Квантиль $\widehat{q}$ на перестановочной калибровочной выборке} & \bi{Claiming pointwise conditional guarantee for a novel antigen}{Утверждение о поточечной точности для неизвестного антигена} \\
+\bi{Covariate Shift Transfer}{Перенос при сдвиге ковариат} & \bi{Bounded Radon--Nikodym ratio $w(X) \le W$ and density-ratio reweighting}{Ограниченное отношение $w(X) \le W$ и взвешивание плотностей} & \bi{Assuming automatic distribution-free transfer without weight checks}{Предположение о переносе без проверки весов правдоподобия} \\
+\bi{Experimental Statistical Power}{Статистическая мощность теста} & \bi{Prospective sample size adjusted for design effect $D = 1 + (m-1)\rho_c$}{Расчёт объёма выборки с учётом дизайн-эффекта $D = 1 + (m-1)\rho_c$} & \bi{Treating realized statistical power as post-hoc positive predictive value}{Отождествление апостериорной вероятности с мощностью теста} \\
+\bi{Anytime-Valid Lead Rejection}{Допустимое в любой момент отклонение} & \bi{Test supermartingale $E_t$ passing threshold $1/\alpha$ via Ville's bound}{Тестовый супермартингал $E_t \ge 1/\alpha$ по границе Вилля} & \bi{Retrospective threshold tuning after observing data trajectories}{Ретроспективная подгонка порогов после просмотра траекторий} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{interpretation}{\bi{A molecular decision is a composite mathematical object}{Молекулярное решение как составной математический объект}}
+\bi{In the Omniverso architecture, a candidate qualification decision is never reducible to a single scalar metric or heuristic score. An engineering admission decision represents a composite mathematical object comprising:
+\begin{enumerate}[leftmargin=*]
+\item A feasible optimization trajectory verified by Riemannian MGDA descent;
+\item A distribution-free prediction set certified by conformal calibration under feedback covariate shift;
+\item A prospectively powered experimental assay design accounting for hierarchical intracluster correlation;
+\item An anytime-valid martingale certificate guaranteeing rigorous multiplicity error control.
+\end{enumerate}
+None of these mathematical components can substitute for any of the others. A high predictive score cannot replace statistical power, and a low $p$-value cannot compensate for lack of conformal coverage under distribution shift.}{В архитектуре Omniverso решение о квалификации кандидата никогда не сводится к единичному числу или эвристическому баллу. Инженерное решение о допуске представляет собой составной математический объект, включающий:
+\begin{enumerate}[leftmargin=*]
+\item Допустимую траекторию оптимизации, подтверждённую спуском MGDA в римановой метрике;
+\item Непараметрический доверительный интервал, сертифицированный конформной калибровкой при сдвиге ковариат;
+\item План лабораторного эксперимента с подтверждённой мощностью и учётом внутрикластерной корреляции;
+\item Мартингальный сертификат, гарантирующий контроль множественности гипотез в непрерывном времени.
+\end{enumerate}
+Ни один из этих математических компонентов не может заменить остальные. Высокий предсказанный балл не заменяет мощность эксперимента, а малое $p$-значение не компенсирует отсутствие конформного покрытия при сдвиге распределения.}
+\end{interpretation}

@@ -1,0 +1,166 @@
+{
+  "section": "Technical stack",
+  "files": {
+    "00 Stack Lock.md": [
+      {
+        "vancouver_number": 1,
+        "key": "reynisson2020netmhciipan",
+        "declared_title": "NetMHCpan-4.1 and NetMHCIIpan-4.0: improved predictions of MHC antigen presentation by concurrent motif deconvolution and integration of MS MHC eluted ligand data",
+        "resolver": "crossref",
+        "resolver_used": "api.crossref.org",
+        "resolved_title": "NetMHCpan-4.1 and NetMHCIIpan-4.0: improved predictions of MHC antigen presentation by concurrent motif deconvolution and integration of MS MHC eluted ligand data",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/full-text/PMC7319546.xml",
+        "doi": "10.1093/nar/gkaa379",
+        "year": 2020,
+        "container": "Nucleic Acids Research"
+      },
+      {
+        "vancouver_number": 2,
+        "key": "nilsson2023netmhciipan43",
+        "declared_title": "Accurate prediction of HLA class II antigen presentation across all loci using tailored data acquisition and refined machine learning",
+        "resolver": "crossref",
+        "resolver_used": "api.crossref.org",
+        "resolved_title": "Accurate prediction of HLA class II antigen presentation across all loci using tailored data acquisition and refined machine learning",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/full-text/PMC10672173.xml",
+        "doi": "10.1126/sciadv.adj6367",
+        "year": 2023,
+        "container": "Science Advances"
+      },
+      {
+        "vancouver_number": 3,
+        "key": "prihoda2022biophi",
+        "declared_title": "BioPhi: A platform for antibody design, humanization, and humanness evaluation based on natural antibody repertoires and deep learning",
+        "resolver": "crossref",
+        "resolver_used": "api.crossref.org",
+        "resolved_title": "BioPhi: A platform for antibody design, humanization, and humanness evaluation based on natural antibody repertoires and deep learning",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/full-text/PMC8837241.xml",
+        "doi": "10.1080/19420862.2021.2020203",
+        "year": 2022,
+        "container": "mAbs"
+      }
+    ],
+    "01 Co-Folding and Physics Stack.md": [
+      {
+        "vancouver_number": 1,
+        "key": "smorodina2026iptm",
+        "declared_title": "Structural Plausibility Without Binding Specificity: Limits of AI-Based Antibody-Antigen Structure Prediction Confidence Scores",
+        "resolver": null,
+        "resolver_used": null,
+        "resolved_title": null,
+        "status": "unresolved_external",
+        "title_match": false,
+        "local_path": "Omniverso-production-10.1/literature/full-text/smorodina-iptm-cognate-discrimination.md",
+        "note": "cited from local corpus only. The paper is a bioRxiv preprint whose on-page DOI 10.64898/2026.01.14.699389 does not resolve on Crossref and has no arXiv record. The arXiv id 2603.13431 that appears in a sibling filename (chimera-bench_2603.13431.md) belongs to a different paper (CHIMERA-Bench: A Benchmark Dataset for Epitope-Specific Antibody Design) and is deliberately NOT attached to this citation. External DOI marked unresolved-external per the Phase 3 task contract citation rule; figures cited from the local record header (10.5 also cites this paper in the same evidence tuple).",
+        "declared_doi_bioRxiv": "10.64898/2026.01.14.699389",
+        "doi_status": "unresolved (bioRxiv 10.64898/… prefix does not currently resolve on Crossref)"
+      },
+      {
+        "vancouver_number": 2,
+        "key": "abramson2024alphafold3",
+        "declared_title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+        "resolver": "crossref",
+        "resolver_used": "api.crossref.org",
+        "resolved_title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/alphafold3_abramson2024.md",
+        "doi": "10.1038/s41586-024-07487-w",
+        "year": 2024,
+        "container": "Nature"
+      }
+    ],
+    "02 Developability Predictor Stack.md": [
+      {
+        "vancouver_number": 1,
+        "key": "prihoda2022biophi",
+        "declared_title": "BioPhi: A platform for antibody design, humanization, and humanness evaluation based on natural antibody repertoires and deep learning",
+        "resolver": "crossref",
+        "resolver_used": "api.crossref.org",
+        "resolved_title": "BioPhi: A platform for antibody design, humanization, and humanness evaluation based on natural antibody repertoires and deep learning",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/full-text/PMC8837241.xml",
+        "doi": "10.1080/19420862.2021.2020203",
+        "year": 2022,
+        "container": "mAbs"
+      },
+      {
+        "vancouver_number": 2,
+        "key": "reynisson2020netmhciipan",
+        "declared_title": "NetMHCpan-4.1 and NetMHCIIpan-4.0: improved predictions of MHC antigen presentation by concurrent motif deconvolution and integration of MS MHC eluted ligand data",
+        "resolver": "crossref",
+        "resolver_used": "api.crossref.org",
+        "resolved_title": "NetMHCpan-4.1 and NetMHCIIpan-4.0: improved predictions of MHC antigen presentation by concurrent motif deconvolution and integration of MS MHC eluted ligand data",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/full-text/PMC7319546.xml",
+        "doi": "10.1093/nar/gkaa379",
+        "year": 2020,
+        "container": "Nucleic Acids Research"
+      },
+      {
+        "vancouver_number": 3,
+        "key": "nilsson2023netmhciipan43",
+        "declared_title": "Accurate prediction of HLA class II antigen presentation across all loci using tailored data acquisition and refined machine learning",
+        "resolver": "crossref",
+        "resolver_used": "api.crossref.org",
+        "resolved_title": "Accurate prediction of HLA class II antigen presentation across all loci using tailored data acquisition and refined machine learning",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/full-text/PMC10672173.xml",
+        "doi": "10.1126/sciadv.adj6367",
+        "year": 2023,
+        "container": "Science Advances"
+      },
+      {
+        "vancouver_number": 4,
+        "key": "angelopoulos2023conformalrisk",
+        "declared_title": "Conformal Risk Control",
+        "resolver": "arxiv",
+        "resolver_used": "export.arxiv.org",
+        "resolved_title": "Conformal Risk Control",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/full-text/conformal-risk-control_2208.02814.md",
+        "arxiv": "2208.02814",
+        "year": 2022,
+        "container": "arXiv"
+      },
+      {
+        "vancouver_number": 5,
+        "key": "raybould2019developability",
+        "declared_title": "Five computational developability guidelines for therapeutic antibody profiling",
+        "resolver": "crossref",
+        "resolver_used": "api.crossref.org",
+        "resolved_title": "Five computational developability guidelines for therapeutic antibody profiling",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/full-text/PMC6410772.xml",
+        "doi": "10.1073/pnas.1810576116",
+        "year": 2019,
+        "container": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "vancouver_number": 6,
+        "key": "muyldermans2020nanobodies",
+        "declared_title": "The Therapeutic Potential of Nanobodies",
+        "resolver": "crossref",
+        "resolver_used": "api.crossref.org",
+        "resolved_title": "The Therapeutic Potential of Nanobodies",
+        "status": "ok",
+        "title_match": true,
+        "local_path": "Omniverso-production-10.1/literature/full-text/PMC6985073.xml",
+        "doi": "10.1007/s40259-019-00392-z",
+        "year": 2019,
+        "container": "BioDrugs"
+      }
+    ],
+    "03 Writing Guard and Tooling.md": []
+  }
+}

@@ -1,0 +1,248 @@
+\chapter{\bi{Pullback geometry of the decoder and trust-region bounds}{Индуцированная геометрия декодера и границы доверительной области}}\label{app:decoder-metric-formal}
+\chaptermark{\bi{Decoder pullback geometry}{Индуцированная геометрия декодера}}
+
+\section{\bi{A feature map induces a state-space metric}{Отображение признаков индуцирует метрику состояния}}
+
+\bi{Let $\Phi:\R^D\to\R^p$ collect differentiable decoded features after their declared nondimensionalization. Pullback Riemannian metrics induced by non-linear decoders formalize intrinsic geometry, geodesics, and curvature in deep generative latent representations~\cite{latent-space-oddity,metric-fm}. Examples include active Cartesian coordinates, local frame descriptors, soft contact features and differentiable developability surrogates. Let $J_\Phi(q)\in\R^{p\times D}$ be its Jacobian and let $W=\diag(w_1,\ldots,w_p)\succeq0$ contain fixed feature weights. The regularized pullback metric is
+\begin{equation}\label{eq:pullback-metric-formal}
+ G_\lambda(q)=J_\Phi(q)^\top WJ_\Phi(q)+\lambda I_D,
+ \qquad \lambda>0.
+\end{equation}
+For a tangent perturbation $\delta q$,
+\begin{equation}\label{eq:pullback-length}
+ \|\delta q\|_{G_\lambda}^2
+ =\|W^{1/2}J_\Phi\delta q\|_2^2+\lambda\|\delta q\|_2^2.
+\end{equation}
+The first term measures linearized feature displacement. The ridge controls directions invisible to the chosen feature map.}{Пусть $\Phi:\R^D\to\R^p$ собирает дифференцируемые признаки декодированного состояния после заданного обезразмеривания. Индуцированные римановы метрики нелинейных декодеров формализуют внутреннюю геометрию, геодезические и кривизну латентных представлений глубоких генеративных моделей~\cite{latent-space-oddity,metric-fm}. К ним относятся активные декартовы координаты, описатели локальных реперов, мягкие признаки контактов и дифференцируемые суррогаты технологичности. Обозначим якобиан через $J_\Phi(q)\in\R^{p\times D}$, а фиксированные веса признаков --- через $W=\diag(w_1,\ldots,w_p)\succeq0$. Регуляризованная индуцированная метрика равна
+\begin{equation}\label{eq:pullback-metric-formal-ru}
+ G_\lambda(q)=J_\Phi(q)^\top WJ_\Phi(q)+\lambda I_D,
+ \qquad \lambda>0.
+\end{equation}
+Для касательного возмущения $\delta q$
+\begin{equation}\label{eq:pullback-length-ru}
+ \|\delta q\|_{G_\lambda}^2
+ =\|W^{1/2}J_\Phi\delta q\|_2^2+\lambda\|\delta q\|_2^2.
+\end{equation}
+Первое слагаемое измеряет линеаризованное смещение признаков. Гребневая добавка контролирует направления, невидимые выбранному отображению признаков.}
+
+\begin{proposition}[\bi{Spectral bounds and invertibility}{Спектральные границы и обратимость}]\label{prop:metric-spectral-bounds}
+\bi{For every $q$,
+\begin{equation}\label{eq:metric-spectral-bounds}
+ \lambda\|v\|_2^2\le v^\top G_\lambda(q)v
+ \le\left(\lambda+\|W^{1/2}J_\Phi(q)\|_2^2\right)\|v\|_2^2.
+\end{equation}
+Hence $G_\lambda(q)\succ0$ and
+$\|G_\lambda(q)^{-1}\|_2\le1/\lambda$.}{Для каждого $q$
+\begin{equation}\label{eq:metric-spectral-bounds-ru}
+ \lambda\|v\|_2^2\le v^\top G_\lambda(q)v
+ \le\left(\lambda+\|W^{1/2}J_\Phi(q)\|_2^2\right)\|v\|_2^2.
+\end{equation}
+Следовательно, $G_\lambda(q)\succ0$ и
+$\|G_\lambda(q)^{-1}\|_2\le1/\lambda$.}
+\end{proposition}
+\begin{proof}
+\bi{Equation~\eqref{eq:pullback-length} gives the lower bound by dropping its first nonnegative term. The operator-norm inequality bounds that term by $\|W^{1/2}J_\Phi\|_2^2\|v\|_2^2$. Positive definiteness and the inverse bound follow from the smallest eigenvalue.}{Уравнение~\eqref{eq:pullback-length-ru} даёт нижнюю границу после удаления первого неотрицательного слагаемого. Неравенство для операторной нормы ограничивает это слагаемое величиной $\|W^{1/2}J_\Phi\|_2^2\|v\|_2^2$. Положительная определённость и граница обратной матрицы следуют из минимального собственного значения.}
+\end{proof}
+
+\bi{A very small $\lambda$ does not merely improve fidelity to feature space. It increases the inverse norm and can amplify utility-gradient error in feature-null directions. A large $\lambda$ makes the metric approach a scaled Euclidean metric and weakens feature preconditioning. The registered ridge is therefore accompanied by the smallest and largest eigenvalue estimates on validation states, not described by an adjective such as stable.}{Очень малая $\lambda$ не только улучшает соответствие пространству признаков. Она увеличивает норму обратной матрицы и может усиливать ошибку градиента полезности в направлениях ядра признаков. Большая $\lambda$ приближает метрику к масштабированной евклидовой и ослабляет предобусловливание признаками. Поэтому заданная гребневая добавка сопровождается оценками минимального и максимального собственных значений на валидационных состояниях, а не словесной характеристикой устойчивости.}
+
+\section{\bi{Steepest ascent in the pullback metric}{Наискорейший подъём в индуцированной метрике}}
+
+\begin{theorem}[\bi{Metric steepest-ascent direction}{Направление наискорейшего подъёма в метрике}]\label{thm:metric-steepest}
+\bi{Let $U$ be differentiable at $q$ and $G\succ0$. Among directions with $\|d\|_G\le1$, the maximum directional derivative is
+\begin{equation}\label{eq:metric-dual-norm}
+ \max_{\|d\|_G\le1}\nabla U^\top d
+ =\sqrt{\nabla U^\top G^{-1}\nabla U},
+\end{equation}
+attained, when $\nabla U\ne0$, by
+\begin{equation}\label{eq:metric-steepest-direction}
+ d^\star=\frac{G^{-1}\nabla U}
+ {\sqrt{\nabla U^\top G^{-1}\nabla U}}.
+\end{equation}}{Пусть $U$ дифференцируема в $q$, а $G\succ0$. Среди направлений с $\|d\|_G\le1$ максимальная направленная производная равна
+\begin{equation}\label{eq:metric-dual-norm-ru}
+ \max_{\|d\|_G\le1}\nabla U^\top d
+ =\sqrt{\nabla U^\top G^{-1}\nabla U},
+\end{equation}
+и при $\nabla U\ne0$ достигается на
+\begin{equation}\label{eq:metric-steepest-direction-ru}
+ d^\star=\frac{G^{-1}\nabla U}
+ {\sqrt{\nabla U^\top G^{-1}\nabla U}}.
+\end{equation}}
+\end{theorem}
+\begin{proof}
+\bi{Set $z=G^{1/2}d$. Then $\|z\|_2\le1$ and
+$\nabla U^\top d=(G^{-1/2}\nabla U)^\top z$. Cauchy--Schwarz gives the upper bound $\|G^{-1/2}\nabla U\|_2$ and equality for the normalized vector parallel to $G^{-1/2}\nabla U$. Mapping back gives~\eqref{eq:metric-steepest-direction}.}{Положим $z=G^{1/2}d$. Тогда $\|z\|_2\le1$ и
+$\nabla U^\top d=(G^{-1/2}\nabla U)^\top z$. Неравенство Коши--Буняковского даёт верхнюю границу $\|G^{-1/2}\nabla U\|_2$, а равенство достигается на нормированном векторе, параллельном $G^{-1/2}\nabla U$. Обратное отображение даёт~\eqref{eq:metric-steepest-direction-ru}.}
+\end{proof}
+
+\bi{Theorem~\ref{thm:metric-steepest} justifies $G^{-1}\nabla U$ as a local direction. It does not make the trajectory a natural-gradient optimization of a statistical parameter family unless $G$ is that family's Fisher information. The decoder pullback metric measures declared feature displacement. Calling it a Fisher metric without a probabilistic derivation would change the mathematical claim.}{Теорема~\ref{thm:metric-steepest} обосновывает $G^{-1}\nabla U$ как локальное направление. Она не превращает траекторию в естественный градиент семейства статистических параметров, если $G$ не является информацией Фишера этого семейства. Индуцированная метрика декодера измеряет заданное смещение признаков. Название «метрика Фишера» без вероятностного вывода изменило бы математическое утверждение.}
+
+\section{\bi{Efficient inverse products and their residuals}{Эффективное умножение на обратную матрицу и невязки}}
+
+\bi{Directly forming a dense $D\times D$ matrix is unnecessary when $p\ll D$. Let $A=W^{1/2}J_\Phi$. The Woodbury identity gives
+\begin{equation}\label{eq:woodbury-pullback}
+ (A^\top A+\lambda I)^{-1}g
+ =\lambda^{-1}g-\lambda^{-1}A^\top
+ (AA^\top+\lambda I_p)^{-1}Ag.
+\end{equation}
+If $D\ll p$, a matrix-free conjugate-gradient solve uses products
+$v\mapsto J_\Phi^\top W(J_\Phi v)+\lambda v$, obtained by forward- and reverse-mode automatic differentiation. Both routes return an approximate vector $\widehat d$. Its linear residual is
+\begin{equation}\label{eq:metric-linear-residual}
+ r=g-G_\lambda\widehat d.
+\end{equation}
+The exact inverse-product error satisfies
+\begin{equation}\label{eq:metric-solve-error}
+ \|\widehat d-G_\lambda^{-1}g\|_2
+ \le\frac{\|r\|_2}{\lambda}.
+\end{equation}}{Явно строить плотную матрицу $D\times D$ не требуется, если $p\ll D$. Пусть $A=W^{1/2}J_\Phi$. Тождество Вудбери даёт
+\begin{equation}\label{eq:woodbury-pullback-ru}
+ (A^\top A+\lambda I)^{-1}g
+ =\lambda^{-1}g-\lambda^{-1}A^\top
+ (AA^\top+\lambda I_p)^{-1}Ag.
+\end{equation}
+Если $D\ll p$, матрично-свободный метод сопряжённых градиентов использует произведения
+$v\mapsto J_\Phi^\top W(J_\Phi v)+\lambda v$, вычисляемые прямым и обратным автоматическим дифференцированием. Оба пути возвращают приближённый вектор $\widehat d$. Его линейная невязка равна
+\begin{equation}\label{eq:metric-linear-residual-ru}
+ r=g-G_\lambda\widehat d.
+\end{equation}
+Ошибка точного умножения на обратную матрицу удовлетворяет
+\begin{equation}\label{eq:metric-solve-error-ru}
+ \|\widehat d-G_\lambda^{-1}g\|_2
+ \le\frac{\|r\|_2}{\lambda}.
+\end{equation}}
+
+\begin{proof}[\bi{Proof of~\eqref{eq:metric-solve-error}}{Доказательство~\eqref{eq:metric-solve-error-ru}}]
+\bi{Subtract $G_\lambda^{-1}g$ from $\widehat d$: $\widehat d-G_\lambda^{-1}g=-G_\lambda^{-1}r$. Proposition~\ref{prop:metric-spectral-bounds} gives $\|G_\lambda^{-1}\|_2\le1/\lambda$.}{Вычтем $G_\lambda^{-1}g$ из $\widehat d$: $\widehat d-G_\lambda^{-1}g=-G_\lambda^{-1}r$. Утверждение~\ref{prop:metric-spectral-bounds} даёт $\|G_\lambda^{-1}\|_2\le1/\lambda$.}
+\end{proof}
+
+\bi{The residual bound acts on the linear solve, not on decoded feasibility. A small $\|r\|$ establishes that $\widehat d$ solves the local metric system. Nonlinearity of $\Phi$, sequence decoding and hard chemical constraints are checked after the candidate step. Mixed precision can compute Jacobian products while accumulating the residual in a wider type~\cite{mixed-precision,checkpointing}; the report records both precisions.}{Граница невязки относится к линейной системе, а не к допустимости декодированного состояния. Малая $\|r\|$ устанавливает, что $\widehat d$ решает локальную метрическую систему. Нелинейность $\Phi$, декодирование последовательности и жёсткие химические ограничения проверяются после шага. Смешанная точность может вычислять произведения с якобианом в одном формате и накапливать невязку в более широком~\cite{mixed-precision,checkpointing}; отчёт фиксирует оба формата.}
+
+\section{\bi{Nonlinear feature displacement}{Нелинейное смещение признаков}}
+
+\begin{proposition}[\bi{Remainder of the decoder linearization}{Остаток линеаризации декодера}]\label{prop:decoder-remainder}
+\bi{Suppose $J_\Phi$ is $L_J$-Lipschitz in operator norm on the segment from $q$ to $q+\delta$. Then
+\begin{equation}\label{eq:decoder-taylor-bound}
+ \|\Phi(q+\delta)-\Phi(q)-J_\Phi(q)\delta\|_2
+ \le\frac{L_J}{2}\|\delta\|_2^2.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:decoded-displacement-bound}
+ \|W^{1/2}\{\Phi(q+\delta)-\Phi(q)\}\|_2
+ \le\|W^{1/2}J_\Phi(q)\delta\|_2
+ \frac{\|W^{1/2}\|_2L_J}{2}\|\delta\|_2^2.
+\end{equation}}{Пусть $J_\Phi$ имеет константу Липшица $L_J$ в операторной норме на отрезке от $q$ до $q+\delta$. Тогда
+\begin{equation}\label{eq:decoder-taylor-bound-ru}
+ \|\Phi(q+\delta)-\Phi(q)-J_\Phi(q)\delta\|_2
+ \le\frac{L_J}{2}\|\delta\|_2^2.
+\end{equation}
+Следовательно,
+\begin{equation}\label{eq:decoded-displacement-bound-ru}
+ \|W^{1/2}\{\Phi(q+\delta)-\Phi(q)\}\|_2
+ \le\|W^{1/2}J_\Phi(q)\delta\|_2
+ \frac{\|W^{1/2}\|_2L_J}{2}\|\delta\|_2^2.
+\end{equation}}
+\end{proposition}
+\begin{proof}
+\bi{The fundamental theorem of calculus gives
+$\Phi(q+\delta)-\Phi(q)=\int_0^1J_\Phi(q+t\delta)\delta\dd t$.
+Subtract $J_\Phi(q)\delta$, apply the Lipschitz bound
+$\|J_\Phi(q+t\delta)-J_\Phi(q)\|_2\le tL_J\|\delta\|_2$, and integrate $t$ from zero to one. Multiplication by $W^{1/2}$ and the triangle inequality give the second bound.}{Основная теорема анализа даёт
+$\Phi(q+\delta)-\Phi(q)=\int_0^1J_\Phi(q+t\delta)\delta\dd t$.
+Вычтем $J_\Phi(q)\delta$, применим границу
+$\|J_\Phi(q+t\delta)-J_\Phi(q)\|_2\le tL_J\|\delta\|_2$ и проинтегрируем $t$ от нуля до единицы. Умножение на $W^{1/2}$ и неравенство треугольника дают вторую границу.}
+\end{proof}
+
+\bi{A metric trust radius $\|\delta\|_{G_\lambda}\le\Delta$ implies $\|\delta\|_2\le\Delta/\sqrt\lambda$ and $\|W^{1/2}J_\Phi\delta\|_2\le\Delta$. Substitution in~\eqref{eq:decoded-displacement-bound} gives
+\begin{equation}\label{eq:trust-feature-bound}
+ \|W^{1/2}\Delta\Phi\|_2
+ \le\Delta+\frac{\|W^{1/2}\|_2L_J}{2\lambda}\Delta^2.
+\end{equation}
+The quadratic term explains why a large step can leave the intended feature ball despite satisfying its linearized metric. Backtracking evaluates the actual decoded displacement and reduces $\Delta$ or the step length.}{Метрическая доверительная граница $\|\delta\|_{G_\lambda}\le\Delta$ влечёт $\|\delta\|_2\le\Delta/\sqrt\lambda$ и $\|W^{1/2}J_\Phi\delta\|_2\le\Delta$. Подстановка в~\eqref{eq:decoded-displacement-bound-ru} даёт
+\begin{equation}\label{eq:trust-feature-bound-ru}
+ \|W^{1/2}\Delta\Phi\|_2
+ \le\Delta+\frac{\|W^{1/2}\|_2L_J}{2\lambda}\Delta^2.
+\end{equation}
+Квадратичный член объясняет, почему большой шаг может выйти из заданного шара признаков, хотя удовлетворяет линеаризованной метрике. Поиск шага вычисляет фактическое смещение декодированных признаков и уменьшает $\Delta$ или длину шага.}
+
+\section{\bi{Masking, invariance and metric assembly}{Маскирование, инвариантность и сборка метрики}}
+
+\bi{Let $S_e$ select active transported coordinates from padded storage. A feature map must factor through the active state:
+\begin{equation}\label{eq:masked-feature-map}
+ \Phi_{\mathrm{pad}}(q_{\mathrm{pad}})=\Phi_e(S_eq_{\mathrm{pad}}).
+\end{equation}
+Its padded Jacobian is $J_{\mathrm{pad}}=J_eS_e$. The pullback $S_e^\top J_e^\top WJ_eS_e$ is singular on inactive rows; adding a ridge in padded storage would assign artificial geometry to padding. The production solve constructs $G_\lambda$ in the packed intrinsic state and scatters only the resulting vector.}{Пусть $S_e$ выбирает активные транспортируемые координаты из дополненного хранилища. Отображение признаков должно факторизоваться через активное состояние:
+\begin{equation}\label{eq:masked-feature-map-ru}
+ \Phi_{\mathrm{pad}}(q_{\mathrm{pad}})=\Phi_e(S_eq_{\mathrm{pad}}).
+\end{equation}
+Его дополненный якобиан равен $J_{\mathrm{pad}}=J_eS_e$. Индуцированная матрица $S_e^\top J_e^\top WJ_eS_e$ вырождена на неактивных строках; добавление гребня во внешнем хранилище приписало бы дополнению искусственную геометрию. Рабочая система строит $G_\lambda$ во внутреннем упакованном состоянии и распределяет наружу только полученный вектор.}
+
+\begin{proposition}[\bi{Equivariance of the pullback metric}{Эквивариантность индуцированной метрики}]\label{prop:pullback-equivariance}
+\bi{Suppose the state transforms by an orthogonal representation $\rho_g$ and the feature map transforms by an orthogonal representation $\tau_g$ under the group action~\cite{frameflow,foldflow-2}:
+$\Phi(\rho_gq,gc)=\tau_g\Phi(q,c)$. If $\tau_g^\top W\tau_g=W$, then
+\begin{equation}\label{eq:metric-equivariance}
+ G_\lambda(\rho_gq,gc)=\rho_gG_\lambda(q,c)\rho_g^\top.
+\end{equation}
+Therefore $G_\lambda^{-1}\nabla U$ is equivariant for every invariant differentiable $U$.}{Пусть состояние преобразуется ортогональным представлением $\rho_g$, а признаки --- ортогональным представлением $\tau_g$ при действии группы~\cite{frameflow,foldflow-2}:
+$\Phi(\rho_gq,gc)=\tau_g\Phi(q,c)$. Если $\tau_g^\top W\tau_g=W$, то
+\begin{equation}\label{eq:metric-equivariance-ru}
+ G_\lambda(\rho_gq,gc)=\rho_gG_\lambda(q,c)\rho_g^\top.
+\end{equation}
+Следовательно, $G_\lambda^{-1}\nabla U$ эквивариантно для каждой дифференцируемой инвариантной $U$.}
+\end{proposition}
+\begin{proof}
+\bi{Differentiate feature equivariance to obtain
+$J_\Phi(\rho_gq,gc)\rho_g=\tau_gJ_\Phi(q,c)$. Thus
+$J_\Phi(\rho_gq,gc)=\tau_gJ_\Phi(q,c)\rho_g^\top$. Substitute in~\eqref{eq:pullback-metric-formal}, use $\tau_g^\top W\tau_g=W$ and orthogonality of $\rho_g$. Lemma~\ref{lem:invariant-gradient} completes the vector-field statement.}{Дифференцирование эквивариантности признаков даёт
+$J_\Phi(\rho_gq,gc)\rho_g=\tau_gJ_\Phi(q,c)$. Поэтому
+$J_\Phi(\rho_gq,gc)=\tau_gJ_\Phi(q,c)\rho_g^\top$. Подставим это равенство в~\eqref{eq:pullback-metric-formal-ru}, используем $\tau_g^\top W\tau_g=W$ и ортогональность $\rho_g$. Лемма~\ref{lem:invariant-gradient} завершает утверждение о поле.}
+\end{proof}
+
+\section{\bi{Riemannian volume is a separate density convention}{Риманов объём как отдельное соглашение о плотности}}
+
+\bi{The metric $G_\lambda(q)$ can guide motion while density remains defined relative to Lebesgue measure $\dd q$ in the intrinsic chart. If a model instead declares Riemannian volume
+\begin{equation}\label{eq:riemannian-volume}
+ \dd\operatorname{vol}_G(q)=\sqrt{\det G_\lambda(q)}\,\dd q,
+\end{equation}
+then a Lebesgue density $p_L$ and a Riemannian density $p_G$ satisfy
+\begin{equation}\label{eq:metric-density-conversion}
+ p_L(q)=p_G(q)\sqrt{\det G_\lambda(q)},\qquad
+ \log p_G=\log p_L-\frac12\log\det G_\lambda.
+\end{equation}
+The Riemannian divergence is
+\begin{equation}\label{eq:riemannian-divergence}
+ \operatorname{div}_Gv=
+ \frac1{\sqrt{\det G}}\partial_i\!\left(\sqrt{\det G}\,v^i\right).
+\end{equation}
+Using $\operatorname{div}_G$ in a likelihood formula while keeping a Lebesgue base density mixes reference measures. Omniverso uses $G_\lambda$ as a preconditioner and retains the intrinsic Lebesgue density unless a separate manifold-density profile declares~\eqref{eq:riemannian-volume}.}{Метрика $G_\lambda(q)$ может управлять движением, тогда как плотность остаётся заданной относительно меры Лебега $\dd q$ во внутренней карте. Если модель вместо этого задаёт риманов объём
+\begin{equation}\label{eq:riemannian-volume-ru}
+ \dd\operatorname{vol}_G(q)=\sqrt{\det G_\lambda(q)}\,\dd q,
+\end{equation}
+то плотности $p_L$ относительно Лебега и $p_G$ относительно риманова объёма связаны:
+\begin{equation}\label{eq:metric-density-conversion-ru}
+ p_L(q)=p_G(q)\sqrt{\det G_\lambda(q)},\qquad
+ \log p_G=\log p_L-\frac12\log\det G_\lambda.
+\end{equation}
+Риманова дивергенция равна
+\begin{equation}\label{eq:riemannian-divergence-ru}
+ \operatorname{div}_Gv=
+ \frac1{\sqrt{\det G}}\partial_i\!\left(\sqrt{\det G}\,v^i\right).
+\end{equation}
+Использование $\operatorname{div}_G$ в формуле правдоподобия при базовой плотности Лебега смешивает опорные меры. Omniverso использует $G_\lambda$ как предобусловливатель и сохраняет внутреннюю плотность Лебега, если отдельный профиль многообразия не задаёт~\eqref{eq:riemannian-volume-ru}.}
+
+\begin{table}[htbp]
+\centering
+\caption{\bi{Quantities checked for one decoder-metric step.}{Величины, проверяемые для одного шага в метрике декодера.}}\label{tab:decoder-metric-checks}
+\begin{tabularx}{\textwidth}{P{.25\textwidth} P{.28\textwidth} X}
+\hline
+\bi{Quantity}{Величина}&\bi{Computed check}{Вычисляемая проверка}&\bi{Consequence of failure}{Следствие отказа}\\
+\hline
+\bi{Metric spectrum}{Спектр метрики}&$\widehat\lambda_{\min},\widehat\lambda_{\max}$&\bi{Inverse amplification or conditioning exceeds the registered range}{Усиление обратной матрицей или обусловленность выходит за заданный диапазон}\\
+\bi{Linear solve}{Линейная система}&$\|g-G\widehat d\|/\max(1,\|g\|)$&\bi{Returned direction does not solve the declared local system}{Возвращённое направление не решает заданную локальную систему}\\
+\bi{Linearized displacement}{Линеаризованное смещение}&$\|W^{1/2}J_\Phi\delta\|$&\bi{Step exceeds the metric trust radius}{Шаг превышает метрическую доверительную область}\\
+\bi{Realized displacement}{Фактическое смещение}&$\|W^{1/2}\{\Phi(q+\delta)-\Phi(q)\}\|$&\bi{Decoder nonlinearity invalidates the local approximation}{Нелинейность декодера нарушает локальное приближение}\\
+\bi{Hard validity}{Жёсткая допустимость}&\bi{Schema, chemistry and topology predicates}{Предикаты схемы, химии и топологии}&\bi{Candidate step is rejected regardless of surrogate improvement}{Шаг отклоняется независимо от улучшения суррогата}\\
+\hline
+\end{tabularx}
+\end{table}
+
+\bi{The checks in \tabref{tab:decoder-metric-checks} bound one decoder-metric step before its molecular geometry is accepted.}{Проверки в \tabref{tab:decoder-metric-checks} ограничивают один шаг в метрике декодера до допуска его молекулярной геометрии.}

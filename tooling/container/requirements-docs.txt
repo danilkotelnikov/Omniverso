@@ -1,0 +1,11 @@
+# Omniverso documentation + figure toolchain — Python pin set.
+# Version lock mirrors Omniverso-production-10.1/figures/requirements-figures.txt
+# and is validated per-release by tooling/container/validate_specs.py against
+# pypi.org.
+matplotlib==3.10.8
+numpy==2.3.5
+Pillow==12.2.0
+pypdf==6.10.0
+PyYAML==6.0.3
+scipy==1.17.0
+seaborn==0.13.2

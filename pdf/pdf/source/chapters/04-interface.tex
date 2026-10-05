@@ -1,0 +1,226 @@
+\chapter{\bi{Antigen conditioning and predictive interfaces}{Условие по антигену и предсказание интерфейса}}\label{ch:interface}
+\chaptermark{\bi{Antigen conditioning and interfaces}{Условие по антигену и интерфейс}}
+
+\section{\bi{An epitope in molecular and biophysical context}{Эпитоп в молекулярном и биофизическом контексте}}\label{sec:epitope-context}
+
+\bi{The conditioning signal that directs de novo antibody generation toward a specific target site is parameterized as an epitope specification $c$. In biological reality, an epitope cannot be reduced to an isolated, static string of amino-acid tokens: its presentation is governed by tertiary folding, quaternary assembly, conformational dynamics, and post-translational modifications. The condition encoder architecture therefore accommodates three distinct molecular modalities:}{Сигнал условия, направляющий генерацию антител de novo к заданной мишени, параметризуется как спецификация эпитопа $c$. В биологической реальности эпитоп не сводится к изолированной статичной строке аминокислотных букв: его экспозиция определяется третичной укладкой, четвертичной сборкой, конформационной подвижностью и посттрансляционными модификациями. Архитектура кодировщика условий поэтому поддерживает три различные молекулярные модальности:}
+\begin{enumerate}
+\item \bi{\textbf{Structured globular protein epitopes}: Represented as an SE(3)-equivariant geometric point cloud encompassing all target heavy atoms (Atom37) within an interaction envelope ($\approx 15\text{--}20\,\text{\AA}$ from the target paratope), augmented with residue-level backbone orientation triads, sidechain rotamers, solvent-accessible surface areas ($\mathrm{SASA}$), crystallographic B-factors, and localized electrostatic potentials computed via the Poisson--Boltzmann equation.}{\textbf{Структурированные глобулярные белковые эпитопы}: Представляются как SE(3)-эквивариантное геометрическое облако точек, включающее все тяжёлые атомы мишени (Atom37) внутри радиуса взаимодействия ($\approx 15\text{--}20\,\text{\AA}$ от предполагаемого паратопа), дополненное ориентационными реперами остова, ротамерами боковых цепей, площадями доступной растворителю поверхности ($\mathrm{SASA}$), кристаллографическими B-факторами и локальным электростатическим потенциалом уравнения Пуассона--Больцмана.}
+\item \bi{\textbf{Unstructured or flexible peptide epitopes}: Parameterized via continuous latent conformational ensembles where rigid coordinate frames are absent or dynamically degenerate, relying on sequence representations, secondary structure propensities, and circular dichroism constraints.}{\textbf{Неструктурированные подвижные пептидные эпитопы}: Параметризуются через ансамбли конформаций, где жёсткие пространственные реперы отсутствуют или вырождены, опираясь на эмбеддинги последовательностей, склонности к вторичной структуре и данные кругового дихроизма.}
+\item \bi{\textbf{Glycosylated epitopes (glycoproteins)}: Viral surface antigens (e.g., SARS-CoV-2 Spike, HIV-1 Env, Influenza Hemagglutinin) and tumor-associated targets (e.g., MUC1) are heavily enveloped by branched N-linked and O-linked glycans. The condition encoder explicitly integrates conformational glycan ensembles generated via GlycoSHIELD conformer grafting~\cite{glycoshield}, associating each glycan tree with an ensemble-averaged steric shielding probability $\mathcal{S}_{\mathrm{glycan}}(\mathbf{x}) \in [0, 1]$ that down-weights physically inaccessible peptide contacts.}{\textbf{Гликозилированные эпитопы (гликопротеины)}: Вирусные поверхностные антигены (например, спайк-белок SARS-CoV-2, белок Env ВИЧ-1, гемагглютинин гриппа) и опухолевые мишени (например, MUC1) плотно покрыты разветвлёнными N- и O-гликанами. Кодировщик явно интегрирует конформационные ансамбли гликанов, построенные через метод GlycoSHIELD~\cite{glycoshield}, сопоставляя каждому гликановому дереву пространственную вероятность стерического экранирования $\mathcal{S}_{\mathrm{glycan}}(\mathbf{x}) \in [0, 1]$, понижающую вес недоступных пептидных участков.}
+\end{enumerate}
+
+\subsection{\bi{Epitope provenance and experimental uncertainty}{Происхождение эпитопа и экспериментальная неопределённость}}
+
+\bi{A critical failure mode in machine-learning models of antibody design is treating all epitope annotations as equivalent ground-truth labels. In practice, the epistemological validity and spatial precision of epitope definitions vary drastically across five distinct evidence tiers:}{Критический источник ошибок в машинном обучении антител — отношение ко всем аннотациям эпитопов как к абсолютно эквивалентным истинным меткам. На практике эпистемическая надёжность и пространственная точность описания эпитопа принципиально различаются по пяти уровням доказательности:}
+\begin{itemize}
+\item \bi{\textbf{Tier 1: High-resolution crystallographic/cryo-EM complexes} ($\le 2.8\,\text{\AA}$ resolution): Covalent and non-covalent paratope--epitope contacts are directly observable in physical electron density. Heavy-atom contact matrices $C_{ij} = \mathbf{1}\{\|\mathbf{x}_i - \mathbf{x}_j\|_2 \le 4.5\,\text{\AA}\}$ provide gold-standard ground truth~\cite{pdb,sabdab}.}{\textbf{Уровень 1: Высокоразрешённые кристаллические/крио-ЭМ комплексы} (разрешение $\le 2{,}8\,\text{\AA}$): Межмолекулярные контакты паратоп--эпитоп непосредственно наблюдаются в электронной плотности. Матрицы контактов $C_{ij} = \mathbf{1}\{\|\mathbf{x}_i - \mathbf{x}_j\|_2 \le 4{,}5\,\text{\AA}\}$ задают золотой стандарт истины~\cite{pdb,sabdab}.}
+\item \bi{\textbf{Tier 2: Experimentally mapped functional epitopes}: Derived from alanine-scanning mutagenesis ($\Delta\Delta G_{\mathrm{bind}} \ge 1.5\,\si{\kilo\calorie\per\mole}$) or hydrogen-deuterium exchange mass spectrometry (HDX-MS). These identify residues functionally essential for binding, but cannot distinguish direct steric contacts from allosteric conformational destabilization.}{\textbf{Уровень 2: Экспериментально картированные функциональные эпитопы}: Получены методом аланинового сканирования ($\Delta\Delta G_{\mathrm{bind}} \ge 1{,}5\,\si{\kilo\calorie\per\mole}$) или водородно-дейтериевого обмена (HDX-MS). Они выявляют функционально критичные остатки, но не разделяют прямые контакты и аллостерические эффекты.}
+\item \bi{\textbf{Tier 3: Rigid/flexible in silico docking poses}: High-scoring computational poses generated via tools such as RosettaAntibody or AlphaFold-Multimer. These carry systematic coordinate errors ($\mathrm{RMSD} \approx 2\text{--}6\,\text{\AA}$) and crystal-packing artifacts.}{\textbf{Уровень 3: Расчётные позы докинга}: Конформации, полученные с помощью RosettaAntibody или AlphaFold-Multimer. Они несут системные координатные погрешности ($\mathrm{RMSD} \approx 2\text{--}6\,\text{\AA}$) и артефакты кристаллизации.}
+\item \bi{\textbf{Tier 4: Predicted surface patches}: Unbound antigen surface patches predicted by machine-learning scoring functions (e.g., BepiPred~\cite{bepipred} or MaSIF-site). These define probabilistic spatial regions with high antigenic propensity, but lack any explicit binding partner.}{\textbf{Уровень 4: Предсказанные поверхностные участки}: Области поверхности свободного антигена, предсказанные моделями (например, BepiPred~\cite{bepipred} или MaSIF-site). Они задают вероятностные зоны с высокой антигенной склонностью, но не содержат конкретного партнёра.}
+\item \bi{\textbf{Tier 5: Engineer-specified target footprints}: Synthetic geometric envelopes manually delineated by molecular engineers (e.g., a specific neutralizing footprint on a viral receptor-binding domain).}{\textbf{Уровень 5: Заданные исследователем целевые зоны}: Синтетические геометрические области, вручную очерченные инженером (например, нейтрализующий участок рецептор-связывающего домена).}
+\end{itemize}
+
+\bi{To preserve methodological integrity, our architecture tracks the provenance tier of every conditioning tensor via an immutable evidence cryptographic record. Models conditioned on Tier 4 or 5 patches are evaluated using soft coverage and surface-patch overlap metrics, whereas models trained on Tier 1 complexes are calibrated against exact heavy-atom contact recovery.}{Для сохранения методологической строгости платформа фиксирует уровень происхождения каждого тензора условия через криптографический реестр свидетельств. Модели с условием на участки уровней 4 или 5 оцениваются по метрикам пространственного перекрытия, тогда как обучение на структурах уровня 1 калибруется по точному восстановлению атомных контактов.}
+
+\section{\bi{Contact assignment with relaxed mass conservation and unbalanced optimal transport}{Распределение контактов с ослабленным сохранением массы и несбалансированный оптимальный транспорт}}\label{sec:contact}
+
+\bi{Directing the generative flow toward an epitope requires establishing a formal correspondence between paratope residues and target antigen sites. Let $\mu_R \in \R_+^{n_R}$ denote the contact capacity distribution across $n_R$ paratope residues (e.g., proportional to loop solvent accessibility), and let $\mu_E \in \R_+^{n_E}$ denote the target contact demand across $n_E$ epitope residues. In classical Monge--Kantorovich optimal transport, transport plans $\Gamma \in \R_+^{n_R \times n_E}$ are strictly constrained to satisfy exact marginal conservation: $\Gamma \mathbf{1}_{n_E} = \mu_R$ and $\Gamma^\top \mathbf{1}_{n_R} = \mu_E$. In antibody--antigen structural biology, however, exact marginal conservation is biophysically absurd:}{Направление генеративного потока к эпитопу требует установления соответствия между остатками паратопа и участками антигена. Пусть $\mu_R \in \R_+^{n_R}$ обозначает контактную ёмкость $n_R$ остатков паратопа (пропорциональную их доступности растворителю), а $\mu_E \in \R_+^{n_E}$ — контактный запрос $n_E$ остатков эпитопа. В классической задаче оптимального транспорта Монжа--Канторовича план переноса $\Gamma \in \R_+^{n_R \times n_E}$ строго ограничен условиями равенства краевых масс: $\Gamma \mathbf{1}_{n_E} = \mu_R$ и $\Gamma^\top \mathbf{1}_{n_R} = \mu_E$. Однако в структурной биологии антител точное сохранение краевых масс биофизически абсурдно:}
+\begin{enumerate}
+\item \bi{The paratope surface area ($\approx 700\text{--}1000\,\text{\AA}^2$) and epitope surface area rarely match, and total contact mass varies depending on loop insertion lengths and binding topology.}{Площади паратопа ($\approx 700\text{--}1000\,\text{\AA}^2$) и эпитопа редко совпадают, а общая масса контактов зависит от длины петель и геометрии связывания.}
+\item \bi{Not every residue on an accessible CDR loop forms an intimate contact with the antigen; many residues remain partially solvent-exposed or oriented toward the hydrophobic core.}{Далеко не каждый остаток гипервариабельной петли образует контакт с антигеном; многие остатки остаются частично гидратированными или обращены внутрь домена.}
+\item \bi{Constraining an algorithm to transport 100\% of epitope mass forces the model to synthesize artificial, unphysical non-specific interactions to cover peripheral epitope residues.}{Принудительное распределение 100\% массы эпитопа заставляет модель создавать артефактные нефизичные взаимодействия для покрытия удалённых краевых остатков.}
+\end{enumerate}
+
+\bi{To resolve these biophysical realities, we formulate contact assignment as an Unbalanced Optimal Transport (UOT) problem with entropic regularization~\cite{chizat-uot,sejourne-usinkhorn}:}{Для преодоления этих противоречий мы формулируем задачу распределения контактов как задачу несбалансированного оптимального транспорта (UOT) с энтропийной регуляризацией~\cite{chizat-uot,sejourne-usinkhorn}:}
+\begin{equation}\label{eq:uot}
+\Gamma^\star = \argmin_{\Gamma \ge 0} \left\{ \langle \Gamma, C \rangle + \rho \, \mathrm{KL}\big(\Gamma \mathbf{1}_{n_E} \,\big\|\, \mu_R\big) + \rho \, \mathrm{KL}\big(\Gamma^\top \mathbf{1}_{n_R} \,\big\|\, \mu_E\big) + \varepsilon \, \mathrm{KL}\big(\Gamma \,\big\|\, \mu_R \otimes \mu_E\big) \right\},
+\end{equation}
+\bi{where $C \in \R_+^{n_R \times n_E}$ is a ground cost matrix integrating spatial distance, electrostatic complementarity, and rotamer steric compatibility, $\rho > 0$ controls the penalty for marginal mass discrepancy, and $\varepsilon > 0$ is the entropic regularization temperature. The generalized Kullback--Leibler divergence for unnormalized non-negative measures is given by:}{где $C \in \R_+^{n_R \times n_E}$ — матрица стоимостей, объединяющая расстояния, электростатическую комплементарность и стерическую совместимость, $\rho > 0$ задаёт штраф за отклонение краевых масс, а $\varepsilon > 0$ — температура энтропийной регуляризации. Обобощённая дивергенция Кульбака--Лейблера для ненормированных неотрицательных мер имеет вид:}
+\begin{equation}\label{eq:gen-kl}
+\mathrm{KL}(a \parallel b) = \sum_{i} \Big( a_i \log\frac{a_i}{b_i} - a_i + b_i \Big), \qquad a, b \in \R_+^K.
+\end{equation}
+\bi{The presence of the linear mass deviation term $-a_i + b_i$ is essential: it ensures that $\mathrm{KL}(a \parallel b) \ge 0$ with equality if and only if $a = b$, correctly penalizing both the inflation and destruction of contact mass. As shown in \figref{fig:contact}, UOT dynamically concentrates transport mass upon sterically and chemically optimal paratope--epitope pairs, while gracefully allowing uncontacted peripheral residues to relax without penalty.}{Наличие линейного члена $-a_i + b_i$ принципиально: оно гарантирует $\mathrm{KL}(a \parallel b) \ge 0$ с равенством тогда и только тогда, когда $a = b$, строго штрафуя как избыточное нарастание, так и потерю контактной массы. Как показано на \figref{fig:contact}, несбалансированный транспорт динамически концентрирует контактную массу на наиболее благоприятных парах остатков, позволяя периферическим участкам оставаться свободными без штрафа.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[science diagram]
+% Panel A: Coupling Heatmap
+\begin{scope}[local bounding box=panelA]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.7) {\bi{(a) Optimal unbalanced contact coupling $\Gamma^\star$}{(a) Оптимальный план контактов $\Gamma^\star$}};
+\begin{axis}[
+  at={(0,0)},
+  width=65mm,
+  height=45mm,
+  xlabel={\bi{Epitope site index $j$}{Индекс позиции эпитопа $j$}},
+  ylabel={\bi{Paratope site index $i$}{Индекс позиции паратопа $i$}},
+  xmin=-0.5,xmax=5.5,ymin=-0.5,ymax=3.5,
+  xtick={0,1,2,3,4,5},ytick={0,1,2,3},
+  colorbar,
+  colorbar style={
+    width=3mm,
+    at={(1.04,0)},anchor=south west,
+    yticklabel pos=right,
+    title={\bi{mass}{масса}},
+    title style={font=\tiny,yshift=1mm},
+    tick label style={font=\tiny}
+  },
+  colormap={contactmap}{color(0cm)=(PaperCream); color(1cm)=(InkTeal)}
+]
+\addplot[matrix plot*,mesh/cols=6,point meta=explicit] table[x=e,y=r,meta=mass,col sep=comma]{figures/data/contact.csv};
+\end{axis}
+\end{scope}
+
+% Panel B: Marginal Profiles
+\begin{scope}[shift={(7.8,0)},local bounding box=panelB]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.7) {\bi{(b) Reference capacity vs transported marginals}{(b) Опорная ёмкость и перенесённая масса}};
+\begin{axis}[
+  at={(0,0)},
+  width=67mm,
+  height=45mm,
+  xlabel={\bi{Residue index}{Индекс остатка}},
+  ylabel={\bi{Contact mass}{Контактная масса}},
+  xmin=-0.5,xmax=5.5,ymin=0,ymax=0.36,
+  legend pos=north east,
+  legend style={font=\tiny,fill=white,fill opacity=0.92,draw=gray!30},
+  grid=major,grid style={dotted,gray!30}
+]
+\addplot[NavySlate,very thick,mark=square*] coordinates {(0,0.25) (1,0.25) (2,0.25) (3,0.25)};
+\addlegendentry{\bi{Paratope prior $\mu_R$}{Паратоп $\mu_R$}}
+\addplot[BurgundySlate,very thick,mark=*] coordinates {(0,0.166) (1,0.166) (2,0.166) (3,0.166) (4,0.166) (5,0.166)};
+\addlegendentry{\bi{Epitope prior $\mu_E$}{Эпитоп $\mu_E$}}
+\addplot[ForestGreen,very thick,dashed,mark=triangle*] coordinates {(0,0.12) (1,0.28) (2,0.29) (3,0.11)};
+\addlegendentry{\bi{Realized $\Gamma^\star \mathbf{1}$}{Факт $\Gamma^\star \mathbf{1}$}}
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption[\bi{Unbalanced optimal transport contact assignment plan}{План распределения контактов в несбалансированном транспорте}]{\textbf{\bi{Unbalanced optimal transport contact assignment.}{Распределение контактов методом несбалансированного транспорта.}} \bi{(a)~Heatmap of the optimal contact coupling matrix $\Gamma^\star \in \R_+^{4 \times 6}$ computed under entropic regularization ($\varepsilon = 0.05, \rho = 1.0$) with quadratic cost $C_{ij} = (i/3 - j/5)^2$. (b)~Comparison of input reference capacities $\mu_R, \mu_E$ against realized marginal contact masses $\Gamma^\star \mathbf{1}$. The UOT formulation permits marginal deviation, selectively engaging optimal interface sites without forcing unphysical binding across peripheral residues.}{(a)~Тепловая карта оптимальной матрицы сопряжения $\Gamma^\star \in \R_+^{4 \times 6}$, рассчитанная при энтропийной регуляризации ($\varepsilon = 0{,}05, \rho = 1{,}0$) с квадратичной стоимостью $C_{ij} = (i/3 - j/5)^2$. (b)~Сопоставление входных ёмкостей $\mu_R, \mu_E$ и фактических маргинальных масс $\Gamma^\star \mathbf{1}$. Постановка UOT допускает отклонение краевых масс, избирательно нагружая оптимальные позиции интерфейса без навязывания нефизичных контактов на краях.}}\label{fig:contact}
+\end{figure}
+
+\section{\bi{Predicting an interface representation via Interface-JEPA}{Предсказание представления интерфейса через Interface-JEPA}}\label{sec:jepa}
+
+\bi{Evaluating candidate antibody--antigen complexes purely through expensive all-atom molecular dynamics or rigid scoring heuristics imposes severe computational bottlenecks. To achieve rapid, high-fidelity interface representation learning, we implement an Interface Joint-Embedding Predictive Architecture (Interface-JEPA)~\cite{i-jepa}. Rather than generating pixel-level or coordinate-level autoencoding reconstructions (which waste vast parameter capacity on irrelevant thermal solvent vibrations), Interface-JEPA learns an abstract embedding space where predictable biological interactions are maximized and trivial representational collapse is prevented algebraically.}{Оценка кандидатов антител исключительно через ресурсоёмкую молекулярную динамику или жёсткие эвристики скоринга создаёт вычислительный тупик. Для быстрого и точного обучения представлениям интерфейса мы применяем архитектуру Interface-JEPA (Joint-Embedding Predictive Architecture)~\cite{i-jepa}. Вместо автокодирования сырых координат (растрачивающего емкость модели на тепловой шум растворителя), Interface-JEPA обучается в абстрактном пространстве эмбеддингов, максимизируя предсказуемость биологических взаимодействий и исключая тривиальное вырождение.}
+
+\bi{The architecture comprises three specialized neural networks: an SE(3)-equivariant context encoder $h_\theta(X, c)$ that processes the antibody backbone and external antigen context, an interface target encoder $g_\xi(Y)$ that encodes the full-atom bound complex, and an SE(3)-equivariant latent predictor $a_\theta$:}{Архитектура включает три нейросетевых блока: SE(3)-эквивариантный кодировщик контекста $h_\theta(X, c)$, обрабатывающий остов антитела и контекст антигена, целевой кодировщик $g_\xi(Y)$, кодирующий полноатомный связанный комплекс, и эквивариантный латентный предиктор $a_\theta$:}
+\begin{equation}\label{eq:jepa-objective}
+\mathcal{L}_{\mathrm{JEPA}}(\theta, \xi) = \E\left[ \left\| a_\theta\big(h_\theta(X, c)\big) - \operatorname{sg}\big(g_\xi(Y)\big) \right\|_2^2 \right] + \lambda_{\mathrm{var}} \mathcal{L}_{\mathrm{var}} + \lambda_{\mathrm{cov}} \mathcal{L}_{\mathrm{cov}} + \lambda_{\mathrm{anchor}} \mathcal{L}_{\mathrm{anchor}},
+\end{equation}
+\bi{where $\operatorname{sg}(\cdot)$ denotes the stop-gradient operator, preventing target branch gradients from trivializing the prediction residual. To prevent representation collapse, the target encoder parameters $\xi$ are not updated via gradient backpropagation; instead, they follow an Exponential Moving Average (EMA) of the online encoder parameters $\theta$:
+\begin{equation}\label{eq:ema-update}
+\xi \leftarrow \beta_{\mathrm{EMA}} \, \xi + (1 - \beta_{\mathrm{EMA}}) \, \theta, \qquad \beta_{\mathrm{EMA}} \in [0.99, 0.999].
+\end{equation}}{где $\operatorname{sg}(\cdot)$ обозначает оператор остановки градиента, исключающий тривиализацию предсказания целевой ветвью. Параметры целевого кодировщика $\xi$ не обновляются градиентным спуском; вместо этого они эволюционируют как экспоненциальное скользящее среднее (EMA) параметров основного кодировщика $\theta$:
+\begin{equation}\label{eq:ema-update}
+\xi \leftarrow \beta_{\mathrm{EMA}} \, \xi + (1 - \beta_{\mathrm{EMA}}) \, \theta, \qquad \beta_{\mathrm{EMA}} \in [0{,}99, 0{,}999].
+\end{equation}}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[science diagram]
+
+% Panel A: Dual-branch Architecture (Compact 2-level DAG)
+\begin{scope}[local bounding box=panelA]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.7) {\bi{(a) Dual-branch predictive architecture}{(a) Двухветвевая предиктивная архитектура}};
+
+% Online Branch (Top)
+\node[box,text width=21mm,align=center] (ctx) at (0,3.3) {\bi{\textbf{Context}\\Backbone $X$\\+ Epitope $c$}{\textbf{Контекст}\\Остов $X$\\+ Эпитоп $c$}};
+\node[tbox,text width=20mm,align=center,right=3mm of ctx] (henc) {\bi{\textbf{Context Enc}\\$h_\theta(X, c)$}{\textbf{Кодировщик}\\$h_\theta(X, c)$}};
+\node[tbox,text width=19mm,align=center,right=3mm of henc] (pred) {\bi{\textbf{Predictor}\\$a_\theta(\cdot)$}{\textbf{Предиктор}\\$a_\theta(\cdot)$}};
+
+% Target Branch (Bottom)
+\node[obox,text width=21mm,align=center] (tgt) at (0,1.1) {\bi{\textbf{Complex}\\All-atom $Y$}{\textbf{Комплекс}\\Полноатом $Y$}};
+\node[obox,text width=20mm,align=center,right=3mm of tgt] (genc) {\bi{\textbf{Target Enc}\\$g_\xi(Y)$ (EMA)}{\textbf{Целевой код}\\$g_\xi(Y)$ (EMA)}};
+
+% Loss Junction (Bottom right)
+\node[box,text width=19mm,align=center,right=3mm of genc] (loss) {\bi{\textbf{Loss}\\$L_2 + \mathcal{L}_{\mathrm{vic}}$\\+ anchors}{\textbf{Потери}\\$L_2 + \mathcal{L}_{\mathrm{vic}}$\\+ якоря}};
+
+% Connectors
+\draw[arr] (ctx) -- (henc);
+\draw[arr] (henc) -- (pred);
+\draw[arr] (tgt) -- (genc);
+\draw[arr] (pred) -- (loss);
+\draw[arr] (genc) -- node[above,font=\tiny\sffamily] {$\operatorname{sg}$} (loss);
+\draw[densely dashed,->,>=stealth,BurgundySlate,thick] (henc) -- node[right,font=\tiny\sffamily\bfseries] {EMA} (genc);
+\end{scope}
+
+% Panel B: VICReg Eigenvalue Spectrum
+\begin{scope}[shift={(7.8,0)},local bounding box=panelB]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.7) {\bi{(b) Covariance spectrum non-collapse}{(b) Спектр ковариации и невырожденность}};
+
+\begin{axis}[
+  at={(0,0)},
+  width=67mm,
+  height=45mm,
+  xlabel={\bi{Latent dimension index $j$}{Индекс латентной координаты $j$}},
+  ylabel={\bi{Empirical variance $\widehat{\Sigma}_{jj}$}{Выборочная дисперсия $\widehat{\Sigma}_{jj}$}},
+  xmin=0,xmax=32,ymin=0,ymax=1.45,
+  legend pos=north east,
+  legend style={font=\tiny,fill=white,fill opacity=0.92,draw=gray!30},
+  grid=major,grid style={dotted,gray!30}
+]
+% Regularized spectrum
+\addplot[ForestGreen,very thick,mark=*] coordinates{
+  (1,1.15)(3,1.12)(5,1.08)(7,1.06)(9,1.04)(11,1.03)(13,1.02)(15,1.01)
+  (17,1.01)(19,1.00)(21,1.00)(23,1.00)(25,1.00)(27,1.00)(29,1.00)(31,1.00)
+};
+\addlegendentry{\bi{VICReg active}{C VICReg}}
+
+% Collapsed spectrum
+\addplot[BurgundySlate,very thick,dashed,mark=square*] coordinates{
+  (1,1.25)(3,0.85)(5,0.42)(7,0.18)(9,0.06)(11,0.02)(13,0.005)(15,0.001)
+  (17,0.0)(19,0.0)(21,0.0)(23,0.0)(25,0.0)(27,0.0)(29,0.0)(31,0.0)
+};
+\addlegendentry{\bi{Unregularized collapse}{Коллапс размерности}}
+
+\draw[densely dotted,DeepAmber,very thick] (axis cs:0,1.0) -- (axis cs:32,1.0);
+\node[anchor=south,font=\tiny\bfseries,DeepAmber] at (axis cs:16,1.02) {$\gamma_{\mathrm{var}} = 1.0$ \bi{target variance}{целевая дисперсия}};
+\end{axis}
+\end{scope}
+
+\end{tikzpicture}
+\caption[\bi{Interface-JEPA predictive architecture and non-collapse regularization}{Архитектура Interface-JEPA и регуляризация невырожденности}]{\textbf{\bi{Interface-JEPA predictive training pipeline and representation capacity.}{Архитектура обучения Interface-JEPA и ёмкость латентных представлений.}} \bi{(a)~The dual-branch Interface-JEPA pipeline: the online context encoder $h_\theta(X, c)$ and predictor $a_\theta$ learn to forecast the abstract latent representation of the bound complex produced by the momentum target encoder $g_\xi(Y)$. Stop-gradient ($\operatorname{sg}$) on the target branch prevents trivial collapse, while target weights follow an exponential moving average (EMA) of online parameters. (b)~Empirical latent covariance spectrum across embedding dimensions: unregularized self-supervised training suffers from dimensional collapse where effective rank drops catastrophically; VICReg variance-covariance regularizers ($\mathcal{L}_{\mathrm{var}}, \mathcal{L}_{\mathrm{cov}}$) enforce $\widehat{\Sigma}_{jj} \ge \gamma_{\mathrm{var}}^2$ and decorrelate off-diagonal pairs, preserving rich biophysical interaction capacity.}{(a)~Схема Interface-JEPA: основной кодировщик контекста $h_\theta(X, c)$ и предиктор $a_\theta$ обучаются предсказывать латентное представление комплекса, сформированное инерционным целевым кодировщиком $g_\xi(Y)$. Остановка градиента ($\operatorname{sg}$) исключает вырождение, а параметры целевой ветви обновляются через экспоненциальное скользящее среднее (EMA). (b)~Спектр выборочной ковариации: без регуляризации обучение страдает от коллапса размерности с резким падением эффективного ранга; регуляризаторы VICReg ($\mathcal{L}_{\mathrm{var}}, \mathcal{L}_{\mathrm{cov}}$) гарантируют $\widehat{\Sigma}_{jj} \ge \gamma_{\mathrm{var}}^2$ и декоррелируют координаты, сохраняя богатство биофизических признаков.}}\label{fig:jepa}
+\end{figure}
+
+\section{\bi{Non-collapse criteria and representation capacity}{Критерии невырожденности и емкость представлений}}\label{sec:noncollapse}
+
+\bi{A notorious vulnerability of self-supervised joint-embedding architectures is informational collapse, wherein the encoder maps all diverse molecular complexes into a constant vector, achieving zero prediction loss while destroying all biological utility. To guarantee that the learned latent representations retain rich biophysical variance, we introduce explicit algebraic non-collapse constraints based on the VICReg principle~\cite{vicreg}.}{Уязвимость архитектур совместных эмбеддингов — информационный коллапс, при котором кодировщик переводит любые молекулярные комплексы в постоянный вектор, достигая нулевой ошибки предсказания при полной утрате биологического смысла. Чтобы гарантировать невырожденность латентных представлений, мы вводим явные алгебраические ограничения на основе принципа VICReg~\cite{vicreg}.}
+
+\bi{Let $H \in \R^{B \times d_h}$ denote a mini-batch of $B$ centered latent embedding vectors produced by the encoder ($H_{ij} = z_{ij} - \bar{z}_j$). The empirical batch covariance matrix is $\widehat{\Sigma} = \frac{1}{B - 1} H^\top H \in \R^{d_h \times d_h}$. The non-collapse regularizers are defined as:}{Пусть $H \in \R^{B \times d_h}$ обозначает центрированный батч из $B$ латентных векторов ($H_{ij} = z_{ij} - \bar{z}_j$). Выборочная ковариационная матрица равна $\widehat{\Sigma} = \frac{1}{B - 1} H^\top H \in \R^{d_h \times d_h}$. Регуляризаторы невырожденности определяются формулами:}
+\begin{align}
+\mathcal{L}_{\mathrm{var}} &= \frac{1}{d_h} \sum_{j=1}^{d_h} \max\Big( 0, \, \gamma_{\mathrm{var}} - \sqrt{\widehat{\Sigma}_{jj} + \epsilon_{\mathrm{var}}} \Big), \label{eq:vicreg-var} \\
+\mathcal{L}_{\mathrm{cov}} &= \frac{1}{d_h} \sum_{i \ne j} \widehat{\Sigma}_{ij}^2 = \frac{1}{d_h} \Big( \|\widehat{\Sigma}\|_{\mathrm{F}}^2 - \sum_{j=1}^{d_h} \widehat{\Sigma}_{jj}^2 \Big), \label{eq:vicreg-cov}
+\end{align}
+\bi{where $\gamma_{\mathrm{var}} = 1.0$ is the target standard deviation threshold, and $\epsilon_{\mathrm{var}} = 10^{-4}$ is a numerical stabilizer. The variance penalty $\mathcal{L}_{\mathrm{var}}$ prevents the collapse of individual feature dimensions by forcing each coordinate to maintain a variance of at least $\gamma_{\mathrm{var}}^2$. Crucially, the covariance penalty $\mathcal{L}_{\mathrm{cov}}$ penalizes cross-correlation between distinct latent dimensions, driving off-diagonal elements toward zero and preventing dimensional redundancy. Full-rank representation requires that the batch size satisfy $B \ge d_h + 1$; evaluating covariance constraints with $B < d_h$ produces a rank-deficient empirical covariance that cannot certify non-collapse across all embedding directions.}{где $\gamma_{\mathrm{var}} = 1{,}0$ — целевой порог стандартного отклонения, а $\epsilon_{\mathrm{var}} = 10^{-4}$ — стабилизатор. Штраф дисперсии $\mathcal{L}_{\mathrm{var}}$ предотвращает коллапс отдельных измерений, требуя дисперсию не ниже $\gamma_{\mathrm{var}}^2$. Штраф ковариации $\mathcal{L}_{\mathrm{cov}}$ минимизирует межканальную корреляцию, обнуляя внедиагональные элементы и устраняя избыточность. Для полноранговости ковариации размер батча должен удовлетворять условию $B \ge d_h + 1$; оценка при $B < d_h$ даёт вырожденную матрицу, неспособную подтвердить невырожденность всех скрытых осей.}
+
+\subsection{\bi{Information-theoretic retention bound}{Теоретико-информационная граница сохранения информации}}
+
+\bi{While non-collapse regularizers guarantee algebraic full rank, they do not guarantee that the representation preserves relevant biological information about binding affinity. Let $X$ denote the input complex, $Y$ the biological assay outcome, and $h(X)$ the learned representation. Under any bounded loss function $|\ell(\widehat{y}, y)| \le M$, the optimal prediction risk from the representation $\mathcal{R}^*(h(X))$ satisfies the information-theoretic excess risk bound:
+\begin{equation}\label{eq:info-risk-bound}
+\mathcal{R}^*\big(h(X)\big) - \mathcal{R}^*(X) \le M \sqrt{2 \, I\big(X; Y \mid h(X)\big)},
+\end{equation}
+where $I(X; Y \mid h(X))$ is the conditional mutual information between input $X$ and assay outcome $Y$ given representation $h(X)$. If the encoder discards functional interaction features, $I(X; Y \mid h(X)) > 0$ and the prediction risk degrades. To drive $I(X; Y \mid h(X)) \to 0$, we incorporate supervised biological anchor heads ($\mathcal{L}_{\mathrm{anchor}}$ in \eqref{eq:jepa-objective}) trained concurrently on experimental $K_D$, alanine-scanning $\Delta\Delta G$, and developability measurements.}{Хотя регуляризаторы невырожденности гарантируют полный алгебраический ранг, они не гарантируют сохранение биологической информации об аффинности. Пусть $X$ обозначает входной комплекс, $Y$ — результат биофизического анализа, а $h(X)$ — выученное представление. Для любой ограниченной функции потерь $|\ell(\widehat{y}, y)| \le M$ оптимальный риск предсказания по представлению $\mathcal{R}^*(h(X))$ удовлетворяет границе избыточного риска:
+\begin{equation}\label{eq:info-risk-bound}
+\mathcal{R}^*\big(h(X)\big) - \mathcal{R}^*(X) \le M \sqrt{2 \, I\big(X; Y \mid h(X)\big)},
+\end{equation}
+где $I(X; Y \mid h(X))$ — условная взаимная информация между входом $X$ и исходом $Y$ при известном $h(X)$. Если кодировщик отбрасывает значимые признаки, то $I(X; Y \mid h(X)) > 0$ и риск предсказания возрастает. Для сведения этой величины к нулю мы вводим контролируемые биологические якорные задачи ($\mathcal{L}_{\mathrm{anchor}}$ в \eqref{eq:jepa-objective}), одновременно обучаемые на экспериментальных данных $K_D$, сдвигах $\Delta\Delta G$ и показателях стабильности.}
+
+\section{\bi{Rigorous perturbation tests of antigen dependence}{Строгие проверки зависимости от антигена через возмущения}}\label{sec:antigen-tests}
+
+\bi{A pervasive pathology in antibody machine-learning models is repertoire shortcutting: the neural network learns to generate plausible, highly developable human immunoglobulin sequences by memorizing germline framework priors, while remaining completely indifferent to the specific structural geometry of the antigen. To verify that our predictive interface and generative flow exhibit genuine physical dependence on the target antigen, we enforce an automated battery of counterfactual perturbation interventions:}{Типичная патология нейросетевых моделей антител — эксплуатация репертуарных закономерностей: модель учится генерировать стандартные стабильные последовательности за счёт запоминания зародышевых каркасов, оставаясь слепой к трёхмерной геометрии антигена. Чтобы доказать, что наш генератор и предсказательный интерфейс действительно зависят от физической структуры мишени, мы проводим батарею контрфактических тестов с возмущениями:}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[\bi{Antigen-dependence perturbation battery and falsification thresholds}{Батарея проверок зависимости от антигена и пороги фальсификации}]{\bi{Automated counterfactual perturbation tests designed to detect repertoire shortcuts and verify physical antigen conditioning.}{Автоматические тесты с контрфактическими возмущениями для выявления репертуарных упрощений и подтверждения физической зависимости от антигена.}}\label{tab:antigen-tests}
+\begin{tabularx}{\textwidth}{P{.22\textwidth} P{.26\textwidth} P{.24\textwidth} X}
+\hline
+\bi{Perturbation Intervention}{Тип вмешательства} & \bi{Physical Modification}{Физическая модификация} & \bi{Evaluated Diagnostic Metric}{Диагностическая метрика} & \bi{Required Falsification Response}{Ожидаемый ответ системы} \\
+\hline
+\bi{Non-Cognate Antigen Substitution}{Подмена на чужеродный антиген} & \bi{Replace cognate target with unrelated globular protein}{Замена мишени на неродственный белок} & \bi{Predicted binding score $\Delta\widehat{G}_{\mathrm{bind}}$ and contact count}{Оценка связывания $\Delta\widehat{G}_{\mathrm{bind}}$ и число контактов} & \bi{Catastrophic loss of predicted binding ($\ge 95\%$ drop)}{Падение предсказанного связывания ($\ge 95\%$)} \\
+\bi{Epitope Spatial Scrambling}{Пространственное перемешивание} & \bi{Randomly permute coordinates of epitope residues}{Случайная перестановка координат эпитопа} & \bi{Brier score on heavy-atom contact recovery}{Оценка Брайера для атомных контактов} & \bi{Brier score degrades to random baseline ($> 0.35$)}{Рост ошибки Брайера до случайного уровня ($> 0{,}35$)} \\
+\bi{In Silico Alanine Mutagenesis}{Аланиновое сканирование} & \bi{Mutate experimental hot-spots ($K_D$ drivers) to Ala}{Мутация ключевых остатков эпитопа в аланин} & \bi{Differential interface score $\Delta\Delta\widehat{G}$}{Разностная оценка интерфейса $\Delta\Delta\widehat{G}$} & \bi{Statistically significant score penalty ($p < 10^{-4}$)}{Достоверное ухудшение оценки ($p < 10^{-4}$)} \\
+\bi{Framework-Only Ablation}{Исключение контекста каркаса} & \bi{Ablate antibody framework features, retaining CDRs}{Удаление признаков каркаса с сохранением CDR} & \bi{Interface prediction consistency}{Стабильность предсказания интерфейса} & \bi{Preservation of relative epitope ranking}{Сохранение ранжирования эпитопов} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\bi{As formalized in \tabref{tab:antigen-tests}, any candidate checkpoint that maintains high predicted binding affinity under non-cognate antigen substitution or epitope scrambling fails the qualification gate immediately. This rigorous protocol guarantees that generated antibodies are genuinely conditioned upon the unique stereochemical and electrostatic landscape of the target epitope.}{Как зафиксировано в \tabref{tab:antigen-tests}, любая версия модели, сохраняющая высокую предсказанную аффинность при подмене антигена или перемешивании координат эпитопа, немедленно бракуется на квалификационном шлюзе. Этот протокол гарантирует, что сгенерированные антитела строго адаптированы к уникальному физическому ландшафту целевого эпитопа.}

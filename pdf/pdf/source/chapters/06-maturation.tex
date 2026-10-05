@@ -1,0 +1,225 @@
+\chapter{\bi{Maturation, humanization and molecular liabilities}{Созревание, гуманизация и~молекулярные дефекты}}\label{ch:maturation}
+\chaptermark{\bi{Maturation and liabilities}{Созревание и дефекты}}
+
+\section{\bi{Bounded edit neighborhoods and parent-conditioned generative sampling}{Ограниченные окрестности редактирования и генерация от родительской конструкции}}
+
+\bi{In therapeutic antibody development, lead optimization frequently begins not from a blank slate, but from an existing monoclonal antibody or single-domain VHH construct whose baseline antigen engagement is already validated. The objective of \emph{in silico affinity maturation} is to navigate the immediate sequence and conformational neighborhood of this parent molecule to enhance binding potency, improve developability, eliminate degradation liabilities, and increase human sequence nativeness, while strictly preserving the verified epitope binding mode~\cite{origin-1,abbibench}.}{В разработке терапевтических антител оптимизация часто начинается не с чистого листа, а с существующего моноклонального антитела или VHH-конструкции, связывание которой с антигеном уже подтверждено. Цель \emph{компьютерного аффинного созревания} — исследовать локальную окрестность последовательностей и конформаций этой родительской молекулы для усиления аффинности, улучшения технологичности, устранения химических дефектов и повышения гуманизированности при строгом сохранении доказанного режима связывания с эпитопом~\cite{origin-1,abbibench}.}
+
+\bi{Let $s^{(0)} \in \mathcal{A}^L$ denote the primary amino acid sequence of the parent antibody of length $L$ over the 20-letter canonical alphabet $\mathcal{A}$. Let $\mathcal{D} \subseteq \{1, \dots, L\}$ denote the set of permitted mutation positions (typically restricted to the complementarity-determining regions CDR-H1, CDR-H2, and CDR-H3, or specific framework back-mutation positions), while its complement $\mathcal{D}^c = \{1, \dots, L\} \setminus \mathcal{D}$ represents protected positions where no substitution is permitted. The admissible sequence neighborhood with maximum edit budget $k \in \mathbb{N}$ is defined as:
+\begin{equation}\label{eq:edit-neighborhood}
+\mathcal{V}_k\big(s^{(0)}\big) = \left\{ s \in \mathcal{A}^L : d_H\big(s, s^{(0)}\big) \le k, \quad s_{\mathcal{D}^c} = s_{\mathcal{D}^c}^{(0)}, \quad C_{\mathrm{construct}}(s) = 1 \right\},
+\end{equation}
+where $d_H(s, s^{(0)}) = \sum_{j=1}^L \mathbf{1}\{s_j \ne s_j^{(0)}\}$ denotes the Hamming distance counting substituted residues under an IMGT-aligned coordinate mapping, and $C_{\mathrm{construct}}(s) \in \{0, 1\}$ is a boolean indicator certifying the absence of fatal sequence defects (e.g., stop codons, frame disruptions, or broken canonical framework disulfides). When an exact number of substitutions $k$ is requested, sampling conditions on the spherical shell $\mathcal{W}_k = \mathcal{V}_k \cap \{ s : d_H(s, s^{(0)}) = k \}$.}{Пусть $s^{(0)} \in \mathcal{A}^L$ обозначает исходную аминокислотную последовательность родительского антитела длины $L$ над алфавитом $\mathcal{A}$. Пусть $\mathcal{D} \subseteq \{1, \dots, L\}$ задаёт подмножество разрешённых позиций для мутаций (обычно ограниченное гипервариабельными петлями CDR-H1, CDR-H2 и CDR-H3 либо позициями каркаса), а его дополнение $\mathcal{D}^c = \{1, \dots, L\} \setminus \mathcal{D}$ обозначает защищённые позиции. Допустимая окрестность последовательностей с максимальным бюджетом замен $k \in \mathbb{N}$ определяется формулой:
+\begin{equation}\label{eq:edit-neighborhood}
+\mathcal{V}_k\big(s^{(0)}\big) = \left\{ s \in \mathcal{A}^L : d_H\big(s, s^{(0)}\big) \le k, \quad s_{\mathcal{D}^c} = s_{\mathcal{D}^c}^{(0)}, \quad C_{\mathrm{construct}}(s) = 1 \right\},
+\end{equation}
+где $d_H(s, s^{(0)}) = \sum_{j=1}^L \mathbf{1}\{s_j \ne s_j^{(0)}\}$ — расстояние Хэмминга по нумерации IMGT, а $C_{\mathrm{construct}}(s) \in \{0, 1\}$ — индикатор отсутствия грубых дефектов (стоп-кодонов или нарушения дисульфидных связей остова). При запросе фиксированного числа замен условие накладывается на сферический слой $\mathcal{W}_k = \mathcal{V}_k \cap \{ s : d_H(s, s^{(0)}) = k \}$.}
+
+\bi{To explore $\mathcal{V}_k(s^{(0)})$ generatively, Omniverso uses a continuous-to-discrete flow perturbation protocol. Let $q^{(0)} = E_\phi(s^{(0)}, \mathbf{x}^{(0)})$ denote the latent representation of the parent structure under the generative encoder. A controlled Gaussian perturbation with noise scale $\sigma \in (0, 1)$ corrupts the latent state:
+\begin{equation}\label{eq:latent-noise-maturation}
+q_\sigma^{(0)} = (1 - \sigma) q^{(0)} + \sigma \, \epsilon, \qquad \epsilon \sim \mathcal{N}\big(0, \, C_0\big),
+\end{equation}
+where $C_0$ is the centered monomer base covariance matrix. Integrating the generative flow matching vector field $v_\theta(q, t, c)$ forward from $t = \sigma$ to $t = 1$ under target antigen context $c$, followed by discrete stereochemical decoding, defines an empirical proposal kernel $Q_\sigma(s \mid s^{(0)}, c)$.}{Для генеративного исследования $\mathcal{V}_k(s^{(0)})$ Omniverso применяет протокол непрерывно-дискретного возмущения. Пусть $q^{(0)} = E_\phi(s^{(0)}, \mathbf{x}^{(0)})$ — латентное представление родительской структуры. Контролируемый шум с амплитудой $\sigma \in (0, 1)$ возмущает латентное состояние:
+\begin{equation}\label{eq:latent-noise-maturation}
+q_\sigma^{(0)} = (1 - \sigma) q^{(0)} + \sigma \, \epsilon, \qquad \epsilon \sim \mathcal{N}\big(0, \, C_0\big),
+\end{equation}
+где $C_0$ — ковариационная матрица базового распределения. Интегрирование поля скоростей $v_\theta(q, t, c)$ от момента $t = \sigma$ до $t = 1$ при контексте антигена $c$ с последующим декодированием задаёт ядро предложения $Q_\sigma(s \mid s^{(0)}, c)$.}
+
+\bi{The noise amplitude $\sigma$ modulates the expected edit distance $\E[d_H] = \widehat{k}(\sigma, L)$, which is strictly monotonically increasing in $\sigma$. The exact accepted maturation proposal distribution is:
+\begin{equation}\label{eq:maturation-kernel}
+Q_{\sigma, k}^{\mathrm{acc}}\big(s \mid s^{(0)}, c\big) = \frac{Q_\sigma\big(s \mid s^{(0)}, c\big) \, \mathbf{1}\big\{s \in \mathcal{V}_k(s^{(0)})\big\}}{Q_\sigma\big(\mathcal{V}_k(s^{(0)}) \mid s^{(0)}, c\big)}.
+\end{equation}
+In practical operation with a finite attempt quota $R \in \mathbb{N}$, if all $R$ independent draws violate the edit boundary ($s \notin \mathcal{V}_k$), the campaign logs an explicit proposal rejection event, with total failure probability $\big(1 - Q_\sigma(\mathcal{V}_k)\big)^R$. This rejection rate is recorded as an algorithmic efficiency metric; rejected variants are never counted toward generation throughput.}{Амплитуда шума $\sigma$ определяет математическое ожидание числа мутаций $\E[d_H] = \widehat{k}(\sigma, L)$, строго монотонно возрастающее по $\sigma$. Точный закон принятого предложения имеет вид:
+\begin{equation}\label{eq:maturation-kernel}
+Q_{\sigma, k}^{\mathrm{acc}}\big(s \mid s^{(0)}, c\big) = \frac{Q_\sigma\big(s \mid s^{(0)}, c\big) \, \mathbf{1}\big\{s \in \mathcal{V}_k(s^{(0)})\big\}}{Q_\sigma\big(\mathcal{V}_k(s^{(0)}) \mid s^{(0)}, c\big)}.
+\end{equation}
+При конечном лимите попыток $R \in \mathbb{N}$ вероятность того, что все $R$ попыток выйдут за границы бюджета, равна $\big(1 - Q_\sigma(\mathcal{V}_k)\big)^R$. Эта доля неудач фиксируется как метрика эффективности; отклонённые варианты не учитываются в полезной производительности генератора.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[science diagram]
+
+% Panel A: Maturation Architecture Pipeline
+\begin{scope}[local bounding box=panelA]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.8) {\bi{(a) Multi-stage affinity maturation pipeline}{(a) Конвейер компьютерного созревания аффинности}};
+
+% Top Row: In silico Generation
+\node[box, text width=23mm, align=center] (parent) at (0,3.3) {
+  \bi{\textbf{Parent Lead}\\$s^{(0)}, q^{(0)}$\\\scriptsize Validated template}{
+      \textbf{Родитель}\\$s^{(0)}, q^{(0)}$\\\scriptsize Проверенный лидер}
+};
+
+\node[tbox, text width=22mm, align=center, right=4mm of parent] (noise) {
+  \bi{\textbf{Latent Noise}\\$q_\sigma \sim \mathcal{N}$\\\scriptsize Scale $\sigma \in [0.1, 0.4]$}{
+      \textbf{Возмущение}\\$q_\sigma \sim \mathcal{N}$\\\scriptsize Масштаб $\sigma$}
+};
+
+\node[tbox, text width=22mm, align=center, right=4mm of noise] (denoise) {
+  \bi{\textbf{Guided Flow}\\Integrate $v_\theta$\\\scriptsize Epitope conditioned}{
+      \textbf{Снос}\\Интеграл $v_\theta$\\\scriptsize Контекст эпитопа}
+};
+
+% Bottom Row: Multi-Tier Screening
+\node[box, text width=20mm, align=center] (decode) at (4.8,1.1) {
+  \bi{\textbf{Decoded}\\$s \in \mathcal{A}^L, \mathbf{x}$\\\scriptsize All-atom}{
+      \textbf{Декодер}\\$s \in \mathcal{A}^L, \mathbf{x}$\\\scriptsize Атомы}
+};
+
+\node[obox, text width=20mm, align=center, left=3mm of decode] (budget) {
+  \bi{\textbf{Budget}\\$d_H \le k$\\\scriptsize Edit limit}{
+      \textbf{Бюджет}\\$d_H \le k$\\\scriptsize Замены}
+};
+
+\node[tbox, text width=21mm, align=center, left=3mm of budget] (screen) {
+  \bi{\textbf{Screen}\\AbNatiV\\\scriptsize PTM \& deamid.}{
+      \textbf{Фильтр}\\AbNatiV\\\scriptsize ПТМ и дезам.}
+};
+
+\draw[arr] (parent) -- (noise);
+\draw[arr] (noise) -- (denoise);
+\draw[arr] (denoise) -| (decode);
+\draw[arr] (decode) -- (budget);
+\draw[arr] (budget) -- node[above, font=\tiny\sffamily\bfseries, text=InkTeal] {\bi{Pass}{Да}} (screen);
+\draw[arr] (budget.south) -- ++(0,-0.35) node[below, font=\tiny\sffamily, text=BurgundySlate] {\bi{Reject ($d_H > k$)}{Брак ($d_H > k$)}};
+\draw[arr] (screen.west) -- ++(-0.35,0) node[left, box, text width=17mm, align=center, font=\tiny] {\bi{\textbf{Released}\\$\Delta\Delta\widehat{G} \le 0$}{\textbf{Лидер}\\$\Delta\Delta\widehat{G} \le 0$}};
+\end{scope}
+
+% Panel B: Pareto Front of Affinity Gain vs Mutation Distance
+\begin{scope}[shift={(7.5,0)},local bounding box=panelB]
+\node[anchor=south west,font=\bfseries\sffamily\small] at (-0.2,4.7) {\bi{(b) Affinity gain vs mutation distance $d_H$}{(b) Выигрыш аффинности vs число мутаций $d_H$}};
+
+\begin{axis}[
+  at={(0,0)},
+  width=65mm,
+  height=45mm,
+  xlabel={$d_H(s, s^{(0)})$ \bi{(Hamming edit distance)}{(число замен остатков)}},
+  ylabel={$\Delta\Delta\widehat{G}$ \bi{(kcal/mol, affinity change)}{(ккал/моль, $\Delta\Delta G$)}},
+  xmin=-0.5, xmax=7.5, ymin=-3.2, ymax=1.2,
+  xtick={0,1,2,3,4,5,6,7},
+  legend pos=north east,
+  legend style={font=\tiny,fill=white,fill opacity=0.92,draw=gray!30},
+  grid=major, grid style={dotted,gray!30}
+]
+% Shaded exclusion zone for d_H > 4
+\fill[red!10] (axis cs:4.0,-3.2) rectangle (axis cs:7.5,1.2);
+\node[font=\tiny\bfseries,red!80,anchor=north] at (axis cs:5.8,1.1) {\bi{Excluded ($d_H > k$)}{Запрещено ($d_H > k$)}};
+
+% Parent reference
+\fill[NavySlate] (axis cs:0,0) circle (3pt) node[right=2pt,font=\tiny\bfseries] {\bi{Parent}{Родитель}};
+
+% Suboptimal candidates
+\addplot[gray!60,only marks,mark=*,mark size=1.5pt] coordinates{
+  (1,-0.2)(1,0.4)(1,0.8)(2,-0.5)(2,0.1)(2,0.6)
+  (3,-1.1)(3,-0.4)(3,0.3)(4,-1.4)(4,-0.6)(4,0.2)
+  (5,-1.9)(5,-1.0)(6,-2.4)(6,-1.3)(7,-2.8)
+};
+\addlegendentry{\bi{Explored variants}{Варианты}}
+
+% Pareto optimal frontier
+\addplot[ForestGreen,very thick,mark=square*,mark size=2pt] coordinates{
+  (0,0.0)(1,-0.85)(2,-1.65)(3,-2.30)(4,-2.75)
+};
+\addlegendentry{\bi{Pareto leads}{Фронт Парето}}
+
+\draw[densely dashed,red!80,thick] (axis cs:4.0,-3.2) -- (axis cs:4.0,1.2);
+\node[font=\tiny\bfseries,red!80,anchor=south east] at (axis cs:3.9,-3.0) {$k = 4$ \bi{budget}{лимит}};
+\end{axis}
+\end{scope}
+
+\end{tikzpicture}
+\caption[\bi{Parent-conditioned in silico affinity maturation pipeline and Pareto trade-off}{Пайплайн компьютерного созревания антител и компромисс Парето}]{\textbf{\bi{Parent-conditioned in silico affinity maturation pipeline and Pareto optimization.}{Конвейер компьютерного созревания аффинности и оптимизация Парето.}} \bi{(a)~The multi-stage maturation protocol: starting from a validated parent antibody $s^{(0)}, q^{(0)}$, controlled latent noise $q_\sigma$ is injected, followed by epitope-conditioned flow matching. Decoded all-atom candidates are filtered through a strict edit distance budget $d_H(s, s^{(0)}) \le k$, an automated chemical liability screen (PTMs, deamidation, isomerisation), and deep humanization assessments (AbNatiV and OASis 9-mer repertoires) before lead release. (b)~Pareto frontier between binding affinity improvement $\Delta\Delta\widehat{G}$ and sequence edit distance $d_H$: conservative single-point and double-point mutants retain high developability and sequence nativeness while achieving substantial affinity gains ($\Delta\Delta\widehat{G} \le -1.6\,\mathrm{kcal/mol}$); mutations beyond the budget $k=4$ (shaded red) are rejected to preserve developability.}{(a)~Многостадийный протокол созревания: от проверенного родительского антитела $s^{(0)}, q^{(0)}$ латентное состояние возмущается калиброванным шумом $q_\sigma$ и переносится потоком к эпитопу. Полноатомные кандидаты фильтруются через жёсткий бюджет мутаций $d_H(s, s^{(0)}) \le k$, скрининг химических дефектов (ПТМ, дезамидирование, изомеризация) и оценку гуманизированности (AbNatiV и 9-меры OASis) перед одобрением. (b)~Фронт Парето между выигрышем аффинности $\Delta\Delta\widehat{G}$ и числом мутаций $d_H$: единичные и двойные мутанты сохраняют технологичность и природный профиль, обеспечивая значительный прирост аффинности ($\Delta\Delta\widehat{G} \le -1{,}6$\,ккал/моль); варианты с $d_H > 4$ (красная зона) отсекаются для гарантии стабильности.}}\label{fig:maturation}
+\end{figure}
+
+\section{\bi{Framework identity, sequence nativeness and structural humanization}{Идентичность каркаса, соответствие репертуару и структурная гуманизация}}\label{sec:humanization}
+
+\bi{Antibodies derived from non-human immunizations (murine, rabbit, or camelid heavy-chain single-domain VHH antibodies) provoke potent anti-drug antibody (ADA) immune responses in humans, leading to accelerated therapeutic clearance and adverse anaphylactic reactions. \emph{Humanization} remodels the non-human antibody scaffold to maximize compatibility with the human immune repertoire while preserving the functional geometry of the paratope.}{Антитела, полученные иммунизацией животных (мышей, кроликов или верблюжьих VHH), вызывают образование антител против препарата (ADA), что ведёт к быстрому выведению молекулы и анафилаксии. \emph{Гуманизация} ремоделирует каркас антитела для максимального соответствия иммунному репертуару человека при сохранении функциональной геометрии паратопа.}
+
+\bi{A pervasive failure in naive humanization protocols is conflating three distinct mathematical measures of human likeness:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Germline Sequence Identity:} Computes the fraction of identical aligned residues between the candidate framework and the closest human germline $V$ and $J$ genes: $\operatorname{ID}_{\mathrm{germ}}(s) = \frac{1}{|\mathrm{FR}|} \sum_{j \in \mathrm{FR}} \mathbf{1}\{s_j = s_j^{\mathrm{human}}\}$.
+\item \textbf{Deep Repertoire Nativeness (AbNatiV score):} Evaluates the log-likelihood of the full variable domain under deep auto-regressive and equivariant models trained on millions of natural human antibodies~\cite{abnativ}:
+\begin{equation}\label{eq:abnativ-score}
+\mathcal{S}_{\mathrm{nat}}(s) = \log p_{\mathrm{human}}\big(s_1, \dots, s_L \mid \mathbf{x}\big).
+\end{equation}
+\item \textbf{Peptide-Frequency Repertoire Coverage (OASis score):} Computes the proportion of overlapping 9-mer peptides in the antibody variable sequence that appear with high prevalence in the Observed Antibody Space (OAS)~\cite{oas,biophi}:
+\begin{equation}\label{eq:oasis-score}
+\operatorname{OASis}(s) = \frac{1}{L - 8} \sum_{j=1}^{L-8} \mathbf{1}\Big\{ \operatorname{count}_{\mathrm{OAS}}\big(s_{j:j+8}\big) \ge \tau_{\mathrm{prevalence}} \Big\}.
+\end{equation}
+\end{enumerate}
+These three metrics describe fundamentally different biological properties. Crucially, an increase in raw germline identity does \emph{not} algebraically imply an increase in AbNatiV nativeness or OASis coverage: introducing canonical human residues at positions that clash with the non-human CDR packing creates severe structural strain, lowering deep nativeness~\cite{abnativ,biophi}. Omniverso requires reporting all three metrics independently.}{Распространённая ошибка наивной гуманизации — смешение трёх принципиально различных математических метрик:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Идентичность зародышевой линии:} доля совпадений остатков каркаса с ближайшими человеческими $V$- и $J$-генами: $\operatorname{ID}_{\mathrm{germ}}(s) = \frac{1}{|\mathrm{FR}|} \sum_{j \in \mathrm{FR}} \mathbf{1}\{s_j = s_j^{\mathrm{human}}\}$.
+\item \textbf{Глубинное соответствие репертуару (балл AbNatiV):} логарифм правдоподобия вариабельного домена по глубокой модели, обученной на миллионах природных антител человека~\cite{abnativ}:
+\begin{equation}\label{eq:abnativ-score}
+\mathcal{S}_{\mathrm{nat}}(s) = \log p_{\mathrm{human}}\big(s_1, \dots, s_L \mid \mathbf{x}\big).
+\end{equation}
+\item \textbf{Частотное покрытие репертуара (балл OASis):} доля перекрывающихся 9-меров, часто встречающихся в базе данных Observed Antibody Space (OAS)~\cite{oas,biophi}:
+\begin{equation}\label{eq:oasis-score}
+\operatorname{OASis}(s) = \frac{1}{L - 8} \sum_{j=1}^{L-8} \mathbf{1}\Big\{ \operatorname{count}_{\mathrm{OAS}}\big(s_{j:j+8}\big) \ge \tau_{\mathrm{prevalence}} \Big\}.
+\end{equation}
+\end{enumerate}
+Эти три критерия описывают разные свойства. Рост идентичности каркаса \emph{не влечёт} автоматического роста оценки AbNatiV или OASis: замена остатка на канонический человеческий может вызвать стерический конфликт с петлями CDR, резко снижая глубинную стабильность~\cite{abnativ,biophi}. Omniverso предписывает независимый учёт всех трёх показателей.}
+
+\bi{Special biochemical safeguards govern single-domain VHH antibodies. In conventional human VH domains, Framework 2 contains a conserved hydrophobic tetrad at IMGT positions 42, 49, 50, and 52 (typically V42, G49, L50, W52) that forms the obligate hydrophobic interface with the light chain (VL). In camelid VHH nanobodies, this region is remodeled with hydrophilic hallmark substitutions: F42/Y42, E49, R50, and G52/F52~\cite{vhh-review}. Blindly ``humanizing'' these VHH hallmarks back to human hydrophobic residues (e.g., mutating R50 $\to$ L50) exposes an unpartnered hydrophobic patch to solvent, inducing immediate aggregation. Omniverso enforces explicit structural profile constraints that protect VHH hallmark positions unless a compensatory hydrophilic framework remodeling is co-designed.}{Особые правила действуют для однодоменных антител VHH (нанотел). В классических человеческих VH-доменах каркас FR2 содержит гидрофобную тетраду в позициях IMGT 42, 49, 50 и 52 (обычно V42, G49, L50, W52), образующую контактную поверхность с лёгкой цепью (VL). У верблюжьих VHH этот участок гидрофилизирован характерными маркерными заменами: F42/Y42, E49, R50 и G52/F52~\cite{vhh-review}. Слепая «гуманизация» этих позиций обратно в гидрофобные остатки человека (например, R50 $\to$ L50) обнажает гидрофобное пятно в растворитель, вызывая немедленную агрегацию. Omniverso накладывает структурный профиль, защищающий эти позиции, если не выполнено компенсаторное гидрофильное ремоделирование.}
+
+\section{\bi{Chemical degradation channels and developability profiling}{Каналы химической деградации и профилирование технологичности}}\label{sec:chemical-liabilities}
+
+\bi{Even an antibody with sub-nanomolar affinity is therapeutically useless if it degrades rapidly during manufacturing, purification, or shelf-life storage. Sequence motifs identify potential degradation liabilities, but three-dimensional structural context dictates whether a motif is physically exposed, structurally constrained, or chemically reactive~\cite{sydow,jain-developability-risks}. Omniverso screens all generated candidates across six mandatory developability channels (\tabref{tab:liability}):
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Asparagine Deamidation:} The non-enzymatic hydrolysis of Asn sidechains through a cyclic succinimide intermediate produces a mixture of aspartate and isoaspartate, altering CDR charge and eliminating binding. Susceptible motifs include $\mathrm{NG}$, $\mathrm{NS}$, $\mathrm{NN}$, and $\mathrm{NH}$. The reaction rate is governed by conformational flexibility and solvent exposure: a buried or structurally rigid $\mathrm{NG}$ motif in a $\beta$-sheet is kinetically inert, whereas a solvent-exposed $\mathrm{NG}$ in an unconstrained CDR-H3 loop deamidates within days at neutral pH.
+\item \textbf{Aspartate Isomerization:} Acid- or base-catalyzed conversion of Asp to isoaspartate via cyclic succinimide, prevalent in $\mathrm{DG}$, $\mathrm{DS}$, and $\mathrm{DT}$ motifs, introducing a kink in the peptide backbone.
+\item \textbf{Methionine and Tryptophan Oxidation:} Solvent-accessible Met and Trp residues in CDR loops are vulnerable to reactive oxygen species (ROS), converting hydrophobic sidechains into polar sulfoxide or kynurenine derivatives that disrupt paratope packing.
+\item \textbf{Unpaired Free Cysteines:} Any odd number of cysteine residues or unformed disulfide bond leaves a reactive free thiol ($-\mathrm{SH}$) that forms intermolecular covalent disulfide crosslinks, causing irreversible aggregation.
+\item \textbf{Hydrophobic Surface Patches:} Spatially contiguous solvent-accessible hydrophobic patches exceeding $400\text{ \AA}^2$ mediate non-specific hydrophobic interactions, leading to precipitation and poor colloidal stability.
+\item \textbf{Positive Charge Patches:} Clustered basic residues ($\mathrm{Arg}, \mathrm{Lys}$) within paratopes promote non-specific binding to negatively charged cellular membranes, accelerating in vivo clearance.
+\end{enumerate}}{Даже антитело с пикомолярной аффинностью непригодно для клиники, если оно деградирует при наработке или хранении. Мотивы последовательности указывают на потенциальные дефекты, но трёхмерный структурный контекст определяет реальную доступность и химическую активность участка~\cite{sydow,jain-developability-risks}. Omniverso оценивает кандидатов по шести обязательным каналам (\tabref{tab:liability}):
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Дезамидирование аспарагина:} неферментативный гидролиз Asn через сукцинимидный цикл даёт смесь аспартата и изоаспартата, меняя заряд и разрушая связывание. Уязвимые мотивы: $\mathrm{NG}$, $\mathrm{NS}$, $\mathrm{NN}$, $\mathrm{NH}$. Скорость зависит от гибкости петли и доступности растворителю: мотив $\mathrm{NG}$ внутри жёсткого $\beta$-листа стабилен, тогда как в гибкой петле CDR-H3 он дезамидируется за считанные дни.
+\item \textbf{Изомеризация аспартата:} превращение Asp в изоаспартат через сукцинимид (мотивы $\mathrm{DG}$, $\mathrm{DS}$, $\mathrm{DT}$), приводящее к излому остова.
+\item \textbf{Окисление метионина и триптофана:} доступные растворителю Met и Trp окисляются активными формами кислорода в полярные производные, нарушая плотную упаковку паратопа.
+\item \textbf{Свободные неспаренные цистеины:} нечётное число остатков Cys оставляет свободный тиол ($-\mathrm{SH}$), образующий межмолекулярные дисульфидные сшивки и необратимую агрегацию.
+\item \textbf{Гидрофобные пятна поверхности:} непрерывные пятна площадью свыше $400\text{ \AA}^2$ вызывают неспецифические взаимодействия и выпадение в осадок.
+\item \textbf{Положительно заряженные пятна:} кластеры остатков $\mathrm{Arg}$ и $\mathrm{Lys}$ в CDR ускоряют клиренс за счёт неспецифического связывания с мембранами.
+\end{enumerate}}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[\bi{Biophysical liability channels and qualification thresholds}{Каналы биофизических дефектов и пороги квалификации}]{\bi{Comprehensive developability screening ledger evaluated across all generated candidate antibodies in Omniverso.}{Сводный регистр проверки технологичности, обязательный для всех генерируемых антител в Omniverso.}}\label{tab:liability}
+\begin{tabularx}{\textwidth}{P{.24\textwidth} P{.24\textwidth} P{.28\textwidth} X}
+\hline
+\bi{Liability Dimension}{Канал проверки} & \bi{Evaluation Metric}{Метрика оценки} & \bi{Physical Interpretation and Risk}{Физический смысл и тип риска} & \bi{Mandatory Qualification Threshold}{Порог допуска к синтезу} \\
+\hline
+\bi{Sequence Liability}{Химический мотив} & \bi{Motif occurrence in CDR loops}{Присутствие мотива в петлях CDR} & \bi{Asn deamidation ($\mathrm{NG/NS}$), Asp isomerization ($\mathrm{DG}$), Met oxidation}{Дезамидирование ($\mathrm{NG}$), изомеризация ($\mathrm{DG}$), окисление Met} & \bi{0 motifs with $\text{SASA} > 30\text{ \AA}^2$}{0 мотивов с $\text{SASA} > 30\text{ \AA}^2$} \\
+\bi{Free Cysteine}{Свободный цистеин} & \bi{Total cysteine count modulo 2}{Чётность числа остатков Cys} & \bi{Unpaired thiol ($-\mathrm{SH}$); induces covalent aggregation}{Неспаренный тиол; вызывает агрегацию молекул} & \bi{Unpaired Cys $\equiv 0$ strictly}{Неспаренные Cys $\equiv 0$ строго} \\
+\bi{Hydrophobic Patches}{Гидрофобные пятна} & \bi{Spatial patch area ($\text{\AA}^2$)}{Площадь пятна ($\text{\AA}^2$)} & \bi{Contiguous hydrophobic clusters; causes precipitation}{Кластеры гидрофобности; вызывают осаждение} & \bi{Max patch $\le 350\text{ \AA}^2$}{Макс. пятно $\le 350\text{ \AA}^2$} \\
+\bi{Positive Charge}{Положительный заряд} & \bi{$\sum_{i \in \mathrm{CDR}} q_i$ at pH 7.4}{$\sum_{i \in \mathrm{CDR}} q_i$ при pH 7{,}4} & \bi{Paratope charge patch; causes rapid non-specific clearance}{Заряд CDR; ускоряет неспецифический клиренс} & $-1.0 \le Q_{\mathrm{CDR}} \le +3.0$ \\
+\bi{Thermal Stability}{Термостойкость} & \bi{Predicted $T_m$ via JEPA / DSF}{Предсказанная $T_m$ по DSF} & \bi{Conformational resistance to thermal denaturation}{Устойчивость к денатурации и разворачиванию} & $\widehat{T}_m \ge 68.0^\circ\text{C}$ \\
+\bi{Polyreactivity}{Полиреактивность} & \bi{PSR surrogate score}{Оценка полиреактивности PSR} & \bi{Off-target binding to baculovirus particles and DNA}{Внецелевое связывание с ДНК и бакуловирусом} & \bi{$\mathcal{S}_{\mathrm{PSR}} \le 0.15$ (clean lead)}{$\mathcal{S}_{\mathrm{PSR}} \le 0{,}15$ (чистый профиль)} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{\bi{Glycosylation sequons and dynamic antigen accessibility}{Сайты гликозилирования и динамическая доступность антигена}}\label{sec:glyco-maturation}
+
+\bi{A canonical $N$-linked glycosylation sequon is defined by the tripeptide motif $\mathrm{N}\text{-}\mathrm{X}\text{-}[\mathrm{S/T}]$, where $\mathrm{X}$ is any canonical amino acid except proline ($\mathrm{X} \ne \mathrm{P}$). In variable domains, an $N$-glycan sequon in or immediately flanking a CDR loop represents a high-risk liability: bulky oligosaccharide branches attached by eukaryotic host cells (CHO or HEK293) sterically occlude the paratope, destroying antigen binding, or induce significant manufacturing batch-to-batch heterogeneity~\cite{fab-glycosylation}. However, motif presence alone does not guarantee glycosylation: local backbone conformation, folding kinetics, and proximity to domain boundaries affect enzymatic oligosaccharyltransferase transfer. Omniverso screens for sequons across all assembled candidate chains, treating any CDR sequon as a mandatory rejection criterion unless explicitly intended for site-specific conjugation.}{Канонический сайт $N$-гликозилирования задаётся мотивом $\mathrm{N}\text{-}\mathrm{X}\text{-}[\mathrm{S/T}]$, где $\mathrm{X} \ne \mathrm{P}$. Наличие такого сайта в петлях CDR несёт высокий риск: массивные гликановые деревья, синтезируемые клетками экспрессии (CHO или HEK293), стерически блокируют связывание с антигеном и создают гетерогенность серий препарата~\cite{fab-glycosylation}. Однако мотив не всегда гликозилируется: важны локальная конформация и доступность ферменту. Omniverso проверяет всю последовательность и безусловно бракует сайты в CDR, если они не заложены специально.}
+
+\bi{Conversely, on the antigen target, dense $N$- and $O$-linked glycans dynamically shield underlying protein epitopes. To accurately evaluate paratope accessibility, Omniverso incorporates ensemble glycan accessibility scores derived from GlycoSHIELD conformer distributions~\cite{glycoshield}:
+\begin{equation}\label{eq:glycan-accessibility-formal}
+a_i = \sum_{g=1}^{K_g} \pi_g \, \mathbf{1}\big\{ \text{epitope site } i \text{ unshielded in glycan conformer } g \big\},
+\end{equation}
+where $\pi_g$ is the conformational Boltzmann weight of glycan snapshot $g$. Maturation trajectories optimize contact allocation strictly against accessible surface patches ($a_i > 0.40$), preventing particles from converging toward biologically occluded protein surfaces.}{С другой стороны, на стороне антигена поверхностные гликаны динамически экранируют белковые эпитопы. Для точного расчёта доступности Omniverso интегрирует конформационные распределения GlycoSHIELD~\cite{glycoshield}:
+\begin{equation}\label{eq:glycan-accessibility-formal}
+a_i = \sum_{g=1}^{K_g} \pi_g \, \mathbf{1}\big\{ \text{остаток эпитопа } i \text{ доступен в конформации } g \big\},
+\end{equation}
+где $\pi_g$ — больцмановский вес позы гликана $g$. Оптимизация контактов ведётся строго по доступным остаткам ($a_i > 0{,}40$), предотвращая посадку на экранированные участки.}
+
+\section{\bi{Class-II HLA immunogenicity and somatic hypermutation priors}{Иммуногенность по HLA класса II и априорные модели гипермутаций}}\label{sec:mhc-shm}
+
+\bi{To evaluate prospective clinical immunogenicity, Omniverso incorporates an in silico Class-II Major Histocompatibility Complex (MHC-II / HLA-DRB1) presentation channel. Overlapping 15-mer peptide fragments covering the candidate antibody sequence, with particular focus on CDR-framework junctions and engineered framework mutations, are scanned across a normative reference panel of the 27 most prevalent global HLA-DRB1 alleles using NetMHCIIpan~\cite{netmhciipan}. A candidate peptide with predicted binding percentile rank $< 2.0\%$ is flagged as a putative CD4$^+$ T-cell epitope. The aggregated immunogenic risk score penalizes candidates that introduce novel foreign 9-mer binding cores into previously unexposed framework contexts.}{Для оценки риска иммуногенности Omniverso включает модуль предсказания связывания с молекулами главного комплекса гистосовместимости класса II (MHC-II / HLA-DRB1). Перекрывающиеся 15-мерные пептиды, охватывающие стыки CDR с каркасом и введённые мутации, тестируются по панели 27 наиболее распространённых аллелей HLA-DRB1 с помощью NetMHCIIpan~\cite{netmhciipan}. Пептиды с рангом связывания $< 2{,}0\%$ маркируются как вероятные T-клеточные эпитопы. Штраф накладывается на варианты, формирующие новые чужеродные 9-мерные ядра связывания в каркасе.}
+
+\bi{Finally, during natural affinity maturation in vivo, somatic hypermutation (SHM) is non-random, driven by activation-induced cytidine deaminase (AID) targeting hot-spot nucleotide motifs (e.g., WRCY / RGYW). When optimizing antibody libraries, incorporating the natural S5F 5-mer somatic targeting prior~\cite{s5f} ensures that engineered mutations mirror biologically plausible affinity maturation trajectories rather than introducing artificial, immunogenic substitutions.}{Наконец, в живом организме соматическая гипермутация (SHM) неслучайна и направляется ферментом AID по специфическим мотивам ДНК (WRCY / RGYW). Включение априорной пятимерной модели S5F~\cite{s5f} гарантирует, что генерируемые мутации отражают естественные пути созревания репертуара, исключая искусственные иммуногенные замены.}
+
+\begin{interpretation}{\bi{The dual imperatives of affinity maturation: potency versus developability}{Два императива аффинного созревания: активность против технологичности}}
+\bi{The central challenge of antibody lead optimization is managing the profound biophysical tension between thermodynamic binding affinity and physicochemical developability. Maximizing contact interactions frequently leads naive optimizers to introduce large hydrophobic residues (Trp, Phe, Leu) or charged residues into CDR loops, which dramatically elevates the risk of non-specific binding, aggregation, and poor expression yield. True in silico affinity maturation does not seek the absolute global minimum of an isolated binding energy surrogate; rather, it identifies pareto-optimal variants that achieve non-inferior or superior affinity while simultaneously eliminating chemical degradation liabilities, maintaining high thermal stability, and maximizing human sequence nativeness.}{Главная сложность оптимизации антител — преодоление фундаментального противоречия между термодинамической аффинностью и технологичностью. Стремясь усилить контакты, наивные алгоритмы насыщают петли CDR гидрофобными остатками (Trp, Phe, Leu) или зарядами, что резко повышает агрегацию и неспецифическое связывание. Истинное компьютерное созревание ищет не абстрактный минимум энергии связывания, а парето-оптимальные варианты, сочетающие равную или лучшую аффинность с устранением химических дефектов, высокой термостабильностью и максимальной гуманизированностью.}
+\end{interpretation}

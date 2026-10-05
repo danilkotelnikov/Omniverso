@@ -1,0 +1,187 @@
+\chapter{\bi{The molecular design problem}{Задача молекулярного проектирования}}\label{ch:problem}
+
+\section{\bi{An antibody is an assembled molecule}{Антитело как целостная молекулярная система}}
+
+\bi{Antibody-antigen recognition represents one of the most sophisticated molecular discrimination mechanisms in biological systems. At its physical core, this recognition event is mediated by a highly complementary three-dimensional interface established between the variable domain of an immunoglobulin and an accessible surface patch on a target antigen. In canonical antibody architecture, the binding interface is dominated by six hypervariable loop segments---termed complementarity-determining regions (CDRs: CDR-H1, CDR-H2, CDR-H3 on the heavy chain, and CDR-L1, CDR-L2, CDR-L3 on the light chain)---which are held in precise spatial orientation by conserved antiparallel $\beta$-sheet scaffolds known as framework regions (FR1--FR4). However, reducing antibody engineering to an unconstrained sequence generation task represents a severe physical and biological category error. An antibody sequence specifies only the primary polypeptide string; the realization of a functional paratope depends critically on variable domain pairing, quaternary molecular format, antigen quaternary state, steric accessibility of the epitope, post-translational glycosylation, and the specific physicochemical environment of the testing assay. Following the landmark experimental developability studies of Jain and colleagues~\cite{jain} and the therapeutic antibody profiling framework of Raybould and colleagues~\cite{tap-raybould}, computational antibody engineering must treat sequence, three-dimensional structure, conformational ensemble dynamics, and measurable biophysical endpoints as coupled but distinct tiers of molecular reality.}{Распознавание антигена антителом представляет собой один из наиболее совершенных механизмов молекулярного различения в биологических системах. В физической основе этого процесса лежит образование высококомплементарного трёхмерного интерфейса между вариабельным доменом иммуноглобулина и доступным поверхностным участком антигена. В классической архитектуре антител ключевую роль в формировании этого интерфейса играют гипервариабельные петлевые участки, определяющие комплементарность (CDR: CDR-H1, CDR-H2, CDR-H3 на тяжёлой цепи и CDR-L1, CDR-L2, CDR-L3 на лёгкой цепи), пространственную геометрию которых фиксирует консервативный $\beta$-складчатый каркас (FR1--FR4). Однако сведение задачи проектирования антител к генерации изолированной символьной последовательности является фундаментальным физическим и биологическим упрощением. Первичная структура определяет лишь линейную полипептидную цепь; формирование активного паратопа напрямую зависит от сопряжения вариабельных доменов, формата молекулярной сборки, конформационного состояния антигена, стерической доступности эпитопа, гликозилирования и условий экспериментального анализа. Опираясь на фундаментальные работы Jain и соавторов по исследованию технологичности антител~\cite{jain} и методологию профилирования терапевтических антител Raybould и соавторов~\cite{tap-raybould}, современное вычислительное проектирование обязано рассматривать последовательность, пространственную структуру, ансамблевую динамику и экспериментальные показатели как взаимосвязанные, но строго разграниченные уровни молекулярной реальности.}
+
+\bi{To provide an exact computational foundation, the elementary object in our framework is formalized as an assembled construct tuple $X=(s,x,M)$. Here, $s \in \mathcal{A}^L$ represents the full primary sequence spanning every declared polypeptide chain, linker domain, purification tag, and appended structural element over the 20-letter canonical amino acid alphabet $\mathcal{A}$; $x \in \mathbb{R}^{L \times 37 \times 3}$ contains the Cartesian coordinates of all heavy atoms in Ångströms within the standardized Atom37 coordinate representation; and $M \in \{0,1\}^{L \times 37}$ denotes the exact binary atom-presence mask dictated by residue identity and covalent topology. An antigen condition $c$ encodes the target's primary sequence, quaternary biological assembly, conformational ensemble descriptors, functional post-translational modifications (such as complex glycan shields), and the requested epitope region. A design campaign further mandates the permissible molecular format, admissible mutation boundaries, an explicit specificity panel, computational resource budgets, and an acceptance decision rule. Modifying any single element of this specification defines a fundamentally distinct mathematical and physical problem.}{Для построения строгой вычислительной теории элементарный объект проектирования формализуется как кортеж собранной молекулярной конструкции $X=(s,x,M)$. В этом кортеже $s \in \mathcal{A}^L$ задаёт полную первичную последовательность всех заявленных полипептидных цепей, соединительных линкеров, аффинных меток и служебных фрагментов над каноническим 20-буквенным алфавитом аминокислот $\mathcal{A}$; $x \in \mathbb{R}^{L \times 37 \times 3}$ содержит декартовы координаты всех тяжёлых атомов в ангстремах в рамках стандартного 37-атомного представления Atom37; а $M \in \{0,1\}^{L \times 37}$ представляет собой точную бинарную маску присутствия атомов, определяемую химической структурой каждого остатка. Молекулярное условие по антигену $c$ задаёт первичную структуру мишени, её олигомерное состояние в биологической сборке, конформационные параметры, модификации (включая гликановый щит) и координаты требуемого эпитопа. Проектная кампания дополнительно фиксирует формат молекулы, допустимые позиции модификаций, панель перекрёстной реактивности, вычислительный бюджет и правило принятия решений. Изменение любого из этих параметров порождает принципиально новую математическую и биофизическую задачу.}
+
+\begin{equation}\label{eq:design-problem}
+\mathcal B^\star \in \argmax_{\mathcal B \subseteq \mathcal X_c,\ |\mathcal B|=N}
+F(\mathcal B; c)\quad\text{subject to}\quad R_k(\mathcal B; c)\le\tau_k,\quad k=1,\ldots,K.
+\end{equation}
+
+\bi{In Equation~\eqref{eq:design-problem}, $\mathcal X_c$ designates the space of all physical constructs compatible with molecular condition $c$; $F(\mathcal B; c)$ is a declared portfolio utility function evaluating the collective value of candidate batch $\mathcal B$; and $R_k(\mathcal B; c)$ represent $K$ independent risk and cost functionals constrained by prespecified thresholds $\tau_k$. The batch size $N \in \mathbb{N}_+$ represents the number of distinct molecular constructs to be chemically synthesized or cloned, and is strictly locked before inspecting predicted candidate scores. Equation~\eqref{eq:design-problem} enforces an indispensable conceptual separation between the generative distribution over continuous sequence-structure candidates and the discrete combinatorial selection of an experimental cohort. Furthermore, it provides an exact mathematical definition of campaign infeasibility: if the feasible space satisfying all $K$ risk constraints is empty, the system returns a verified certificate of infeasibility rather than silently relaxing thresholds.}{В уравнении~\eqref{eq:design-problem} через $\mathcal X_c$ обозначено пространство всех физических конструкций, удовлетворяющих молекулярному условию $c$; функционал $F(\mathcal B; c)$ задаёт полезность сформированного портфеля кандидатов $\mathcal B$, а $R_k(\mathcal B; c)$ представляют $K$ независимо определённых функционалов риска и затрат, ограниченных заданными порогами $\tau_k$. Размер портфеля $N \in \mathbb{N}_+$ фиксирует количество уникальных молекулярных конструкций, направляемых на синтез или клонирование, и фиксируется строго до анализа вычислительных оценок кандидатов. Уравнение~\eqref{eq:design-problem} обеспечивает строгое концептуальное разделение между непрерывной генерацией кандидатов и комбинаторным выбором итоговой панели; оно также придаёт строгий математический смысл понятию невыполнимости кампании: если допустимое подмножество, удовлетворяющее всем $K$ ограничениям, пусто, система формирует сертификат невыполнимости, исключая скрытое ослабление критериев отбора.}
+
+\section{\bi{Molecular formats and residue identity}{Форматы молекул и идентичность остатков}}
+
+\bi{Therapeutic antibody engineering employs a diverse spectrum of molecular architectures, each characterized by distinct assembly thermodynamics, steric constraints, and developability profiles. Four primary format classes define the structural envelope:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Single-Domain VHH (Nanobody)}: The autonomous variable domain derived from camelid heavy-chain-only antibodies. Unlike conventional human VH domains, VHH stability does not rely on a partner light chain. Instead, conserved hydrophobic residues in framework 2 (specifically IMGT positions 42, 49, 50, and 52) are replaced by hydrophilic substitutions (e.g., V42F/Y, G49E, L50R, W52G), which prevent non-specific hydrophobic aggregation and facilitate the presentation of extended, flexible CDR-H3 loops often stabilized by non-canonical interloop disulfide bridges~\cite{vhh-review}.
+\item \textbf{Conventional VH Domain}: A heavy-chain variable domain designed to function strictly within a paired heterodimeric context. An isolated conventional VH domain exposes a large hydrophobic patch ($\sim 700\text{--}900~\text{\AA}^2$) that undergoes rapid self-association unless properly shielded by a cognate light chain.
+\item \textbf{Paired Variable Fragment (Fv)}: The non-covalent heterodimer consisting of complete VH and VL domains. The mutual orientation, inter-domain packing angle, and quaternary interface contacts between VH and VL critically modulate paratope geometry and binding competence~\cite{immunomatch}.
+\item \textbf{Single-Chain Variable Fragment (scFv)}: A contiguous polypeptide wherein VH and VL domains are joined via a synthetic peptide linker, classically $(Gly_4Ser)_3$ or $(Gly_4Ser)_4$. Linker length, composition, and domain orientation ($V_H\text{--}V_L$ versus $V_L\text{--}V_H$) dictate rotational freedom and prevent aberrant domain swapping (diabody or multimer formation).
+\item \textbf{Intact Fab and Fc-Containing Immunoglobulins (IgG)}: Inclusion of constant regions ($C_H1$, $C_L$, $C_H2$, $C_H3$), hinge disulfide linkages, and conserved asparagine-linked (N297) carbohydrate moieties that govern systemic half-life and effector functions (ADCC/CDC).
+\end{enumerate}
+A single-domain VHH profile cannot be inferred simply because a structure file lacks coordinates for a light chain; true format validity requires verified germline scaffold compatibility.}{В терапевтической инженерии антител применяется широкий спектр молекулярных форматов, каждый из которых обладает специфической термодинамикой сборки, стерическими ограничениями и профилем стабильности. Выделяются четыре основных формата:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Однодоменные антитела VHH (нанотела)}: Вариабельные домены антител верблюдовых, лишённые лёгких цепей. В отличие от вариабельных доменов человека, стабильность VHH не требует присутствия лёгкой цепи: гидрофобные остатки во втором каркасном участке (позиции IMGT 42, 49, 50 и 52) заменены гидрофильными остатками (например, V42F/Y, G49E, L50R, W52G). Это предотвращает неспецифическую агрегацию и обеспечивает стабильность длинных петель CDR-H3, нередко поддерживаемых неканоническими дисульфидными мостиками~\cite{vhh-review}.
+\item \textbf{Обычный домен VH}: Вариабельный домен тяжёлой цепи, функционирующий исключительно в составе гетеродимера. Изолированный домен VH обнажает обширный гидрофобный участок ($\sim 700\text{--}900~\text{\AA}^2$), что приводит к быстрой ассоциации и выпадению в осадок при отсутствии лёгкой цепи.
+\item \textbf{Парный вариабельный фрагмент (Fv)}: Нековалентный комплекс доменов VH и VL. Взаимная ориентация доменов, угол упаковки и плотность контактов между ними оказывают определяющее влияние на форму паратопа~\cite{immunomatch}.
+\item \textbf{Одноцепочечный вариабельный фрагмент (scFv)}: Непрерывная полипептидная цепь, в которой домены VH и VL соединены гибким пептидным линкером, как правило $(Gly_4Ser)_3$ или $(Gly_4Ser)_4$. Длина линкера и порядок цепей ($V_H\text{--}V_L$ или $V_L\text{--}V_H$) определяют конформационную подвижность и исключают образование олигомеров (диател).
+\item \textbf{Фрагменты Fab и полноразмерные IgG}: Конструкции, содержащие константные домены ($C_H1$, $C_L$, $C_H2$, $C_H3$), дисульфидные связи шарнирной области и N-гликозилирование в домене Fc (N297), определяющее эффекторные функции и фармакокинетику.
+\end{enumerate}
+Отсутствие лёгкой цепи в PDB-файле не даёт оснований присваивать молекуле профиль VHH: статус формата требует проверки характерных каркасных остатков.}
+
+\bi{Residue indexing throughout the platform follows the standardized IMGT unique numbering scheme~\cite{imgt}. An arbitrary tensor array index, an author-assigned crystallographic residue sequence number, and a canonical IMGT coordinate represent three completely different coordinate systems addressing the same physical residue. A bijective, strictly reversible correspondence ledger must preserve all three. Under the IMGT convention, CDR-H1 spans positions 27--38, CDR-H2 covers positions 56--65, and CDR-H3 occupies positions 105--117. When CDR-H3 exceeds 13 residues, insertions are distributed symmetrically around apex positions 111 and 112, generating labels such as $111.1, 111.2, 112.2, 112.1$. Treating these labels as numerical floating-point values or sorting them numerically would scramble the physical sequence order. Automated numbering tools such as ANARCI~\cite{anarci} and ANARCII~\cite{anarcii}, coupled with independent germline alignments via IgBLAST~\cite{igblast}, provide rigorous verification of domain integrity and insertion conventions.}{Индексация аминокислотных остатков опирается на международную систему канонической нумерации IMGT~\cite{imgt}. Порядковый индекс остатка в тензоре модели, авторский номер в кристаллографическом файле и каноническая позиция IMGT представляют собой три принципиально разные системы координат для одного и того же физического остатка. Вычислительная система обеспечивает их строго обратимое сопоставление. По классификации IMGT гипервариабельный участок CDR-H1 занимает позиции 27--38, CDR-H2 охватывает позиции 56--65, а CDR-H3 расположен в позициях 105--117. При длине CDR-H3 более 13 остатков вставки распределяются симметрично относительно вершины петли (позиции 111 и 112), формируя метки вида $111.1, 111.2, 112.2, 112.1$. Попытка сортировки таких меток как десятичных чисел нарушает физическую непрерывность пептидной цепи. Средства автоматической нумерации ANARCI~\cite{anarci} и ANARCII~\cite{anarcii}, усиленные выравниванием зародышевых линий IgBLAST~\cite{igblast}, гарантируют сохранение структуры доменов и корректность размещения вставок.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[science diagram,node distance=6mm]
+% Panel A: Molecular Formats
+\node[font=\small\bfseries\sffamily,anchor=west] at (0, 3.5) {\bi{(a) Therapeutic antibody formats and quaternary chain assembly}{(a) Форматы терапевтических антител и четвертичная сборка}};
+
+% VHH Nanobody
+\draw[fill=PaleBlue!70,draw=InkBlue,thick,rounded corners=1.5mm] (0.2, 0.4) rectangle (2.6, 2.9);
+\node[font=\footnotesize\bfseries\sffamily,text=InkBlue] at (1.4, 2.6) {VHH};
+\draw[fill=PaleOchre,draw=InkOchre,thick,rounded corners=1mm] (0.4, 1.1) rectangle (2.4, 2.1);
+\node[font=\scriptsize\bfseries,text=InkOchre,align=center] at (1.4, 1.6) {\bi{CDR1--CDR3\\(extended H3)}{Петли CDR\\(длинная H3)}};
+\draw[densely dashed,line width=0.8pt,draw=InkBlue!70] (0.6, 0.7) -- node[below,font=\tiny] {S--S} (2.2, 0.7);
+\node[font=\tiny\bfseries,text=InkBlue!80,align=center,below] at (1.4, 0.3) {\bi{Autonomous single domain\\$\sim 15$~kDa}{Однодоменное антитело\\$\sim 15$~кДа}};
+
+% scFv
+\draw[fill=PaleBlue!70,draw=InkBlue,thick,rounded corners=1.5mm] (3.8, 0.4) rectangle (5.5, 2.9);
+\node[font=\footnotesize\bfseries\sffamily,text=InkBlue] at (4.65, 2.6) {VH};
+\draw[fill=PaleOchre,draw=InkOchre,thick,rounded corners=1mm] (3.95, 1.1) rectangle (5.35, 2.1);
+\node[font=\tiny\bfseries,text=InkOchre] at (4.65, 1.6) {CDR-H};
+
+\draw[fill=PaleTeal!70,draw=InkTeal,thick,rounded corners=1.5mm] (6.9, 0.4) rectangle (8.6, 2.9);
+\node[font=\footnotesize\bfseries\sffamily,text=InkTeal] at (7.75, 2.6) {VL};
+\draw[fill=PaleOchre,draw=InkOchre,thick,rounded corners=1mm] (7.05, 1.1) rectangle (8.45, 2.1);
+\node[font=\tiny\bfseries,text=InkOchre] at (7.75, 1.6) {CDR-L};
+
+\draw[decorate,decoration={snake,amplitude=1.0mm,segment length=3mm},line width=1pt,draw=InkOchre] (5.5, 1.6) -- (6.9, 1.6);
+\node[font=\tiny\bfseries,text=InkOchre,above] at (6.2, 1.85) {\bi{$(Gly_4Ser)_3$ linker}{Линкер $(Gly_4Ser)_3$}};
+\node[font=\tiny\bfseries,text=InkBlue!80,align=center,below] at (6.2, 0.3) {\bi{Synthetic scFv pair\\$\sim 28$~kDa}{Синтетическая пара scFv\\$\sim 28$~кДа}};
+
+% Intact IgG (BioRender Architecture)
+\draw[draw=RuleGray!70,fill=PaperCream,rounded corners=1.5mm,line width=0.5pt] (9.6, 0.05) rectangle (14.8, 3.25);
+\node[inner sep=0] at (12.2, 1.7) {\includegraphics[width=4.4cm]{figures/biorender/biorender_igg_architecture.png}};
+\node[font=\tiny\bfseries,text=InkBlue,align=center,below] at (12.2, 0.25) {\bi{Heterotetrameric Intact IgG ($2\mathrm{H}+2\mathrm{L}$) $\sim 150$~kDa (BioRender)}{Гетеротетрамерный интактный IgG ($2\mathrm{H}+2\mathrm{L}$) $\sim 150$~кДа}};
+
+% Panel B: IMGT Domain Topology
+\node[font=\small\bfseries\sffamily,anchor=west] at (0, -0.6) {\bi{(b) Canonical IMGT variable domain coordinates and loop boundaries}{(b) Канонические координаты домена IMGT и границы петель}};
+\node[font=\scriptsize,text=InkBlue,anchor=west] at (0, -1.0) {\bi{Framework $\beta$-sandwich scaffolds (FR1--FR4) supporting hypervariable antigen-binding loops (CDR1--CDR3)}{Каркасный $\beta$-сэндвич (FR1--FR4), поддерживающий гипервариабельные петли связывания (CDR1--CDR3)}};
+
+\begin{scope}[shift={(0.1, -2.4)}]
+\foreach \a/\b/\t/\col/\lbl in {
+  0/2.0/FR1/PaleBlue!75/1--26,
+  2.0/3.5/CDR1/PaleOchre/27--38,
+  3.5/5.5/FR2/PaleBlue!75/39--55,
+  5.5/6.8/CDR2/PaleOchre/56--65,
+  6.8/10.0/FR3/PaleBlue!75/66--104,
+  10.0/12.4/CDR3/PaleOchre/105--117,
+  12.4/14.6/FR4/PaleBlue!75/118--128
+}{
+  \draw[fill=\col,draw=black!75,line width=0.7pt](\a,0) rectangle (\b,0.75);
+  \node[font=\footnotesize\bfseries\sffamily] at ({(\a+\b)/2}, 0.38) {\t};
+  \node[font=\scriptsize\bfseries,text=black!85,below] at ({(\a+\b)/2}, 0) {\lbl};
+}
+% Apex annotation for CDR3
+\draw[-{Stealth[length=1.5mm]},thick,draw=DeepAmber] (11.2, 1.3) -- (11.2, 0.8);
+\node[font=\tiny\bfseries,text=DeepAmber,align=center,above] at (11.2, 1.3) {\bi{Apex 111--112\\Symmetric insertions}{Вершина 111--112\\Симметричные вставки}};
+% Disulfide anchors
+\draw[-{Stealth[length=1.2mm]},draw=InkBlue] (1.7, -0.5) -- (1.7, -0.05);
+\node[font=\tiny\bfseries,text=InkBlue,below] at (1.7, -0.5) {Cys23};
+\draw[-{Stealth[length=1.2mm]},draw=InkBlue] (9.8, -0.5) -- (9.8, -0.05);
+\node[font=\tiny\bfseries,text=InkBlue,below] at (9.8, -0.5) {Cys104};
+\end{scope}
+
+% Panel C: Construct Realization Pipeline
+\node[font=\small\bfseries\sffamily,anchor=west] at (0, -3.9) {\bi{(c) End-to-end construct translation from generative state to assay candidate}{(c) Сквозная трансляция: от генеративного состояния к экспериментальному кандидату}};
+
+\begin{scope}[shift={(0.1, -5.2)}]
+\node[box,text width=3.1cm,minimum height=1.3cm,align=center,fill=PaleBlue!40,draw=InkBlue] (step1) at (1.6, 0) {
+  \textbf{\bi{Generative State $\mathbf{q}$}{Генеративное сост. $\mathbf{q}$}}\\[2pt]
+  \scriptsize\bi{$C\alpha$ coordinates $+$ 8 latents\\$q = (q_x, q_z)$}{$C\alpha$-координаты $+$ 8 латентов\\$q = (q_x, q_z)$}
+};
+\node[tbox,text width=3.3cm,minimum height=1.3cm,align=center,fill=PaleTeal!40,draw=InkTeal] (step2) at (5.7, 0) {
+  \textbf{\bi{Atom-Aware Decoder}{Полноатомный декодер}}\\[2pt]
+  \scriptsize\bi{Sequence $s_d$ logits\\$+$ Atom37 coordinates $y_e$}{Аминокислоты $s_d$\\$+$ координаты Atom37 $y_e$}
+};
+\node[obox,text width=3.2cm,minimum height=1.3cm,align=center,fill=PaleOchre!50,draw=InkOchre] (step3) at (9.8, 0) {
+  \textbf{\bi{Physical Construct $X$}{Конструкция $X$}}\\[2pt]
+  \scriptsize\bi{Affinity tags, linkers\\GlycoSHIELD envelope}{Аффинные метки, линкеры\\Гликановые оболочки}
+};
+\node[box,text width=2.6cm,minimum height=1.3cm,align=center,fill=BurgundyTint!40,draw=BurgundySlate] (step4) at (13.4, 0) {
+  \textbf{\bi{Assay Dossier}{Досье кандидата}}\\[2pt]
+  \scriptsize\bi{Keyed by $\operatorname{Hash}(c)$\\Validation gate G0--G7}{Ключ $\operatorname{Hash}(c)$\\Шлюзы G0--G7}
+};
+\draw[arr,thick] (step1) -- (step2);
+\draw[arr,thick] (step2) -- (step3);
+\draw[arr,thick] (step3) -- (step4);
+\end{scope}
+\end{tikzpicture}
+\caption[\bi{Hierarchical architecture of engineered antibodies}{Иерархическая архитектура проектируемых антител}]{\textbf{\bi{Hierarchical representation of antibody molecular identity.}{Иерархическое представление молекулярной идентичности антител.}} \bi{(a) Structural differences between autonomous single-domain VHH, linker-connected scFv, and heterotetrameric intact IgG formats ($\sim 150$~kDa). (b) Invariant IMGT domain coordinates partitioning framework scaffolds (FR1--FR4) and hypervariable binding loops (CDR1--CDR3) with conserved disulfide anchors (Cys23--Cys104) and symmetric insertion registers at CDR3 apex 111--112. (c) End-to-end translation pipeline mapping from intrinsic generative state $\mathbf{q} = (q_x, q_z)$ through atom-aware decoding to fully articulated physical constructs with expression tags, glycan shielding, and cryptographically bound assay dossiers.}{(a) Структурные различия между форматами: автономным однодоменным VHH, линкерным scFv и гетеротетрамерным интактным IgG ($\sim 150$~кДа). (b) Каноническая система координат IMGT, разграничивающая консервативный каркас (FR1--FR4) и гипервариабельные петли (CDR1--CDR3) с ключевыми дисульфидными якорями (Cys23--Cys104) и симметричными регистрами вставок в вершине CDR3 111--112. (c) Сквозной конвейер трансляции: от генеративного состояния $\mathbf{q} = (q_x, q_z)$ через полноатомный декодер к собранной физической конструкции с метками, гликанами и криптографически запечатанным досье кандидата.}}\label{fig:construct}
+\end{figure}
+
+\bi{The multi-tier architecture in \figref{fig:construct} guarantees that a computational sequence-structure proposal generated for an isolated CDR loop cannot inadvertently inherit the biophysical or developability classification of an assembled multivalent molecule without full construct verification.}{Многоуровневая схема на \figref{fig:construct} гарантирует, что модельное решение, полученное для изолированной петли CDR, не сможет автоматически унаследовать биофизический статус или оценку стабильности готовой многовалентной молекулы без полной верификации всей собранной конструкции.}
+
+\section{\bi{Targets, predictions and observations}{Мишени, расчетные прогнозы и физические наблюдения}}
+
+\bi{A rigorous scientific framework requires strict semantic demarcation between the input condition, intermediate computational predictions, and empirical observations. The requested epitope patch conditions the generative proposal distribution. The neural architecture outputs continuous structural coordinates and predicted residue-contact probabilities. Conversely, an experimental binding assay measures the physical concentration response of a purified, sequence-verified molecular preparation adhering to a registered laboratory protocol. These three classes of entities inhabit fundamentally distinct probabilistic likelihoods and license entirely different inferential conclusions. For instance, a low predicted aligned error (PAE) or high predicted local distance difference test (pLDDT) score reflects purely algorithmic confidence in a predicted spatial coordinate configuration. In stark contrast, an equilibrium dissociation constant ($K_D$) or kinetic off-rate ($k_{\mathrm{off}}$) reflects the macroscopic thermodynamic and kinetic behavior of an ensemble of solvated molecules. Substituting computational confidence for thermodynamic observables empties the assay likelihood of experimental meaning and invalidates downstream hypothesis tests. Evaluations of recent deep-learning antibody-antigen predictors underscore the necessity of testing true cognate-pair discrimination rather than relying solely on self-reported model confidence~\cite{fromm,smorodina}.}{Строгая научная методология требует однозначного разграничения между входным молекулярным условием, промежуточными модельными прогнозами и эмпирическими наблюдениями. Заданный эпитоп определяет условное распределение вероятностей генератора. Нейросетевая модель формирует непрерывные пространственные координаты и вероятности межмолекулярных контактов. В отличие от этого, лабораторный биофизический анализ регистрирует физический отклик очищенного препарата заданной концентрации в строгом соответствии с протоколом эксперимента. Эти три категории объектов входят в принципиально разные функции правдоподобия и обосновывают различные выводы. В частности, низкая расчетная ошибка взаимного положения (PAE) или высокая локальная уверенность (pLDDT) выражают лишь уверенность алгоритма в рассчитанной геометрии. Напротив, термодинамическая константа диссоциации ($K_D$) или кинетическая скорость диссоциации ($k_{\mathrm{off}}$) описывают макроскопическое поведение ансамбля молекул в растворе. Подмена физических величин модельными оценками лишает правдоподобие экспериментального смысла и обесценивает статистические выводы. Исследования современных нейросетевых предсказателей комплексов антиген--антитело подтверждают критическую необходимость независимой проверки различения истинных комплексов от ложных пар~\cite{fromm,smorodina}.}
+
+\begin{interpretation}{\bi{The unit of a scientific statement}{Эпистемическая единица научного утверждения}}
+\bi{Every quantitative scientific claim in this monograph is formalized as a rigorous tuple:
+\begin{equation*}
+\begin{aligned}
+\mathcal E = (\,&\text{molecule},\; \text{quaternary state},\; \text{operator or assay},\\
+&\text{canonical unit},\; \text{sample population},\; \text{calibrated uncertainty}\,).
+\end{aligned}
+\end{equation*}
+A mathematical statement demonstrating high sequence likelihood or favorable in silico docking for a monomeric VHH carries zero implicit validity for a bivalent IgG, a cell-surface receptor binding assay, or an altered glycoform preparation.}{Каждое количественное утверждение в настоящей монографии формализуется как строгий кортеж:
+\begin{equation*}
+\begin{aligned}
+\mathcal E = (\,&\text{молекула},\; \text{состояние сборки},\; \text{метод анализа},\\
+&\text{единица измерения},\; \text{выборка},\; \text{калиброванная неопределённость}\,).
+\end{aligned}
+\end{equation*}
+Утверждение о высокой вероятности последовательности или успешном расчетном докинге для мономера VHH не содержит автоматических выводов для бивалентного IgG, клеточного функционального теста или препарата с изменённым профилем гликозилирования.}
+\end{interpretation}
+
+\section{\bi{Research questions and methodological position}{Исследовательские вопросы и методологическая позиция}}
+
+\bi{The guiding hypothesis of this monograph is that the complex physical and biological constraints governing antibody design become tractable and verifiable when mapped onto explicit mathematical structures:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Exact Domain Masking}: Strict binary masks restrict continuous generative flow to editable loops while preserving structural framework integrity.
+\item \textbf{Unbalanced Contact Transport}: An entropy-regularized unbalanced optimal transport plan models paratope-epitope affinity without enforcing unphysical global mass conservation.
+\item \textbf{Pullback Decoder Geometry}: A Riemannian metric pulled back through the multi-task all-atom decoder translates functional utility gradients into admissible conformational increments.
+\item \textbf{Conformal Risk Control}: Finite-sample statistical calibration rigorously guarantees that candidate portfolios satisfy prespecified safety, humanness, and solubility bounds.
+\end{itemize}
+Flow matching provides a principled, simulation-free generative vector field; optimal transport resolves paratope-epitope assignment under mass discrepancy; joint-embedding predictive architectures (JEPA) extract non-collapsing interface representations; and distribution-free conformal calibration connects raw model scores to provable empirical risks~\cite{flow-matching,chizat-uot,i-jepa,conformal-risk}. While each mathematical component possesses established theoretical precedents, their unified composition within an automated molecular engineering platform introduces unique theoretical, numerical, and biological challenges.}{Центральная гипотеза настоящей работы состоит в том, что многофакторные физические и биологические ограничения проектирования антител становятся аналитически разрешимыми и проверяемыми при их сопоставлении с явными математическими структурами:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Точное маскирование доменов}: Бинарные маски локализуют непрерывный генеративный перенос в редактируемых петлях при строгом сохранении каркаса.
+\item \textbf{Несбалансированный оптимальный транспорт}: Энтропийно-регуляризованный план оптимального переноса описывает взаимодействие паратопа и эпитопа без навязывания искусственного сохранения массы.
+\item \textbf{Индуцированная риманова геометрия}: Метрика, индуцированная многозадачным полноатомным декодером, переводит градиенты полезности в допустимые конформационные шаги.
+\item \textbf{Конформный контроль риска}: Статистическая калибровка на конечных выборках математически гарантирует непревышение заданных уровней риска по агрегации и иммуногенности.
+\end{itemize}
+Согласование потоков (flow matching) задаёт регулярное векторное поле генерации; оптимальный транспорт решает задачу сопоставления поверхностей при различии их размеров; архитектура совместных предиктивных представлений (JEPA) извлекает невырожденные признаки интерфейса; а конформный анализ связывает модельные оценки с доказуемыми границами риска~\cite{flow-matching,chizat-uot,i-jepa,conformal-risk}. Каждый из этих методов имеет глубокие теоретические корни, однако их совместное объединение в единый замкнутый цикл проектирования ставит новые концептуальные задачи.}
+
+\bi{To subject this framework to empirical falsification, our investigation is organized around six foundational research questions:
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+\item \textit{Target Conditioning}: Does explicit antigen conditioning sculpt the paratope geometry and sequence identity beyond the statistical prior of the framework scaffold?
+\item \textit{Interface Calibration}: Does an unbalanced transport contact head maintain predictive calibration across evolutionary novel and structurally held-out antigen families?
+\item \textit{Diversity-Developability Frontier}: Can generative flow matching expand functional sequence diversity while strictly maintaining developability and non-polyreactivity thresholds?
+\item \textit{Geometric Representation Economy}: Does full residue-frame transport on $\mathrm{SE}(3)$ justify its substantial computational overhead compared to an anchored coordinate-latent state?
+\item \textit{Assay Predictability}: Which specific in silico scoring operators reliably correlate with quantitative label-free binding kinetics ($k_{\mathrm{on}}, k_{\mathrm{off}}, K_D$) and thermal stability ($T_m$)?
+\item \textit{Format Transferability}: To what degree do structural generative mechanisms established for single-domain VHH molecules transfer successfully to paired human VH/VL architectures?
+\end{enumerate}
+Each question is assigned an explicit comparator, an independent evaluation dataset, and a falsifiable decision criterion in \chapref{ch:experiments}.}{Для эмпирической фальсификации предложенной платформы исследование структурировано вокруг шести фундаментальных научных вопросов:
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+\item \textit{Управление мишенью}: Способно ли явное задание антигена сформировать геометрию паратопа, превосходя влияние априорного распределения каркаса?
+\item \textit{Калибровка интерфейса}: Сохраняет ли модуль несбалансированного транспорта надежную калибровку контактов на новых семействах антигенов?
+\item \textit{Граница разнообразия и технологичности}: Позволяет ли генерация потоками расширить функциональное разнообразие последовательностей без ухудшения растворимости и технологичности?
+\item \textit{Эффективность геометрического представления}: Оправдывает ли перенос реперов на группе $\mathrm{SE}(3)$ вычислительные затраты по сравнению с координатно-латентным представлением?
+\item \textit{Предсказательная сила анализов}: Какие вычислительные операторы достоверно коррелируют с экспериментальной кинетикой связывания ($k_{\mathrm{on}}, k_{\mathrm{off}}, K_D$) и термостабильностью ($T_m$)?
+\item \textit{Переносимость между форматами}: В какой мере закономерности, установленные для нанотел VHH, сохраняют силу при переходе к парным человеческим доменам VH/VL?
+\end{enumerate}
+Для каждого вопроса в главе~\ref{ch:experiments} сформулированы контрольное сравнение, независимая тестовая выборка и строгое решающее правило.}

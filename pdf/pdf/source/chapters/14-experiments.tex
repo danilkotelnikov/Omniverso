@@ -1,0 +1,261 @@
+\chapter{\bi{Experimental programme and comparative inference}{Экспериментальная программа и~сравнительный анализ}}\label{ch:experiments}
+
+\section{\bi{A hypothesis is a comparison with a defined endpoint}{Гипотеза как сравнение по заданному показателю}}\label{sec:hypotheses}
+
+\bi{In computational biotechnology, empirical claims are frequently muddied by vague assertions of ``state-of-the-art performance'' evaluated on unstandardized benchmarks. Omniverso replaces open-ended benchmarking with a Popperian experimental programme: a scientific hypothesis is admitted only when framed as a statistically disciplined comparison between two or more pre-registered arms evaluated on a common, prospective physical endpoint. Every comparison pre-specifies its candidate population, independent sampling unit, target split, compute budget, confidence level, acceptance margin, and multiplicity correction before a single model score or assay reading is inspected. Target clusters form the primary resampling unit for generalizability claims; pseudo-random seeds and technical repeats remain strictly nested within candidates.}{В вычислительной биотехнологии эмпирические утверждения нередко подменяются расплывчатыми заявлениями о «превосходстве над аналогами», полученными на несогласованных выборках. Omniverso заменяет нестрогие бенчмарки исследовательской программой в духе Поппера: научная гипотеза допускается к проверке только тогда, когда она сформулирована как статистически строгое сравнение двух или более заранее зарегистрированных вариантов на общем проспективном физическом показателе. Каждое сравнение до начала вычислений и измерений фиксирует популяцию кандидатов, единицу выборки, разбиение мишеней, вычислительный бюджет, уровень доверия, границы допуска и поправку на множественность гипотез. Кластеры антигенов служат первичной единицей повторной выборки при оценке обобщающей способности; псевдослучайные затравки и технические повторы строго вложены в кандидатов.}
+
+\subsection{\bi{The six primary discriminating hypotheses}{Шесть основных различающих гипотез}}
+
+\bi{The experimental programme investigates the six formal hypotheses detailed in \tabref{tab:hypotheses}. Each hypothesis challenges a distinct theoretical assumption regarding geometric transport, contact conditioning, structural representation, and wet-lab translational fidelity:}{Экспериментальная программа исследует шесть формальных гипотез, сведённых в \tabref{tab:hypotheses}. Каждая гипотеза проверяет конкретную теоретическую предпосылку генеративного транспорта, контактного кондиционирования, геометрических представлений и трансляционной валидности в лаборатории:}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[\bi{Primary scientific hypotheses and discriminating experimental comparisons}{Основные научные гипотезы и различающие экспериментальные сравнения}]{\bi{Formal specification of the six primary hypotheses in Omniverso, detailing the core research question, active and comparator arms, evaluated statistical endpoints, and pre-registered falsification criteria.}{Формальная спецификация шести гипотез в Omniverso с описанием исследуемого вопроса, сравниваемых вариантов, статистических показателей и заранее зарегистрированных критериев фальсификации.}}\label{tab:hypotheses}
+\begin{tabularx}{\textwidth}{P{.07\textwidth} P{.24\textwidth} P{.33\textwidth} X}
+\hline
+\bi{ID}{Код} & \bi{Scientific Question}{Научный вопрос} & \bi{Discriminating Comparison Arms}{Сравниваемые варианты} & \bi{Evaluated Endpoint and Rejection Rule}{Показатель и критерий отклонения} \\
+\hline
+H1 & \bi{Antigen dependence}{Зависимость от антигена} & \bi{Target antigen versus null-field ablation, sequence-shuffle, and non-cognate epitope swap}{Целевой антиген против нулевого поля, перестановки остатков и ложного эпитопа} & \bi{Contact margin $\Delta \mathcal{M} > 0$ and external judge score; reject if paratope forms contacts independently of antigen pose}{Запас контактов $\Delta \mathcal{M} > 0$; отказ, если паратоп формирует контакты независимо от позы антигена} \\
+H2 & \bi{Contact calibration}{Калибровка контактов} & \bi{Explicit entropic UOT contact plan $\Gamma^\star$ versus implicit cross-attention embedding}{Явный план контактов UOT $\Gamma^\star$ против неявного перекрёстного внимания} & \bi{Heavy-atom contact precision/recall at $L/5$ and Brier reliability score; reject if uncalibrated attention matches UOT}{Точность/полнота контактов при $L/5$ и надёжность Брайера; отказ, если внимание не уступает UOT} \\
+H3 & \bi{Sequence diversity}{Разнообразие последовательностей} & \bi{Partially latent flow matching versus discrete autoregressive decoders under safety gates}{Частично латентный поток против дискретного декодера при фильтрах безопасности} & \bi{Joint Pareto yield: CDR-H3 sequence entropy $\mathcal{H} \ge 2.8$ bits under polyspecificity $\mathrm{PSR} \le 0.40$}{Выход по Парето: энтропия $\mathcal{H} \ge 2{,}8$ бит при сохранении $\mathrm{PSR} \le 0{,}40$} \\
+H4 & \bi{Frame transport}{Транспорт реперов} & \bi{Lie group $\mathrm{SE}(3)$ frame field transport versus Euclidean coordinate--latent diffusion at matched FLOPs}{Транспорт реперов $\mathrm{SE}(3)$ против евклидовой диффузии при равных FLOPs} & \bi{Backbone chirality violation rate $V_{\mathrm{chiral}} < 0$ and steric clash frequency per 100 residues}{Частота инверсии хиральности $V_{\mathrm{chiral}} < 0$ и стерических столкновений на 100 остатков} \\
+H5 & \bi{Predictive translation}{Трансляция прогнозов} & \bi{Frozen generated candidate cohort versus unselected de novo generation}{Фиксированная когорта генерации против случайной генерации de novo} & \bi{Surface Plasmon Resonance confirmed hit rate ($K_D \le 100\,\mathrm{nM}$) under strict monovalent format}{Доля подтверждённых хитов SPR ($K_D \le 100\,\mathrm{нМ}$) в моновалентном формате} \\
+H6 & \bi{Paired-Fv transfer}{Перенос на парный Fv} & \bi{Heavy/light paired-chain Fv co-design versus single-domain VHH transfer}{Совместный дизайн парного Fv против переноса нанотела VHH} & \bi{VH-VL packing angle distribution, humanness score, and non-specific colloidal retention}{Углы упаковки VH-VL, сходство с репертуаром человека и время удержания в SEC/AC-SINS} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{\bi{Matched ablations and resource equalization}{Согласованные абляции и уравнивание ресурсов}}
+
+\bi{To isolate the true causal drivers of design success, Omniverso mandates \emph{matched ablations}: when testing a component, exactly one architectural or algorithmic element is modified while preserving the remaining neural backbones, training datasets, sampling budgets, and evaluation seeds. The canonical ablation suite evaluates six core structural dimensions:
+\begin{enumerate}
+\item \textbf{Clock coordination}: Synchronous dual-time flow ($t_x = t_z$) versus geometry-leading asynchronous schedules ($t_x > t_z$) that allow backbone folds to condense before freezing sequence latents.
+\item \textbf{Antigen representation}: Direct spatial coordinates versus the explicit context-anchored coordinate gauge $(R_c, \mathbf{a}_c)$ defined in Chapter~\ref{ch:formal-geometry}.
+\item \textbf{Steering geometry}: Standard Euclidean gradient descent versus Riemannian natural gradient descent preconditioned by the pullback metric $G_\phi(q)$ (Chapter~\ref{ch:formal-decisions}).
+\item \textbf{Multi-objective navigation}: Scalarized weighted-sum descent versus minimum-norm Pareto MGDA.
+\item \textbf{Sequence parameterization}: Eight-dimensional continuous Gaussian latent flows decoded through continuous normalizing flows versus direct discrete token diffusion.
+\item \textbf{Geometric transport}: Cartesian point clouds versus orthonormal $\mathrm{SE}(3)$ frame bundles.
+\end{enumerate}
+Crucially, all comparator arms operate under identical inference budgets: number of function evaluations ($\mathrm{NFE} = 50$), identical numerical integrators (adaptive Dormand--Prince), and identical precision (bfloat16).}{Для выявления истинных факторов успеха Omniverso использует \emph{согласованные абляции}: при проверке компонента изменяется ровно один архитектурный или алгоритмический элемент при сохранении всех остальных сетей, данных обучения, вычислительных бюджетов и затравок. Канонический набор абляций охватывает шесть направлений:
+\begin{enumerate}
+\item \textbf{Согласование времён}: Синхронный поток ($t_x = t_z$) против опережающего геометрию асинхронного расписания ($t_x > t_z$), позволяющего остову сконденсироваться до фиксации последовательности.
+\item \textbf{Представление антигена}: Прямые координаты против калибровки контекстного репера $(R_c, \mathbf{a}_c)$ (глава~\ref{ch:formal-geometry}).
+\item \textbf{Геометрия управления}: Евклидов градиентный спуск против риманова естественного градиента с метрикой декодера $G_\phi(q)$ (глава~\ref{ch:formal-decisions}).
+\item \textbf{Многоцелевая оптимизация}: Скаляризованная взвешенная сумма против поиска направления минимальной нормы MGDA на фронте Парето.
+\item \textbf{Параметризация последовательности}: Восьмимерный непрерывный латентный поток с непрерывным декодированием против дискретной диффузии токенов.
+\item \textbf{Геометрический транспорт}: Декартовы облака точек против ортонормированных реперных расслоений $\mathrm{SE}(3)$.
+\end{enumerate}
+Все сравниваемые варианты работают при строго равных вычислительных ресурсах: числе вызовов функции скорости ($\mathrm{NFE} = 50$), типе интегратора (адаптивный Дорманд--Принс) и точности вычислений (bfloat16).}
+
+\section{\bi{Published comparators and the denominator fallacy}{Опубликованные сравнения и ошибка несопоставимых знаменателей}}\label{sec:comparators}
+
+\bi{A widespread source of scientific confusion in machine learning for antibody engineering is the uncritical comparison of percentage success rates across disparate studies without standardizing the underlying candidate pools, selection criteria, or experimental denominators. Omniverso conducts rigorous retrospective and prospective analyses against published state-of-the-art platforms:}{Распространённым источником путаницы в машинном обучении для инженерии антител является некритическое сопоставление процентов успеха между различными статьями без стандартизации пулов кандидатов, порогов отбора и экспериментальных знаменателей. Omniverso проводит строгий сопоставительный анализ с ведущими опубликованными платформами:}
+\begin{itemize}
+\item \bi{\textbf{BoltzProt-1 fixed-pool benchmark}~\cite{boltzprot}: In a landmark prospective campaign, BoltzProt-1 synthesized 150 single-domain VHH designs per arm across ten diverse antigens (15 designs per target). The authors reported 12 confirmed binders in their primary model compared to 5 in the baseline comparator, yielding hit rates of $8.0\%$ and $3.3\%$, respectively. These percentages represent a rigorous equal-budget comparison on a fixed candidate pool. However, citing an $8.0\%$ hit rate as a universal benchmark is invalid, because success depends heavily on target tractability: on accessible viral glycoproteins (e.g., SARS-CoV-2 RBD), hit rates frequently exceed $25\%$, whereas on flat, hydrophobic, or flexible multi-pass membrane receptors, hit rates universally plummet below $1\%$.}{\textbf{Фиксированный бенчмарк BoltzProt-1}~\cite{boltzprot}: В образцовой проспективной кампании BoltzProt-1 было синтезировано 150 однодоменных VHH-дизайнов на каждое плечо по десяти разнообразным антигенам (15 дизайнов на мишень). Авторы сообщили о 12 подтверждённых связывателях в своей основной модели против 5 в базовом компараторе, что соответствует частоте попадания $8{,}0\%$ и $3{,}3\%$ соответственно. Эти проценты представляют собой строгое сравнение при равном бюджете на фиксированном пуле кандидатов. Однако цитирование $8{,}0\%$ как универсального ориентира некорректно, поскольку успех критически зависит от доступности мишени: на вирусных гликопротеинах (например, RBD SARS-CoV-2) доля связывателей часто превышает $25\%$, тогда как на плоских, гидрофобных или гибких трансмембранных рецепторах она закономерно падает ниже $1\%$.}
+\item \bi{\textbf{AIntibody library optimization}~\cite{aintibody}: Evaluated deep learning models in an affinity-maturation regime, reporting a $39\%$ frequency of affinity improvement over random parental clones within an experimentally enriched yeast display library. Comparing this $39\%$ improvement rate with a de novo discovery campaign is a severe category error: enriching a pre-existing nanomolar binder through single-point mutations operates on an entirely different thermodynamic fitness landscape than designing an antibody de novo from an empty coordinate space.}{\textbf{Оптимизация библиотек AIntibody}~\cite{aintibody}: Исследование оценивало модели глубокого обучения в режиме созревания аффинности, сообщая о $39\%$ случаев улучшения сродства по сравнению с исходными родительскими клонами в экспериментально обогащённой дрожжевой библиотеке. Сравнение этого показателя в $39\%$ с кампанией поиска de novo является грубой категориальной ошибкой: оптимизация уже существующего наномолярного связывателя точечными мутациями протекает на совершенно ином термодинамическом ландшафте, чем генерация антитела de novo из чистого координатного пространства.}
+\item \bi{\textbf{RFdiffusion and RFdiffusion-Antibody}~\cite{rfdiffusion,rfdiffusion-antibody}: Demonstrated de novo binder generation across multiple protein targets. While computational success rates (filtering by AlphaFold-Multimer ipTM $> 0.80$ and contact metrics) often reach $30\text{--}50\%$, wet-lab experimental confirmation rates on unselected de novo designs historically range from $1\%$ to $15\%$, highlighting the profound divergence between structural prediction confidence and real thermodynamic affinity.}{\textbf{RFdiffusion и RFdiffusion-Antibody}~\cite{rfdiffusion,rfdiffusion-antibody}: Продемонстрировали генерацию связывателей de novo для множества белковых мишеней. Хотя расчётный процент успеха (с фильтрацией по AlphaFold-Multimer ipTM $> 0{,}80$ и метрикам контактов) часто достигает $30\text{--}50\%$, экспериментальное подтверждение связывания в лаборатории для неотфильтрованных дизайнов de novo исторически варьируется от $1\%$ до $15\%$, что подчеркивает глубокое расхождение между уверенностью структурного предсказания и реальным термодинамическим сродством.}
+\end{itemize}
+
+\section{\bi{A five-cycle adaptive assay campaign with a frozen generator}{Пятицикловая адаптивная кампания измерений с~фиксированным генератором}}\label{sec:adaptive}
+
+\bi{To optimize the efficiency of physical testing while preserving rigorous statistical interpretability, Omniverso establishes an adaptive feedback protocol structured into five sequential assay cycles with a total experimental budget of $B = 200$ wet-lab measurements per target. A fundamental methodological principle governs this protocol: \textbf{the generative proposal model $G_0$ is frozen permanently throughout all five cycles}. Only the downstream scoring surrogate and calibration head $S_t$ undergo parameter adaptation. Freezing $G_0$ prevents catastrophic distributional drift and eliminates feedback hallucination loops, ensuring that the proposal distribution remains statistically well-defined.}{Для максимизации отдачи от физического эксперимента при сохранении строгой статистической интерпретируемости Omniverso внедряет адаптивный протокол, разбитый на пять последовательных циклов измерений с общим бюджетом $B = 200$ экспериментов на мишень. Фундаментальный методологический принцип этого протокола: \textbf{генератор предложений $G_0$ фиксируется навсегда на все пять циклов}. Адаптации подвергается исключительно оценочный суррогат и калибровочная голова $S_t$. Фиксация $G_0$ предотвращает катастрофический дрейф генеративного распределения и исключает петли галлюцинаций, гарантируя устойчивость вероятностного пространства предложений.}
+
+\subsection{\bi{Stratified anchor generation and the \texorpdfstring{$\epsilon$}{epsilon}-mixture exploration policy}{Стратифицированная генерация опорных точек и \texorpdfstring{$\epsilon$}{epsilon}-смешанная политика}}
+
+\bi{Prior to the initial physical cycle, the frozen generator $G_0$ draws an initial library of $4{,}096$ distinct candidate constructs partitioned into $16$ mutually exclusive structural strata (256 candidates per stratum). Strata are defined a priori by CDR-H3 loop length bins ($L \in [8, 12]$, $[13, 16]$, $[17, 20]$, $[21, 26]$) and four dominant paratope contact orientation angles relative to the antigen context frame. At each subsequent cycle $t \in \{1, 2, 3, 4\}$, the generator injects $1{,}024$ fresh proposals ($64$ per stratum), bounding the cumulative proposal ceiling at $9{,}216$ candidates.}{До начала первого физического цикла генератор $G_0$ создаёт библиотеку из $4\,096$ различных кандидатов, разбитых на $16$ взаимоисключающих структурных страт (по 256 молекул в каждой). Страты определяются априорно по длине петли CDR-H3 ($L \in [8, 12]$, $[13, 16]$, $[17, 20]$, $[21, 26]$) и четырём доминирующим ориентациям контактов паратопа относительно антигена. В каждом следующем цикле $t \in \{1, 2, 3, 4\}$ генератор добавляет $1\,024$ новых предложения (по 64 на страту), ограничивая суммарный объём пула $9\,216$ кандидатами.}
+
+\bi{In cycles 1 through 4, exactly 40 unique candidates are selected sequentially without replacement for wet-lab assay profiling. To guarantee continuous exploration while simultaneously exploiting high predicted affinity, Omniverso implements an $\epsilon$-mixture selection policy:
+\begin{equation}\label{eq:adaptive-mixture}
+p_j(x) = (1 - \epsilon) q_j(x) + \epsilon u_j(x), \qquad \epsilon = 0.25,
+\end{equation}
+where $q_j(x)$ is the softmax exploitation distribution over remaining candidates $\mathcal{C}_j$:
+\begin{equation}\label{eq:softmax-exploit}
+q_j(x) = \frac{\exp\big( s_t(x) / \tau \big)}{\sum_{y \in \mathcal{C}_j} \exp\big( s_t(y) / \tau \big)}, \qquad \tau = 0.15,
+\end{equation}
+and $u_j(x)$ is a stratified exploration distribution that selects a non-empty stratum uniformly at random and then selects an unmeasured candidate uniformly within that stratum. Crucially, the actual selection propensities $p_j(x)$ and exploration probabilities $u_j(x)$ are recorded immutably prior to observing physical assay results. Because $\epsilon = 0.25$, the propensity ratio satisfies the strict uniform bound:
+\begin{equation}\label{eq:propensity-bound}
+\frac{u_j(x)}{p_j(x)} \le \frac{1}{\epsilon} = 4.00,
+\end{equation}
+guaranteeing bounded-variance Inverse Propensity Weighting (IPW) estimation for off-policy causal evaluation (Proposition~\ref{prop:ipw}).}{В циклах с 1 по 4 ровно 40 уникальных кандидатов отбираются без возвращения для экспериментального тестирования. Чтобы гарантировать непрерывное исследование пространства при одновременной эксплуатации зон высокой расчётной аффинности, Omniverso реализует $\epsilon$-смешанную политику выбора:
+\begin{equation}\label{eq:adaptive-mixture-ru}
+p_j(x) = (1 - \epsilon) q_j(x) + \epsilon u_j(x), \qquad \epsilon = 0{,}25,
+\end{equation}
+где $q_j(x)$ — распределение softmax по оставшимся кандидатам $\mathcal{C}_j$:
+\begin{equation}\label{eq:softmax-exploit-ru}
+q_j(x) = \frac{\exp\big( s_t(x) / \tau \big)}{\sum_{y \in \mathcal{C}_j} \exp\big( s_t(y) / \tau \big)}, \qquad \tau = 0{,}15,
+\end{equation}
+а $u_j(x)$ — стратифицированное исследовательское распределение, выбирающее случайную непустую страту, а в ней — равномерно кандидата. Фактические вероятности отбора $p_j(x)$ и вероятности исследования $u_j(x)$ неизменяемо фиксируются в журнале до получения физических измерений. Поскольку $\epsilon = 0{,}25$, отношение вероятностей удовлетворяет строгой оценке:
+\begin{equation}\label{eq:propensity-bound-ru}
+\frac{u_j(x)}{p_j(x)} \le \frac{1}{\epsilon} = 4{,}00,
+\end{equation}
+что гарантирует ограниченную дисперсию оценок взвешивания по обратной склонности (IPW) для причинного вывода (утверждение~\ref{prop:ipw}).}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[science diagram]
+
+% Panel A: 4-Cycle Adaptive Feedback Loop
+\begin{scope}[local bounding box=panelA]
+\node[anchor=south west,font=\bfseries\sffamily\footnotesize] at (-0.2,5.2) {\textbf{\bi{(a)~Active Learning Campaign (Cycles 1--4)}{(a)~Адаптивная кампания (Циклы 1--4)}}};
+
+% Frozen generator
+\node[tbox,fill=PaleTeal!50,draw=InkTeal,text width=24mm,align=center,inner sep=3pt] (gen) at (1.2,4.0) {\bi{\textbf{Frozen $G_0$}\\Immutable library\\16 Strata $\{\mathcal{S}_s\}$}{\textbf{Базовый $G_0$}\\Библиотека\\16 страт $\{\mathcal{S}_s\}$}};
+
+% Scoring surrogate
+\node[box,fill=PaleBlue!50,draw=InkBlue,text width=24mm,align=center,inner sep=3pt] (scorer) at (4.8,4.0) {\bi{\textbf{Scorer $S_t$}\\Transformer heads\\Replay-regularized}{\textbf{Суррогат $S_t$}\\Головы модели\\Реплей-контроль}};
+
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=NavySlate] (gen.east) -- node[above,font=\tiny] {\bi{$\epsilon$-mixture}{$\epsilon$-смесь}} (scorer.west);
+
+% 4 Cycles
+\node[box,fill=PaleBlue!30,draw=InkBlue,text width=14mm,align=center,inner sep=2pt] (c1) at (0.8,2.3) {\bi{\textbf{Cycle 1}\\$n=40$}{\textbf{Цикл 1}\\$n=40$}};
+\node[box,fill=PaleBlue!30,draw=InkBlue,text width=14mm,align=center,inner sep=2pt] (c2) at (2.4,2.3) {\bi{\textbf{Cycle 2}\\$n=40$}{\textbf{Цикл 2}\\$n=40$}};
+\node[box,fill=PaleBlue!30,draw=InkBlue,text width=14mm,align=center,inner sep=2pt] (c3) at (4.0,2.3) {\bi{\textbf{Cycle 3}\\$n=40$}{\textbf{Цикл 3}\\$n=40$}};
+\node[box,fill=PaleBlue!30,draw=InkBlue,text width=14mm,align=center,inner sep=2pt] (c4) at (5.6,2.3) {\bi{\textbf{Cycle 4}\\$n=40$}{\textbf{Цикл 4}\\$n=40$}};
+
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt] (c1.east) -- (c2.west);
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt] (c2.east) -- (c3.west);
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt] (c3.east) -- (c4.west);
+
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=InkBlue] (scorer.south) -- ++(0, -0.4) -| (c1.north);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=InkBlue] (scorer.south) -- ++(0, -0.4) -| (c2.north);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=InkBlue] (scorer.south) -- ++(0, -0.4) -| (c3.north);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=InkBlue] (scorer.south) -- ++(0, -0.4) -| (c4.north);
+
+% Replay buffer box
+\node[obox,fill=PaleOchre!40,draw=DeepAmber,text width=56mm,align=center,inner sep=3pt] (replay) at (3.2,0.8) {\bi{\textbf{Replay Regularization Buffer} ($4{,}096$ historical sequences)\\Constrains surrogate drift: $\max |\Delta p_k| \le 0.10$}{\textbf{Буфер повторного контроля} ($4\,096$ исторических молекул)\\Ограничение сдвига суррогата: $\max |\Delta p_k| \le 0{,}10$}};
+
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=DeepAmber,dashed] (c4.south) |- (replay.east);
+\draw[-{Stealth[length=1.5mm]},line width=0.8pt,draw=DeepAmber,dashed] (replay.west) -| ++(-0.4, 1.8) |- (scorer.west);
+
+\end{scope}
+
+% Panel B: Cycle 5 Hypergeometric Audit Bounds
+\begin{scope}[local bounding box=panelB,xshift=7.8cm]
+\node[anchor=south west,font=\bfseries\sffamily\footnotesize] at (-0.2,5.2) {\textbf{\bi{(b)~Cycle 5: Shortlist Hypergeometric Audit}{(b)~Цикл 5: Гипергеометрический аудит}}};
+
+\begin{axis}[science axis,
+    width=7.2cm,
+    height=5.0cm,
+    xlabel={\bi{Observed hits in sample $k$ (out of 40)}{Число хитов в выборке $k$ (из 40)}},
+    ylabel={\bi{Shortlist true hit rate $K/M$ (\%)}{Доля хитов в списке $K/M$ (\%)}},
+    xmin=0, xmax=10,
+    ymin=0, ymax=45,
+    xtick={0,2,4,6,8,10},
+    ytick={0,10,20,30,40},
+    legend style={at={(0.03,0.97)},anchor=north west,font=\tiny,inner sep=2pt}
+]
+
+% Shaded 95% confidence interval polygon band
+\addplot[draw=none,fill=PaleTeal!50,opacity=0.6] coordinates {
+    (0, 7.10) (1, 11.40) (2, 15.25) (4, 22.30) (7, 31.90) (10, 40.75)
+    (10, 14.85) (7, 8.60) (4, 3.40) (2, 0.90) (1, 0.15) (0, 0.0)
+};
+
+\addplot[BurgundySlate,thick,smooth] coordinates {
+    (0, 7.10)
+    (1, 11.40)
+    (2, 15.25)
+    (4, 22.30)
+    (7, 31.90)
+    (10, 40.75)
+};
+\addlegendentry{\bi{Upper 95\% bound $K_{\mathrm{upper}}$}{Верхняя 95\% граница $K_{\mathrm{upper}}$}}
+
+\addplot[InkTeal,thick,smooth] coordinates {
+    (0, 0.0)
+    (1, 0.15)
+    (2, 0.90)
+    (4, 3.40)
+    (7, 8.60)
+    (10, 14.85)
+};
+\addlegendentry{\bi{Lower 95\% bound $K_{\mathrm{lower}}$}{Нижняя 95\% граница $K_{\mathrm{lower}}$}}
+
+% Sample hit rate line
+\addplot[InkBlue,thick,dashed] coordinates {
+    (0, 0)
+    (2, 5.0)
+    (4, 10.0)
+    (7, 17.5)
+    (10, 25.0)
+};
+\addlegendentry{\bi{Sample rate $k/40$}{Выборочная доля $k/40$}}
+
+% Annotation for k=0 defect bound
+\node[font=\tiny\bfseries,text=BurgundySlate,anchor=west] at (axis cs:0.2,9.5) {$K \le 7.10\%$};
+
+\end{axis}
+\end{scope}
+
+\end{tikzpicture}
+\caption[\bi{Five-cycle adaptive feedback campaign architecture}{Архитектура пятицикловой адаптивной кампании обратной связи}]{\textbf{\bi{Adaptive active learning campaign protocol and exact hypergeometric shortlist audit.}{Адаптивная кампания активного обучения и гипергеометрический аудит.}} \bi{(a)~The 200-assay adaptive campaign protocol: Cycles 1--4 (160 assays) provide feedback to update the scoring surrogate $S_t$ under $\epsilon$-mixture exploration across 16 strata and replay buffer regularization ($4{,}096$ historical sequences) with drift limit $|\Delta p_k| \le 0.10$, while generator $G_0$ is permanently frozen. (b)~Cycle 5 uniform audit over the frozen top-$2{,}000$ shortlist ($n=40$): exact Clopper--Pearson finite-population hypergeometric $95\%$ confidence bounds on true shortlist hit fraction $K/M$ as a function of observed sample hits $k$. Zero observed hits strictly certifies a defect bound $K \le 7.10\%$.}{ (a)~Протокол кампании на 200 измерений: Циклы 1--4 (160 измерений) обновляют оценочную модель $S_t$ при $\epsilon$-исследовании 16 страт и реплей-буфере ($4\,096$ молекул) с порогом сдвига $|\Delta p_k| \le 0{,}10$, пока генератор $G_0$ заморожен. (b)~Равномерный аудит 5-го цикла по фиксированному списку $2\,000$ лидеров ($n=40$): точные 95\% гипергеометрические границы Клоппера--Пирсона для доли хитов в популяции $K/M$ в зависимости от числа обнаруженных хитов $k$. Ноль хитов гарантирует границу дефектов $K \le 7{,}10\%$.}}\label{fig:adaptive}
+\end{figure}
+
+\subsection{\bi{Replay regularization and bounded stratum exploration}{Регуляризация буфером воспроизведения и исследование страт}}
+
+\bi{When adapting the scoring surrogate $S_t$ after each feedback cycle, fine-tuning directly on the small batch of 40 assay measurements risks severe \emph{catastrophic forgetting} and uncalibrated parameter distortion. The reference adaptation updates the final two transformer blocks and output heads (totalling $18{,}880{,}256$ trainable parameters) over 200 optimizer steps with equal contributions from historical and active campaign data. To guarantee parameter stability, an immutable \emph{replay panel} of $4{,}096$ historical sequences constrains the maximum intended-epitope probability drift to $|\Delta p_k| \le 0.10$ per accepted parameter update.}{При адаптации оценочной модели $S_t$ прямое дообучение на малой выборке из 40 измерений грозит \emph{катастрофическим забыванием} и разбалансировкой калибровок. Опорная адаптация настраивает два последних блока трансформера и выходные головы ($18\,880\,256$ обучаемых параметров) за 200 шагов оптимизатора с равными долями исторических данных и измерений кампании. Для стабильности неизменяемая \emph{панель повторного контроля} из $4\,096$ исторических последовательностей ограничивает сдвиг вероятности целевого эпитопа величиной $|\Delta p_k| \le 0{,}10$ на принятый шаг.}
+
+\bi{Under the $\epsilon$-mixture policy, the probability that a permanently non-empty stratum is completely missed across $n$ sequential feedback draws is bounded by:
+\begin{equation}\label{eq:stratum-miss-bound}
+\Prob\big( \text{miss stratum } s \text{ in } n \text{ draws} \big) \le \left( 1 - \frac{\epsilon}{16} \right)^n.
+\end{equation}
+For $\epsilon = 0.25$ and $n = 160$ feedback draws (the completion of cycle 4), the upper bound is $\left( 1 - \frac{1}{64} \right)^{160} \approx 0.08048$. Across all 16 strata, the expected number of unrepresented strata is strictly bounded above by $16 \times 0.08048 \approx 1.288$.}{При $\epsilon$-смешанной политике вероятность того, что непустая страта окажется пропущенной за $n$ последовательных выборов, оценивается неравенством:
+\begin{equation}\label{eq:stratum-miss-bound-ru}
+\Prob\big( \text{пропуск страты } s \text{ за } n \text{ выборов} \big) \le \left( 1 - \frac{\epsilon}{16} \right)^n.
+\end{equation}
+Для $\epsilon = 0{,}25$ и $n = 160$ выборов (завершение 4-го цикла) граница составляет $\left( 1 - \frac{1}{64} \right)^{160} \approx 0{,}08048$. Математическое ожидание числа пропущенных страт среди всех 16 не превосходит $16 \times 0{,}08048 \approx 1{,}288$.}
+
+\section{\bi{The frozen-shortlist audit and exact hypergeometric bounds}{Аудит фиксированного списка и точные гипергеометрические границы}}\label{sec:shortlist-audit}
+
+\bi{The ultimate empirical gate in the adaptive campaign is the \emph{frozen-shortlist audit} executed in Cycle 5. At the conclusion of Cycle 4, the scoring model $S_4$ and all calibration mappings are permanently locked. An immutable candidate shortlist comprising the top $M_{\mathrm{short}} = 2{,}000$ distinct unmeasured candidates is extracted. From this finite shortlist, exactly $n_{\mathrm{audit}} = 40$ candidates are sampled \emph{uniformly at random without replacement} for physical expression and affinity validation. Because sampling is uniform and the population is finite, physical hit counts follow an exact \emph{hypergeometric distribution} $H(M_{\mathrm{short}}, K, n_{\mathrm{audit}})$, completely eliminating reliance on asymptotic Gaussian approximations or intractable generator density ratios.}{Окончательным шлюзом адаптивной кампании служит \emph{аудит фиксированного списка} в цикле 5. После 4-го цикла оценочная модель $S_4$ и все калибровки блокируются. Формируется список из $M_{\mathrm{short}} = 2\,000$ лучших нетестированных кандидатов. Из этого списка $n_{\mathrm{audit}} = 40$ молекул отбираются \emph{равномерно случайно без возвращения} для синтеза и валидации аффинности. Поскольку выборка равномерна, а генеральная совокупность конечна, число успешных молекул подчиняется точному \emph{гипергеометрическому распределению} $H(M_{\mathrm{short}}, K, n_{\mathrm{audit}})$, что исключает погрешности асимптотических нормальных приближений.}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[\bi{Exact finite-population hypergeometric audit confidence bounds}{Точные гипергеометрические границы аудита конечной популяции}]{\bi{Exact Clopper--Pearson hypergeometric one-sided 95\% confidence bounds on the true number of hits $K$ in a shortlist of $M = 2{,}000$ candidates, based on observing $k$ confirmed binders in a uniform sample of $n = 40$. Zero observed hits strictly bounds total population hits at $K \le 142$ (7.10\%).}{Точные гипергеометрические односторонние 95\% доверительные границы для числа успешных молекул $K$ в списке из $M = 2\,000$ кандидатов при обнаружении $k$ связывающих молекул в выборке $n = 40$. Ноль подтверждённых хитов гарантирует $K \le 142$ (7{,}10\%).}}\label{tab:audit-hypergeometric}
+\begin{tabularx}{\textwidth}{P{.14\textwidth} P{.17\textwidth} P{.19\textwidth} P{.21\textwidth} X}
+\hline
+\bi{Observed Hits $k$}{Число хитов $k$} & \bi{Sample Rate $k/40$}{Выборочная доля $k/40$} & \bi{Lower 95\% Bound $K_{\mathrm{lower}}$}{Нижняя 95\% граница $K_{\mathrm{lower}}$} & \bi{Upper 95\% Bound $K_{\mathrm{upper}}$}{Верхняя 95\% граница $K_{\mathrm{upper}}$} & \bi{Certified Shortlist Guarantee}{Сертифицированная гарантия списка} \\
+\hline
+0 & \bi{0.0\% (0/40)}{0{,}0\% (0/40)} & 0 & \bi{142 (7.10\%)}{142 (7{,}10\%)} & \bi{$K \le 142 \implies \text{Defect bound certified}$}{$K \le 142 \implies$ граница брака доказана} \\
+1 & \bi{2.5\% (1/40)}{2{,}5\% (1/40)} & \bi{3 (0.15\%)}{3 (0{,}15\%)} & \bi{228 (11.40\%)}{228 (11{,}40\%)} & \bi{Single hit; inconclusive enrichment}{Одиночный хит; обогащение не доказано} \\
+2 & \bi{5.0\% (2/40)}{5{,}0\% (2/40)} & \bi{18 (0.90\%)}{18 (0{,}90\%)} & \bi{305 (15.25\%)}{305 (15{,}25\%)} & \bi{Lower bound excludes null activity}{Нижняя граница исключает нулевую активность} \\
+4 & \bi{10.0\% (4/40)}{10{,}0\% (4/40)} & \bi{68 (3.40\%)}{68 (3{,}40\%)} & \bi{446 (22.30\%)}{446 (22{,}30\%)} & \bi{Statistically significant hit rate ($>3\%$)}{Значимая доля хитов ($>3\%$)} \\
+7 & \bi{17.5\% (7/40)}{17{,}5\% (7/40)} & \bi{172 (8.60\%)}{172 (8{,}60\%)} & \bi{638 (31.90\%)}{638 (31{,}90\%)} & \bi{Certified high-enrichment shortlist ($>8.6\%$)}{Сертифицированное высокое обогащение ($>8{,}6\%$)} \\
+10 & \bi{25.0\% (10/40)}{25{,}0\% (10/40)} & \bi{297 (14.85\%)}{297 (14{,}85\%)} & \bi{815 (40.75\%)}{815 (40{,}75\%)} & \bi{Breakthrough discovery campaign ($>14.8\%$)}{Прорывное обогащение кампании ($>14{,}8\%$)} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{\bi{Assay design, censoring and anytime-valid sequential inference}{План измерений, цензурирование и последовательный анализ}}\label{sec:assay-design}
+
+\bi{Physical observations from high-throughput biosensors (SPR, BLI) routinely encounter experimental boundary artifacts: non-specific sensor fouling, buffer refractive index jumps, sample aggregation, and binding signals that fall below the limit of detection ($\mathrm{LOD}$) or exceed instrument saturation ($\mathrm{LOQ}$). A fatal flaw in computational pipelines is discarding censored or failed measurements from the validation dataset. Censoring is non-random: non-expressible candidates and aggregation-prone designs represent extreme negative phenotypes. Dropping them introduces severe survival bias, artificially inflating apparent model precision. Omniverso strictly records all assay outcomes in a typed observational schema:
+\begin{equation}\label{eq:observation-schema}
+\mathcal{O} = \big( y_{\mathrm{obs}}, \, \delta_{\mathrm{censor}}, \, \text{flag}_{\mathrm{quality}}, \, \text{assay}_{\mathrm{metadata}} \big),
+\end{equation}
+where $\delta_{\mathrm{censor}} \in \{ \text{exact}, \text{left\_censored}, \text{right\_censored}, \text{expression\_failed} \}$. In composite binary success endpoints, expression failures and off-scale low binding are mapped deterministically to zero, preserving exact sample size denominators.}{Физические измерения на биосенсорах (SPR, BLI) регулярно сталкиваются с граничными артефактами: загрязнением сенсора, скачками показателя преломления буфера, агрегацией и сигналами ниже предела обнаружения ($\mathrm{LOD}$) или выше предела насыщения ($\mathrm{LOQ}$). Грубейшей ошибкой вычислительных исследований является отбрасывание цензурированных или неудачных измерений. Неудачная экспрессия и выпадение в осадок не случайны — они представляют собой крайние отрицательные фенотипы. Их удаление вносит систематическую ошибку выжившего, искусственно завышая точность модели. Omniverso регистрирует все экспериментальные исходы в строгой типизированной схеме:
+\begin{equation}\label{eq:observation-schema-ru}
+\mathcal{O} = \big( y_{\mathrm{obs}}, \, \delta_{\mathrm{censor}}, \, \text{flag}_{\mathrm{quality}}, \, \text{assay}_{\mathrm{metadata}} \big),
+\end{equation}
+где $\delta_{\mathrm{censor}} \in \{ \text{точное}, \text{цензурировано\_слева}, \text{цензурировано\_справа}, \text{отказ\_экспрессии} \}$. В составных бинарных критериях неудачи экспрессии и отсутствие связывания строго отображаются в ноль, сохраняя неизменным истинный знаменатель выборки.}
+
+\subsection{\bi{Anytime-valid sequential testing via test martingales}{Непрерывно валидный последовательный анализ через тест-мартингалы}}
+
+\bi{In prospective experimental campaigns, scientific teams frequently monitor incoming biosensor traces sequentially, creating immense pressure to stop the experiment early as soon as a favorable $p$-value ($p < 0.05$) is observed. Such opportunistic stopping violates classical fixed-horizon hypothesis testing, inflating the true false-positive rate from $5\%$ to over $30\%$. To permit continuous monitoring without compromising rigorous type-I error control, Omniverso incorporates \emph{anytime-valid sequential inference} based on non-negative test supermartingales~\cite{betting-cs,game-stats}. For testing the null hypothesis $H_0: \mu \le \mu_0$ against an engineered variant, the sequential betting capital is updated as:
+\begin{equation}\label{eq:test-martingale}
+M_t = \prod_{i=1}^t \Big( 1 + \lambda_i (Y_i - \mu_0) \Big), \qquad M_0 = 1,
+\end{equation}
+where $\lambda_i \in [0, 1)$ is a predictable betting fraction chosen before observing $Y_i$. Under the null hypothesis $H_0$, $\{M_t\}_{t \ge 1}$ is a non-negative supermartingale with $\E[M_t] \le 1$. By Ville's celebrated maximal inequality:
+\begin{equation}\label{eq:villes-inequality}
+\Prob\left( \exists t \ge 1 : M_t \ge \frac{1}{\alpha} \right) \le \alpha.
+\end{equation}
+Ville's inequality guarantees that early stopping at any arbitrary stopping time $\tau$ (even when inspected continuously after every individual assay) strictly maintains the overall family-wise false-discovery rate below $\alpha$. This mathematical architecture bridges computational generative design with rigorous, immutable, and publication-grade physical validation.}{В экспериментальных сериях исследователи регулярно просматривают поступающие сигналы, испытывая искушение остановить опыт при первом появлении $p < 0{,}05$. Такая адаптивная остановка грубо нарушает классическую статистику с фиксированным горизонтом, раздувая реальную частоту ложноположительных открытий с $5\%$ до более чем $30\%$. Чтобы обеспечить возможность непрерывного мониторинга без ущерба для контроля ошибок I рода, Omniverso применяет \emph{непрерывно валидный последовательный анализ} на основе неотрицательных тестовых супермартингалов~\cite{betting-cs,game-stats}. Для проверки гипотезы $H_0: \mu \le \mu_0$ капитал обновляется по правилу:
+\begin{equation}\label{eq:test-martingale-ru}
+M_t = \prod_{i=1}^t \Big( 1 + \lambda_i (Y_i - \mu_0) \Big), \qquad M_0 = 1,
+\end{equation}
+где $\lambda_i \in [0, 1)$ — предсказуемая ставка, выбранная до наблюдения $Y_i$. При справедливости $H_0$ процесс $\{M_t\}_{t \ge 1}$ является неотрицательным супермартингалом с $\E[M_t] \le 1$. В силу фундаментального максимального неравенства Вилля:
+\begin{equation}\label{eq:villes-inequality-ru}
+\Prob\left( \exists t \ge 1 : M_t \ge \frac{1}{\alpha} \right) \le \alpha.
+\end{equation}
+Неравенство Вилля гарантирует, что остановка эксперимента в любой случайный момент времени $\tau$ (даже при непрерывном аудите каждого отдельного измерения) строго удерживает суммарную вероятность ошибки I рода ниже уровня $\alpha$. Эта строгая математическая база соединяет генеративный дизайн с непогрешимой экспериментальной валидацией.}

@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-02T14:54:48.196411+00:00",
+  "contract_id": "OMNI-V13-LIT-CONTRACT-001",
+  "fetch_set_size": 11,
+  "fetch_set_keys": [
+    "ablang",
+    "ablooper",
+    "alphafold3",
+    "arsiwala-developability",
+    "bennett-rfdiffusion",
+    "bepipred-3.0",
+    "biophi",
+    "chung-cetuximab",
+    "van-de-bovenkamp",
+    "ramdas-savi",
+    "waudby-smith-ramdas"
+  ],
+  "fetched_ok": 11,
+  "fetch_unavailable": [],
+  "glycoshield_verified_genuine_fulltext": true,
+  "institution_only_found": [],
+  "institution_only_rationale": "Contract §institution_request_set defines this scope as EMPTY. Verified: no FETCH_SET member requires institutional access to reach a genuine OA copy. Chung 2008 NEJM (10.1056/nejmoa074943) is Unpaywall-oa_status=bronze — free at publisher but publisher blocks sandbox scrapers; this is a scraper-accessibility gap, not an institutional-paywall gap. It is scientific-foundation-adjacent (clinical immunology / α-gal cetuximab) but a user-supplied download would resolve it without an institution subscription.",
+  "provenance": [
+    {
+      "key": "ablang",
+      "dst_path": "documentation/literature/full-text/ablang_10.1093_bioadv_vbac046.txt",
+      "source_url": "PMC via doi:10.1093/bioadv/vbac046",
+      "sha256": "b4ea2ceed5ad8d628537734052a48657aad20b7e03dd78e384f4fc84c9f5bc98",
+      "word_count": 3574,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "materials and methods",
+        "results",
+        "discussion",
+        "references",
+        "supplementary"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held",
+      "fetched_at_utc": "2026-09-02"
+    },
+    {
+      "key": "ablooper",
+      "dst_path": "documentation/literature/full-text/ablooper_10.1093_bioinformatics_btac016.txt",
+      "source_url": "PMC via doi:10.1093/bioinformatics/btac016",
+      "sha256": "c449228bb35a7bbaf209dd57b4ad834f1666cd7181828ec77c797edb61ffc020",
+      "word_count": 3730,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "materials and methods",
+        "results",
+        "discussion",
+        "references",
+        "supplementary"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held",
+      "fetched_at_utc": "2026-09-02"
+    },
+    {
+      "key": "alphafold3",
+      "dst_path": "documentation/literature/full-text/alphafold3_10.1038_s41586-024-07487-w.txt",
+      "source_url": "PMC via doi:10.1038/s41586-024-07487-w",
+      "sha256": "695071da45e19629e70068bb7611cb1713627ce86de43f45ba1e8b75df79438f",
+      "word_count": 12706,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "results",
+        "discussion",
+        "references",
+        "supplementary"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held",
+      "fetched_at_utc": "2026-09-02"
+    },
+    {
+      "key": "arsiwala-developability",
+      "dst_path": "documentation/literature/full-text/arsiwala-developability_10.1080_19420862.2025.2593055.txt",
+      "source_url": "PMC via doi:10.1080/19420862.2025.2593055",
+      "sha256": "03ec671ce20d9ec4296df635d1c09d2d35fddaa90989076192849e16a92bd51d",
+      "word_count": 13333,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "materials and methods",
+        "results",
+        "discussion",
+        "references",
+        "supplementary"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held",
+      "fetched_at_utc": "2026-09-02"
+    },
+    {
+      "key": "bennett-rfdiffusion",
+      "dst_path": "documentation/literature/full-text/bennett-rfdiffusion_10.1038_s41586-025-09721-5.txt",
+      "source_url": "PMC via doi:10.1038/s41586-025-09721-5",
+      "sha256": "7212e980eeb70e616ea319a58e7d0d6b9da9c7584981fa520978da42c8bc4fa4",
+      "word_count": 13022,
+      "body_sections_found": [
+        "methods",
+        "results",
+        "discussion",
+        "references",
+        "supplementary"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held",
+      "fetched_at_utc": "2026-09-02"
+    },
+    {
+      "key": "bepipred-3.0",
+      "dst_path": "documentation/literature/full-text/bepipred-3.0_10.1002_pro.4497.txt",
+      "source_url": "PMC via doi:10.1002/pro.4497",
+      "sha256": "d32cb1799d2a3df518360e8e138d1b47529cc5de9e1d33bccc2859a2dd618d7b",
+      "word_count": 7144,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "results",
+        "discussion",
+        "references",
+        "supplementary"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held",
+      "fetched_at_utc": "2026-09-02"
+    },
+    {
+      "key": "biophi",
+      "dst_path": "documentation/literature/full-text/biophi_10.1080_19420862.2021.2020203.txt",
+      "source_url": "PMC via doi:10.1080/19420862.2021.2020203",
+      "sha256": "b3eeeb43ea0d3530b5dec60d323a3612ea9ae0cef1891fd099bd317722c7d638",
+      "word_count": 13866,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "results",
+        "discussion",
+        "references",
+        "acknowledgments",
+        "supplementary"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held",
+      "fetched_at_utc": "2026-09-02"
+    },
+    {
+      "key": "chung-cetuximab",
+      "dst_path": "full-text/chung-cetuximab-anaphylaxis.pdf",
+      "source_url": "https://www.nejm.org/doi/pdf/10.1056/NEJMoa074943 (via Semantic Scholar; NIH author manuscript PMC2361129)",
+      "sha256": "908486dce0d9d2e4f0e4dbf93cb61dd4f0adf91a69fcac2d674bebe8f4d62f0a",
+      "word_count": 6070,
+      "body_sections_found": [
+        "methods",
+        "results"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held",
+      "fetched_at_utc": "2026-09-02",
+      "fetch_status": "fetch_unavailable",
+      "routes_tried": [
+        "PMC (via fetch_article_fulltext tool) -> only NIHMS front matter serialized as text (512 words, no body sections)",
+        "PMC PDF endpoint (pmc.ncbi.nlm.nih.gov) -> PoW cookie challenge, cannot pass",
+        "Europe PMC PDF renderer -> HTTP 520, and REST supplementaryFiles says 'not open access'",
+        "Unpaywall best_oa_location -> nejm.org (bronze) -> 403 Forbidden to unauthenticated clients"
+      ],
+      "notes": "Unpaywall reports oa_status=bronze (free-to-read at publisher). The PMC copy is a NIHMS Author Manuscript stub with only front matter as extractable text. Publisher PDF is protected against scrapers. No reachable OA full-text route from the sandbox; escalation to a live download by the user would resolve it.",
+      "chair_note": "Fetched by chair after track marked fetch_unavailable — PMC/Semantic Scholar route the track did not exhaust. Verified 9pp/6070w genuine body."
+    },
+    {
+      "key": "van-de-bovenkamp",
+      "dst_path": "documentation/literature/full-text/van-de-bovenkamp_10.1073_pnas.1711720115.pdf",
+      "source_url": "Unpaywall(bronze) https://lirias.kuleuven.be/retrieve/a5e58512-986c-4208-8240-436302f362eb",
+      "sha256": "b7571197ded8c01b070d504b56495721c0b05e2aec0ac789a72e61260f611e3c",
+      "word_count": 6999,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "materials and methods",
+        "results",
+        "discussion",
+        "conclusion",
+        "acknowledgments"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held",
+      "fetched_at_utc": "2026-09-02"
+    },
+    {
+      "key": "ramdas-savi",
+      "dst_path": "documentation/literature/full-text/game-theoretic-statistics_2210.01948.md",
+      "source_url": "arXiv:2210.01948 (already landed pre-audit)",
+      "sha256": "d7017da586783de8644bbfaec1268a979cca3c3f1efae72f7925d6ca30f24cfa",
+      "word_count": 23507,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "results",
+        "discussion",
+        "references",
+        "conclusion"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held (pre-audit)",
+      "fetched_at_utc": "pre-audit",
+      "fetch_status": "already_held_verified"
+    },
+    {
+      "key": "waudby-smith-ramdas",
+      "dst_path": "documentation/literature/full-text/betting-confidence-sequences_2010.09686.md",
+      "source_url": "arXiv:2010.09686 (already landed pre-audit)",
+      "sha256": "8834ce44a6b824979d9d75a158986920d8cda611c633065c11c001beb761f543",
+      "word_count": 34371,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "results",
+        "discussion",
+        "references",
+        "conclusion",
+        "acknowledgments"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held (pre-audit)",
+      "fetched_at_utc": "pre-audit",
+      "fetch_status": "already_held_verified"
+    },
+    {
+      "key": "glycoshield",
+      "dst_path": "documentation/literature/full-text/glycoshield-preprint.md",
+      "source_url": "already landed pre-audit",
+      "sha256": "e3bbe050d3d3dd2acc58ef32bb7b1d69a07e1cb85f911f1a4e640d5b38fae6b0",
+      "word_count": 7225,
+      "body_sections_found": [
+        "introduction",
+        "methods",
+        "results",
+        "references",
+        "conclusion",
+        "acknowledgments",
+        "supplementary"
+      ],
+      "body_sections_present": true,
+      "evidence_class_transition": "abstract_only -> full_text_held (pre-audit)",
+      "fetched_at_utc": "pre-audit",
+      "fetch_status": "already_held_verified"
+    }
+  ],
+  "routes_priority_used": [
+    "fetch_article_fulltext tool via DOI (PMC route, one arxiv route)",
+    "Unpaywall OA discovery for repository mirrors",
+    "Publisher OA endpoints (only for legitimately OA content — chung: 403)"
+  ],
+  "acceptance": {
+    "all_fetched_files_have_body_sections": true,
+    "no_stub_downgraded_silently": true,
+    "chung_stub_flagged_fetch_unavailable": true,
+    "glycoshield_confirmed_genuine": true
+  },
+  "chair_correction": "Track reported chung-cetuximab fetch_unavailable (publisher bronze 403). Chair confirmed PMC2361129 is the genuine NEJM paper (title/journal/date/authors match, verified by esummary — not a citing article) and fetched the full text via Semantic Scholar. 11/11 FETCH_SET now full_text_held."
+}

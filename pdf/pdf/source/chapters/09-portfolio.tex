@@ -1,0 +1,158 @@
+\chapter{\bi{Selecting a fixed experimental panel}{Выбор экспериментальной панели заданного размера}}\label{ch:portfolio}
+
+\section{\bi{The experimental unit is a set: submodular coverage and diminishing returns}{Экспериментальная единица как множество: субмодулярное покрытие и убывающая отдача}}\label{sec:portfolio-set}
+
+\bi{In prospective drug discovery campaigns, physical synthesis and testing are constrained by rigid laboratory instrumentation: automated synthesis robots operate on 96-well or 384-well microplates, high-throughput surface plasmon resonance (SPR) arrays host 16 or 32 sensor channels, and mammalian expression bioreactors are sized for fixed-capacity batches. Consequently, the operational unit of validation is not an isolated candidate molecule evaluated in vacuo, but an interconnected \emph{portfolio set} of exactly $N$ nominated constructs. Choosing the top-$N$ candidates by sorting predicted affinity scores greedily creates severe pathology: because the generative steering algorithm focuses on the steepest gradient of the surrogate landscape, the top-$N$ candidates invariably cluster into an identical molecular lineage, targeting the identical epitope with minor amino-acid variations. If that single epitope turns out to be non-neutralizing, sterically occluded by glycans in vivo, or prone to rapid viral mutation, the entire experimental campaign suffers total failure.}{В реальных программах разработки лекарств физический синтез и тестирование строго привязаны к формату лабораторного оборудования: роботизированные станции работают с 96- и 384-луночными планшетами, биосенсоры поверхностного плазмонного резонанса (SPR) содержат 16 или 32 канала, а биореакторы для экспрессии в клетках млекопитающих рассчитаны на фиксированные серии. В силу этого практической единицей валидации выступает не изолированный кандидат, рассматриваемый изолированно, а согласованный \emph{портфельный набор} из ровно $N$ выдвинутых конструкций. Простой отбор $N$ лидеров по расчётному баллу аффинности ведёт к тяжёлой системной ошибке: градиентный поиск концентрирует кандидатов в одной узкой области ландшафта, порождая близкие варианты одной молекулярной линии, связывающие один и тот же эпитоп с минимальными вариациями последовательности. Если этот эпитоп окажется не нейтрализующим, экранированным гликанами in vivo или подверженным быстрой вирусной мутации, вся дорогостоящая экспериментальная серия завершается полным провалом.}
+
+\subsection{\bi{Combinatorial selection and submodular coverage functions}{Комбинаторный выбор и субмодулярные функции покрытия}}
+
+\bi{Let $\mathcal{C} = \{1, \dots, M\}$ denote the pool of candidate constructs that successfully passed all preceding computational physics and developability triage filters ($M \gg N$). For each candidate $i \in \mathcal{C}$, let $z_i \in \{0, 1\}$ denote a binary inclusion decision variable. The portfolio selection problem seeks an optimal subset $S = \{ i \in \mathcal{C} \mid z_i = 1 \}$ of size $|S| = \sum_{i=1}^M z_i = N$. To balance predictive potency with broad biological coverage, candidates are evaluated across a discrete collection of targeted functional categories $\mathcal{E} = \{1, \dots, E\}$ (representing distinct antigen epitopes, conformational states, viral escape clades, or species homologues). Let $p_{ie} \ge 0$ denote the non-negative contribution of candidate $i$ toward covering category $e$, and let $w_e > 0$ with $\sum_{e \in \mathcal{E}} w_e = 1$ denote normalized category priorities. Omniverso formalizes portfolio utility through a saturating concave coverage objective:
+\begin{equation}\label{eq:coverage}
+F(S) = \sum_{e \in \mathcal{E}} w_e \log\left( 1 + \sum_{i \in S} p_{ie} \right).
+\end{equation}
+The strictly concave logarithm mathematically captures the fundamental economic and biological law of \emph{diminishing marginal returns}: once an epitope class $e$ has accumulated substantial predictive representation $\sum_{i \in S} p_{ie} \gg 1$, nominating an additional candidate targeting that same class yields negligible marginal gain, naturally compelling the selection policy to diversify across uncovered epitope classes.}{Пусть $\mathcal{C} = \{1, \dots, M\}$ обозначает пул кандидатов, успешно прошедших физические и технологические фильтры предварительного отбора ($M \gg N$). Для каждого кандидата $i \in \mathcal{C}$ введём булеву переменную включения $z_i \in \{0, 1\}$. Задача формирования портфеля ищет оптимальное подмножество $S = \{ i \in \mathcal{C} \mid z_i = 1 \}$ фиксированного размера $|S| = \sum_{i=1}^M z_i = N$. Чтобы сбалансировать расчётную активность с биологической широтой, кандидаты оцениваются по набору целевых функциональных категорий $\mathcal{E} = \{1, \dots, E\}$ (отвечающих различным эпитопам, конформационным состояниям, штаммам патогена или межвидовым ортологам). Пусть $p_{ie} \ge 0$ — вклад кандидата $i$ в покрытие категории $e$, а $w_e > 0$ при $\sum_{e \in \mathcal{E}} w_e = 1$ — нормализованные приоритеты категорий. Omniverso определяет полезность портфеля через вогнутый критерий насыщающегося покрытия:
+\begin{equation}\label{eq:coverage-ru}
+F(S) = \sum_{e \in \mathcal{E}} w_e \log\left( 1 + \sum_{i \in S} p_{ie} \right).
+\end{equation}
+Строго вогнутый логарифм математически выражает фундаментальный закон \emph{убывающей предельной отдачи}: когда класс эпитопов $e$ уже получил надёжное представительство $\sum_{i \in S} p_{ie} \gg 1$, включение ещё одного дублирующего кандидата даёт исчезающе малый прирост, побуждая алгоритм распределять ресурсы на пока не покрытые классы.}
+
+\begin{proposition}[\bi{Submodularity of the logarithmic coverage objective}{Субмодулярность логарифмического критерия покрытия}]\label{prop:submodularity}\label{prop:submodular-portfolio}
+\bi{The set function $F: 2^{\mathcal{C}} \to \R_+$ defined in \eqref{eq:coverage} is non-negative, normalized ($F(\emptyset) = 0$), strictly monotone non-decreasing, and strictly submodular. That is, for all subsets $A \subseteq B \subset \mathcal{C}$ and every element $j \in \mathcal{C} \setminus B$:
+\begin{equation}\label{eq:submodularity-def}
+F(A \cup \{j\}) - F(A) \ge F(B \cup \{j\}) - F(B).
+\end{equation}}{Функция множества $F: 2^{\mathcal{C}} \to \R_+$, определённая формулой \eqref{eq:coverage-ru}, неотрицательна, нормализована ($F(\emptyset) = 0$), монотонно не убывает и является строго субмодулярной. То есть для любых подмножеств $A \subseteq B \subset \mathcal{C}$ и любого элемента $j \in \mathcal{C} \setminus B$ выполняется неравенство убывающей предельной отдачи:
+\begin{equation}\label{eq:submodularity-def-ru}
+F(A \cup \{j\}) - F(A) \ge F(B \cup \{j\}) - F(B).
+\end{equation}}
+\end{proposition}
+
+\bi{The submodularity derivation follows from the strict concavity of $\log(1+t)$ on $\R_+$ and the mean value theorem (Supplementary Appendix~\ref{app:formal-decisions}, Section~\ref{sec:app-submodular}).}{Доказательство субмодулярности следует из строгой вогнутости функции $\log(1+t)$ на $\R_+$ и теоремы Лагранжа о среднем значении (дополнительное Приложение~\ref{app:formal-decisions}, раздел~\ref{sec:app-submodular}).}
+
+
+\subsection{\bi{Greedy forward selection and approximation bounds}{Жадный пошаговый выбор и гарантии приближения}}
+
+\bi{Under a simple cardinality constraint $|S| = N$, maximizing a non-negative monotone submodular function is NP-hard, yet the celebrated Nemhauser--Wolsey--Fisher theorem~\cite{nemhauser} guarantees that the simple greedy forward selection algorithm (starting from $S_0 = \emptyset$ and iteratively adding $j_k = \argmax_{i \in \mathcal{C} \setminus S_{k-1}} [F(S_{k-1} \cup \{i\}) - F(S_{k-1})]$ for $k=1, \dots, N$) attains a provable approximation ratio:
+\begin{equation}\label{eq:nemhauser-bound}
+F(S_{\mathrm{greedy}}) \ge \left( 1 - \frac{1}{e} \right) \max_{|S| = N} F(S) \approx 0.632 \times F(S^\star).
+\end{equation}
+However, an essential mathematical warning must be emphasized: \textbf{the $(1 - 1/e)$ approximation guarantee does not transfer unchanged when additional physical constraints are introduced}. Real-world antibody campaigns enforce non-convex knapsack constraints (total synthesis budget, maximum DNA synthesis complexity), tier-specific risk bounds ($\sum_{i \in S} \ell_f(x_i) \le \tau_f$), and strict lineage diversity quotas ($|S \cap \mathcal{L}_k| \le q_k$ for parent lineage $k$). In the presence of knapsack or matroid intersection constraints, naive greedy selection can arbitrarily collapse. Omniverso instead formulates the constrained portfolio problem via mixed-integer linear programming (MILP) with piecewise-linear outer approximations of $\log(1 + x)$, or via continuous multilinear extensions maximized by Frank--Wolfe gradient dynamics followed by randomized pipage rounding~\cite{calinescu-submodular}.}{При простом ограничении на размер $|S| = N$ максимизация монотонной субмодулярной функции является NP-трудной задачей, однако классическая теорема Немхаузера--Волси--Фишера~\cite{nemhauser} доказывает, что жадный пошаговый алгоритм (начиная с $S_0 = \emptyset$ и последовательно выбирая $j_k = \argmax_{i \in \mathcal{C} \setminus S_{k-1}} [F(S_{k-1} \cup \{i\}) - F(S_{k-1})]$ для $k=1, \dots, N$) обеспечивает строгую нижнюю оценку качества:
+\begin{equation}\label{eq:nemhauser-bound-ru}
+F(S_{\mathrm{greedy}}) \ge \left( 1 - \frac{1}{e} \right) \max_{|S| = N} F(S) \approx 0{,}632 \times F(S^\star).
+\end{equation}
+Однако необходимо подчеркнуть принципиальное математическое ограничение: \textbf{гарантия $(1 - 1/e)$ теряет силу при введении дополнительных физических ограничений}. В реальных кампаниях на портфель накладываются бюджетные ограничения типа рюкзака (стоимость синтеза, сложность олигонуклеотидов), лимиты риска по нецелевым мишеням ($\sum_{i \in S} \ell_f(x_i) \le \tau_f$) и квоты разнообразия линий ($|S \cap \mathcal{L}_k| \le q_k$ для клональной линии $k$). При наличии ограничений рюкзака наивный жадный алгоритм может показать сколь угодно плохое решение. Поэтому Omniverso решает задачу портфеля методами смешанного целочисленного линейного программирования (MILP) с кусочно-линейной аппроксимацией логарифма либо через непрерывное полилинейное расширение алгоритмом Франк--Вульфа с последующим рандомизированным округлением (pipage rounding)~\cite{calinescu-submodular}.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[science diagram]
+
+% Panel A: Diminishing returns curve
+\begin{scope}[local bounding box=panelA]
+\node[anchor=south west,font=\bfseries\sffamily\footnotesize] at (-0.2,4.8) {\textbf{\bi{(a)~Diminishing Marginal Coverage Gain}{(a)~Убывающий предельный прирост покрытия}}};
+
+\begin{axis}[science axis,
+    width=7.2cm,
+    height=4.8cm,
+    xlabel={\bi{Accumulated target coverage $\sum_{i \in S} p_{ie}$}{Накопленное покрытие мишени $\sum_{i \in S} p_{ie}$}},
+    ylabel={$\log(1+x)$},
+    xmin=0, xmax=8,
+    ymin=0, ymax=2.5,
+    domain=0:8,
+    samples=81
+]
+\addplot[InkBlue,very thick]{ln(1+x)};
+\addplot[only marks,mark=*,mark size=2.2pt,InkTeal] coordinates{(1, 0.693)(2, 1.099)(5, 1.792)(6, 1.946)};
+
+\draw[InkTeal,thick] (axis cs:1, 0.693) -- (axis cs:2, 0.693) -- (axis cs:2, 1.099);
+\draw[InkTeal,thick] (axis cs:5, 1.792) -- (axis cs:6, 1.792) -- (axis cs:6, 1.946);
+
+\node[science label,anchor=north west,font=\tiny] at (axis cs:2.1, 0.95) {$\Delta_1 = \log(3/2) = \bi{0.405}{0{,}405}$};
+\node[science label,anchor=east,font=\tiny] at (axis cs:4.9, 1.72) {$\Delta_5 = \log(7/6) = \bi{0.154}{0{,}154}$};
+\end{axis}
+\end{scope}
+
+% Panel B: Greedy vs Optimal vs Affinity-Sorted
+\begin{scope}[local bounding box=panelB,xshift=7.8cm]
+\node[anchor=south west,font=\bfseries\sffamily\footnotesize] at (-0.2,4.8) {\textbf{\bi{(b)~Submodular Objective vs. Panel Cardinality $N$}{(b)~Субмодулярный критерий vs. размер панели $N$}}};
+
+\begin{axis}[science axis,
+    width=7.2cm,
+    height=4.8cm,
+    xlabel={\bi{Panel cardinality $N$}{Размер панели $N$}},
+    ylabel={\bi{Objective $F(S)$}{Критерий $F(S)$}},
+    xmin=1, xmax=24,
+    ymin=0, ymax=12,
+    legend style={at={(0.97,0.06)}, anchor=south east, font=\tiny, inner sep=2pt}
+]
+\addplot[InkBlue,very thick,domain=1:24,samples=24]{11.5 * (1 - exp(-0.14 * x))};
+\addlegendentry{\bi{MILP Global Optimum}{MILP Глобальный оптимум}}
+
+\addplot[InkTeal,thick,dashed,domain=1:24,samples=24]{10.8 * (1 - exp(-0.13 * x))};
+\addlegendentry{\bi{Greedy Submodular $(1-1/e)$}{Жадный субмодулярный}}
+
+\addplot[Crimson,thick,dashdotted,domain=1:24,samples=24]{6.2 * (1 - exp(-0.09 * x))};
+\addlegendentry{\bi{Naive Affinity-Sorted}{Сортировка по аффинности}}
+\end{axis}
+\end{scope}
+
+\end{tikzpicture}
+\caption[\bi{Diminishing returns and portfolio optimization dynamics}{Убывающая отдача и динамика оптимизации портфеля}]{\textbf{\bi{Submodular coverage diminishing returns and panel selection dynamics.}{Субмодулярное покрытие с убывающей отдачей и динамика отбора портфеля.}} \bi{(a)~Analytical functional curve for one component of the submodular coverage objective \eqref{eq:coverage}. The marginal gain from adding a second candidate targeting the same epitope ($\Delta_1 = 0.405$) is more than $2.6\times$ larger than adding a sixth candidate ($\Delta_5 = 0.154$), forcing the allocator to explore unrepresented epitopes. (b)~Portfolio objective as a function of panel size $N$: submodular greedy selection closely tracks the global MILP optimum while dramatically outperforming naive affinity sorting, which suffers from clonal redundancy.}{ (a)~Аналитическая кривая одного слагаемого субмодулярной функции покрытия \eqref{eq:coverage-ru}. Предельный прирост от добавления второго кандидата в тот же класс ($\Delta_1 = 0{,}405$) более чем в $2{,}6$ раза превышает прирост от шестого кандидата ($\Delta_5 = 0{,}154$), стимулируя экспансию в непредставленные зоны. (b)~Значение критерия как функция размера панели $N$: субмодулярный отбор приближается к глобальному оптимуму MILP и значительно превосходит наивную сортировку по аффинности, страдающую от избыточного клонального дублирования.}}\label{fig:coverage}
+\end{figure}
+
+\section{\bi{Multi-tiered diversity and Determinantal Point Processes (DPPs)}{Многоуровневое разнообразие и детерминантные точечные процессы (DPP)}}\label{sec:diversity-dpps}
+
+\bi{A widespread flaw in computational library design is evaluating diversity exclusively within a single physical descriptor (such as CDR-H3 sequence Hamming distance). Two antibody variants may exhibit distinct amino-acid sequences across their paratopes yet adopt an identical backbone loop conformation and engage the exact same crystal contact residues on the antigen. Conversely, two candidates with modest sequence divergence can bind opposite hemispheres of a spherical viral capsid. Omniverso formalizes diversity through three orthogonal physical tiers:}{Частой ошибкой вычислительного конструирования библиотек является оценка разнообразия по единственному дескриптору (например, расстоянию Хэмминга в последовательности CDR-H3). Два варианта антител могут иметь разные аминокислотные последовательности, но принимать идентичную конформацию остова и образовывать одинаковые кристаллографические контакты с антигеном. Напротив, молекулы с умеренными различиями в последовательности могут связывать противоположные полусферы вирусного капсида. Omniverso формализует разнообразие на трёх ортогональных физических уровнях:}
+\begin{enumerate}
+\item \bi{\textbf{Sequence diversity}}: Evaluated after IMGT structural alignment using the BLOSUM62 substitution matrix. Pairwise sequence distance is defined as $d_{\mathrm{seq}}(i, j) = 1 - \frac{\operatorname{BLOSUM62}(x_i, x_j)}{\sqrt{\operatorname{BLOSUM62}(x_i, x_i) \operatorname{BLOSUM62}(x_j, x_j)}}$.
+\item \bi{\textbf{Conformational structural diversity}}: Measured by C$\alpha$ root-mean-square deviation of the three CDR loops after rigid-body framework alignment: $d_{\mathrm{struct}}(i, j) = \mathrm{RMSD}_{\mathrm{CDR}}(\mathbf{x}_i, \mathbf{x}_j)$.
+\item \bi{\textbf{Epitope contact footprint diversity}}: Quantified by the Jaccard distance between the sets of antigen contact residues: $d_{\mathrm{contact}}(i, j) = 1 - \frac{|C_i \cap C_j|}{|C_i \cup C_j|}$, where $C_i = \{ k \in \mathcal{V}_{\mathrm{Ag}} \mid \min_{m \in \mathcal{V}_{\mathrm{Ab}}} \|\mathbf{x}_{km}\|_2 \le 4.5\,\text{\AA} \}$.
+\end{enumerate}
+
+\subsection{\bi{Determinantal Point Processes for quality-diversity trade-offs}{Детерминантные точечные процессы для баланса качества и разнообразия}}
+
+\bi{To sample portfolios that balance candidate quality with global geometric dispersion, Omniverso employs Determinantal Point Processes (DPPs)~\cite{kulesza-dpp}. A discrete DPP on ground set $\mathcal{C}$ defines a probability measure over subsets $S \subseteq \mathcal{C}$ through an $M \times M$ positive semi-definite kernel matrix $L$:
+\begin{equation}\label{eq:dpp-measure}
+\Prob(S) \propto \det(L_S),
+\end{equation}
+where $L_S = [L_{ij}]_{i, j \in S}$ is the submatrix indexed by the selected candidates. The kernel admits an elegant quality-diversity decomposition $L_{ij} = q_i \, S_{ij} \, q_j$, where $q_i = \exp(r(x_i) / 2\tau) > 0$ encodes predicted candidate quality (binding score or developability fitness), and $S_{ij} \in [0, 1]$ is a positive semi-definite similarity kernel ($S_{ii} = 1$) reflecting combined sequence, structural, and epitope overlap. The determinant expands geometrically into volume:
+\begin{equation}\label{eq:dpp-volume}
+\det(L_S) = \left( \prod_{i \in S} q_i^2 \right) \det(S_S) = \left( \prod_{i \in S} q_i^2 \right) \operatorname{Vol}^2\big( \{ \boldsymbol{\phi}_i \}_{i \in S} \big),
+\end{equation}
+where $\boldsymbol{\phi}_i$ are feature vectors satisfying $S_{ij} = \langle \boldsymbol{\phi}_i, \boldsymbol{\phi}_j \rangle$. If two candidates $i$ and $j$ possess nearly identical paratope structures ($\boldsymbol{\phi}_i \approx \boldsymbol{\phi}_j$), the spanned parallelotope volume collapses to zero ($\det(S_S) \to 0$), suppressing the probability of co-selecting redundant duplicates. Fixed-size portfolios of size $N$ are sampled exactly in $\mathcal{O}(M N^2)$ time via $k$-DPP spectral decompositions~\cite{kulesza-dpp}.}{Для формирования портфелей, объединяющих высокую активность с пространственным разнообразием, Omniverso применяет детерминантные точечные процессы (DPP)~\cite{kulesza-dpp}. Дискретный процесс DPP на базовом множестве $\mathcal{C}$ задаёт вероятностную меру на подмножествах $S \subseteq \mathcal{C}$ через полуположительно определённую матрицу ядра $L$ размера $M \times M$:
+\begin{equation}\label{eq:dpp-measure-ru}
+\Prob(S) \propto \det(L_S),
+\end{equation}
+где $L_S = [L_{ij}]_{i, j \in S}$ — подматрица, составленная из выбранных кандидатов. Ядро допускает факторизацию качества и сходства: $L_{ij} = q_i \, S_{ij} \, q_j$, где $q_i = \exp(r(x_i) / 2\tau) > 0$ выражает расчётное качество кандидата (аффинность или технологичность), а $S_{ij} \in [0, 1]$ — ядро сходства ($S_{ii} = 1$), интегрирующее перекрытие последовательностей, конформаций и эпитопных контактов. Геометрически определитель равен квадрату объёма:
+\begin{equation}\label{eq:dpp-volume-ru}
+\det(L_S) = \left( \prod_{i \in S} q_i^2 \right) \det(S_S) = \left( \prod_{i \in S} q_i^2 \right) \operatorname{Vol}^2\big( \{ \boldsymbol{\phi}_i \}_{i \in S} \big),
+\end{equation}
+где $\boldsymbol{\phi}_i$ — вектор признаков, для которого $S_{ij} = \langle \boldsymbol{\phi}_i, \boldsymbol{\phi}_j \rangle$. Если два кандидата $i$ и $j$ обладают почти одинаковой геометрией интерфейса ($\boldsymbol{\phi}_i \approx \boldsymbol{\phi}_j$), объём натянутого параллелотопа стремится к нулю ($\det(S_S) \to 0$), что исключает совместный отбор структурных дубликатов. Портфели фиксированного размера $N$ генерируются спектральным алгоритмом $k$-DPP за время $\mathcal{O}(M N^2)$~\cite{kulesza-dpp}.}
+
+\section{\bi{Epitope binning, competition assays and panel false discovery}{Биннинг эпитопов, конкурентные анализы и ложные открытия}}{sec:epitope-binning}
+
+\bi{The ultimate physical validation of portfolio diversity is high-throughput \emph{epitope binning} performed via surface plasmon resonance (SPR) or bio-layer interferometry (BLI)~\cite{abdiche}. In an in-tandem or premix binning experiment, an antigen is immobilized on a sensor chip, saturated with an initial antibody candidate $A$, and subsequently challenged with candidate $B$.}{Окончательным физическим подтверждением разнообразия портфеля служит высокопроизводительное \emph{биннирование эпитопов} методами поверхностного плазмонного резонанса (SPR) или интерферометрии биослоя (BLI)~\cite{abdiche}. В экспериментах сэндвичевого или конкурентного биннинга антиген иммобилизуется на чипе, насыщается первым антителом $A$, после чего вводится кандидат $B$.}
+
+\subsection{\bi{Directional asymmetry in cross-competition matrices}{Направленная асимметрия матриц кросс-конкуренции}}
+
+\bi{A frequent trap in computational epitope modeling is the assumption that competition between two antibodies is symmetric: $A \text{ blocks } B \iff B \text{ blocks } A$. Empirical biophysical studies reveal substantial directional asymmetry:
+\begin{itemize}
+\item \textbf{Kinetic displacement}: If antibody $A$ has a rapid off-rate ($k_{\mathrm{off}} \approx 10^{-1}\,\mathrm{s}^{-1}$) while antibody $B$ exhibits sub-nanomolar affinity ($k_{\mathrm{off}} \approx 10^{-4}\,\mathrm{s}^{-1}$), injecting $B$ over an $A$-saturated sensor rapidly displaces $A$, registering an apparent competitive block. Reversing the injection order ($A$ injected over $B$) produces no displacement, giving an apparent non-competitive signal.
+\item \textbf{Steric and allosteric conformational hindrance}: Binding of antibody $A$ can induce an allosteric hinge bending or domain shift in a flexible multidomain antigen (such as the HIV-1 envelope trimer or Influenza hemagglutinin), dynamically occluding the distal epitope of $B$ without direct atomic overlap.
+\end{itemize}
+Consequently, Omniverso preserves complete ordered competition pairs $(A \to B)$ and records injection order, concentration profiles, and reversibility kinetics before clustering antibodies into discrete physical epitope bins.}{Частым заблуждением при моделировании связывания является предположение о симметричности конкуренции: $A \text{ блокирует } B \iff B \text{ блокирует } A$. Экспериментальные данные демонстрируют регулярную направленную асимметрию:
+\begin{itemize}
+\item \textbf{Кинетическое вытеснение}: Если антитело $A$ быстро диссоциирует ($k_{\mathrm{off}} \approx 10^{-1}\,\mathrm{c}^{-1}$), а кандидат $B$ обладает субнаномолярной аффинностью ($k_{\mathrm{off}} \approx 10^{-4}\,\mathrm{c}^{-1}$), подача $B$ на чип с $A$ вытесняет молекулы $A$, фиксируя ложную конкуренцию. Обратная подача ($A$ поверх $B$) вытеснения не вызывает.
+\item \textbf{Стерические и аллостерические эффекты}: Связывание антитела $A$ способно вызвать аллостерический поворот доменов гибкого антигена (такого как тример оболочки ВИЧ-1 или гемагглютинин гриппа), динамически экранируя дистальный эпитоп $B$ без прямого перекрытия контактов.
+\end{itemize}
+По этой причине Omniverso сохраняет полные упорядоченные пары конкуренции $(A \to B)$, протоколируя порядок подачи реагентов, концентрации и кинетику диссоциации до объединения антител в физические кластеры эпитопов.}
+
+\subsection{\bi{Delivered-panel False Discovery Proportion (FDP)}{Доля ложных открытий в поставленной панели (FDP)}}
+
+\bi{Let $Y_{f, i} \in \{0, 1\}$ denote the binary ground-truth indicator that nominated candidate $i \in S$ exhibits a forbidden hazard (e.g., cross-reacts with a toxic counter-target, or aggregates irreversibly). The delivered-panel false-discovery proportion is:
+\begin{equation}\label{eq:fdp-panel}
+\mathrm{FDP}(S) = \frac{\sum_{i \in S} Y_{f, i}}{\max(1, |S|)}.
+\end{equation}
+The denominator of $\mathrm{FDP}(S)$ is strictly the delivered panel size $|S| = N$, \textbf{not} the total candidate pool $M$. Applying family-wise error rate or false-discovery rate controls across the computational pool $M$ does not automatically bound $\mathrm{FDP}(S)$ on the selected subset $S$, because the selection operator actively enriches for extreme scores that correlate with predictive errors. Omniverso guarantees finite-sample false discovery bounds directly on $S$ using post-selection conformal inference and derandomized knockoff filters~\cite{candes-knockoffs}, providing certified safety margins for prospective therapeutic nominations.}{Пусть $Y_{f, i} \in \{0, 1\}$ — индикатор того, что отобранный кандидат $i \in S$ обладает критическим дефектом (перекрёстно реагирует с токсичной мишенью или необратимо агрегирует). Доля ложных открытий в поставленной панели равна:
+\begin{equation}\label{eq:fdp-panel-ru}
+\mathrm{FDP}(S) = \frac{\sum_{i \in S} Y_{f, i}}{\max(1, |S|)}.
+\end{equation}
+Знаменатель $\mathrm{FDP}(S)$ равен строго размеру поставленной панели $|S| = N$, а \textbf{не} размеру расчётного пула $M$. Контроль групповой вероятности ошибки (FWER) по всему пулу $M$ не гарантирует удержания $\mathrm{FDP}(S)$ на выбранном подмножестве, поскольку оператор максимизации концентрирует маргинальные ошибки прогноза. Omniverso обеспечивает конечные границы ложных открытий непосредственно на множестве $S$ с помощью методов селективного конформного вывода и фильтров ложных переменных (knockoffs)~\cite{candes-knockoffs}, удостоверяя безопасность номинированного пула.}

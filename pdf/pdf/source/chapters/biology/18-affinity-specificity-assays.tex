@@ -1,0 +1,334 @@
+\chapter{\bi{Affinity, specificity and epitope assays}{Анализы аффинности, специфичности и~эпитопа}}\label{ch:bio-assays}
+
+\section{\bi{Assay hierarchy, physical observables and construct matching}{Иерархия анализов, физические наблюдаемые и~соответствие конструкций}}
+
+\bi{The experimental validation of computationally engineered antibodies is an inductive hierarchy where each progressive layer addresses a distinct physical and biological hypothesis. A computational prediction operates in a clean coordinate representation or discrete sequence space; a wet-lab assay, by contrast, probes real physical macromolecules solvated in complex thermodynamic buffers, interacting with sensor surfaces, cells, and heterogeneous off-target matrices. Rigorous validation demands that evidence accumulate through structured, falsifiable gates:
+\begin{enumerate}
+\item \textbf{Expression, identity, and integrity}: Establishing that the physical construct transcribed and translated in a biological host corresponds strictly to the registered sequence, attains the desired covalent state (intact disulfide architecture without aberrant oligomers), and yields purified material suitable for quantitative biophysical characterization.
+\item \textbf{Direct target engagement}: Establishing that the purified molecule demonstrates concentration-dependent binding to the designated antigen construct under controlled buffer and temperature conditions, clearly exceeding negative control thresholds.
+\item \textbf{Thermodynamic and kinetic quantification}: Resolving the phenomenological binding curve into intrinsic microscopic rate constants ($k_{\mathrm{on}}, k_{\mathrm{off}}$) and equilibrium dissociation constants ($K_D$) through admitted physical observation models that explicitly account for mass transport, surface capacity, and instrument baseline drift.
+\item \textbf{Specificity and polyreactivity profiling}: Exposing the candidate to structured panels of structural paralogs, species orthologs, abundant circulating serum macromolecules, and generic polyspecificity reagents to verify that target engagement arises from specific paratope-epitope complementarity rather than non-specific hydrophobic or electrostatic stickiness.
+\item \textbf{Epitope mapping and functional validation}: Confirming through competitive cross-blocking or alanine-scanning mutagenesis that binding localizes to the intended geometric epitope, and demonstrating target modulation in physiological cell-surface or signaling contexts.
+\end{enumerate}
+Crucially, passing an upstream gate provides necessary but strictly insufficient evidence for downstream competence: an antibody may express with outstanding yield and high thermodynamic stability, yet exhibit complete loss of affinity; alternatively, it may demonstrate sub-nanomolar affinity to a recombinant monomeric ectodomain while completely failing to recognize the native conformation on a mammalian cell membrane.}{Экспериментальная валидация антител, спроектированных вычислительными методами, представляет собой индуктивную иерархию, в которой каждый последующий уровень проверяет отдельную физическую и биологическую гипотезу. Вычислительный прогноз оперирует чистыми пространственными координатами или дискретными последовательностями; физический эксперимент, напротив, исследует реальные макромолекулы, сольватированные в сложных термодинамических буферах и взаимодействующие с поверхностями сенсоров, клетками и гетерогенными матрицами. Строгая валидация требует накопления свидетельств через последовательные фальсифицируемые фильтры:
+\begin{enumerate}
+\item \textbf{Экспрессия, идентичность и целостность}: Подтверждение того, что физическая конструкция, синтезированная в биологическом продуценте, строго соответствует зарегистрированной последовательности, формирует корректное ковалентное состояние (правильные дисульфидные связи без паразитных олигомеров) и обеспечивает выход очищенного материала, пригодного для биофизического анализа.
+\item \textbf{Прямое связывание с мишенью}: Доказательство того, что очищенный белок демонстрирует концентрационно-зависимое связывание с целевой конструкцией антигена при контролируемых условиях буфера и температуры, достоверно превышая фоновый уровень отрицательных контролей.
+\item \textbf{Термодинамическая и кинетическая количественная оценка}: Разделение феноменологического связывания на микроскопические константы скоростей ($k_{\mathrm{on}}, k_{\mathrm{off}}$) и равновесную константу диссоциации ($K_D$) с помощью физически обоснованных моделей наблюдения, явно учитывающих диффузионный массоперенос, ёмкость сенсора и дрейф базовой линии.
+\item \textbf{Профилирование специфичности и полиреактивности}: Экспозиция кандидата на структурированных панелях близких паралогов, видовых ортологов, белков сыворотки крови и реагентов полиспецифичности для подтверждения того, что связывание обусловлено комплементарностью паратопа и эпитопа, а не неспецифической гидрофобной или электростатической липкостью.
+\item \textbf{Картирование эпитопа и функциональная проверка}: Подтверждение методом конкурентного вытеснения или аланин-сканирующего мутагенеза того, что молекула связывает целевой геометрический эпитоп, и демонстрация функционального отклика на поверхности живых клеток или в сигнальных анализах.
+\end{enumerate}
+Принципиально важно, что успешное прохождение вышестоящего уровня является необходимым, но категорически недостаточным условием для нижестоящих свойств: антитело может обладать великолепным выходом экспрессии и термической стабильностью, но полностью утратить сродство к мишени; либо демонстрировать субнаномолярную аффинность к рекомбинантному мономерному эктодомену, но не распознавать нативный белок на мембране интактных клеток.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[science diagram]
+
+% Row 1: Upstream Physical & Binding Qualification
+\node[box,fill=PaleBlue!40,draw=InkBlue,text width=42mm,minimum height=14mm,align=center,inner sep=3pt] (g1) at (2.4, 4.0) {\bi{\textbf{G1: Molecular Identity}\\Expression titer, intact mass MS\\SEC monomer $>95\%$, tags validated}{\textbf{G1: Идентичность формы}\\Титр экспрессии, интактная MS\\Чистота SEC $>95\%$, метки}};
+\node[box,fill=PaleTeal!40,draw=InkTeal,text width=42mm,minimum height=14mm,align=center,inner sep=3pt] (g2) at (7.4, 4.0) {\bi{\textbf{G2: Direct Target Binding}\\Concentration series screen vs target\\Blank reference surface, $\mathrm{SNR} > 3$}{\textbf{G2: Прямое связывание}\\Титрование против мишени\\Холостой сенсор, $\mathrm{SNR} > 3$}};
+\node[tbox,fill=PaleTeal!60,draw=InkTeal,text width=42mm,minimum height=14mm,align=center,inner sep=3pt] (g3) at (12.4, 4.0) {\bi{\textbf{G3: Kinetic Rate Analysis}\\SPR/BLI multi-cycle $k_{\mathrm{on}}, k_{\mathrm{off}}, K_D$\\1:1 Langmuir fit, Levich MTL check}{\textbf{G3: Кинетический анализ}\\SPR/BLI мульти-цикл $k_{\mathrm{on}}, k_{\mathrm{off}}, K_D$\\Модель 1:1, учёт массопереноса}};
+
+% Row 2: Specificity, Epitope & Cellular Function
+\node[obox,fill=PaleOchre!40,draw=DeepAmber,text width=42mm,minimum height=14mm,align=center,inner sep=3pt] (g4) at (2.4, 1.8) {\bi{\textbf{G4: Specificity \& Matrix}\\Human paralogues, orthologues\\Serum matrix, AC-SINS / PSR screen}{\textbf{G4: Панель специфичности}\\Паралоги человека, ортологи\\Матрикс сыворотки, AC-SINS / PSR}};
+\node[box,fill=PaleBlue!30,draw=InkBlue,text width=42mm,minimum height=14mm,align=center,inner sep=3pt] (g5) at (7.4, 1.8) {\bi{\textbf{G5: Epitope Binning}\\Pairwise cross-blocking matrix $B_{ij}$\\Benchmark antibody competition}{\textbf{G5: Биннинг эпитопа}\\Матрица конкуренции $B_{ij}$\\Конкуренция с контролями}};
+\node[tbox,fill=PaleTeal!70,draw=InkTeal,text width=42mm,minimum height=14mm,align=center,inner sep=3pt] (g6) at (12.4, 1.8) {\bi{\textbf{G6: Cellular Function}\\Native cell-surface FACS titration\\Receptor neutralization / potency}{\textbf{G6: Клеточная функция}\\Проточная цитометрия FACS\\Нейтрализация / активность}};
+
+% Forward flow arrows
+\draw[-{Stealth[length=2mm]},line width=0.9pt,draw=NavySlate] (g1.east) -- (g2.west);
+\draw[-{Stealth[length=2mm]},line width=0.9pt,draw=NavySlate] (g2.east) -- (g3.west);
+\draw[-{Stealth[length=2mm]},line width=0.9pt,draw=NavySlate] (g3.south) -- ++(0, -0.4) -| (g4.north);
+\draw[-{Stealth[length=2mm]},line width=0.9pt,draw=NavySlate] (g4.east) -- (g5.west);
+\draw[-{Stealth[length=2mm]},line width=0.9pt,draw=NavySlate] (g5.east) -- (g6.west);
+
+% Immutable denominator ledger footer
+\node[tbox,fill=black!5,draw=black!40,text width=142mm,align=center,inner sep=3pt] (ledger) at (7.4, 0.2) {\bi{\textbf{Immutable Campaign Denominator Ledger}: Every gate rejection is permanently registered with typed cause codes (E-IDENT, E-BIND, E-KINETIC, E-SPEC, E-BIN, E-FUNC) without post hoc survivorship exclusions.}{\textbf{Реестр знаменателя кампании}: Любое отклонение регистрируется с кодом причины (E-IDENT, E-BIND, E-KINETIC, E-SPEC, E-BIN, E-FUNC) без апостериорного удаления.}};
+
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt,draw=Crimson,dashed] (g4.south) -- ++(0, -0.3) -| (2.4, 0.5);
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt,draw=Crimson,dashed] (g5.south) -- ++(0, -0.3) -| (7.4, 0.5);
+\draw[-{Stealth[length=1.2mm]},line width=0.6pt,draw=Crimson,dashed] (g6.south) -- ++(0, -0.3) -| (12.4, 0.5);
+
+\end{tikzpicture}
+\caption[\bi{Experimental assay hierarchy and evidence accumulation}{Иерархия экспериментальных анализов и накопление свидетельств}]{\textbf{\bi{Experimental assay hierarchy and sequential evidence accumulation.}{Иерархия экспериментальных анализов и последовательное накопление свидетельств.}} \bi{Evidence accumulates sequentially across six falsifiable assay layers (G1--G6). A candidate advances through the pipeline only when paired with its registered molecular construct, analytical quality controls, and verified denominators at every tier. Rejected designs are permanently archived in the evidence ledger to prevent survivorship bias.}{Свидетельства накапливаются последовательно через шесть фальсифицируемых уровней (G1--G6). Кандидат продвигается по конвейеру только при сохранении зарегистрированной молекулярной конструкции, аналитических контролей качества и непрерывного учёта знаменателей на каждом этапе. Отклонённые варианты архивируются в реестре для исключения ошибки выжившего.}}\label{fig:assay-hierarchy}
+\end{figure}
+
+\bi{The sequential gate architecture depicted in \figref{fig:assay-hierarchy} establishes that numerical kinetic parameter estimation is conditioned on verified molecular identity and direct binding. Construct matching is a prerequisite for any quantitative comparison. If a computational model evaluates a monomeric single-domain VHH ($\approx 15\,\mathrm{kDa}$) and the wet-lab validation uses a bivalent VHH-Fc fusion ($\approx 80\,\mathrm{kDa}$) or a full-length IgG ($\approx 150\,\mathrm{kDa}$), the observed kinetic response reflects avidity, mass transport alterations, and steric orientation differences induced by the Fc scaffold. While Fc fusions provide valuable pharmacokinetic and developability information for therapeutic translation, an apparent bivalent binding signal cannot be substituted for the intrinsic monovalent VHH affinity without explicit deconvolution. When both representations are scientifically relevant, paired experimental designs must measure both the isolated monomeric variable fragment and the final therapeutic format under matched conditions.}{Последовательная архитектура уровней, представленная на \figref{fig:assay-hierarchy}, гарантирует, что параметрическая кинетическая оценка обусловлена подтверждённой молекулярной идентичностью и прямым связыванием. Соответствие конструкций выступает фундаментальным предусловием любого количественного сопоставления. Если вычислительная модель оценивает мономерный однодоменный VHH ($\approx 15\,\text{кДа}$), а в лаборатории тестируется бивалентное слияние VHH-Fc ($\approx 80\,\text{кДа}$) или полноразмерный IgG ($\approx 150\,\text{кДа}$), регистрируемый кинетический сигнал неизбежно искажается авидностью, изменением диффузионного массопереноса и стерической ориентацией на поверхности сенсора. Хотя слияния с Fc дают важную информацию о фармакокинетике и технологичности для терапии, кажущийся бивалентный сигнал нельзя подставлять вместо собственной моновалентной аффинности VHH без явной деконволюции. При научной необходимости парный экспериментальный план обязан параллельно измерять как изолированный мономерный домен, так и конечный терапевтический формат в строго одинаковых условиях.}
+
+\begin{table}[htbp]\centering\small
+\caption[\bi{Minimum essential experimental assay record}{Минимальная структура записи экспериментального анализа}]{\bi{Minimum required fields defining a fully qualified experimental assay observation in the Omniverso evidence ledger.}{Обязательные поля, формирующие квалифицированную запись экспериментального наблюдения в реестре свидетельств Omniverso.}}\label{tab:minimum-assay-record}
+\begin{tabularx}{\linewidth}{@{}P{.22\linewidth}P{.36\linewidth}X@{}}\toprule
+\bi{Field group}{Группа полей}&\bi{Required registered metadata}{Обязательные метаданные}&\bi{Methodological rationale}{Методологическое обоснование}\\\midrule
+\bi{Molecular identity}{Молекулярная идентичность}&\bi{Construct keys, variable sequence digests, purification tags, expression host, valency, immobilization site}{Хеши последовательностей, аффинные метки, продуцент, валентность, участок иммобилизации}&\bi{Prevents category errors and false comparisons between distinct physical molecular species}{Исключает категориальные ошибки и ложное сопоставление разных молекулярных форм}\\
+\bi{Chemical environment}{Химическая среда}&\bi{Buffer composition, salt concentration, pH, surfactant, redox potential, assay temperature, bovine serum albumin additives}{Состав буфера, ионная сила, pH, детергент, редокс-потенциал, температура, БСА-добавки}&\bi{Defines the exact thermodynamic ensemble and protonation states governing the interaction}{Задаёт точный термодинамический ансамбль и протонирование, определяющие связывание}\\
+\bi{Sensor and instrument}{Прибор и сенсор}&\bi{Platform (SPR/BLI), sensor chip chemistry, surface density ($R_{\max}$), flow rate, microfluidic channel geometry}{Платформа (SPR/BLI), химия чипа, плотность посадки ($R_{\max}$), скорость потока, гидродинамика}&\bi{Enables physical deconvolution of mass transport limitations, steric hindrance, and baseline drift}{Позволяет отделить влияние диффузионного переноса, стерических помех и дрейфа}\\
+\bi{Experimental design}{Дизайн эксперимента}&\bi{Concentration series range (min, max, step), serial dilution factor, randomized layout, reference sensor blanks, cycle replicates}{Диапазон концентраций, коэффициент разведения, рандомизация лунок, холостые сенсоры, повторы циклов}&\bi{Establishes mathematical parameter identifiability and bounds measurement uncertainty}{Определяет идентифицируемость параметров и оценивает экспериментальную дисперсию}\\
+\bi{Mathematical fit}{Математическая модель}&\bi{Association/dissociation intervals, 1:1 vs two-state model, global parameter sharing, residual distribution $\chi^2$}{Интервалы фитирования, модель 1:1 или двухстадийная, сшивка параметров, статистика $\chi^2$}&\bi{Separates inferred biophysical constants from instrument artifacts and sensor saturation}{Отделяет истинные константы от артефактов прибора и поверхностного насыщения}\\
+\bi{Outcome classification}{Классификация исхода}&\bi{Point estimates $(k_{\mathrm{on}}, k_{\mathrm{off}}, K_D)$, 95\% credible intervals, censoring bounds, quality flags, exclusion reasons}{Оценки $(k_{\mathrm{on}}, k_{\mathrm{off}}, K_D)$, $95\%$-доверительные интервалы, цензурирование, флаги брака}&\bi{Preserves complete denominator integrity without discarding low-affinity or uninterpretable assays}{Обеспечивает целостность знаменателя без отбрасывания низкоаффинных или зашумлённых проб}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{The comprehensive metadata framework specified in \tabref{tab:minimum-assay-record} guarantees that an experimental affinity record cannot exist as an isolated, uncontextualized scalar. Every numerical $K_D$ is irrevocably bound to its physical generation conditions, calibration constants, and observation models.}{Структура метаданных, зафиксированная в \tabref{tab:minimum-assay-record}, гарантирует, что экспериментальная запись аффинности не может существовать как изолированное скалярное число. Каждое значение $K_D$ неразрывно связано с физическими условиями генерации, калибровочными коэффициентами и моделью наблюдения.}
+
+\section{\bi{Langmuir one-to-one kinetics and analytical sensorgram dynamics}{Кинетика Ленгмюра один-к-одному и аналитическая динамика сенсограмм}}
+
+\bi{Surface plasmon resonance (SPR) and bio-layer interferometry (BLI) quantify macromolecular interactions in real time by monitoring changes in refractive index or optical path length at a biosensor surface. In an idealized label-free configuration, an immobilized ligand interacts with a soluble monovalent analyte under constant laminar flow. Let $R(t)$ denote the biosensor response (measured in resonance units $\mathrm{RU}$ or nanometers $\mathrm{nm}$), proportional to the surface density of formed complexes. Let $R_{\max}$ represent the maximum theoretical surface binding capacity, and let $C$ denote the constant molar concentration of soluble analyte injected across the sensor. The reversible bimolecular reaction is governed by the Langmuir differential rate law:
+\begin{equation}\label{eq:langmuir-ode}
+\frac{\dd R(t)}{\dd t} = k_{\mathrm{on}} C \big(R_{\max} - R(t)\big) - k_{\mathrm{off}} R(t),
+\end{equation}
+where $k_{\mathrm{on}}$ ($\mathrm{M}^{-1}\mathrm{s}^{-1}$) is the association rate constant and $k_{\mathrm{off}}$ ($\mathrm{s}^{-1}$) is the dissociation rate constant. Defining the pseudo-first-order apparent association rate $k_{\mathrm{obs}} = k_{\mathrm{on}} C + k_{\mathrm{off}}$, \eqref{eq:langmuir-ode} is rewritten in standard linear inhomogeneous form:
+\begin{equation}\label{eq:langmuir-linear}
+\frac{\dd R(t)}{\dd t} + k_{\mathrm{obs}} R(t) = k_{\mathrm{on}} C R_{\max}.
+\end{equation}}{Поверхностный плазмонный резонанс (SPR) и интерферометрия биослоя (BLI) количественно исследуют макромолекулярные взаимодействия в реальном времени, отслеживая локальные изменения показателя преломления или оптической разности хода на поверхности сенсора. В идеальной безметочной конфигурации иммобилизованный лиганд взаимодействует с растворимым моновалентным аналитом при постоянном ламинарном потоке. Пусть $R(t)$ обозначает отклик сенсора (в резонансных единицах $\text{RU}$ или нанометрах $\text{нм}$), пропорциональный поверхностной концентрации образующихся комплексов. Пусть $R_{\max}$ — теоретическая максимальная связывающая ёмкость поверхности, а $C$ — постоянная молярная концентрация аналита, омывающего сенсор. Обратимая бимолекулярная реакция подчиняется дифференциальному закону скоростей Ленгмюра:
+\begin{equation}\label{eq:langmuir-ode-ru}
+\frac{\dd R(t)}{\dd t} = k_{\mathrm{on}} C \big(R_{\max} - R(t)\big) - k_{\mathrm{off}} R(t),
+\end{equation}
+где $k_{\mathrm{on}}$ ($\text{М}^{-1}\text{с}^{-1}$) — константа скорости ассоциации, а $k_{\mathrm{off}}$ ($\text{с}^{-1}$) — константа скорости диссоциации. Вводя эффективную скорость псевдопервого порядка $k_{\mathrm{obs}} = k_{\mathrm{on}} C + k_{\mathrm{off}}$, перепишем \eqref{eq:langmuir-ode-ru} в виде линейного неоднородного уравнения:
+\begin{equation}\label{eq:langmuir-linear-ru}
+\frac{\dd R(t)}{\dd t} + k_{\mathrm{obs}} R(t) = k_{\mathrm{on}} C R_{\max}.
+\end{equation}}
+
+\begin{proposition}[\bi{Closed-form Langmuir sensorgram trajectory}{Аналитическое решение траектории сенсограммы Ленгмюра}]\label{prop:langmuir-solution}
+\bi{During the association phase ($0 \le t \le t_{\mathrm{inj}}$) with initial boundary condition $R(0) = R_0 \ge 0$, the exact solution to \eqref{eq:langmuir-linear} is
+\begin{equation}\label{eq:langmuir-assoc}
+R(t) = R_{\mathrm{eq}} + \big(R_0 - R_{\mathrm{eq}}\big) e^{-k_{\mathrm{obs}} t}, \qquad R_{\mathrm{eq}} = R_{\max} \frac{C}{C + K_D},
+\end{equation}
+where $K_D = k_{\mathrm{off}} / k_{\mathrm{on}}$ is the equilibrium dissociation constant. At $t = t_{\mathrm{inj}}$, analyte injection ceases and the sensor is washed with running buffer ($C = 0$). For $t > t_{\mathrm{inj}}$, the dissociation phase obeys a homogeneous first-order decay:
+\begin{equation}\label{eq:langmuir-dissoc}
+R(t) = R(t_{\mathrm{inj}}) e^{-k_{\mathrm{off}} (t - t_{\mathrm{inj}})}.
+\end{equation}}{На этапе ассоциации ($0 \le t \le t_{\mathrm{inj}}$) при начальном условии $R(0) = R_0 \ge 0$ точное аналитическое решение уравнения \eqref{eq:langmuir-linear-ru} имеет вид
+\begin{equation}\label{eq:langmuir-assoc-ru}
+R(t) = R_{\mathrm{eq}} + \big(R_0 - R_{\mathrm{eq}}\big) e^{-k_{\mathrm{obs}} t}, \qquad R_{\mathrm{eq}} = R_{\max} \frac{C}{C + K_D},
+\end{equation}
+где $K_D = k_{\mathrm{off}} / k_{\mathrm{on}}$ — термодинамическая константа диссоциации. В момент $t = t_{\mathrm{inj}}$ подача аналита прекращается и сенсор омывается чистым буфером ($C = 0$). При $t > t_{\mathrm{inj}}$ фаза диссоциации описывается однородным экспоненциальным распадом первого порядка:
+\begin{equation}\label{eq:langmuir-dissoc-ru}
+R(t) = R(t_{\mathrm{inj}}) e^{-k_{\mathrm{off}} (t - t_{\mathrm{inj}})}.
+\end{equation}}
+\end{proposition}
+
+\bi{The exact integration via integrating factors and separation of variables is detailed in Supplementary Appendix~\ref{app:bio-assay-models} (Section 2).}{Точное интегрирование через интегрирующий множитель и разделение переменных приведено в дополнительном Приложении~\ref{app:bio-assay-models} (раздел 2).}
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[font=\footnotesize\bfseries\sffamily,anchor=west] at (0, 0.4) {\textbf{\bi{(a)~Optical biosensor flow cell and surface plasmon resonance detection}{(a)~Оптическая проточная ячейка и детекция поверхностного плазмонного резонанса}}};
+\node[inner sep=0,anchor=north west] at (0, 0.1) {\includegraphics[width=0.92\linewidth]{figures/biorender/biorender_spr_mechanism.png}};
+\end{tikzpicture}
+
+\vspace{3mm}
+
+\begin{tikzpicture}[science diagram]
+\node[font=\footnotesize\bfseries\sffamily,anchor=west] at (0.2, 5.7) {\textbf{\bi{(b)~Double-referenced 1:1 Langmuir kinetic binding sensorgrams}{(b)~Кинетические сенсограммы связывания Ленгмюра 1:1 с двойным вычитанием}}};
+\begin{axis}[science axis,
+    width=.92\linewidth,
+    height=5.2cm,
+    xlabel={\bi{Time $t$ (seconds)}{Время $t$ (секунды)}},
+    ylabel={\bi{Sensor response $R(t)$ ($\mathrm{RU}$)}{Отклик сенсора $R(t)$ ($\text{RU}$)}},
+    xmin=0, xmax=500,
+    ymin=0, ymax=110,
+    legend pos=south east,
+    at={(0.2,0)}
+]
+\addplot[InkBlue,solid,domain=0:240,samples=80]{100*(10/(10+5))*(1-exp(-(1e4*10e-9 + 5e-3)*x))};
+\addplot[InkTeal,densely dashed,domain=0:240,samples=80]{100*(30/(30+5))*(1-exp(-(1e4*30e-9 + 5e-3)*x))};
+\addplot[InkOchre,dashdotted,domain=0:240,samples=80]{100*(90/(90+5))*(1-exp(-(1e4*90e-9 + 5e-3)*x))};
+\addplot[Crimson,dotted,line width=1pt,domain=0:240,samples=80]{100*(270/(270+5))*(1-exp(-(1e4*270e-9 + 5e-3)*x))};
+\addplot[InkBlue,solid,domain=240:500,samples=60]{100*(10/(10+5))*(1-exp(-(1e4*10e-9 + 5e-3)*240))*exp(-5e-3*(x-240))};
+\addplot[InkTeal,densely dashed,domain=240:500,samples=60]{100*(30/(30+5))*(1-exp(-(1e4*30e-9 + 5e-3)*240))*exp(-5e-3*(x-240))};
+\addplot[InkOchre,dashdotted,domain=240:500,samples=60]{100*(90/(90+5))*(1-exp(-(1e4*90e-9 + 5e-3)*240))*exp(-5e-3*(x-240))};
+\addplot[Crimson,dotted,line width=1pt,domain=240:500,samples=60]{100*(270/(270+5))*(1-exp(-(1e4*270e-9 + 5e-3)*240))*exp(-5e-3*(x-240))};
+\draw[science guide] (axis cs:240,0)--(axis cs:240,105);
+\node[science label,anchor=south east] at (axis cs:235,98) {\bi{Association phase ($C > 0$)}{Фаза ассоциации ($C > 0$)}};
+\node[science label,anchor=south west] at (axis cs:245,98) {\bi{Dissociation phase ($C = 0$)}{Фаза диссоциации ($C = 0$)}};
+\legend{\bi{$C_1 = 10\,\mathrm{nM}$}{$C_1 = 10\,\text{нМ}$},\bi{$C_2 = 30\,\mathrm{nM}$}{$C_2 = 30\,\text{нМ}$},\bi{$C_3 = 90\,\mathrm{nM}$}{$C_3 = 90\,\text{нМ}$},\bi{$C_4 = 270\,\mathrm{nM}$}{$C_4 = 270\,\text{нМ}$}}
+\end{axis}
+\end{tikzpicture}
+\caption[\bi{Surface plasmon resonance biosensor architecture and 1:1 Langmuir binding sensorgrams}{Архитектура биосенсора SPR и кинетические сенсограммы Ленгмюра 1:1}]{\textbf{\bi{Surface plasmon resonance biosensor architecture and 1:1 Langmuir kinetics.}{Архитектура биосенсора SPR и кинетика связывания Ленгмюра 1:1.}} \bi{(a)~Schematic of an optical SPR flow cell: polarized light is coupled through a glass prism onto a thin gold sensor chip bearing covalently immobilized target ligand; antibody analyte binding shifts the refractive index and resonance angle detected in real time (BioRender). (b)~Simulated biosensor binding sensorgrams generated from the 1:1 Langmuir differential rate equations across a 3-fold geometric concentration series ($k_{\mathrm{on}} = 10^4\,\mathrm{M}^{-1}\mathrm{s}^{-1}$, $k_{\mathrm{off}} = 5 \times 10^{-3}\,\mathrm{s}^{-1}$, $K_D = 500\,\mathrm{nM}$, $R_{\max} = 100\,\mathrm{RU}$). The vertical guide marks the transition from analyte association to running buffer dissociation.}{ (a)~Схема оптической проточной ячейки SPR: поляризованный свет через призму падает на золотой чип с иммобилизованным лигандом; связывание антител сдвигает угол плазмонного резонанса в реальном времени (BioRender). (b)~Моделированные сенсограммы связывания по кинетическим уравнениям Ленгмюра 1:1 для ряда концентраций с шагом 3 ($k_{\mathrm{on}} = 10^4\,\text{М}^{-1}\text{с}^{-1}$, $k_{\mathrm{off}} = 5 \times 10^{-3}\,\text{с}^{-1}$, $K_D = 500\,\text{нМ}$, $R_{\max} = 100\,\text{RU}$). Вертикальная черта разделяет фазу ассоциации при подаче аналита и диссоциацию в чистом буфере.}}\label{fig:theoretical-sensorgrams}
+\end{figure}
+
+\bi{In practice, numerical estimation of $k_{\mathrm{on}}$ and $k_{\mathrm{off}}$ is performed via global non-linear least-squares regression across the entire concentration series simultaneously, sharing the rate constants while allowing cycle-specific baseline offsets:
+\begin{equation}\label{eq:global-fit-objective}
+\min_{k_{\mathrm{on}}, k_{\mathrm{off}}, R_{\max}, \{\Delta_i\}} \sum_{i=1}^M \sum_{j=1}^{N_i} \left( Y_{i}(t_j) - R(t_j; C_i, k_{\mathrm{on}}, k_{\mathrm{off}}, R_{\max}) - \Delta_i \right)^2,
+\end{equation}
+where $Y_i(t_j)$ is the double-referenced experimental response at time $t_j$ in cycle $i$. Double referencing involves subtracting both the signal from an unmodified reference flow cell (correcting for bulk refractive index shifts and matrix effects) and the signal from a zero-concentration blank cycle (correcting for systematic baseline drift and thermal fluctuation)~\cite{abdiche-octet}. An admitted fit requires that the residual variance $\chi^2 = \frac{1}{N_{\mathrm{total}} - p} \sum (Y - \widehat{R})^2$ fall within the instrument noise baseline ($< 1\text{--}2\,\mathrm{RU}$ for modern SPR platforms) and exhibit no systematic autocorrelation across time or concentration.}{На практике численная оценка констант $k_{\mathrm{on}}$ и $k_{\mathrm{off}}$ выполняется методами глобальной нелинейной регрессии одновременно по всему набору концентраций с общими кинетическими параметрами и индивидуальными смещениями базовой линии:
+\begin{equation}\label{eq:global-fit-objective-ru}
+\min_{k_{\mathrm{on}}, k_{\mathrm{off}}, R_{\max}, \{\Delta_i\}} \sum_{i=1}^M \sum_{j=1}^{N_i} \left( Y_{i}(t_j) - R(t_j; C_i, k_{\mathrm{on}}, k_{\mathrm{off}}, R_{\max}) - \Delta_i \right)^2,
+\end{equation}
+где $Y_i(t_j)$ — экспериментальный сигнал с двойным вычитанием фона в момент времени $t_j$ цикла $i$. Процедура двойного вычитания (double referencing) включает вычитание сигнала холостого сенсора без иммобилизованного лиганда (компенсация скачков показателя преломления растворителя) и вычитание сигнала цикла с нулевой концентрацией аналита (компенсация системного дрейфа сенсора)~\cite{abdiche-octet}. Корректная аппроксимация требует, чтобы дисперсия остатков $\chi^2 = \frac{1}{N_{\mathrm{total}} - p} \sum (Y - \widehat{R})^2$ не превышала аппаратурный шум сенсора ($< 1\text{--}2\,\text{RU}$ для современных платформ SPR) и не демонстрировала автокорреляции по времени или концентрации.}
+
+\section{\bi{Mass transport limitation, rebinding and steric crowding}{Диффузионный массоперенос, повторное связывание и~стерические затруднения}}
+
+\bi{A frequent pitfall in label-free biosensor experiments is \emph{mass transport limitation} (MTL), which occurs when the rate of analyte diffusion from the bulk laminar stream through the unstirred hydrodynamic boundary layer to the sensor matrix is slower than or comparable to the intrinsic biochemical association rate ($k_m \lesssim k_{\mathrm{on}} R_{\max}$). Under MTL conditions, the effective analyte concentration at the sensor surface $C_s(t)$ drops significantly below the prepared bulk concentration $C$, causing the observed binding rate to reflect hydrodynamic convective diffusion rather than chemical affinity. To account for this phenomenon, Omniverso implements the two-compartment hydrodynamic model:
+\begin{align}
+\frac{\dd R(t)}{\dd t} &= k_{\mathrm{on}} C_s(t) \big(R_{\max} - R(t)\big) - k_{\mathrm{off}} R(t), \label{eq:two-comp-R}\\
+\frac{\dd C_s(t)}{\dd t} &= k_m \big(C - C_s(t)\big) - \frac{1}{h_{\mathrm{eff}}} \frac{\dd R(t)}{\dd t}, \label{eq:two-comp-Cs}
+\end{align}
+where $k_m$ ($\mathrm{m}\cdot\mathrm{s}^{-1}$ or converted to $\mathrm{RU}\cdot\mathrm{M}^{-1}\mathrm{s}^{-1}$) is the mass transport coefficient and $h_{\mathrm{eff}}$ is the effective thickness of the sensor hydrogel layer. According to the Levich boundary layer formulation for rectangular flow cells, the transport coefficient scales with flow rate $v$, diffusion coefficient $D$, and flow cell geometry (height $h$, length $l$):
+\begin{equation}\label{eq:levich-km}
+k_m = 0.98 \left( \frac{D^2 v}{h^2 l} \right)^{1/3}.
+\end{equation}}{Частой экспериментальной ловушкой в безметочных биосенсорах является \emph{ограничение диффузионным массопереносом} (mass transport limitation, MTL). Оно возникает, когда скорость диффузии аналита из ламинарного потока через неподвижный гидродинамический пограничный слой к матрице сенсора оказывается сопоставимой со скоростью биохимической ассоциации или меньше её ($k_m \lesssim k_{\mathrm{on}} R_{\max}$). В этих условиях поверхностная концентрация аналита $C_s(t)$ резко падает ниже концентрации в объёме раствора $C$, и наблюдаемая скорость связывания начинает отражать законы гидродинамики, а не химическое сродство. Для физического описания этого эффекта Omniverso применяет двухкамерную гидродинамическую модель:
+\begin{align}
+\frac{\dd R(t)}{\dd t} &= k_{\mathrm{on}} C_s(t) \big(R_{\max} - R(t)\big) - k_{\mathrm{off}} R(t), \label{eq:two-comp-R-ru}\\
+\frac{\dd C_s(t)}{\dd t} &= k_m \big(C - C_s(t)\big) - \frac{1}{h_{\mathrm{eff}}} \frac{\dd R(t)}{\dd t}, \label{eq:two-comp-Cs-ru}
+\end{align}
+где $k_m$ — коэффициент массопереноса, а $h_{\mathrm{eff}}$ — эффективная толщина гидрогеля чипа. Согласно гидродинамической теории Левича для проточной ячейки прямоугольного сечения, коэффициент $k_m$ масштабируется со скоростью потока $v$, коэффициентом диффузии $D$ и геометрией ячейки (высота $h$, длина $l$):
+\begin{equation}\label{eq:levich-km-ru}
+k_m = 0.98 \left( \frac{D^2 v}{h^2 l} \right)^{1/3}.
+\end{equation}}
+
+\bi{Under quasi-steady-state approximation for the boundary layer ($\dd C_s / \dd t \approx 0$), substituting \eqref{eq:two-comp-Cs} into \eqref{eq:two-comp-R} reveals the apparent association rate:
+\begin{equation}\label{eq:mtl-steady-state}
+\frac{\dd R}{\dd t} = \frac{k_m \big[ k_{\mathrm{on}} C (R_{\max} - R) - k_{\mathrm{off}} R \big]}{k_m + k_{\mathrm{on}} (R_{\max} - R)}.
+\end{equation}
+When $k_{\mathrm{on}} R_{\max} \gg k_m$, the initial binding rate reduces to $\dd R / \dd t \approx k_m C$, which is completely independent of the intrinsic chemical association rate $k_{\mathrm{on}}$. Furthermore, during dissociation, analyte molecules released from immobilized ligands become trapped within the unstirred sensor matrix and rebind to adjacent vacant sites before escaping into the bulk buffer, causing an artificially suppressed apparent dissociation rate $k_{\mathrm{off},\mathrm{app}} \ll k_{\mathrm{off}}$. To eliminate mass transport artifacts, Omniverso imposes three strict qualification protocols:
+\begin{itemize}
+\item \textbf{Low surface density}: Ligand immobilization density is strictly throttled such that the theoretical maximum analyte response does not exceed $R_{\max} \le 20\text{--}50\,\mathrm{RU}$, minimizing steric crowding and local rebinding flux.
+\item \textbf{Flow-rate invariance test}: Sensorgrams are acquired across multiple flow rates ($v = 30, 60, 100\,\mu\mathrm{L}/\min$). True kinetic traces must remain invariant under flow velocity variations; any flow-rate-dependent association trajectory indicates persistent transport limitation and invalidates the fit.
+\item \textbf{Orthogonal solution verification}: For ultra-high-affinity binders ($K_D < 100\,\mathrm{pM}$) where dissociation approaches the instrumentation drift limit ($k_{\mathrm{off}} < 10^{-5}\,\mathrm{s}^{-1}$), equilibrium solution binding assays (KinExA) serve as an orthogonal benchmark free from surface immobilization artifacts~\cite{syrin-solution-affinity}.
+\end{itemize}}{В квазистационарном приближении для пограничного слоя ($\dd C_s / \dd t \approx 0$) подстановка \eqref{eq:two-comp-Cs-ru} в \eqref{eq:two-comp-R-ru} даёт эффективную скорость связывания:
+\begin{equation}\label{eq:mtl-steady-state-ru}
+\frac{\dd R}{\dd t} = \frac{k_m \big[ k_{\mathrm{on}} C (R_{\max} - R) - k_{\mathrm{off}} R \big]}{k_m + k_{\mathrm{on}} (R_{\max} - R)}.
+\end{equation}
+Если $k_{\mathrm{on}} R_{\max} \gg k_m$, начальная скорость связывания упрощается до $\dd R / \dd t \approx k_m C$, то есть вообще не зависит от истинной химической константы $k_{\mathrm{on}}$. Более того, на стадии диссоциации отделившиеся молекулы аналита удерживаются в толще неподвижного слоя и повторно связываются с соседними участками лиганда (эффект rebinding), что приводит к искусственному замедлению наблюдаемого распада $k_{\mathrm{off},\mathrm{app}} \ll k_{\mathrm{off}}$. Для исключения артефактов массопереноса Omniverso вводит три строгих протокола контроля:
+\begin{itemize}
+\item \textbf{Низкая плотность иммобилизации}: Плотность посадки лиганда ограничивается порогом $R_{\max} \le 20\text{--}50\,\text{RU}$, что предотвращает стерическую плотность и локальный поток повторного связывания.
+\item \textbf{Тест инвариантности к скорости потока}: Сенсограммы регистрируются при различных скоростях потока ($v = 30, 60, 100\,\text{мкл/мин}$). Истинные кинетические кривые должны оставаться инвариантными; любое изменение кривых при смене скорости указывает на артефакт массопереноса и бракует подгонку.
+\item \textbf{Ортогональное подтверждение в растворе}: Для сверхвысокоаффинных комплексов ($K_D < 100\,\text{пМ}$), у которых константа диссоциации приближается к пределу стабильности прибора ($k_{\mathrm{off}} < 10^{-5}\,\text{с}^{-1}$), равновесный анализ в растворе (KinExA) выступает абсолютным эталоном, свободным от эффектов иммобилизации~\cite{syrin-solution-affinity}.
+\end{itemize}}
+
+\section{\bi{Equilibrium binding, Scatchard transformation and endpoint titration}{Равновесное связывание, преобразование Скэтчарда и~титрование конечной точки}}
+
+\bi{When kinetic rate constants are too rapid to resolve temporally ($k_{\mathrm{off}} > 0.5\,\mathrm{s}^{-1}$) or when evaluating multi-state binding equilibria, affinity is determined by steady-state equilibrium analysis. At equilibrium ($\dd R / \dd t = 0$), the steady-state response $R_{\mathrm{eq}}$ is recorded across a concentration series. The Langmuir equilibrium isotherm is given by:
+\begin{equation}\label{eq:langmuir-isotherm}
+R_{\mathrm{eq}}(C) = R_{\mathrm{offset}} + R_{\max} \frac{C}{C + K_D} + \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, \sigma^2).
+\end{equation}
+Historically, equilibrium binding data were linearized via the Scatchard transformation:
+\begin{equation}\label{eq:scatchard}
+\frac{R_{\mathrm{eq}}}{C} = \frac{R_{\max} - R_{\mathrm{eq}}}{K_D} = -\frac{1}{K_D} R_{\mathrm{eq}} + \frac{R_{\max}}{K_D}.
+\end{equation}
+While the slope of a Scatchard plot yields $-1/K_D$, linear regression on transformed coordinates introduces severe heteroscedastic distortion: experimental errors in $R_{\mathrm{eq}}$ propagate non-linearly into the quotient $R_{\mathrm{eq}} / C$, heavily over-weighting points at low analyte concentrations and obscuring deviations from ideality. Omniverso strictly prohibits linear Scatchard regression, mandating weighted non-linear least-squares fitting of \eqref{eq:langmuir-isotherm} directly on untransformed instrument responses. Furthermore, an experimental equilibrium design is valid only if the tested concentration series spans at least two orders of magnitude symmetrically bracketing the fitted $K_D$ ($C_{\min} \le 0.1\,K_D$ and $C_{\max} \ge 10\,K_D$). Truncated titrations that fail to reach saturation couple $R_{\max}$ and $K_D$, yielding wildly unstable estimates.}{Когда кинетические скорости взаимодействия слишком велики для временного разрешения прибором ($k_{\mathrm{off}} > 0{,}5\,\text{с}^{-1}$) или при анализе сложных многостадийных равновесий, аффинность определяется по равновесному плато. При равновесии ($\dd R / \dd t = 0$) стационарный отклик $R_{\mathrm{eq}}$ измеряется для титрационных концентраций. Равновесная изотерма Ленгмюра имеет вид:
+\begin{equation}\label{eq:langmuir-isotherm-ru}
+R_{\mathrm{eq}}(C) = R_{\mathrm{offset}} + R_{\max} \frac{C}{C + K_D} + \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, \sigma^2).
+\end{equation}
+Исторически данные равновесного связывания линеаризовались с помощью графика Скэтчарда:
+\begin{equation}\label{eq:scatchard-ru}
+\frac{R_{\mathrm{eq}}}{C} = \frac{R_{\max} - R_{\mathrm{eq}}}{K_D} = -\frac{1}{K_D} R_{\mathrm{eq}} + \frac{R_{\max}}{K_D}.
+\end{equation}
+Хотя наклон графика Скэтчарда равен $-1/K_D$, линейная регрессия в преобразованных координатах порождает сильнейшую гетероскедастичность: погрешность измерения $R_{\mathrm{eq}}$ нелинейно входит в отношение $R_{\mathrm{eq}} / C$, несоразмерно усиливая вес точек при низких концентрациях и маскируя отклонения от идеальности. Omniverso категорически запрещает линейный анализ Скэтчарда, предписывая взвешенную нелинейную регрессию непосредственно исходной формулы \eqref{eq:langmuir-isotherm-ru}. Более того, равновесный эксперимент признаётся валидным только в том случае, если диапазон концентраций охватывает не менее двух порядков величины, симметрично окружая $K_D$ ($C_{\min} \le 0{,}1\,K_D$ и $C_{\max} \ge 10\,K_D$). Усечённые титрования без выхода на насыщение приводят к сильной корреляции $R_{\max}$ и $K_D$, делая оценку фиктивной.}
+
+\bi{Similarly, high-throughput enzyme-linked immunosorbent assays (ELISA) and homogeneous time-resolved fluorescence (HTRF) yield optical density or luminescence endpoints:
+\begin{equation}\label{eq:four-param-logistic}
+Y(C) = Y_{\mathrm{bottom}} + \frac{Y_{\mathrm{top}} - Y_{\mathrm{bottom}}}{1 + (EC_{50} / C)^h},
+\end{equation}
+where $EC_{50}$ is the half-maximal effective concentration and $h$ is the Hill cooperativity coefficient. It is a severe methodological violation to equate $EC_{50}$ with thermodynamic $K_D$. An $EC_{50}$ reflects an empirical assay-specific convolution of surface plate coating density, secondary antibody enzyme amplification, incubation kinetics, and substrate development time. In according with the Cheng--Prusoff principle, $EC_{50}$ approximates $K_D$ only in the extreme limit of vanishingly low immobilized receptor density and complete thermodynamic equilibrium. Omniverso logs ELISA outcomes strictly as operational titers ($EC_{50}$), refusing conversion to thermodynamic free energies ($\Delta G^\circ = R T \ln K_D$) unless validated against calibrated biosensor runs.}{Аналогично, твердофазный иммуноферментный анализ (ELISA) и гомогенная флуоресценция с временным разрешением (HTRF) дают оптический или люминесцентный сигнал конечной точки, описываемый четырёхпараметрической логистической кривой:
+\begin{equation}\label{eq:four-param-logistic-ru}
+Y(C) = Y_{\mathrm{bottom}} + \frac{Y_{\mathrm{top}} - Y_{\mathrm{bottom}}}{1 + (EC_{50} / C)^h},
+\end{equation}
+где $EC_{50}$ — полумаксимальная эффективная концентрация, а $h$ — коэффициент Хилла. Грубейшей методологической ошибкой является отождествление $EC_{50}$ с термодинамической константой $K_D$. Величина $EC_{50}$ является сугубо эмпирической характеристикой системы анализа, зависящей от плотности сорбции антигена на лунке, кратности вторичных антител, ферментативного усиления и времени инкубации субстрата. В соответствии с принципом Ченга--Прусоффа, $EC_{50}$ приближается к $K_D$ лишь в пределе бесконечно малой плотности сорбции и полного установления равновесия. Omniverso регистрирует результаты ELISA исключительно как рабочие титры ($EC_{50}$), запрещая их конвертацию в свободную энергию ($\Delta G^\circ = R T \ln K_D$) без прямого сопоставления с калиброванными биосенсорными измерениями.}
+
+\section{\bi{Specificity panels, cross-reactivity and polyspecificity reagents}{Панели специфичности, перекрёстная реактивность и~полиспецифичность}}
+
+\bi{Macromolecular binding affinity is biologically meaningless without rigorous evidence of specificity. A computationally designed binder that interacts with its target at $K_D = 1\,\mathrm{nM}$ but exhibits equal affinity for human serum albumin, lysozyme, or homologous membrane paralogs is an unselective, developability-compromised reagent. Omniverso formalizes specificity as a panel-bounded multidimensional inequality:}{Биомолекулярное связывание теряет всякую практическую ценность при отсутствии строгой специфичности. Компьютерный кандидат, связывающий мишень с $K_D = 1\,\text{нМ}$, но обладающий аналогичной аффинностью к сывороточному альбумину, лизоциму или гомологичным мембранным паралогам, является неселективным полиреактивным артефактом. Omniverso формализует специфичность как многомерное неравенство на ограниченной панели:}
+
+\begin{definition}[\bi{Panel-bounded specificity claim}{Утверждение о специфичности на ограниченной панели}]\label{def:panel-bounded-specificity}
+\bi{Let $q_\star$ denote the intended cognate antigen, and let $\mathcal{Q}_{\mathrm{off}} = \{q_1, q_2, \dots, q_m\}$ denote a predefined panel of off-target proteins, including structural paralogs ($> 50\%$ sequence identity), species orthologs (cynomolgus, murine), and abundant circulating human serum proteins (HSA, IgG, fibrinogen). Under standardized assay protocol $\mathcal{A}$ at candidate concentration $C_0$, let $Y(c, q, \mathcal{A})$ denote the background-subtracted response. A candidate construct $c$ satisfies the specificity criterion if and only if:
+\begin{equation}\label{eq:specificity-criterion}
+Y(c, q_\star, \mathcal{A}) > b_\star \quad \text{and} \quad \max_{q \in \mathcal{Q}_{\mathrm{off}}} Y(c, q, \mathcal{A}) \le b_{\mathrm{off}},
+\end{equation}
+where $b_\star$ and $b_{\mathrm{off}}$ are prespecified signal thresholds calibrated against positive and negative benchmark antibodies.}{Пусть $q_\star$ обозначает целевой антиген, а $\mathcal{Q}_{\mathrm{off}} = \{q_1, q_2, \dots, q_m\}$ — фиксированная панель побочных белков, включающая близкие паралоги ($> 50\%$ гомологии), видовые ортологи (макака-крабоед, мышь) и преобладающие белки сыворотки человека (HSA, поликлональный IgG, фибриноген). В стандартных условиях анализа $\mathcal{A}$ при концентрации кандидата $C_0$ пусть $Y(c, q, \mathcal{A})$ обозначает скорректированный отклик. Кандидат $c$ признаётся специфичным тогда и только тогда, когда:
+\begin{equation}\label{eq:specificity-criterion-ru}
+Y(c, q_\star, \mathcal{A}) > b_\star \quad \text{и} \quad \max_{q \in \mathcal{Q}_{\mathrm{off}}} Y(c, q, \mathcal{A}) \le b_{\mathrm{off}},
+\end{equation}
+где $b_\star$ и $b_{\mathrm{off}}$ — априорные пороги решений, калиброванные по референтным положительным и отрицательным антителам.}
+\end{definition}
+
+\bi{In addition to discrete off-target protein panels, Omniverso subjects all candidates to standardized polyspecificity reagent (PSR) profiling~\cite{harvey-psr}. Soluble mammalian membrane protein fractions or baculovirus particles (BVP) are conjugated to fluorescent dyes or immobilized on biosensors to detect broad, non-specific sticky interactions driven by exposed hydrophobic patches or positive charge clusters on the CDR loops. A candidate failing the PSR screen is flagged as exhibiting colloidal polyreactivity, halting progression to in vivo or cell-based models regardless of its nominal on-target affinity.}{Помимо панелей дискретных белков, все кандидаты проходят тестирование на полиспецифичность с использованием реагента PSR (polyspecificity reagent)~\cite{harvey-psr}. Фракции солюбилизированных мембранных белков млекопитающих или частицы бакуловируса (BVP), меченные флуорофорами или иммобилизованные на биосенсоре, выявляют общую неспецифическую липкость, вызываемую выступающими гидрофобными пятнами или избыточным положительным зарядом петель CDR. Кандидат, не прошедший тест PSR, получает статус коллоидно-полиреактивного и исключается из перехода к клеточным и доклиническим испытаниям независимо от номинальной аффинности к мишени.}
+
+\section{\bi{Directed epitope binning and competitive cross-blocking matrices}{Направленный эпитопный биннинг и матрицы конкурентного вытеснения}}
+
+\bi{Epitope binning organizes a library of candidate antibodies into discrete functional clusters (bins) according to their competitive binding behavior against the target antigen. The experiment is conducted via classical sandwich, in-tandem, or premix surface plasmon resonance assays. Let antibody $i$ be immobilized or saturated on the antigen surface, after which antibody $j$ is injected. The normalized competitive binding response is defined as:
+\begin{equation}\label{eq:competition-matrix}
+B_{ij} = \frac{R(j \mid i)}{R(j \mid \text{unblocked})},
+\end{equation}
+where $R(j \mid i)$ is the binding response of antibody $j$ in the presence of saturating antibody $i$, and $R(j \mid \text{unblocked})$ is its uninhibited binding response to the free antigen. Under ideal competitive conditions, $B_{ij} \approx 0$ indicates steric overlap or competitive blockage, while $B_{ij} \approx 1$ indicates independent, non-overlapping binding epitopes.}{Эпитопный биннинг классифицирует библиотеку антител по дискретным функциональным кластерам (бинам) на основе их взаимной конкуренции за связывание с антигеном. Эксперимент проводится методами сэндвич-анализа, последовательного нанесения или предварительного смешивания на SPR или BLI. Пусть антитело $i$ насыщает поверхность антигена, после чего подаётся антитело $j$. Нормированный отклик конкуренции определяется как:
+\begin{equation}\label{eq:competition-matrix-ru}
+B_{ij} = \frac{R(j \mid i)}{R(j \mid \text{unblocked})},
+\end{equation}
+где $R(j \mid i)$ — отклик связывания антитела $j$ в присутствии насыщающего количества антитела $i$, а $R(j \mid \text{unblocked})$ — связывание $j$ со свободным антигеном. В идеальном случае $B_{ij} \approx 0$ означает стерическое перекрывание эпитопов или взаимное блокирование, тогда как $B_{ij} \approx 1$ свидетельствует о связывании с независимыми участками.}
+
+\bi{A critical experimental reality is that the competition matrix $B$ is inherently asymmetric: $B_{ij} \ne B_{ji}$ occurs frequently in high-throughput biophysical campaigns~\cite{abdiche}. Directional asymmetry arises from three distinct physical mechanisms:
+\begin{enumerate}
+\item \textbf{Affinity and dissociation disparity}: If antibody $i$ has high affinity ($K_D = 100\,\mathrm{pM}$) and slow dissociation, while antibody $j$ has moderate affinity ($K_D = 50\,\mathrm{nM}$) and rapid dissociation, injecting $j$ over $i$ will show complete blocking ($B_{ij} \approx 0$). In reverse, injecting high-affinity $i$ over moderate-affinity $j$ will result in $i$ actively displacing $j$ from the surface during the injection, generating an apparent non-blocking response ($B_{ji} \gg 0$).
+\item \textbf{Allosteric conformational shifts}: Binding of antibody $i$ may induce a long-range allosteric conformational transition in the antigen that occludes or destabilizes the remote epitope of antibody $j$, without direct steric clash.
+\item \textbf{Steric envelope asymmetry}: A large multivalent construct (e.g., IgG or IgM) pre-bound to an epitope creates an extensive steric exclusion envelope that shields neighboring surfaces, whereas a small single-domain VHH binding first permits adjacent binding.
+\end{enumerate}
+Omniverso strictly preserves the raw, directed matrix $B \in \R^{M \times M}$ and its associated experimental measurement errors before performing graph-theoretic community detection or spectral clustering, rejecting naive symmetrization heuristics ($B_{\mathrm{sym}} = (B + B^T)/2$) that erase vital mechanistic information.}{Фундаментальная физическая реальность состоит в том, что матрица конкуренции $B$ существенно асимметрична: случай $B_{ij} \ne B_{ji}$ регулярно наблюдается в экспериментах~\cite{abdiche}. Направленная асимметрия обусловлена тремя механизмами:
+\begin{enumerate}
+\item \textbf{Различие в аффинности и скорости диссоциации}: Если антитело $i$ обладает субнаномолярной аффинностью ($K_D = 100\,\text{пМ}$) и медленным распадом, а антитело $j$ имеет умеренное сродство ($K_D = 50\,\text{нМ}$), подача $j$ поверх $i$ покажет полное блокирование ($B_{ij} \approx 0$). В обратном порядке высокоаффинный клон $i$ активно вытесняет слабо связанный клон $j$ прямо во время инжекции, давая сигнал связывания ($B_{ji} \gg 0$).
+\item \textbf{Аллостерические конформационные переходы}: Связывание клона $i$ может индуцировать конформационную перестройку антигена, аллостерически разрушающую удалённый эпитоп для клона $j$ без прямого стерического контакта.
+\item \textbf{Асимметрия стерического объёма}: Крупная молекула IgG при первоначальном связывании экранирует соседние участки, тогда как компактный VHH оставляет доступными смежные эпитопы.
+\end{enumerate}
+Omniverso сохраняет исходную ориентированную матрицу $B \in \R^{M \times M}$ и погрешности измерений до выполнения кластеризации графа, категорически отвергая наивную симметризацию ($B_{\mathrm{sym}} = (B + B^T)/2$), уничтожающую информацию о механизме связывания.}
+
+\begin{table}[htbp]\centering\small
+\caption[\bi{Experimental quality controls for binding and competition assays}{Контроли качества для анализов связывания и конкуренции}]{\bi{Mandatory control channels and automated corrective actions required in biosensor and competition assay campaigns.}{Обязательные контрольные каналы и алгоритмические реакции на сбои в экспериментальных кампаниях биосенсорных анализов.}}\label{tab:assay-controls}
+\begin{tabularx}{\linewidth}{@{}P{.22\linewidth}P{.36\linewidth}X@{}}\toprule
+\bi{Control channel}{Контрольный канал}&\bi{Diagnostic failure mode}{Диагностируемый сбой}&\bi{Algorithmic and operational response}{Реакция протокола и системы}\\\midrule
+\bi{Reference flow cell}{Опорный сенсор}&\bi{Bulk refractive index jump, non-specific binding of analyte to matrix hydrogel}{Скачок показателя преломления буфера, неспецифическая сорбция на декстран}&\bi{Perform real-time in-line reference subtraction; flag cycle if reference exceeds $10\%$ of active signal}{Вычесть сигнал опорного канала; отбраковать цикл, если фоновый отклик превышает $10\%$}\\
+\bi{Zero-concentration buffer blank}{Холостая проба буфера}&\bi{Continuous baseline drift, sensor degradation, microfluidic bubble transit}{Системный тепловой дрейф базовой линии, пузырьки в микрофлюидике}&\bi{Perform double referencing; reject run if baseline drift rate exceeds $0.05\,\mathrm{RU}/\mathrm{s}$}{Вычесть холостой цикл; остановить серию, если скорость дрейфа превышает $0{,}05\,\text{RU/с}$}\\
+\bi{Positive benchmark control}{Положительный контроль}&\bi{Sensor surface inactivation, protein denaturation, loss of fluidic capture}{Инактивация иммобилизованного антигена, денатурация, потеря ёмкости чипа}&\bi{Bracket experimental blocks; invalidate all cycles between failing positive checks}{Калибровать блоки каждые 10 циклов; аннулировать результаты при падении отклика $> 15\%$}\\
+\bi{Non-cognate isotype control}{Неродственный изотип}&\bi{Non-specific Fc-receptor or charge-mediated background adhesion}{Неспецифическое связывание Fc-фрагмента или гидрофобная адгезия каркаса}&\bi{Quantify construct-matched background; abort if isotype response exceeds limit of detection}{Оценить фон парного каркаса; браковать пробу, если сигнал каркаса превышает предел детекции}\\
+\bi{Regeneration stability}{Стабильность регенерации}&\bi{Incomplete analyte stripping, irreversible surface loss across cycles}{Неполная отмывка комплекса, необратимая денатурация антигена кислотой/щелочью}&\bi{Track $R_{\max}$ trend across regeneration cycles; restrict chip lifetime to linear baseline zone}{Контролировать динамику $R_{\max}$; списывать чип при падении связывающей ёмкости более чем на $20\%$}\\
+\bi{Reciprocal order reversal}{Обратный порядок инжекции}&\bi{Kinetic displacement or asymmetric allosteric competition ($B_{ij} \ne B_{ji}$)}{Кинетическое вытеснение или асимметричная конкуренция ($B_{ij} \ne B_{ji}$)}&\bi{Store directed non-symmetric matrix; execute directed graph clustering rather than clique partition}{Зафиксировать ориентированную матрицу; строить ориентированный граф вместо кликовой модели}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{The automated diagnostic framework in \tabref{tab:assay-controls} ensures that raw biosensor signals are shielded from sensor degradation, baseline artifacts, and microfluidic anomalies.}{Диагностическая структура в \tabref{tab:assay-controls} гарантирует защиту исходных биосенсорных данных от деградации чипа, дрейфа и аномалий микрофлюидики.}
+
+\section{\bi{Cell-surface binding and mechanism-specific functional assays}{Связывание с~поверхностью клеток и~функциональные анализы}}
+
+\bi{Recombinant protein ectodomains immobilized on artificial sensor chips frequently fail to capture the native structural state of membrane-embedded antigens. Cell-surface display assays (flow cytometry, FACS) provide the critical bridge to native physiology. Membrane targets (e.g., GPCRs, ion channels, multi-pass viral envelope trimers) exhibit lipid-bilayer-dependent conformations, post-translational glycosylation patterns, and dynamic lateral clustering that cannot be reconstituted on synthetic carboxymethylated dextran surfaces. Omniverso enforces matched-pair cellular validation:
+\begin{itemize}
+\item \textbf{Engineered isogenic cell pairs}: Candidates must be tested in parallel against an antigen-overexpressing cell line (e.g., HEK293-Ag$^+$ or CHO-Ag$^+$) and a strictly matched CRISPR-knockout or parental negative cell line (Ag$^-$). True target binding requires positive fluorescence shift on Ag$^+$ cells with complete absence of binding on Ag$^-$ cells at matching concentrations.
+\item \textbf{Viability gating and distribution reporting}: Dead cells nonspecifically absorb antibodies due to compromised membrane integrity. Experimental protocols must include viability dyes (e.g., propidium iodide, 7-AAD) and forward/side-scatter gating. Rather than reducing the measurement to a single mean fluorescence intensity (MFI), Omniverso stores the full flow cytometry population distribution, logging median values, robust standard deviations, and percentage positive cells.
+\item \textbf{Titration on living cells}: Apparent cell-surface affinity ($K_{D,\mathrm{cell}}$) is estimated from multi-point cellular titration curves at $4^\circ\mathrm{C}$ to prevent antibody-induced receptor internalization during incubation.
+\end{itemize}}{Рекомбинантные эктодомены белков, иммобилизованные на синтетических чипах, часто не способны воспроизвести нативную конформацию мембранных антигенов. Клеточные анализы связывания (проточная цитометрия, FACS) служат ключевым мостом к реальной биологии. Мембранные мишени (рецепторы GPCR, ионные каналы, тримеры вирусных оболочек) зависят от липидного окружения, сложного гликозилирования и латеральной подвижности, которые невозможно смоделировать на декстрановом полимере. Omniverso предписывает обязательную валидацию на изогенных парах клеток:
+\begin{itemize}
+\item \textbf{Изогенные пары клеток}: Кандидаты параллельно тестируются на клетках с гиперэкспрессией мишени (HEK293-Ag$^+$ или CHO-Ag$^+$) и на парных клетках с нокаутом гена мишени (CRISPR-Ag$^-$) или родительской линии. Истинное связывание требует сдвига флуоресценции на Ag$^+$ клетках при нулевом сигнале на Ag$^-$ клетках.
+\item \textbf{Гейтирование жизнеспособности}: Мёртвые клетки неспецифически сорбируют белки из-за повреждённой мембраны. Протокол обязан включать маркеры жизнеспособности (йодид пропидия, 7-AAD) и морфологический гейт по прямому и боковому светорассеянию. Вместо единой средней интенсивности флуоресценции (MFI) система сохраняет полные распределения популяции, медианы и проценты позитивных клеток.
+\item \textbf{Клеточное титрование}: Кажущаяся аффинность к нативным клеткам ($K_{D,\mathrm{cell}}$) оценивается по многоточечным кривым титрования при температуре $4^\circ\text{C}$ для исключения интернализации рецепторов во время инкубации.
+\end{itemize}}
+
+\bi{Finally, physical binding does not automatically guarantee therapeutic or biological function. An antibody may bind an extracellular receptor domain with picomolar affinity without perturbing downstream signaling, or it may act as an unintentional agonist. Omniverso separates affinity from functional endpoints: receptor-ligand competitive blockade, signal transduction inhibition (phospho-kinase luminescence or reporter gene luciferase assays), antibody-dependent cellular cytotoxicity (ADCC), and receptor internalization are tracked as independent multi-objective optimization criteria with distinct potency metrics ($IC_{50}, EC_{50}$).}{Наконец, физическое связывание не гарантирует биологического или терапевтического эффекта. Антитело может связывать внеклеточный домен рецептора с пикомолярным сродством, не нарушая передачу сигнала, либо неожиданно сработать как агонист. Omniverso строго разделяет аффинность и функцию: конкурентная блокада рецептора, ингибирование внутриклеточного сигнального каскада (люциферазные репортерные анализы), антителозависимая клеточная цитотоксичность (ADCC) и скорость интернализации рецептора отслеживаются как независимые оптимизационные критерии со своими собственными метриками ($IC_{50}, EC_{50}$).}
+
+\section{\bi{Hierarchical variance decomposition and sequential inference}{Иерархическая декомпозиция дисперсии и~последовательный статистический вывод}}
+
+\bi{Experimental measurements in biological campaigns are corrupted by structured environmental variability. Treating multiple wells on a single microplate as independent biological replicates is a fatal pseudoreplication error that severely understates measurement uncertainty. To enforce rigorous variance accounting, Omniverso models multi-plate assay responses via a hierarchical mixed-effects model:
+\begin{equation}\label{eq:hierarchical-assay-model}
+y_{lbwr} = \mu + u_l + v_b + w_{lb} + \eta_w + \varepsilon_{lbwr},
+\end{equation}
+where $\mu$ is the true fixed treatment response, $u_l \sim \mathcal{N}(0, \sigma_{\mathrm{lot}}^2)$ is the random effect of biological expression lot, $v_b \sim \mathcal{N}(0, \sigma_{\mathrm{batch}}^2)$ is the assay day or batch effect, $w_{lb} \sim \mathcal{N}(0, \sigma_{\mathrm{inter}}^2)$ is the lot-by-batch interaction, $\eta_w \sim \mathcal{N}(0, \sigma_{\mathrm{pos}}^2)$ represents systematic microplate spatial position effects (e.g., edge effects), and $\varepsilon_{lbwr} \sim \mathcal{N}(0, \sigma_{\mathrm{res}}^2)$ is the residual technical well replication noise. Design decisions require statistical power to be calculated with respect to the true sampling unit: when evaluating candidate progression across gates, the variance $\sigma_{\mathrm{lot}}^2$ governs decision uncertainty, not $\sigma_{\mathrm{res}}^2$.}{Биологические измерения подвержены многоуровневой вариативности. Трактовка лунок одного планшета как независимых биологических повторов является грубой ошибкой псевдорепликации, кардинально занижающей доверительные интервалы. Для строгого учёта дисперсии Omniverso описывает экспериментальный сигнал через иерархическую модель со смешанными эффектами:
+\begin{equation}\label{eq:hierarchical-assay-model-ru}
+y_{lbwr} = \mu + u_l + v_b + w_{lb} + \eta_w + \varepsilon_{lbwr},
+\end{equation}
+где $\mu$ — истинное среднее значение эффекта кандидата, $u_l \sim \mathcal{N}(0, \sigma_{\mathrm{lot}}^2)$ — случайный эффект серии биологической экспрессии, $v_b \sim \mathcal{N}(0, \sigma_{\mathrm{batch}}^2)$ — случайный эффект дня или партии анализа, $w_{lb} \sim \mathcal{N}(0, \sigma_{\mathrm{inter}}^2)$ — межфакторное взаимодействие, $\eta_w \sim \mathcal{N}(0, \sigma_{\mathrm{pos}}^2)$ — систематический краевой эффект позиции на планшете, а $\varepsilon_{lbwr} \sim \mathcal{N}(0, \sigma_{\mathrm{res}}^2)$ — остаточный технический шум измерений. Решения о продвижении кандидатов принимаются на основе дисперсии независимых экспрессионных серий $\sigma_{\mathrm{lot}}^2$, а не технического разброса лунок $\sigma_{\mathrm{res}}^2$.}
+
+\bi{To optimize experimental throughput without violating statistical validity, adaptive testing follows anytime-valid sequential inference~\cite{game-stats,betting-cs}. Let $S_t$ denote the cumulative test martingale constructed from sequential candidate assay observations:
+\begin{equation}\label{eq:assay-martingale}
+S_t = \prod_{k=1}^t \big(1 + \lambda_k (y_k - \mu_0)\big), \qquad S_0 = 1,
+\end{equation}
+where $\lambda_k$ is a predictable betting fraction and $\mu_0$ is the minimum acceptable activity threshold. By Ville's martingale inequality, the probability that $S_t$ ever crosses the decision boundary $1/\alpha$ under the null hypothesis $H_0: \mu \le \mu_0$ is strictly bounded:
+\begin{equation}\label{eq:ville-bound}
+\mathbb{P}_{H_0}\left( \sup_{t \ge 1} S_t \ge \frac{1}{\alpha} \right) \le \alpha.
+\end{equation}
+This formulation permits continuous real-time monitoring of ongoing assay runs: poorly performing candidates are terminated at early cycles ($S_t \le \beta$), redirecting physical synthesis and instrument budgets to high-potential candidates without inducing false-positive inflation from multiple testing.}{Для оптимизации экспериментального бюджета без потери статистической строгости применяется адаптивный последовательный вывод, валидный в любой момент времени (anytime-valid inference)~\cite{game-stats,betting-cs}. Пусть $S_t$ обозначает тестовый супермартингал, построенный по последовательным наблюдениям анализов:
+\begin{equation}\label{eq:assay-martingale-ru}
+S_t = \prod_{k=1}^t \big(1 + \lambda_k (y_k - \mu_0)\big), \qquad S_0 = 1,
+\end{equation}
+где $\lambda_k$ — прогнозируемая ставка, а $\mu_0$ — минимально допустимый порог связывания. По неравенству Вилля для неотрицательных мартингалов, вероятность того, что траектория $S_t$ когда-либо превысит критический порог $1/\alpha$ при справедливой нулевой гипотезе $H_0: \mu \le \mu_0$, строго ограничена:
+\begin{equation}\label{eq:ville-bound-ru}
+\mathbb{P}_{H_0}\left( \sup_{t \ge 1} S_t \ge \frac{1}{\alpha} \right) \le \alpha.
+\end{equation}
+Этот аппарат позволяет осуществлять непрерывный мониторинг хода измерений: заведомо бесперспективные молекулы отсекаются на ранних шагах ($S_t \le \beta$), освобождая квоты синтеза и приборного времени для многообещающих кандидатов без накопления ошибки множественного тестирования.}
+
+\begin{assumptions}{\bi{Scope and limits of in vitro assay evidence}{Область действия и ограничения экспериментальных свидетельств}}
+\bi{An in vitro biophysical measurement supports claims strictly restricted to the registered construct, chemical buffer, temperature, immobilization surface, and instrument observation model. Extrapolation from monovalent VHH kinetics to bivalent IgG pharmacology, or from purified recombinant ectodomain binding to cellular receptor modulation, requires independent empirical proof. Failed expressions and uninterpretable traces remain permanently recorded in the denominator of all campaign statistics.}{Результат измерения in vitro строго ограничен рамками зарегистрированной конструкции, буфера, температуры, химии чипа и математической модели наблюдения. Перенос кинетики моновалентного VHH на фармакологию бивалентного IgG или перенос связывания с рекомбинантным доменом на модуляцию клеточного рецептора требует независимой экспериментальной проверки. Ошибки экспрессии и неинтерпретируемые сенсограммы навсегда остаются в знаменателе всех итоговых статистик.}
+\end{assumptions}

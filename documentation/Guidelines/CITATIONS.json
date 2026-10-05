@@ -1,0 +1,90 @@
+{
+  "section": "Guidelines",
+  "note": "One entry per unique identifier cited in this section. Vancouver numbers are per-file; this file lists the union across files with a running index for machine consumption.",
+  "per_file": {
+    "00 Overview.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "01 The operator.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "02 The scientist.md": {
+      "arxiv": [
+        "2507.09466"
+      ],
+      "doi": [],
+      "urls": []
+    },
+    "03 The reviewer.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "04 The developer.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "05 The house rules.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "06 The agent.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    }
+  },
+  "citations": [
+    {
+      "vancouver_number": 1,
+      "identifier": "2507.09466",
+      "identifier_type": "arxiv",
+      "resolved_title": "La-Proteina: Atomistic Protein Generation via Partially Latent Flow Matching",
+      "resolver": "arxiv",
+      "local_corpus_path": "literature/full-text/la-proteina_2507.09466.md",
+      "status": "resolved"
+    },
+    {
+      "vancouver_number": 2,
+      "identifier": "local:Omniverso-production-10.1/development-plan.md",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/development-plan.md",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 3,
+      "identifier": "local:Omniverso-production-10.1/literature/",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 4,
+      "identifier": "local:Omniverso-production-10.1/literature/full-text/la-proteina_2507.09466.md",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/full-text/la-proteina_2507.09466.md",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 5,
+      "identifier": "local:Omniverso-production-10.5-latex.pdf",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.5-latex.pdf",
+      "status": "local"
+    }
+  ]
+}

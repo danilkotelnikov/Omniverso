@@ -1,0 +1,505 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-09-03",
+  "produced_by": "Ghost-classification specialist (council session)",
+  "policy": "For each ghost (REFERENCES entries 22-70), determine whether its OWN full text is held on disk. Held = a paper body object exists (PDF, PMC JATS XML, arXiv markdown/txt, or >1500-word .md WITH real body sections). Register-file, reference-list, or citation-in-other-paper mentions do NOT count. Held-fulltext scientific-foundation ghosts are marked integrate; non-held or non-foundation ghosts are marked prune.",
+  "counts": {
+    "total_ghosts": 49,
+    "held_fulltext": 41,
+    "not_held": 8,
+    "decision_integrate": 41,
+    "decision_prune": 8
+  },
+  "ghosts": [
+    {
+      "n": 22,
+      "authors_short": "Grünwald+",
+      "ident": "arxiv:1906.07801",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/safe-testing_1906.07801.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 23,
+      "authors_short": "Guo+ (ImmunoMatch)",
+      "ident": "doi:10.1038/s41592-025-02913-x",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/immunomatch-vh-vl-pairing.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 24,
+      "authors_short": "Gupta+ (SNAC-DB)",
+      "ident": "doi:10.64898/2026.04.22.720253",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/snac-db.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 25,
+      "authors_short": "Harvey+ (PSR)",
+      "ident": "doi:10.1038/s41467-022-35276-4",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/harvey-psr-polyreactivity.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 26,
+      "authors_short": "Holderrieth+ (Generator Matching)",
+      "ident": "arxiv:2410.20587",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/generator-matching_2410.20587.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 27,
+      "authors_short": "Huguet+ (FoldFlow-2)",
+      "ident": "arxiv:2405.20313",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/foldflow-2_2405.20313.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 28,
+      "authors_short": "Jain+ (clinical-stage)",
+      "ident": "doi:10.1073/pnas.1616408114",
+      "held_fulltext": false,
+      "fulltext_path_or_null": null,
+      "is_scientific_foundation": true,
+      "decision": "prune",
+      "reason": "No body file on disk — only a 1325-word note. Full text neither in full-text/ nor as a research artefact. Prune the REFERENCES entry; erase the note."
+    },
+    {
+      "n": 29,
+      "authors_short": "Jovčevska+Muyldermans (Nanobodies)",
+      "ident": "doi:10.1007/s40259-019-00392-z",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/PMC6985073.xml",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 30,
+      "authors_short": "Jumper+ (AlphaFold2)",
+      "ident": "doi:10.1038/s41586-021-03819-2",
+      "held_fulltext": false,
+      "fulltext_path_or_null": null,
+      "is_scientific_foundation": true,
+      "decision": "prune",
+      "reason": "No body file on disk — the surname 'Jumper' does not appear in any candidate filename; nothing under the DOI slug 10.1038_s41586-021-03819-2."
+    },
+    {
+      "n": 31,
+      "authors_short": "Didi+ (Proteina-Complexa)",
+      "ident": "arxiv:2603.27950",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/proteina-complexa_2603.27950.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 32,
+      "authors_short": "Kapuśniak+ (Metric-FM)",
+      "ident": "arxiv:2405.14780",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/metric-flow-matching_2405.14780.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 33,
+      "authors_short": "Kuhn+ (Wasserstein DRO)",
+      "ident": "arxiv:1908.08729",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/wasserstein-dro_1908.08729.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 34,
+      "authors_short": "Levine+ (Origin-1)",
+      "ident": "doi:10.64898/2026.01.14.699389",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/origin-1.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 35,
+      "authors_short": "Lipman+ (Flow Matching)",
+      "ident": "arxiv:2210.02747",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/flow-matching_2210.02747.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 36,
+      "authors_short": "Mirdita+ (ColabFold)",
+      "ident": "doi:10.1038/s41592-022-01488-1",
+      "held_fulltext": false,
+      "fulltext_path_or_null": null,
+      "is_scientific_foundation": true,
+      "decision": "prune",
+      "reason": "No body file on disk — the ColabFold DOI slug (s41592-022-01488) is not represented; no colabfold-* filename exists."
+    },
+    {
+      "n": 37,
+      "authors_short": "Nilsson+ (NetMHCIIpan)",
+      "ident": "doi:10.1126/sciadv.adj6367",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/PMC10672173.xml",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 38,
+      "authors_short": "North+ (CDR clusters)",
+      "ident": "doi:10.1016/j.jmb.2010.10.030",
+      "held_fulltext": false,
+      "fulltext_path_or_null": null,
+      "is_scientific_foundation": true,
+      "decision": "prune",
+      "reason": "No body file on disk — only a 1295-word note; the paper's own body is not held."
+    },
+    {
+      "n": 39,
+      "authors_short": "Olsen+ (AbLang)",
+      "ident": "doi:10.1093/bioadv/vbac046",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/ablang_10.1093_bioadv_vbac046.txt",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 40,
+      "authors_short": "Palla+ (Squidpy)",
+      "ident": "doi:10.1038/s41592-021-01358-2",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/10.1038_s41592-021-01358-2.pdf",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 41,
+      "authors_short": "Peyré+Cuturi (Comput. OT)",
+      "ident": "doi:10.1561/2200000073",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/peyre-cuturi-computational-ot_1803.00567.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 42,
+      "authors_short": "Prihoda+ (BioPhi)",
+      "ident": "doi:10.1080/19420862.2021.2020203",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/PMC8837241.xml",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 43,
+      "authors_short": "Ramdas+ (SAVI)",
+      "ident": "doi:10.1214/23-sts894",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/game-theoretic-statistics_2210.01948.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 44,
+      "authors_short": "Raybould+ (TAP)",
+      "ident": "doi:10.1073/pnas.1810576116",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/PMC6410772.xml",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 45,
+      "authors_short": "Reynisson+ (NetMHCpan-4.1)",
+      "ident": "doi:10.1093/nar/gkaa379",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/PMC7319546.xml",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 46,
+      "authors_short": "Robert+ (Absolut)",
+      "ident": "doi:10.1038/s43588-022-00372-4",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/10.1038_s43588-022-00372-4.pdf",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 47,
+      "authors_short": "Fromm+Elofsson (Zenodo)",
+      "ident": "doi:10.5281/zenodo.17978681",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/fromm-elofsson-abag-structure-prediction.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 48,
+      "authors_short": "Sener+Koltun (MTL-MOO)",
+      "ident": "arxiv:1810.04650",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/sener-koltun_1810.04650.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 49,
+      "authors_short": "Smorodina+ (iPTM)",
+      "ident": "doi:10.64898/2026.03.02.709004",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/smorodina-iptm-cognate-discrimination.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 50,
+      "authors_short": "Steinegger+Söding (MMseqs2)",
+      "ident": "doi:10.1038/s41467-018-04964-5",
+      "held_fulltext": false,
+      "fulltext_path_or_null": null,
+      "is_scientific_foundation": true,
+      "decision": "prune",
+      "reason": "No body file on disk — MMseqs2 DOI slug (s41467-018-04964) not represented; no mmseqs/steinegger filename holds the paper body."
+    },
+    {
+      "n": 51,
+      "authors_short": "Sydow+ (Asn/Asp)",
+      "ident": "doi:10.1371/journal.pone.0100736",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/sydow-asn-asp-degradation-sites.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 52,
+      "authors_short": "Séjourné+ (Unbalanced Sinkhorn)",
+      "ident": "arxiv:1910.12958",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/sejourne-unbalanced-sinkhorn_1910.12958.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 53,
+      "authors_short": "Geffner+ (La-Proteina)",
+      "ident": "arxiv:2507.09466",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/la-proteina_2507.09466.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 54,
+      "authors_short": "Tong+ (OT-CFM)",
+      "ident": "arxiv:2302.00482",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/ot-cfm_2302.00482.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 55,
+      "authors_short": "Tsai+ (GlycoSHIELD-Cell)",
+      "ident": "doi:10.1016/j.cell.2024.01.034",
+      "held_fulltext": false,
+      "fulltext_path_or_null": null,
+      "is_scientific_foundation": true,
+      "decision": "prune",
+      "reason": "No body file on disk that IS the Cell 2024 paper. glycoshield-preprint.md is Gecht et al. 2021 bioRxiv (ref #21) — a different paper by the GlycoSHIELD group. Zero body file for Tsai et al. 2024 Cell."
+    },
+    {
+      "n": 56,
+      "authors_short": "van de Bovenkamp+ (Fab-glycans)",
+      "ident": "doi:10.1073/pnas.1711720115",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/van-de-bovenkamp_10.1073_pnas.1711720115.pdf",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 57,
+      "authors_short": "van Kempen+ (Foldseek)",
+      "ident": "doi:10.1038/s41587-023-01773-0",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/10.1038_s41587-023-01773-0.pdf",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 58,
+      "authors_short": "Virtanen+ (SciPy)",
+      "ident": "doi:10.1038/s41592-019-0686-2",
+      "held_fulltext": false,
+      "fulltext_path_or_null": null,
+      "is_scientific_foundation": true,
+      "decision": "prune",
+      "reason": "No body file on disk — the SciPy DOI slug (s41592-019-0686) is not represented."
+    },
+    {
+      "n": 59,
+      "authors_short": "Wang+Ramdas (e-BH)",
+      "ident": "doi:10.1111/rssb.12489",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/e-values-fdr_2009.02824.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 60,
+      "authors_short": "Waudby-Smith+Ramdas (Betting)",
+      "ident": "doi:10.1093/jrsssb/qkad009",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/betting-confidence-sequences_2010.09686.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 61,
+      "authors_short": "Wolf+ (SCANPY)",
+      "ident": "doi:10.1186/s13059-017-1382-0",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/10.1186_s13059-017-1382-0.txt",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 62,
+      "authors_short": "Wong (Colour blindness)",
+      "ident": "doi:10.1038/nmeth.1618",
+      "held_fulltext": false,
+      "fulltext_path_or_null": null,
+      "is_scientific_foundation": false,
+      "decision": "prune",
+      "reason": "No body file on disk AND not scientific foundation (colour-blindness / figure design). The user's contract adjudication earmarks this entry for erasure."
+    },
+    {
+      "n": 63,
+      "authors_short": "Wu+ (Twisted Diffusion)",
+      "ident": "arxiv:2306.17775",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/wu-twisted-diffusion-sampler_2306.17775.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 64,
+      "authors_short": "Xu+ (FoldBench)",
+      "ident": "doi:10.1038/s41467-025-67127-3",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/foldbench.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 65,
+      "authors_short": "Yaari+ (S5F)",
+      "ident": "doi:10.3389/fimmu.2013.00358",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/yaari-s5f-shm-targeting.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 66,
+      "authors_short": "Ye+ (IgBLAST)",
+      "ident": "doi:10.1093/nar/gkt382",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/PMC3692102.xml",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 67,
+      "authors_short": "Yim+ (FrameFlow)",
+      "ident": "arxiv:2310.05297",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/frameflow_2310.05297.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 68,
+      "authors_short": "Zhao+ (AbBiBench)",
+      "ident": "arxiv:2506.04235",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/abbibench_2506.04235.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 69,
+      "authors_short": "Zheng+ (10x)",
+      "ident": "doi:10.1038/ncomms14049",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/full-text/10.1038_ncomms14049.pdf",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    },
+    {
+      "n": 70,
+      "authors_short": "Angelopoulos+Bates (Conformal)",
+      "ident": "arxiv:2107.07511",
+      "held_fulltext": true,
+      "fulltext_path_or_null": "literature/gentle-intro-conformal-prediction_2107.07511.md",
+      "is_scientific_foundation": true,
+      "decision": "integrate",
+      "reason": "Full text held on disk; scientific foundation; integrate at claim location."
+    }
+  ]
+}

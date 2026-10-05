@@ -1,0 +1,188 @@
+\clearpage
+\chapter*{\bi{Abbreviations and record types}{Сокращения и типы записей}}
+\markboth{\bi{Abbreviations and record types}{Сокращения и типы записей}}{}
+\addcontentsline{toc}{chapter}{\bi{Abbreviations and record types}{Сокращения и типы записей}}
+\begingroup\small
+\begin{longtable}{@{}P{.19\textwidth}P{.75\textwidth}@{}}
+\toprule
+\bi{Term}{Термин}&\bi{Meaning in this dissertation}{Значение в диссертации}\\\midrule
+\endfirsthead
+\toprule
+\bi{Term}{Термин}&\bi{Meaning in this dissertation}{Значение в диссертации}\\\midrule
+\endhead
+Ab&\bi{Antibody or antibody-derived construct.}{Антитело или конструкция на его основе.}\\
+Ag&\bi{Antigen in the molecular state named by the campaign condition.}{Антиген в молекулярном состоянии, заданном условием кампании.}\\
+CDR&\bi{Complementarity-determining region under the registered numbering convention.}{Гипервариабельный участок в зарегистрированной системе нумерации.}\\
+Fv, scFv, VHH&\bi{Paired variable fragment, single-chain variable fragment and single-domain heavy-chain variable fragment.}{Парный вариабельный фрагмент, одноцепочечный вариабельный фрагмент и однодоменный вариабельный фрагмент тяжёлой цепи.}\\
+IMGT&\bi{The numbering and annotation convention used for residue-indexed contracts.}{Система нумерации и аннотирования, используемая в контрактах с индексами остатков.}\\
+Atom37&\bi{The fixed protein-atom indexing used by assembled structure records.}{Фиксированная индексация атомов белка в записях собранной структуры.}\\
+SE(3)&\bi{The group of three-dimensional rotations and translations.}{Группа трёхмерных вращений и переносов.}\\
+CFM&\bi{Conditional flow matching for a prescribed probability path.}{Условное согласование потоков для заданного вероятностного пути.}\\
+CNF&\bi{Continuous normalizing flow with density change obtained from the vector-field divergence.}{Непрерывный нормализующий поток, в котором изменение плотности определяется дивергенцией поля скоростей.}\\
+JEPA&\bi{Joint-embedding predictive architecture; the dissertation uses the term only for the declared interface representation objective.}{Предиктивная архитектура совместных представлений; термин относится только к заданному критерию представления интерфейса.}\\
+UOT&\bi{Unbalanced optimal transport with relaxed marginal constraints.}{Несбалансированный оптимальный транспорт с ослабленными ограничениями на маргинальные меры.}\\
+SMC&\bi{Sequential Monte Carlo on an explicitly registered stochastic transition kernel.}{Последовательный метод Монте-Карло с явно зарегистрированным стохастическим ядром перехода.}\\
+ESS&\bi{Effective sample size computed from normalized particle weights.}{Эффективный размер выборки, вычисленный по нормированным весам частиц.}\\
+MGDA&\bi{Multiple-gradient descent algorithm for a common descent direction.}{Алгоритм многоградиентного спуска для построения общего направления убывания.}\\
+CRC&\bi{Conformal risk control under the exchangeability or shift assumptions stated with the result.}{Конформный контроль риска при предпосылках обменности или сдвига, указанных вместе с результатом.}\\
+DDP, FSDP&\bi{Distributed data parallelism and fully sharded data parallelism.}{Распределённый параллелизм данных и полностью сегментированный параллелизм данных.}\\
+JVP, VJP&\bi{Jacobian--vector and vector--Jacobian products used by the decoder metric.}{Произведение якобиана на вектор и вектора на якобиан, используемые в метрике декодера.}\\
+NFE&\bi{Number of vector-field evaluations performed by an integrator.}{Число вычислений поля скоростей интегратором.}\\
+API&\bi{Versioned service interface whose request and response schemas form part of the release contract.}{Версионируемый интерфейс сервиса, схемы запросов и ответов которого входят в контракт выпуска.}\\
+TUI&\bi{Terminal user interface over the same typed service boundary as the headless client.}{Терминальный интерфейс поверх той же типизированной границы сервиса, что и безголовый клиент.}\\
+SBOM&\bi{Software bill of materials bound to an immutable runtime image.}{Перечень программных компонентов, связанный с неизменяемым образом среды.}\\
+HoH&\bi{\HoH{}, the repeated planner--developer--independent-QA protocol defined in the software part.}{\HoH{}, повторяемый протокол «планировщик--разработчик--независимая проверка», определённый в программной части.}\\
+$A_t$&\bi{Candidate artifact frozen at the end of development loop $t$.}{Артефакт-кандидат, зафиксированный в конце цикла разработки $t$.}\\
+$E_t$&\bi{Structured evidence bound to the identity of $A_t$.}{Структурированные свидетельства, связанные с идентификатором $A_t$.}\\
+$D_t$&\bi{Bounded development directive produced before the write phase of loop $t$.}{Ограниченная директива разработки, сформированная до фазы записи в цикле $t$.}\\
+Run card&\bi{Immutable record of inputs, digests, seeds, profiles, thresholds and requested outputs for one run.}{Неизменяемая запись входов, дайджестов, инициализаций, профилей, порогов и запрошенных выходов одного запуска.}\\
+Campaign&\bi{One bounded design question with a declared antigen state, molecular format, selection rule and experimental endpoint.}{Одна ограниченная задача проектирования с заданным состоянием антигена, молекулярным форматом, правилом отбора и экспериментальным показателем.}\\
+Candidate record&\bi{A sequence--structure proposal plus provenance, predictions and validation state.}{Предложение последовательности и структуры вместе с происхождением, прогнозами и состоянием проверки.}\\
+Judge record&\bi{Output of a parameter-separated evaluator; the record is never treated as an assay observation.}{Выход оценочной модели с отдельными параметрами; такая запись не считается экспериментальным наблюдением.}\\
+Gate record&\bi{Typed result of one preregistered scientific or engineering admission check.}{Типизированный результат одной заранее зарегистрированной научной или инженерной проверки допуска.}\\
+Capability manifest&\bi{Release object that names callable, inactive, unavailable and failed service lanes.}{Объект выпуска, перечисляющий доступные, неактивные, недоступные и отказавшие функции сервиса.}\\
+Evidence package&\bi{Digest-bound collection of records that supports one stated claim class.}{Связанная дайджестами совокупность записей, поддерживающая один заявленный класс утверждения.}\\
+Computational nomination&\bi{A construct selected for physical testing after the active computational gates pass.}{Конструкция, отобранная для физического эксперимента после прохождения активных вычислительных проверок.}\\
+Experimental release&\bi{A result whose stated claim is supported by the registered physical measurements and controls.}{Результат, заявленное утверждение которого поддержано зарегистрированными физическими измерениями и контролями.}\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\clearpage
+\chapter*{\bi{Claim and evidence convention}{Соглашение об утверждениях и свидетельствах}}
+\markboth{\bi{Claim and evidence convention}{Соглашение об утверждениях и свидетельствах}}{}
+\addcontentsline{toc}{chapter}{\bi{Claim and evidence convention}{Соглашение об утверждениях и свидетельствах}}
+
+\bi{Each quantitative statement in the dissertation belongs to one of the six classes in \tabref{tab:claim-classes}. A formula derives a consequence from stated assumptions. A source report attributes a result to the cited study. A project calculation names its inputs and method. A simulation describes the numerical system that generated it. A prediction remains attached to its model and calibration record. An observation requires a registered physical measurement. These six labels prevent a model score from entering an experimental claim through a change of wording.}{Каждое количественное утверждение в диссертации относится к одному из шести классов в \tabref{tab:claim-classes}. Формула выводит следствие из сформулированных предпосылок. Сообщение источника приписывает результат цитируемому исследованию. Проектный расчёт указывает входы и метод. Имитация описывает численную систему, которая её породила. Прогноз остаётся связанным со своей моделью и записью калибровки. Наблюдение требует зарегистрированного физического измерения. Эти шесть меток не позволяют результату модели перейти в экспериментальное утверждение из-за замены слов.}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\bi{Claim classes and admissible support.}{Классы утверждений и допустимые свидетельства.}}\label{tab:claim-classes}
+\begin{tabularx}{\textwidth}{@{}P{.18\textwidth}P{.30\textwidth}X@{}}
+\toprule
+\bi{Class}{Класс}&\bi{Required support}{Необходимая опора}&\bi{Permitted conclusion}{Допустимый вывод}\\\midrule
+\bi{Formal result}{Формальный результат}&\bi{Definitions, assumptions and a proof.}{Определения, предпосылки и доказательство.}&\bi{The conclusion holds inside the stated mathematical domain.}{Вывод выполняется в сформулированной математической области.}\\
+\bi{Source report}{Сообщение источника}&\bi{A scientific citation to the study that produced the result.}{Научная ссылка на исследование, в котором получен результат.}&\bi{The cited authors reported the result under their protocol.}{Авторы источника сообщили результат в рамках своего протокола.}\\
+\bi{Project calculation}{Проектный расчёт}&\bi{Input values, units, algorithm and a reproducible check.}{Входные значения, единицы, алгоритм и воспроизводимая проверка.}&\bi{The stated output follows from those inputs and that algorithm.}{Указанный выход следует из данных входов и алгоритма.}\\
+\bi{Simulation}{Имитация}&\bi{Generator, parameter set, randomization law and replicate unit.}{Генератор, параметры, закон рандомизации и единица повтора.}&\bi{The simulated system produced the reported distribution.}{Имитационная система породила указанное распределение.}\\
+\bi{Prediction}{Прогноз}&\bi{Model identity, input, calibration scope and uncertainty record.}{Идентификатор модели, вход, область калибровки и запись неопределённости.}&\bi{The model assigned the stated value; no physical outcome is implied.}{Модель присвоила указанное значение; физический исход не подразумевается.}\\
+\bi{Observation}{Наблюдение}&\bi{Physical sample, assay, controls, independent unit and measurement record.}{Физический образец, анализ, контроли, независимая единица и запись измерения.}&\bi{The endpoint was measured for the named material under the named conditions.}{Показатель измерен для указанного материала в указанных условиях.}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{A reviewer can follow the five records in \figref{fig:evidence-lineage} from a cited source or formal premise to the release decision. The dashed return path requires a new evidence check when the artifact identity changes.}{Читатель может проследить пять записей на \figref{fig:evidence-lineage}: от научного источника или формальной предпосылки до решения о выпуске. Пунктирная обратная связь требует новой проверки свидетельств при смене идентификатора артефакта.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=9mm and 11mm,
+    font=\small,
+    box_card/.style={
+        draw=InkBlue!80, fill=PaleBlue!45, line width=0.65pt,
+        rounded corners=1.5mm, align=center, text=black,
+        minimum height=13mm, text width=42mm, inner sep=4pt,
+        font=\sffamily\footnotesize
+    },
+    rec_card/.style={
+        box_card, draw=InkTeal!80, fill=PaleTeal!50
+    },
+    gate_card/.style={
+        box_card, draw=InkOchre!85, fill=PaleOchre!55
+    },
+    rel_card/.style={
+        box_card, draw=BurgundySlate!85, fill=BurgundySlate!12
+    },
+    pipe_arr/.style={
+        -{Stealth[length=2mm,width=1.6mm]},
+        draw=InkBlue!85, line width=0.85pt
+    },
+    inval_arr/.style={
+        -{Stealth[length=2mm,width=1.6mm]},
+        draw=Crimson!85, line width=0.85pt, dashed
+    }
+]
+
+% Row 1: Upstream Provenance & Generation
+\node[box_card] (source) {
+    \textbf{\bi{1. Scientific Source}{1. Научный источник}}\\
+    \scriptsize\bi{Literature, PDB, Pinned Premise}{Публикации, PDB, предпосылки}
+};
+
+\node[box_card, right=of source] (artifact) {
+    \textbf{\bi{2. Versioned Artifact}{2. Версионируемый артефакт}}\\
+    \scriptsize\bi{Run Card, Code $A_t$, Shard $h_t$}{Карточка запуска, код $A_t$, хеш $h_t$}
+};
+
+\node[rec_card, right=of artifact] (evidence) {
+    \textbf{\bi{3. Bound Evidence}{3. Связанное свидетельство}}\\
+    \scriptsize\bi{Sensorgrams, Gate Records $E_t$}{Сенсограммы, записи шлюзов $E_t$}
+};
+
+% Row 2: Verification, Claim Typing & Release
+\node[gate_card, below=of evidence] (claim) {
+    \textbf{\bi{4. Typed Claim Record}{4. Типизированное утверждение}}\\
+    \scriptsize\bi{Class $\mathcal{C}_i$, Status $s_i \in \{\text{ver},\text{fail}\}$}{Класс $\mathcal{C}_i$, статус $s_i \in \{\text{ver},\text{fail}\}$}
+};
+
+\node[rel_card, left=of claim] (release) {
+    \textbf{\bi{5. Capability / Release}{5. Выпуск или функция}}\\
+    \scriptsize\bi{Conjunctive Gate Evaluation $\bigwedge G_k$}{Конъюнктивный допуск $\bigwedge G_k$}
+};
+
+\node[fill=white, draw=RuleGray!70, rounded corners=1mm, line width=0.5pt, font=\scriptsize\sffamily, align=center, inner sep=3pt, left=of release] (audit) {
+    \textbf{\bi{Immutable Ledger}{Неизменяемый реестр}}\\
+    \bi{Append-only audit chain}{Дописываемая цепочка аудита}
+};
+
+% Forward Connections
+\draw[pipe_arr] (source) -- node[above, font=\tiny\sffamily, text=InkBlue!90]{\bi{curate \& pin}{фиксация}} (artifact);
+\draw[pipe_arr] (artifact) -- node[above, font=\tiny\sffamily, text=InkBlue!90]{\bi{observe \& hash}{расчёт $e_t$}} (evidence);
+\draw[pipe_arr] (evidence) -- node[right, font=\tiny\sffamily, text=InkTeal!90]{\bi{bind to $h_t$}{связь с $h_t$}} (claim);
+\draw[pipe_arr] (claim) -- node[above, font=\tiny\sffamily, text=BurgundySlate!90]{\bi{all gates pass}{все шлюзы}} (release);
+\draw[pipe_arr] (release) -- (audit);
+
+% Invalidation Feedback Loop
+\draw[inval_arr] (release.north) -- ++(0, 0.35) -| 
+    node[pos=0.25, above, font=\scriptsize\bfseries\sffamily, text=Crimson!90] {
+        \bi{Identity mutation $h(A_{t+1}) \neq h(A_t) \implies \text{invalidates prior evidence}$}{Мутация идентичности $h(A_{t+1}) \neq h(A_t) \implies \text{аннулирует свидетельства}$}
+    } (artifact.south);
+
+\end{tikzpicture}
+\caption{\bi{Cryptographic evidence lineage architecture. Every experimental observation and gate record is strictly bound to the immutable candidate digest $h_t$. Any mutation in code, weights, or protocol advances the candidate identity to $h_{t+1}$, which unconditionally invalidates prior evidence and reopens verification gates.}{Архитектура криптографического происхождения свидетельств. Каждое экспериментальное наблюдение и запись шлюза строго привязаны к неизменяемому хешу кандидата $h_t$. Любое изменение в коде, весах или протоколе переводит идентичность кандидата в $h_{t+1}$, что безусловно аннулирует прежние свидетельства и заново открывает шлюзы проверки.}}\label{fig:evidence-lineage}
+\end{figure}
+
+\bi{The release rule is conjunctive. A required gate that returns \codeid{failed}, \codeid{underpowered}, \codeid{malformed}, or \codeid{unavailable} cannot be replaced by an average over passing gates. A diagnostic gate retains its recorded result but does not change the release decision. An inactive gate defines a dormant capability, and a not-applicable gate lies outside the campaign domain. These four dispositions are fields in the signed registry; the evaluator may compute a result but may not rewrite the disposition.}{Правило выпуска имеет конъюнктивную форму. Обязательную проверку со статусом \codeid{failed}, \codeid{underpowered}, \codeid{malformed} или \codeid{unavailable} нельзя заменить средним по пройденным проверкам. Диагностическая проверка сохраняет записанный результат, но не меняет решение о выпуске. Неактивная проверка определяет отложенную функцию, а неприменимая проверка лежит вне области кампании. Эти четыре назначения хранятся в подписанном реестре; вычислитель может получить результат, но не вправе менять назначение.}
+
+\begin{interpretation}{\bi{How to read numerical examples}{Как читать численные примеры}}
+\bi{Numbers generated by the supplementary scripts verify identities, solver behavior and bookkeeping on declared inputs. They do not estimate antibody efficacy, affinity, expression, toxicity or clinical effect. Molecular conclusions enter only through the experimental design in the validation part.}{Числа, полученные вспомогательными программами, проверяют тождества, работу решателей и учёт на заданных входах. Они не оценивают эффективность антитела, аффинность, экспрессию, токсичность или клинический эффект. Молекулярные выводы появляются только в экспериментальном плане части о валидации.}
+\end{interpretation}
+
+\clearpage
+\chapter*{\bi{Structure of the argument}{Структура аргумента}}
+\markboth{\bi{Structure of the argument}{Структура аргумента}}{}
+\addcontentsline{toc}{chapter}{\bi{Structure of the argument}{Структура аргумента}}
+
+\bi{The dissertation follows a candidate from data lineage to physical test. The scientific chapters define its molecular state, conditional law, utilities, risk bounds and selection rule. The engineering chapters specify the computations; \HoH{} binds each software change to independent evidence. The implementation programme orders work packages by dependency and assigns artifacts, tests and exit criteria. The supplements give the proofs, algorithms, schemas and derivations needed to reproduce the claims.}{Диссертация прослеживает путь одного кандидата от происхождения данных до физического эксперимента. Научные части определяют молекулярное состояние, вероятностные законы, условные переменные, функции полезности, риски и правило отбора. Инженерные части определяют программу, вычисляющую эти объекты. Эксплуатационная часть применяет \HoH{} к ограниченным изменениям программного обеспечения и связывает независимые свидетельства качества с каждым зафиксированным кандидатом. Программа реализации разбивает систему на пакеты работ с артефактами, тестами и критериями завершения. Приложения содержат доказательства, алгоритмы, схемы, матрицы проверки и выводы, необходимые для воспроизведения каждого утверждения.}
+
+\bi{\tabref{tab:reader-paths} routes readers to the molecular state, formal proofs, biological measurements and software release contract. Each path identifies the relevant chapters and the result they support.}{Вопросы в \tabref{tab:reader-paths} помогают найти определения молекулярного состояния, формальные доказательства, биологические измерения и контракт выпуска программы. Для каждого маршрута названы главы с определением объекта и результат, который они обосновывают.}
+
+\begingroup\footnotesize\renewcommand{\arraystretch}{1.04}
+\begin{longtable}{@{}P{.23\textwidth}P{.32\textwidth}P{.37\textwidth}@{}}
+\caption{\bi{Reader paths through the dissertation.}{Маршруты чтения диссертации.}}\label{tab:reader-paths}\\
+\toprule
+\bi{Question}{Вопрос}&\bi{Primary path}{Основной маршрут}&\bi{Expected result}{Ожидаемый результат}\\\midrule
+\endfirsthead
+\toprule
+\bi{Question}{Вопрос}&\bi{Primary path}{Основной маршрут}&\bi{Expected result}{Ожидаемый результат}\\\midrule
+\endhead
+\bi{What is generated?}{Что генерируется?}&\bi{Problem, data, generative state, molecular constraints.}{Постановка задачи, данные, генеративное состояние, молекулярные ограничения.}&\bi{A typed sequence--structure state with coordinate, residue and format masks.}{Типизированное состояние последовательности и структуры с координатными, остаточными и форматными масками.}\\
+\bi{Why is the model geometrically valid?}{Почему модель геометрически корректна?}&\bi{Generative chapters and geometry supplements.}{Главы о генерации и геометрические приложения.}&\bi{Explicit transformation laws, quotient coordinates and equivariance proofs.}{Явные законы преобразования, фактор-координаты и доказательства эквивариантности.}\\
+\bi{How is antigen context used?}{Как используется контекст антигена?}&\bi{Interface, contact transport and biological-interface chapters.}{Главы об интерфейсе, переносе контактов и биологии интерфейса.}&\bi{A conditioned molecular law whose contact and epitope inputs remain separately testable.}{Условный молекулярный закон с раздельно проверяемыми контактными и эпитопными входами.}\\
+\bi{How are candidates changed?}{Как изменяются кандидаты?}&\bi{Steering, maturation, metric and optimization chapters.}{Главы об управлении, созревании, метрике и оптимизации.}&\bi{A declared deterministic pushforward or stochastic kernel with hard decoding checks.}{Заданный детерминированный перенос или стохастическое ядро с проверками жёсткого декодирования.}\\
+\bi{How are claims calibrated?}{Как калибруются утверждения?}&\bi{Judging, risk, experiments and statistical supplements.}{Главы об оценке, риске и экспериментах, статистические приложения.}&\bi{Fixed-horizon intervals, multiplicity rules and explicit shift assumptions.}{Интервалы с фиксированным горизонтом, правила множественных проверок и явные предпосылки сдвига.}\\
+\bi{How is software constructed?}{Как строится программное обеспечение?}&\bi{Compute, service, operation, \HoH{} and implementation programme.}{Главы о вычислениях, сервисе, эксплуатации, \HoH{} и программе реализации.}&\bi{A dependency-ordered set of work packages with candidate-bound QA evidence.}{Упорядоченный по зависимостям набор пакетов работ со свидетельствами проверки, связанными с кандидатом.}\\
+\bi{What reaches the laboratory?}{Что передаётся в лабораторию?}&\bi{Portfolio, biological validation and release-gate chapters.}{Главы о портфеле, биологической валидации и проверках выпуска.}&\bi{A fixed-size candidate package or a typed infeasibility result.}{Пакет кандидатов фиксированного размера или типизированный результат о неразрешимости.}\\
+\bottomrule
+\end{longtable}
+\endgroup

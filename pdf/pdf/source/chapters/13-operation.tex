@@ -1,0 +1,179 @@
+\chapter{\bi{Campaign workflow and operator decisions}{Рабочий процесс кампании и~решения оператора}}\label{ch:operation}
+
+\section{\bi{From scientific question to a replayable result}{От научного вопроса к~воспроизводимому результату}}
+\bi{A campaign begins with a focused molecular question, an intended target population, and an explicitly defined experimental endpoint. Its execution graph strictly distinguishes the qualification of the developmental environment from an individual candidate run, adhering to the classical principles of secure operational compartmentalization~\cite{saltzer} and strict concurrent linearizability~\cite{linearizability}. Development establishes the admitted training data, physical state schemas, computational models, and numerical performance profiles. A candidate run then consumes these frozen objects, commits to an exact output count and predefined controls, generates structural proposals, evaluates them, and ultimately returns a selected panel accompanied by a verifiable evidence package, avoiding the pervasive post hoc selection biases identified in prospective design benchmarks~\cite{aintibody}.}{Кампания начинается с~конкретного молекулярного вопроса, целевой популяции и~явно заданного экспериментального показателя. Её граф исполнения строго разделяет квалификацию среды разработки от отдельного запуска кандидатов, следуя классическим принципам операционной изоляции~\cite{saltzer} и строгой линеаризуемости записей~\cite{linearizability}. Разработка фиксирует допущенные обучающие данные, схемы физических состояний, вычислительные модели и~профили численной производительности. Запуск затем использует эти зафиксированные объекты, закрепляет точное число результатов и~контроли, генерирует структурные предложения, оценивает их и~в~итоге возвращает выбранную панель вместе с~проверяемым пакетом свидетельств, исключая систематическую ошибку ретроспективного отбора~\cite{aintibody}.}
+
+\begin{table}[htbp]\centering\small
+\caption{\bi{Development phases and their scientific exit objects}{Этапы разработки и~их научные результаты}}\label{tab:phases}
+\begin{tabularx}{\linewidth}{@{}P{.08\linewidth}P{.31\linewidth}X@{}}\toprule
+&\bi{Question}{Вопрос}&\bi{Exit object}{Результат этапа}\\\midrule
+G0&\bi{What is the experiment?}{Каков эксперимент?}&\bi{Scope, estimands, controls, budgets and claim boundaries}{Задача, оцениваемые величины, контроли, бюджеты и~границы выводов}\\
+G1&\bi{Can this runtime execute the protocol?}{Исполняет ли среда протокол?}&\bi{Measured platform and recovery qualification}{Измеренная квалификация среды и~восстановления}\\
+G2&\bi{Which data enter each split?}{Какие данные входят в~разбиения?}&\bi{Source, transformation and leakage manifests}{Манифесты источников, преобразований и~проверки утечки}\\
+G3&\bi{Which molecule and state are represented?}{Какая молекула и~состояние представлены?}&\bi{Antigen, construct, masks, units and coordinate contracts}{Антиген, конструкция, маски, единицы и~координаты}\\
+G4&\bi{Which learned law is frozen?}{Какой обученный закон фиксируется?}&\bi{Decoder, field, checkpoint and schedule comparisons}{Декодер, поле, контрольная точка и~сравнение расписаний}\\
+G5&\bi{Which candidates satisfy the selection rule?}{Какие кандидаты отвечают правилу выбора?}&\bi{Proposals, judges, controls and exact-size panel}{Предложения, оценки, контроли и~панель точного размера}\\
+G6&\bi{Which molecular effects were measured?}{Какие молекулярные эффекты измерены?}&\bi{Material identity, raw assays and endpoint analysis}{Идентичность материала, исходные измерения и~анализ}\\
+G7&\bi{Can the recorded decision be reconstructed?}{Восстанавливается ли записанное решение?}&\bi{Independent replay and archived scientific package}{Независимый повтор и~научный архив}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{Each stage transition formally demands a specific approved object. Modifying an underlying model, an antigen assembly, a reference panel, or a selection threshold spawns a descendant campaign or qualification record. Requalification intrinsically propagates along dependency edges: updating a binding pose model invalidates its spatial calibration and all downstream selection metrics, whereas a purely textual correction in a final report preserves the underlying molecular calculations so long as their cryptographic digests remain intact.}{Каждый переход между этапами формально требует утверждения конкретного объекта. Изменение базовой модели, сборки антигена, опорной панели или порога отбора порождает дочернюю кампанию или запись квалификации. Повторная квалификация закономерно распространяется по рёбрам зависимостей: обновление модели связывания отменяет её пространственную калибровку и~все последующие метрики отбора, тогда как чисто текстовое исправление в~конечном отчёте сохраняет исходные молекулярные расчёты, если их криптографические хеши остаются неизменными.}
+
+\section{\bi{The terminal interface as a decision surface}{Терминальный интерфейс как плоскость принятия решений}}
+\bi{The operator first specifies the exact target identity, binding construct, active epitope, reference panel, computational budget, and the absolute output candidate count. The registration step enforces complete validation of this specification before any candidate scores are computed or exposed. Sampling, judging, selection, benchmarking, and exporting then proceed as distinct batch jobs, each explicitly resolving to a \texttt{RUNNING}, \texttt{COMPLETED}, or \texttt{FAILED} state. The interface strictly advances only after a durable result manifest is verified on disk. Crucially, the mere presence of an output directory is never sufficient to establish that a rigorous calculation has completed.}{Оператор сначала задаёт точную идентичность мишени, связывающую конструкцию, активный эпитоп, опорную панель, вычислительный бюджет и~абсолютное число выходных кандидатов. Этап регистрации обеспечивает полную проверку этой спецификации до вычисления или показа любых оценок кандидатов. Генерация, оценка, выбор, сравнение и~экспорт затем выполняются как отдельные пакетные задания, каждое из которых явно переходит в~состояние \texttt{RUNNING}, \texttt{COMPLETED} или \texttt{FAILED}. Интерфейс переходит к~следующему шагу только после проверки устойчивого манифеста результатов на диске. Важно отметить, что самого наличия выходного каталога никогда не достаточно для подтверждения завершения строгого расчёта.}
+
+\begin{codebox}{\bi{Campaign Registration Manifest}{Манифест регистрации кампании}}
+{
+  "campaign_id": "cpg_1a2b3c",
+  "target": {
+    "identity": "SARS-CoV-2 Spike",
+    "epitope": "RBD",
+    "construct": "Prefusion-stabilized"
+  },
+  "constraints": {
+    "output_count": 96,
+    "budget_gpu_hours": 120
+  },
+  "status": "REGISTERED"
+}
+\end{codebox}
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\textbf{\footnotesize (a) \bi{Campaign Registration \& Feasibility Gate}{Регистрация кампании и шлюз допустимости}}\\[1mm]
+\begin{tikzpicture}[
+    scale=0.80, transform shape,
+    node distance=7mm and 8mm,
+    font=\sffamily\scriptsize,
+    op_box/.style={
+        draw=InkBlue!85, fill=PaleBlue!45, line width=0.65pt,
+        rounded corners=1.2mm, align=center, text=black,
+        minimum height=12mm, text width=42mm, inner sep=3pt
+    },
+    gate_box/.style={
+        op_box, draw=InkOchre!90, fill=PaleOchre!55
+    },
+    rec_box/.style={
+        op_box, draw=InkTeal!85, fill=PaleTeal!50
+    },
+    err_box/.style={
+        op_box, draw=Crimson!85, fill=Crimson!10
+    },
+    op_arr/.style={
+        -{Stealth[length=1.8mm,width=1.4mm]},
+        draw=InkBlue!85, line width=0.75pt
+    },
+    err_arr/.style={
+        -{Stealth[length=1.8mm,width=1.4mm]},
+        draw=Crimson!85, line width=0.75pt, dashed
+    }
+]
+
+\node[op_box] (def) {
+    \textbf{\bi{Define Campaign Spec $\mathcal{S}$}{Спецификация кампании $\mathcal{S}$}}\\
+    \tiny\bi{Target, construct format, panel size $N$}{Мишень, формат, размер $N$}\\
+    \tiny\bi{Resource budget $B_{\mathrm{GPU}}$, policy $\Pi$}{Бюджет $B_{\mathrm{GPU}}$, правила $\Pi$}
+};
+
+\node[rec_box, below=of def] (reg) {
+    \icondatabase\quad\textbf{\bi{Immutable Registration}{Неизменяемая регистрация}}\\
+    \tiny\bi{Record ID $h(\mathcal{S})$, status \codeid{REGISTERED}}{Идентификатор $h(\mathcal{S})$, статус \codeid{REG}}\\
+    \tiny\color{black!70}\bi{Strictly locked parameter tuple}{Зафиксированные параметры}
+};
+
+\node[gate_box, below=of reg] (gate) {
+    \iconshieldcheck\quad\textbf{\bi{Preflight Feasibility Check}{Проверка допустимости}}\\
+    \tiny $\sum c_i \le B_{\mathrm{GPU}} \quad \land \quad \operatorname{rank}(\Pi) \ge N$\\
+    \tiny\bi{Feasibility of exact-$N$ panel}{Разрешимость задачи}
+};
+
+\node[err_box, below left=of gate, xshift=2mm] (infeas) {
+    \textbf{\bi{Infeasible Conflict Report}{Отчёт о конфликте}}\\
+    \tiny\bi{Outputs active conflicting constraints}{Возврат конфликтов}\\
+    \tiny\color{black!70}\bi{Refuses execution silently}{Отказ от исполнения}
+};
+
+\node[rec_box, below right=of gate, xshift=-2mm] (admit) {
+    \textbf{\bi{Admitted Run Card}{Карточка запуска}}\\
+    \tiny\bi{Status: \codeid{ADMITTED}}{Статус: \codeid{ADMITTED}}\\
+    \tiny\bi{Proceed to generation}{Переход к генерации}
+};
+
+\draw[op_arr] (def) -- (reg);
+\draw[op_arr] (reg) -- (gate);
+\draw[err_arr] (gate) -| node[above, font=\tiny\sffamily, text=Crimson!90, pos=0.3]{\bi{Infeasible}{Недопустимо}} (infeas);
+\draw[op_arr] (gate) -| node[above, font=\tiny\sffamily, text=InkTeal!90, pos=0.3]{\bi{Feasible}{Допустимо}} (admit);
+
+% Descendant loop
+\draw[err_arr] (infeas.west) -- ++(-0.4, 0) |- 
+    node[pos=0.25, left, font=\tiny\bfseries\sffamily, text=Crimson!90] {
+        \bi{Spawn descendant $\mathcal{S}'$}{Новый потомок $\mathcal{S}'$}
+    } (def.west);
+
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\centering
+\textbf{\footnotesize (b) \bi{Sampling, Multi-Judging \& Selection}{Генерация, оценка и селекция}}\\[1mm]
+\begin{tikzpicture}[
+    scale=0.80, transform shape,
+    node distance=7mm and 8mm,
+    font=\sffamily\scriptsize,
+    op_box/.style={
+        draw=InkBlue!85, fill=PaleBlue!45, line width=0.65pt,
+        rounded corners=1.2mm, align=center, text=black,
+        minimum height=12mm, text width=44mm, inner sep=3pt
+    },
+    rec_box/.style={
+        op_box, draw=InkTeal!85, fill=PaleTeal!50
+    },
+    gate_box/.style={
+        op_box, draw=BurgundySlate!85, fill=BurgundySlate!12
+    },
+    op_arr/.style={
+        -{Stealth[length=1.8mm,width=1.4mm]},
+        draw=InkBlue!85, line width=0.75pt
+    }
+]
+
+\node[op_box] (sample) {
+    \iconserver\quad\textbf{\bi{Generative Sampling Pool}{Пул генерации}}\\
+    \tiny\bi{Generate $M$ candidates ($M \gg N$)}{Выборка $M$ кандидатов ($M \gg N$)}\\
+    \tiny\color{black!70}\bi{Dual-clock continuous normalizing flow}{Потоки CNF общего времени}
+};
+
+\node[rec_box, below=of sample] (judge) {
+    \textbf{\bi{Multi-Evaluator Scoring}{Комплекс оценивателей}}\\
+    \tiny\bi{Physics ($E_{\mathrm{phys}}$), Reranker (DockQ)}{Физика, реранкер}\\
+    \tiny\bi{Polyspecificity \& liabilities PSR, $T_m$}{Полиреактивность, дефекты}
+};
+
+\node[gate_box, below=of judge] (select) {
+    \textbf{\bi{Exact Size-$N$ Selection}{Точный отбор $N$ кандидатов}}\\
+    \tiny $\max_{|S|=N} \sum_{i \in S} U_i + \lambda \operatorname{Div}(S)$\\
+    \tiny\bi{Submodular integer programming}{Субмодулярное программирование}
+};
+
+\node[rec_box, below=of select] (export) {
+    \textbf{\bi{Dossier \& Plate Map Export}{Экспорт досье и планшета}}\\
+    \tiny\bi{Plate map (96-well), controls, FASTA}{Планшет 96 лунок, контроли}\\
+    \tiny\bi{Bitwise reproducible archive}{Воспроизводимый архив}
+};
+
+\draw[op_arr] (sample) -- node[right, font=\tiny\sffamily]{\bi{$M$ candidates}{$M$ кандидатов}} (judge);
+\draw[op_arr] (judge) -- node[right, font=\tiny\sffamily]{\bi{scored array}{массив оценок}} (select);
+\draw[op_arr] (select) -- node[right, font=\tiny\sffamily]{\bi{exact $N$}{ровно $N$}} (export);
+
+\end{tikzpicture}
+\end{minipage}
+\caption[\bi{Operator workflow and exact panel selection protocol}{Рабочий процесс оператора и протокол точной селекции}]{\bi{Campaign operational lifecycle. (a) Registration and feasibility gate: output count $N$ and resource limits are immutably locked; infeasible specifications return active conflicting constraints and spawn a descendant record $\mathcal{S}'$. (b) Generative sampling of pool $M \gg N$, tripartite multi-evaluator judging, and exact size-$N$ submodular integer selection yielding a certified plate map and export dossier.}{Жизненный цикл кампании. (a) Регистрация и шлюз допустимости: число кандидатов $N$ и бюджет ресурсов фиксируются неизменяемо; недопустимые спецификации возвращают активные конфликты и порождают дочернюю запись $\mathcal{S}'$. (b) Выборка пула $M \gg N$, комплексная оценка, субмодулярный отбор ровно $N$ кандидатов и экспорт сертифицированного планшета с досье.}}\label{fig:operator}
+\end{figure}
+
+\bi{A candidate view purposefully places the construct identity alongside its sequence, predicted 3D structure, pose descriptors, pair interaction predictions, liability channels, and empirical assay observations. Any missing values explicitly carry their justification: unmeasured, unavailable method, rejected input, or a hard numerical failure. A numerical zero stringently denotes a measured or computed zero---never a missing value. The interface deliberately pairs units and endpoint names close to their values, because identical scalar numbers arising from pose confidence versus binding probability inherently demand entirely different physical interpretations.}{Карточка кандидата целенаправленно размещает идентичность конструкции рядом с~её последовательностью, предсказанной 3D-структурой, дескрипторами позы, предсказаниями парных взаимодействий, каналами уязвимостей и~эмпирическими измерениями. Любые отсутствующие значения явно содержат обоснование: не измерено, недоступный метод, отклонённый ввод или жёсткий численный сбой. Числовой ноль строго означает измеренный или вычисленный ноль, но не отсутствие значения. Интерфейс намеренно располагает единицы измерения и~названия показателей вплотную к~значениям, поскольку одинаковые скалярные числа, полученные для уверенности в~позе и~вероятности связывания, по своей природе требуют совершенно разных физических интерпретаций.}
+
+\section{\bi{Automation and scientific responsibility}{Автоматизация и~научная ответственность}}
+\bi{Automation successfully validates schemas, launches deterministic pipeline stages, monitors system resources, and mechanically assembles execution reports. However, biological responsibility remains fundamentally human: scientific review resolves antigen-state assumptions, verifies endpoint relevance, establishes molecular-format constraints, and circumscribes the scope of any experimental conclusions. While an automated assistant may execute bounded code generation or analytical sweeps under strict single-writer protocols~\cite{harness-of-harness}, its outputs are scrutinized against the identical immutable records used for verifying traditional software pipelines. Model-derived confidence scores or in silico affinity estimates must never be conflated with physical measurements, conforming to the formal separation between synthetic predictions and true audit observations established in prediction-powered inference~\cite{prediction-powered}.}{Автоматизация успешно проверяет схемы, запускает детерминированные этапы конвейера, отслеживает системные ресурсы и~механически собирает отчёты о~выполнении. Однако биологическая ответственность остаётся фундаментально человеческой: научное рецензирование разрешает предположения о~состоянии антигена, проверяет релевантность показателей, устанавливает ограничения молекулярного формата и~очерчивает границы любых экспериментальных выводов. Хотя автоматизированный агент может выполнять ограниченную генерацию кода или аналитические расчёты в рамках протоколов с единственным правом записи~\cite{harness-of-harness}, его результаты проверяются по тем же неизменяемым записям, что и результаты традиционных программных конвейеров. Оценки уверенности модели или расчетные показатели аффинности ни при каких условиях не подменяют физические измерения, строго следуя принципам разделения предсказаний и валидированных наблюдений~\cite{prediction-powered}.}
+
+\bi{The final synthesized report robustly contains the candidate roster, the assembled constructs, the strategically selected panel, standard controls, calibrated point estimates, properly bounded uncertainty intervals, formally failed evaluations, and the exact commands required to reproduce the selection. Every quantitative estimate directly links to its defining mathematical equation, underlying table, or originating experiment; similarly, external claims immutably link to their scientific publications. Ultimately, these exhaustive records empower the operator to thoroughly audit both the discarded exclusions and the officially selected candidate molecules.}{Итоговый синтезированный отчёт надёжно содержит список кандидатов, собранные конструкции, стратегически выбранную панель, стандартные контроли, калиброванные точечные оценки, должным образом ограниченные интервалы неопределённости, формально неудачные оценки и~точные команды, необходимые для воспроизведения отбора. Каждая количественная оценка напрямую связана с~её определяющим математическим уравнением, базовой таблицей или исходным экспериментом; аналогично, внешние утверждения неизменно ссылаются на научные публикации. В~конечном счёте, эти исчерпывающие записи дают оператору возможность тщательно проверять как отклонённые исключения, так и~официально выбранные молекулы кандидатов.}

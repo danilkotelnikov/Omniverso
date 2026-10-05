@@ -1,0 +1,882 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-09-03",
+  "produced_by": "Ghost-integration specialist (council session)",
+  "policy": "For each ghost REFERENCES entry 22-70: if we hold its own full text AND it is Omniverso scientific foundation, integrate at the project claim it supports with PhD-level prose (2-5 sentences, real numbers from source); mark integrate_deferred only if the held source genuinely supports no claim in scope; mark prune if no full text is held. This specialist does NOT execute prunes — the chair does.",
+  "summary": {
+    "total_ghosts": 49,
+    "integrated": 38,
+    "integrate_deferred": 3,
+    "prune_list_count": 8,
+    "held_fulltext_total": 41,
+    "not_held_total": 8
+  },
+  "integrated": [
+    {
+      "n": 22,
+      "ident": "arxiv:1906.07801",
+      "authors_short": "Grünwald+",
+      "held_fulltext_path": "literature/full-text/safe-testing_1906.07801.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 14,
+          "paragraph": "It is therefore a nonnegative test supermartingale and supplies an e-process under the common null. Under the null, Ville's inequality for a nonnegative supermartingale with starting value at most one bounds the rejection probability at level $\\alpha$: $P_{\\mathcal H_0}(\\exists m:E_m\\ge 1/\\alpha)\\le\\alpha$, which is the safety guarantee that survives optional continuation of the sample-size decision on prior evidence. [14] The SAVI framing casts $E_t$ as a wealth process in a betting game against the null and ties inference to test martingales; it supplies the shared vocabulary — test martingale, Ville's inequality, e-process, confidence sequence — that unifies the sequential-evidence surface in [[Architecture/02 Campaign Execution]] and the campaign-level acceptance rule in [[Benchmarking/02 Acceptance rule]]. [15] An e-BH analysis begins with a family of valid terminal e-values, one for each tested null, and applies the procedure under its theorem's dependence conditions: the e-BH procedure attains false-discovery-rate control at the declared level with no correction for arbitrary dependence between the terminal e-values, so a shared filtration across component gates does not have to be exchanged for a joint independence assumption. [16] The bounded-mean confidence-sequence profile specialises this construction to $X_t\\in[0,1]$ with $\\mathbb E[X_t\\mid\\mathcal F_{t-1}]=\\mu$. Inverting candidate-mean capital processes gives time-uniform coverage, and the predictable plug-in e"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 23,
+      "ident": "doi:10.1038/s41592-025-02913-x",
+      "authors_short": "Guo+ (ImmunoMatch)",
+      "held_fulltext_path": "literature/full-text/immunomatch-vh-vl-pairing.md",
+      "integration_sites": [
+        {
+          "file": "Engine/08 Immunoglobulin Contract and Nanobody Constraints.md",
+          "local_ref": 3,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| numbering and domain classification | [1] | ANARCI method and output context | stored official IMGT numbering snapshot and exhaustive parser conformance tests |\n| immunoglobulin sequence analysis | [2] | nearest translated V-reference analysis for protein input | observed nucleotide input for allele, junction, and lineage fields |\n| VH/VL pairing model | [3] | source-scoped pairing-likeness method | physical and expression-level pairing validation |\n| nanobody overview | [4] | review navigation only | primary scaffold-specific substitution and disulfide studies |\n| repertoire CDR3 length prior | project definition | manifest-bound smoothed estimator | admitted repertoire sequences and computed count tables |\n| canonical CDR classes | project status definition | `unavailable_source_and_classifier` field | primary class definitions and validated implementation |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 6,
+          "paragraph": "Immunoglobulins remain the class of biologic with the most predictable interface geometry. Their variable domains carry six complementarity-determining regions (CDRs) whose length distribution, canonical loop conformations and framework contacts are well characterised, which makes them tractable both as a generative target and as an object of computational scrutiny. Single-domain (VHH) antibodies from camelids are a subset with a further advantage for computational design: they fold as a single monomeric $\\beta$-sandwich, they omit the VH/VL interface that dominates paired-Fv failure modes, and they retain the framework-conditioned CDR structure needed for epitope-directed design [1]. Paired Fv formats are not excluded from Omniverso; they are treated as a separate admission problem, because VH/VL pairing changes framework constraints, humanness metrics and the aggregation surface enough that a gate qualified on VHH cannot be inherited without new evidence [6,14]."
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 6,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| Camelid VHH domains fold as single-domain $\\beta$-sandwich immunoglobulins with source-scoped framework profiles and interloop disulfide patterns. | [1] | [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]] |\n| ANARCI classifies variable-domain type from the highest-scoring HMM alignment and renders five numbering schemes including IMGT. | [2] | [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]], [[Engine/05 Maturation and Modification]] |\n| IgBLAST aligns immunoglobulin sequences to germline V, D and J databases and reports domain annotations under its input and database configuration. | [3] | [[Engine/05 Maturation and Modification]], [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]] |\n| ImmunoMatch estimates cognate heavy/light pairing likelihood in its training and donor-held-out datasets. | [6] | [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]] |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 24,
+      "ident": "doi:10.64898/2026.04.22.720253",
+      "authors_short": "Gupta+ (SNAC-DB)",
+      "held_fulltext_path": "literature/full-text/snac-db.md",
+      "integration_sites": [
+        {
+          "file": "Engine/06 Complex Prediction.md",
+          "local_ref": 4,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| antibody-antigen pose benchmarking | [1], [2] | source protocols and source-scoped pose-selection difficulty | local runnable benchmark assets and Omniverso results |\n| confidence versus cognate discrimination | [3] | source-scoped warning that structural confidence is a poor specificity proxy | a qualified pair-specific off-target model |\n| public/proprietary benchmark scope | [4] | source roster and domain-shift context | locally received, licensed, checksum-verified target roster |\n| generated-candidate admission incidence | project definition | population BAI consumed by F-BAI | untouched assayed $P_{\\mathrm{gen}}$ cohort |"
+        },
+        {
+          "file": "Engine/07 Cross-Reactivity Coverage-Gap Instrument.md",
+          "local_ref": 4,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| generic PSR endpoint | [1] | candidate-level generic polyspecificity context | pair-specific panel binding |\n| co-folder confidence and specificity | [2] | source-scoped cognate-discrimination limitation | validated pair-binding oracle for deployment panels |\n| fixed-horizon risk-control theory | [3] | marginal expected-risk control for exchangeable, non-increasing, right-continuous losses satisfying the source bounds and endpoint condition | a frozen generator-selected population and a verified mapping to every theorem assumption |\n| non-exchangeable shift model | project definition | descriptive $P_{\\mathrm{cal}}$/$P_{\\mathrm{gen}}$ gap | admitted density-ratio model, outcome-transport assumptions, and primary method original |\n| antibody-antigen benchmark domain shift | [4] | source-specific public/proprietary benchmark context | an assayed Omniverso $P_{\\mathrm{gen}}$ cohort |\n| proteome and tissue annotations | project definition | versioned project-manifest requirement | official database snapshots and action-specific terms records |\n| pair-specific self-proteome assay | project interface | pair oracle record schema | primary experimental panel with matched candidate-antigen pairs |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 10,
+          "paragraph": "| Engine channel | Biological question answered | Primary source(s) | Owning chapter |\n|---|---|---|---|\n| Generative substrate | Which continuous state permits joint transport of $C\\alpha$ geometry and per-residue latent identity, while a frozen decoder returns sequence and all-atom coordinates? | La-Proteina precedent for partially-latent flow | [[Engine/01 Generative Substrate]] |\n| Antigen conditioning | Does the generated CDR pose actually depend on the target antigen surface, or is it a framework-only artefact? | CHIMERA-Bench epitope-group splits [8] | [[Engine/02 Antigen Conditioning]] |\n| A-priori property steering | Can side-panel objectives (off-target, developability, humanness proxies) bend the sampler without breaking antigen-dependence? | Developability reference distributions [14]; PSR reagent as a generic polyspecificity readout [15] | [[Engine/03 A-Priori Property Steering]] |\n| Interface-JEPA predictive layer | Does the representation predict contacts and complex structure well enough to gate downstream chemistry, without collapse under shuffle? | Cognate-vs-shuffled discrimination limits [11]; PSR endpoint [15] | [[Engine/04 Interface-JEPA Predictive Layer]] |\n| Maturation and modification | Can affinity-maturation-like edits improve a starter candidate without violating a registered mutation budget or introducing new liabilities? | AbBiBench affinity-maturation tasks [13]; nucleotide SHM context [5]; humanness readout [4] | [[Engine/05 Maturation and Modi"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 25,
+      "ident": "doi:10.1038/s41467-022-35276-4",
+      "authors_short": "Harvey+ (PSR)",
+      "held_fulltext_path": "literature/full-text/harvey-psr-polyreactivity.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 21,
+          "paragraph": "is a nonnegative test supermartingale and an e-process for that null under the source conditions. [20,21]> [!example] Arithmetic and validity\n> Factors $1.2$, $0.8$ and $1.1$ give capital $1.2(0.8)(1.1)=1.056$. The conditional-expectation contract supplies validity; the product calculation alone supplies only the numerical trace."
+        },
+        {
+          "file": "Engine/03 A-Priori Property Steering.md",
+          "local_ref": 3,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| multi-gradient optimisation | [1], [2] | min-norm convex combination as an optimisation construction | antibody-specific benefit of the decoder metric |\n| generic PSR assay | [3] | candidate-level polyspecificity/developability proxy | retain a separate pair oracle for named off-targets |\n| Wasserstein sensitivity | [4] | mathematical reference for transport-ball objectives | calibrated campaign radius and solver guarantee |\n| flow and guidance base | [5] | continuous-flow training context | validate the conditioned antibody sampler through the registered engine gates |\n| pair-specific biological binding oracle | project interface | `pair_binding_probability` consumed by F-SPEC | primary assay-trained oracle with held-out target-family validation |"
+        },
+        {
+          "file": "Engine/04 Interface-JEPA Predictive Layer.md",
+          "local_ref": 1,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| generic polyspecificity reagent response | [1] | candidate-level assay target and developability context | pair-specific off-target inference |\n| cognate-pair structure scoring | [2] | primary comparison context for cognate discrimination | Interface-JEPA head performance |\n| JEPA representation design | [3] | context encoder, EMA target encoder, predictor and representation-space target precedent | local antibody-interface targets, collapse controls and F-J1a/b/c plus F-J3 qualification |\n| Bradley-Terry assay comparison | project definition | same-assay mutation preference consumed by maturation | matched assay pairs and head-specific calibration |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 26,
+      "ident": "arxiv:2410.20587",
+      "authors_short": "Holderrieth+ (Generator Matching)",
+      "held_fulltext_path": "literature/full-text/generator-matching_2410.20587.md",
+      "integration_sites": [
+        {
+          "file": "Engine/10 Research programme and model alternatives.md",
+          "local_ref": 3,
+          "paragraph": "The programme also records alternatives because antibody design will fail if one modelling choice hardens into ideology. The SE(3) frame-flow comparison tests whether residue-frame transport improves backbone realism, long-loop closure or co-folded pose quality enough to justify a more complex manifold state. FrameFlow and FoldFlow-2 supply source precedent for frame-based protein flows [1,2]; Omniverso must still qualify its own antibody masks, decoder and evidence gates. The contact-first arm tests a different causal order: predict or sample a calibrated paratope-epitope contact object first, then condition sequence and pose decoding on that object. The discrete-sequence contingency is the fallback for cases where continuous residue latents hide sequence failure. It retains the $C\\alpha$ pose field but replaces part of the endpoint decoder with a discrete sequence transition or generator-matching profile that exposes amino-acid vocabulary, residue coupling and antigen-dependence directly [3,4]. The paired-Fv extension adds paired VH/VL state, interface masks and paired humanness or pairing-likelihood channels; it lives in a separate format profile because VHH, VH-only and paired-Fv designs carry different framework constraints, liability surfaces and assay failure modes ([[Engine/08 Immunoglobulin Contract and Nanobody Constraints]])."
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 27,
+      "ident": "arxiv:2405.20313",
+      "authors_short": "Huguet+ (FoldFlow-2)",
+      "held_fulltext_path": "literature/full-text/foldflow-2_2405.20313.md",
+      "integration_sites": [
+        {
+          "file": "Engine/01 Generative Substrate.md",
+          "local_ref": 3,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| partially latent all-atom generation | [1] | precedent for an atom-to-latent generative construction | antibody and paired-Fv validity |\n| equivariant protein flows | [2], [3] | relevant backbone-flow comparison arms | matched Omniverso schedule and all-atom results |\n| discrete sequence/structure generation | [4] | explicit categorical-flow control | antibody-interface parity |\n| decoder geometry | [5], [6] | mathematical context for Jacobian geometry and manifold flows | empirical value of $G_\\phi$ |\n| joint VH/VL de novo generation | project definition | `FV_DE_NOVO` state profile | F-PAIR, paired geometry, assembled-interface, and product gates |"
+        },
+        {
+          "file": "Engine/10 Research programme and model alternatives.md",
+          "local_ref": 2,
+          "paragraph": "The programme also records alternatives because antibody design will fail if one modelling choice hardens into ideology. The SE(3) frame-flow comparison tests whether residue-frame transport improves backbone realism, long-loop closure or co-folded pose quality enough to justify a more complex manifold state. FrameFlow and FoldFlow-2 supply source precedent for frame-based protein flows [1,2]; Omniverso must still qualify its own antibody masks, decoder and evidence gates. The contact-first arm tests a different causal order: predict or sample a calibrated paratope-epitope contact object first, then condition sequence and pose decoding on that object. The discrete-sequence contingency is the fallback for cases where continuous residue latents hide sequence failure. It retains the $C\\alpha$ pose field but replaces part of the endpoint decoder with a discrete sequence transition or generator-matching profile that exposes amino-acid vocabulary, residue coupling and antigen-dependence directly [3,4]. The paired-Fv extension adds paired VH/VL state, interface masks and paired humanness or pairing-likelihood channels; it lives in a separate format profile because VHH, VH-only and paired-Fv designs carry different framework constraints, liability surfaces and assay failure modes ([[Engine/08 Immunoglobulin Contract and Nanobody Constraints]])."
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 29,
+      "ident": "doi:10.1007/s40259-019-00392-z",
+      "authors_short": "Jovčevska+Muyldermans (Nanobodies)",
+      "held_fulltext_path": "literature/full-text/PMC6985073.xml",
+      "integration_sites": [
+        {
+          "file": "Engine/08 Immunoglobulin Contract and Nanobody Constraints.md",
+          "local_ref": 4,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| numbering and domain classification | [1] | ANARCI method and output context | stored official IMGT numbering snapshot and exhaustive parser conformance tests |\n| immunoglobulin sequence analysis | [2] | nearest translated V-reference analysis for protein input | observed nucleotide input for allele, junction, and lineage fields |\n| VH/VL pairing model | [3] | source-scoped pairing-likeness method | physical and expression-level pairing validation |\n| nanobody overview | [4] | review navigation only | primary scaffold-specific substitution and disulfide studies |\n| repertoire CDR3 length prior | project definition | manifest-bound smoothed estimator | admitted repertoire sequences and computed count tables |\n| canonical CDR classes | project status definition | `unavailable_source_and_classifier` field | primary class definitions and validated implementation |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 1,
+          "paragraph": "Omniverso is a design specification for antibody and nanobody proposals against a registered antigen and a registered epitope. The biological question is where a candidate must bind and what must hold true of it before anyone spends bench time on it; each engine channel below exists to answer one part of that question, and each carries the evidence class its answer rests on. A candidate leaving the platform carries a computational proposal with its named uncertainties: no assay measurement, no efficacy claim, and no in-vivo statement — the platform holds none of those, and every number in this chapter comes from the local literature corpus, cited by number [1]."
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 1,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| Camelid VHH domains fold as single-domain $\\beta$-sandwich immunoglobulins with source-scoped framework profiles and interloop disulfide patterns. | [1] | [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]] |\n| ANARCI classifies variable-domain type from the highest-scoring HMM alignment and renders five numbering schemes including IMGT. | [2] | [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]], [[Engine/05 Maturation and Modification]] |\n| IgBLAST aligns immunoglobulin sequences to germline V, D and J databases and reports domain annotations under its input and database configuration. | [3] | [[Engine/05 Maturation and Modification]], [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]] |\n| ImmunoMatch estimates cognate heavy/light pairing likelihood in its training and donor-held-out datasets. | [6] | [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]] |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 31,
+      "ident": "arxiv:2603.27950",
+      "authors_short": "Didi+ (Proteina-Complexa)",
+      "held_fulltext_path": "literature/proteina-complexa_2603.27950.md",
+      "integration_sites": [
+        {
+          "file": "Data curation & availability/00 Dataset Registry.md",
+          "local_ref": 2,
+          "paragraph": "| Dataset | Planning snapshot / reported count | Planning reservation | `role` | `consumer` | Placement |\n|---|---|---|---|---|---|\n| PDB — dated mmCIF snapshot | 2026-05-28; first biological assembly per entry; entry and chain counts recorded in a future realised manifest | 120 GB | pretrain, reference | [[Engine/01 Generative Substrate|engine/01]] fixed-weight encoder–decoder and denoiser pretraining, [[Engine/06 Complex Prediction|engine/06]] reranker DockQ ground truth, [[Technical stack/01 Co-Folding and Physics Stack|tech/04]] physics inputs and MD starting coordinates | planned A → B, admitted derived outputs only |\n| AlphaFold DB — Foldseek-clustered subset | `blocked` source lead: ~3 M cluster representatives → ~550 k after the listed pLDDT, length, and coil filters → ~350 k after the β-sheet filter; complete filter evidence is required by [[Data curation & availability/01 Source approval#Provisional source leads|01 Source approval]] | 60 GB (incl. Foldseek index) | pretrain | [[Engine/01 Generative Substrate|engine/01]] monomer pretraining of the encoder–decoder | planned A → B, admitted derived outputs only |\n| Synthetic-dimer corpus (Teddymer, or rebuild from AFDB + TED) | `blocked` source lead: the Teddymer / Proteina-Complexa precedent begins with 3,556,223 pre-quality-filter synthetic-dimer clusters and retains 510,454 representatives for final training after `interface_length > 10`, `interface_pAE < 10`, and `interface_pLDDT > 70`; acquire Teddymer on release,"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 32,
+      "ident": "arxiv:2405.14780",
+      "authors_short": "Kapuśniak+ (Metric-FM)",
+      "held_fulltext_path": "literature/full-text/metric-flow-matching_2405.14780.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 4,
+          "paragraph": "For an unanchored monomer, the global rigid-motion action is $x_i\\mapsto Rx_i+t$, with $R\\in\\mathrm{SO}(3)$ and $t\\in\\mathbb R^3$; the gauge removes $t$. In a context-anchored task, a global augmentation transforms antibody and context together, and their relative translation remains. Rotation equivariance requires the coordinate field to transform with the jointly rotated inputs. Geometry-aware protein flows exploit this separation of translational and rotational structure. [3,4]### 1.3 Nondimensionalisation"
+        },
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 4,
+          "paragraph": "A decoder-informed comparison path can curve according to molecular change, because a straight latent segment may decode into a curved all-atom path. This comparison is implemented and qualified as a separate profile. [4]"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 33,
+      "ident": "arxiv:1908.08729",
+      "authors_short": "Kuhn+ (Wasserstein DRO)",
+      "held_fulltext_path": "literature/full-text/wasserstein-dro_1908.08729.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 10,
+          "paragraph": "The support space, ground cost and radius determine which shifts enter this stress test. Applying the cited worst-case-loss duality to $\\ell=-U$ requires $\\ell$ to be upper semicontinuous, equivalently $U$ to be lower semicontinuous, together with the stated integrability and growth conditions. Tractable finite reformulations require additional structure on the utility and support. [10]"
+        },
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 11,
+          "paragraph": "Here $c_W$ is the declared ground cost for moving probability mass between world descriptions, $W_{c_W}$ is the resulting Wasserstein distance, and $\\rho_W$ is the allowed transport radius. The operator $\\inf$ means the lowest value that feasible distributions can approach; it equals an attained minimum when an optimiser exists. Read the equation as: “Among all world distributions $Q$ within transport radius $\\rho_W$ of the reference law $\\widehat P$, report the lowest expected utility that can be approached.” For example, moving $0.2$ probability mass from a high-utility antigen-family scenario to a low-utility nearby scenario at unit cost uses transport radius $0.2$. Applying the stored worst-case-loss theorem to $-U$ requires lower-semicontinuous utility together with the source's integrability and growth conditions. [[Engine/00 Mathematical Foundations#12. Utility under model ambiguity]] [11]"
+        },
+        {
+          "file": "Engine/03 A-Priori Property Steering.md",
+          "local_ref": 4,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| multi-gradient optimisation | [1], [2] | min-norm convex combination as an optimisation construction | antibody-specific benefit of the decoder metric |\n| generic PSR assay | [3] | candidate-level polyspecificity/developability proxy | retain a separate pair oracle for named off-targets |\n| Wasserstein sensitivity | [4] | mathematical reference for transport-ball objectives | calibrated campaign radius and solver guarantee |\n| flow and guidance base | [5] | continuous-flow training context | validate the conditioned antibody sampler through the registered engine gates |\n| pair-specific biological binding oracle | project interface | `pair_binding_probability` consumed by F-SPEC | primary assay-trained oracle with held-out target-family validation |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 34,
+      "ident": "doi:10.64898/2026.01.14.699389",
+      "authors_short": "Levine+ (Origin-1)",
+      "held_fulltext_path": "literature/origin-1.md",
+      "integration_sites": [
+        {
+          "file": "Engine/10 Research programme and model alternatives.md",
+          "local_ref": 7,
+          "paragraph": "| Comparator source | Evidence class | What the source supports | Omniverso arm or hypothesis affected | Boundary |\n|---|---|---|---|---|\n| Germinal | wet-lab campaign | Low-$n$ epitope-targeted campaign evidence on four diverse protein targets; the source reports testing 43-101 designs per antigen. | H1 antigen-dependence; H5 proxy-to-assay boundary; contact-first and paired-Fv planning | Not an Omniverso result; small source panel and source assays cannot define local success probability. |\n| tFold System | wet-lab campaign | Four-target campaign with about 10,000 Fab pairs per target, followed by phage display and SPR/BLI validation. | H5 assay boundary; H6 paired-Fv transfer; paired-format data-plane planning | Not an Omniverso result; high-throughput library scale is a campaign precedent, not a low-cost local promise. |\n| RFdiffusion antibody design | wet-lab campaign and scaffold precedent | VHH/scFv epitope design with framework-conditioned CDR and rigid-body placement; the source reports a low design success rate and wrong-epitope limits. | H1 antigen-dependence; H4 geometry; H6 paired-Fv transfer; scaffold-profile planning in [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]] | Not an Omniverso result; format-specific scaffold precedent cannot bypass VHH/scFv/paired-Fv gates. |\n| GeoGAD | computational benchmark | Computational-only benchmark over SAbDab and RAbD split details for sequence-structure co-modelling, CDR design and affinity optimisation. | H3"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 35,
+      "ident": "arxiv:2210.02747",
+      "authors_short": "Lipman+ (Flow Matching)",
+      "held_fulltext_path": "literature/full-text/flow-matching_2210.02747.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 1,
+          "paragraph": "The continuous-normalising-flow layer maps a tractable base law through an ordinary differential equation. Conditional flow matching supplies a regression objective for the field that avoids integrating that ODE at every training example. [1]"
+        },
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 2,
+          "paragraph": "Conditional flow matching supplies a tractable regression objective whose parameter gradient matches the marginal flow-matching objective under the source assumptions. [2]"
+        },
+        {
+          "file": "Engine/03 A-Priori Property Steering.md",
+          "local_ref": 5,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| multi-gradient optimisation | [1], [2] | min-norm convex combination as an optimisation construction | antibody-specific benefit of the decoder metric |\n| generic PSR assay | [3] | candidate-level polyspecificity/developability proxy | retain a separate pair oracle for named off-targets |\n| Wasserstein sensitivity | [4] | mathematical reference for transport-ball objectives | calibrated campaign radius and solver guarantee |\n| flow and guidance base | [5] | continuous-flow training context | validate the conditioned antibody sampler through the registered engine gates |\n| pair-specific biological binding oracle | project interface | `pair_binding_probability` consumed by F-SPEC | primary assay-trained oracle with held-out target-family validation |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 37,
+      "ident": "doi:10.1126/sciadv.adj6367",
+      "authors_short": "Nilsson+ (NetMHCIIpan)",
+      "held_fulltext_path": "literature/full-text/PMC10672173.xml",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 19,
+          "paragraph": "NetMHCIIpan consumes version-compatible peptide windows and an explicit HLA-II panel. The default adapter uses overlapping 15-mers and records the internal binding-core fields supplied by the tool; HLA-DP and HLA-DQ include paired alpha and beta chains. [19] [netmhciipan-4.3-service.html](../../Omniverso-production-10.1/literature/official-docs/netmhciipan-4.3-service.html)"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 20,
+          "paragraph": "| Engine channel | Biological question answered | Primary source(s) | Owning chapter |\n|---|---|---|---|\n| Generative substrate | Which continuous state permits joint transport of $C\\alpha$ geometry and per-residue latent identity, while a frozen decoder returns sequence and all-atom coordinates? | La-Proteina precedent for partially-latent flow | [[Engine/01 Generative Substrate]] |\n| Antigen conditioning | Does the generated CDR pose actually depend on the target antigen surface, or is it a framework-only artefact? | CHIMERA-Bench epitope-group splits [8] | [[Engine/02 Antigen Conditioning]] |\n| A-priori property steering | Can side-panel objectives (off-target, developability, humanness proxies) bend the sampler without breaking antigen-dependence? | Developability reference distributions [14]; PSR reagent as a generic polyspecificity readout [15] | [[Engine/03 A-Priori Property Steering]] |\n| Interface-JEPA predictive layer | Does the representation predict contacts and complex structure well enough to gate downstream chemistry, without collapse under shuffle? | Cognate-vs-shuffled discrimination limits [11]; PSR endpoint [15] | [[Engine/04 Interface-JEPA Predictive Layer]] |\n| Maturation and modification | Can affinity-maturation-like edits improve a starter candidate without violating a registered mutation budget or introducing new liabilities? | AbBiBench affinity-maturation tasks [13]; nucleotide SHM context [5]; humanness readout [4] | [[Engine/05 Maturation and Modi"
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 20,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| TAP evaluates five sequence- and structure-derived attributes against reference distributions from clinical-stage therapeutic antibodies. | [14] | [[Engine/03 A-Priori Property Steering]], [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| The PSR assay measures generic polyreactivity against a heterogeneous solubilised membrane preparation and supports a candidate-level polyspecificity endpoint. | [15] | [[Engine/03 A-Priori Property Steering]], [[Engine/04 Interface-JEPA Predictive Layer]], [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |\n| Asn/Asp sequence motifs mark candidate chemical-liability sites; observed modification depends materially on structural context and stress conditions. | [16] | [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| Variable-domain N-linked sequons can arise during somatic hypermutation; their effect depends on position, glycan occupancy and antibody context. | [17] | [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| GlycoSHIELD grafts sampled glycan conformers to a supplied structure and reports accessibility over the enumerated conformer ensemble. | [18] | [[Engine/02 Antigen Conditioning]], [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| NetMHCIIpan predicts peptide-MHC-II binding or presentation rank with an internal binding core, and supports pan-allelic HLA-DR/DP/DQ modelling under v"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 39,
+      "ident": "doi:10.1093/bioadv/vbac046",
+      "authors_short": "Olsen+ (AbLang)",
+      "held_fulltext_path": "literature/full-text/ablang_10.1093_bioadv_vbac046.txt",
+      "integration_sites": [
+        {
+          "file": "Data curation & availability/01 Source approval.md",
+          "local_ref": 19,
+          "paragraph": "| Claim | Proposition used by the registry | Population and method | Complete local original and exact locator |\n|---|---|---|---|\n| `src-snac-roster` | SNAC-DB reports 15,523 curated complexes and 13,919 filtered SAbDab complexes in its expanded comparison. After the stated Fc trimming and independent Foldseek-Multimer clustering, it reports 31–37% more clusters across TM-score thresholds 0.60–0.95 and multi-chain-antigen proportions of 33.5% and 15.3%, respectively. | Common 31 March 2025 cutoff and protein-antigen / Fc rules; SNAC-DB biological-assembly output and filtered SAbDab output are clustered independently. | `literature/full-text/snac-db.md`, §2.1.2, Figure 4b, §§S2.2–S2.3, and Figure S5. |\n| `src-snac-benchmark` | The SNAC-DB benchmark contains 113 antibody–antigen complexes (38 public and 75 proprietary) and 101 VHH–antigen complexes (28 public and 73 proprietary). | The paper's temporal and structural-novelty selection procedure; access is assessed separately for each object. | `literature/full-text/snac-db.md`, Figure 2 and §4.2. |\n| `src-foldbench-roster` | FoldBench reports 1,522 biological assemblies across nine tasks, including 172 antibody–antigen pairs: 123 antibodies, 46 nanobodies, and 3 scFvs. | The post-cutoff, low-homology construction described by the authors [1]. | `literature/full-text/foldbench.md`, Abstract, dataset-construction section, and antibody–antigen subsection. |\n| `src-chimera-roster` | Chimera-Bench reports 20,509 initial SAbDab entr"
+        },
+        {
+          "file": "Data curation & availability/03 Claim approval.md",
+          "local_ref": 11,
+          "paragraph": "| Claim | Approved proposition | Scope and conditions | Complete original and locator | Primary consumers |\n|---|---|---|---|---|\n| `BIO-ANARCI-01` | ANARCI aligns receptor sequences to HMMs, classifies the variable-domain type from the highest-scoring admitted alignment, and renders five numbering schemes including IMGT [1]. | The HMM database, supported domain and species set, and bit-score rule described by Dunbar and Deane. | `literature/full-text/PMC4708101.xml`, Algorithm, Sections 2.1–2.2. | [[Engine/05 Maturation and Modification|engine/05]], [[Engine/08 Immunoglobulin Contract and Nanobody Constraints|engine/08]] |\n| `BIO-IMGT-01` | IMGT V-domain positions supply stable region ranges and a defined long-CDR3 insertion order. | IMGT unique-numbering convention. | `literature/official-docs/imgt-v-domain-numbering.html`, V-domain delimitations; `literature/official-docs/imgt-cdr3-gaps.html`, long-CDR3 gap ordering. | [[Engine/05 Maturation and Modification|engine/05]], [[Engine/08 Immunoglobulin Contract and Nanobody Constraints|engine/08]] |\n| `BIO-IGBLAST-01` | IgBLAST aligns immunoglobulin sequences against germline V, D, and J databases and reports domain annotations under its input and database configuration [2]. | Nucleotide and protein input have different recoverable information; amino-acid input supports translated-reference similarity without synonymous lineage reconstruction. | `literature/full-text/PMC3692102.xml`, Abstract, Algorithm, and Output sections; `l"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 41,
+      "ident": "doi:10.1561/2200000073",
+      "authors_short": "Peyré+Cuturi (Comput. OT)",
+      "held_fulltext_path": "literature/full-text/peyre-cuturi-computational-ot_1803.00567.md",
+      "integration_sites": [
+        {
+          "file": "Engine/02 Antigen Conditioning.md",
+          "local_ref": 3,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| epitope-conditioned benchmark construction | [1] | source context for epitope-aware, leakage-controlled evaluation | Omniverso performance |\n| unbalanced contact plan mathematics | [2], [3] | mathematical basis for penalized unmatched mass | biological calibration of contact mass |\n| immunoglobulin numbering software | [4] | ANARCI method and numbering/classification scope | official IMGT rule snapshot and deterministic insertion-code map |\n| glycan shielding | [5] | `BIO-GLYCOSHIELD-01`: ensemble accessibility in the source scope | F-GLY target-specific predictive validation |\n| small-molecule conditioning | project definition | `SMALL_MOLECULE` schema status `unavailable` | atom-level schema, primary sources, and ligand-bearing benchmark |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 42,
+      "ident": "doi:10.1080/19420862.2021.2020203",
+      "authors_short": "Prihoda+ (BioPhi)",
+      "held_fulltext_path": "literature/full-text/PMC8837241.xml",
+      "integration_sites": [
+        {
+          "file": "Engine/09 Liability, Immunogenicity and Glycan Channels.md",
+          "local_ref": 3,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| Asn/Asp degradation | [1] | structural refinement of sequence motifs under the source's tested conditions | calibration for each Omniverso construct and stress protocol |\n| computational developability descriptors | [2] | source-scoped clinical-stage reference distributions | campaign-specific assay association and thresholds |\n| antibody humanness | [3] | separate repertoire-likeness/humanness endpoint | versioned model assets and local validation |\n| MHC-II presentation prediction | [4] | 15-mer input, internal core, and version-4.0 method context | pinned executable version, official documentation snapshot, and assay calibration |\n| glycan shielding | [5] | `BIO-GLYCOSHIELD-01`: ensemble accessibility in the source's declared scope | conformer assets and F-GLY held-out predictive validation |\n| glycan effect on binding | project gate definition | F-GLY-REF reference-measure and assay arms | matched glycosylated/deglycosylated or site-mutant pair assays |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 4,
+          "paragraph": "Immunoglobulins remain the class of biologic with the most predictable interface geometry. Their variable domains carry six complementarity-determining regions (CDRs) whose length distribution, canonical loop conformations and framework contacts are well characterised, which makes them tractable both as a generative target and as an object of computational scrutiny. Single-domain (VHH) antibodies from camelids are a subset with a further advantage for computational design: they fold as a single monomeric $\\beta$-sandwich, they omit the VH/VL interface that dominates paired-Fv failure modes, and they retain the framework-conditioned CDR structure needed for epitope-directed design [1]. Paired Fv formats are not excluded from Omniverso; they are treated as a separate admission problem, because VH/VL pairing changes framework constraints, humanness metrics and the aggregation surface enough that a gate qualified on VHH cannot be inherited without new evidence [6,14]."
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 4,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| Somatic hypermutation targeting and substitution can be modelled from five-nucleotide sequence context. | [5] | [[Engine/05 Maturation and Modification]] |\n| BioPhi/OASis scores sequence humanness against observed human antibody repertoires and reports humanisation experiments under its datasets and scoring procedure. | [4] | [[Engine/05 Maturation and Modification]], [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]] |\n| AbBiBench evaluates mutation-affinity ranking across named antibody-antigen systems and preserves complex context in its benchmark design. | [13] | [[Engine/05 Maturation and Modification]] |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 43,
+      "ident": "doi:10.1214/23-sts894",
+      "authors_short": "Ramdas+ (SAVI)",
+      "held_fulltext_path": "literature/full-text/game-theoretic-statistics_2210.01948.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 15,
+          "paragraph": "$\\rho_{\\mathrm{OT}}>0$ controls marginal relaxation and $\\varepsilon_{\\mathrm{OT}}>0$ controls entropic regularisation. $C$ has already been divided by the registered cost scale; $C$, $\\rho_{\\mathrm{OT}}$, $\\varepsilon_{\\mathrm{OT}}$, the generalised KL values and the complete objective are dimensionless. The soft marginal penalties allow mass creation and destruction. [16,15]> [!example] A two-by-two plan\n> Take $\\mu_R=\\mu_E=(0.5,0.5)$,\n>\n> $$\n> C=\\begin{bmatrix}0&2\\\\2&0\\end{bmatrix},\\qquad\n> \\Gamma=\\begin{bmatrix}0.4&0\\\\0&0.3\\end{bmatrix}.\n> $$\n>\n> The transported cost is zero because the plan uses only the diagonal. Both plan marginals are $(0.4,0.3)$, and\n>\n> $$\n> \\mathrm{KL}((0.4,0.3)\\mid(0.5,0.5))\\approx0.0575.\n> $$\n>\n> The product reference has four entries of $0.25$, giving\n>\n> $$\n> \\mathrm{KL}(\\Gamma\\mid\\mu_R\\otimes\\mu_E)\\approx0.5427.\n> $$\n>\n> With $\\rho_{\\mathrm{OT}}=1$ and $\\varepsilon_{\\mathrm{OT}}=0.1$, this candidate has objective\n>\n> $$\n> 2(0.0575)+0.1(0.5427)\\approx0.1693.\n> $$\n>\n> The plan transports mass $0.7$, leaving $0.3$ unmatched in each unit-mass marginal. The two marginal KL terms charge both deficits."
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 44,
+      "ident": "doi:10.1073/pnas.1810576116",
+      "authors_short": "Raybould+ (TAP)",
+      "held_fulltext_path": "literature/full-text/PMC6410772.xml",
+      "integration_sites": [
+        {
+          "file": "Engine/09 Liability, Immunogenicity and Glycan Channels.md",
+          "local_ref": 2,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| Asn/Asp degradation | [1] | structural refinement of sequence motifs under the source's tested conditions | calibration for each Omniverso construct and stress protocol |\n| computational developability descriptors | [2] | source-scoped clinical-stage reference distributions | campaign-specific assay association and thresholds |\n| antibody humanness | [3] | separate repertoire-likeness/humanness endpoint | versioned model assets and local validation |\n| MHC-II presentation prediction | [4] | 15-mer input, internal core, and version-4.0 method context | pinned executable version, official documentation snapshot, and assay calibration |\n| glycan shielding | [5] | `BIO-GLYCOSHIELD-01`: ensemble accessibility in the source's declared scope | conformer assets and F-GLY held-out predictive validation |\n| glycan effect on binding | project gate definition | F-GLY-REF reference-measure and assay arms | matched glycosylated/deglycosylated or site-mutant pair assays |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 14,
+          "paragraph": "Immunoglobulins remain the class of biologic with the most predictable interface geometry. Their variable domains carry six complementarity-determining regions (CDRs) whose length distribution, canonical loop conformations and framework contacts are well characterised, which makes them tractable both as a generative target and as an object of computational scrutiny. Single-domain (VHH) antibodies from camelids are a subset with a further advantage for computational design: they fold as a single monomeric $\\beta$-sandwich, they omit the VH/VL interface that dominates paired-Fv failure modes, and they retain the framework-conditioned CDR structure needed for epitope-directed design [1]. Paired Fv formats are not excluded from Omniverso; they are treated as a separate admission problem, because VH/VL pairing changes framework constraints, humanness metrics and the aggregation surface enough that a gate qualified on VHH cannot be inherited without new evidence [6,14]."
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 14,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| TAP evaluates five sequence- and structure-derived attributes against reference distributions from clinical-stage therapeutic antibodies. | [14] | [[Engine/03 A-Priori Property Steering]], [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| The PSR assay measures generic polyreactivity against a heterogeneous solubilised membrane preparation and supports a candidate-level polyspecificity endpoint. | [15] | [[Engine/03 A-Priori Property Steering]], [[Engine/04 Interface-JEPA Predictive Layer]], [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |\n| Asn/Asp sequence motifs mark candidate chemical-liability sites; observed modification depends materially on structural context and stress conditions. | [16] | [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| Variable-domain N-linked sequons can arise during somatic hypermutation; their effect depends on position, glycan occupancy and antibody context. | [17] | [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| GlycoSHIELD grafts sampled glycan conformers to a supplied structure and reports accessibility over the enumerated conformer ensemble. | [18] | [[Engine/02 Antigen Conditioning]], [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| NetMHCIIpan predicts peptide-MHC-II binding or presentation rank with an internal binding core, and supports pan-allelic HLA-DR/DP/DQ modelling under v"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 45,
+      "ident": "doi:10.1093/nar/gkaa379",
+      "authors_short": "Reynisson+ (NetMHCpan-4.1)",
+      "held_fulltext_path": "literature/full-text/PMC7319546.xml",
+      "integration_sites": [
+        {
+          "file": "Engine/09 Liability, Immunogenicity and Glycan Channels.md",
+          "local_ref": 4,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| Asn/Asp degradation | [1] | structural refinement of sequence motifs under the source's tested conditions | calibration for each Omniverso construct and stress protocol |\n| computational developability descriptors | [2] | source-scoped clinical-stage reference distributions | campaign-specific assay association and thresholds |\n| antibody humanness | [3] | separate repertoire-likeness/humanness endpoint | versioned model assets and local validation |\n| MHC-II presentation prediction | [4] | 15-mer input, internal core, and version-4.0 method context | pinned executable version, official documentation snapshot, and assay calibration |\n| glycan shielding | [5] | `BIO-GLYCOSHIELD-01`: ensemble accessibility in the source's declared scope | conformer assets and F-GLY held-out predictive validation |\n| glycan effect on binding | project gate definition | F-GLY-REF reference-measure and assay arms | matched glycosylated/deglycosylated or site-mutant pair assays |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 19,
+          "paragraph": "| Engine channel | Biological question answered | Primary source(s) | Owning chapter |\n|---|---|---|---|\n| Generative substrate | Which continuous state permits joint transport of $C\\alpha$ geometry and per-residue latent identity, while a frozen decoder returns sequence and all-atom coordinates? | La-Proteina precedent for partially-latent flow | [[Engine/01 Generative Substrate]] |\n| Antigen conditioning | Does the generated CDR pose actually depend on the target antigen surface, or is it a framework-only artefact? | CHIMERA-Bench epitope-group splits [8] | [[Engine/02 Antigen Conditioning]] |\n| A-priori property steering | Can side-panel objectives (off-target, developability, humanness proxies) bend the sampler without breaking antigen-dependence? | Developability reference distributions [14]; PSR reagent as a generic polyspecificity readout [15] | [[Engine/03 A-Priori Property Steering]] |\n| Interface-JEPA predictive layer | Does the representation predict contacts and complex structure well enough to gate downstream chemistry, without collapse under shuffle? | Cognate-vs-shuffled discrimination limits [11]; PSR endpoint [15] | [[Engine/04 Interface-JEPA Predictive Layer]] |\n| Maturation and modification | Can affinity-maturation-like edits improve a starter candidate without violating a registered mutation budget or introducing new liabilities? | AbBiBench affinity-maturation tasks [13]; nucleotide SHM context [5]; humanness readout [4] | [[Engine/05 Maturation and Modi"
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 19,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| TAP evaluates five sequence- and structure-derived attributes against reference distributions from clinical-stage therapeutic antibodies. | [14] | [[Engine/03 A-Priori Property Steering]], [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| The PSR assay measures generic polyreactivity against a heterogeneous solubilised membrane preparation and supports a candidate-level polyspecificity endpoint. | [15] | [[Engine/03 A-Priori Property Steering]], [[Engine/04 Interface-JEPA Predictive Layer]], [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |\n| Asn/Asp sequence motifs mark candidate chemical-liability sites; observed modification depends materially on structural context and stress conditions. | [16] | [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| Variable-domain N-linked sequons can arise during somatic hypermutation; their effect depends on position, glycan occupancy and antibody context. | [17] | [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| GlycoSHIELD grafts sampled glycan conformers to a supplied structure and reports accessibility over the enumerated conformer ensemble. | [18] | [[Engine/02 Antigen Conditioning]], [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| NetMHCIIpan predicts peptide-MHC-II binding or presentation rank with an internal binding core, and supports pan-allelic HLA-DR/DP/DQ modelling under v"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 46,
+      "ident": "doi:10.1038/s43588-022-00372-4",
+      "authors_short": "Robert+ (Absolut)",
+      "held_fulltext_path": "literature/full-text/10.1038_s43588-022-00372-4.pdf",
+      "integration_sites": [
+        {
+          "file": "Data curation & availability/00 Dataset Registry.md",
+          "local_ref": 6,
+          "paragraph": "| Dataset | Planning snapshot / reported count | Planning reservation | `role` | `consumer` | Placement |\n|---|---|---|---|---|---|\n| PSR polyspecificity corpus | A synthetic VHH library larger than $2\\times10^9$ sequences; 65,147 low- and 69,155 high-polyreactivity unique first-round sequences; expanded pools of 1,221,800 low and 1,058,842 high clones; solubilized-membrane PSR reagent and flow-cytometry readout [5] | 4 GB | finetune, single-domain constructs | [[Engine/07 Cross-Reactivity Coverage-Gap Instrument|engine/07 §4.2]], [[Engine/03 A-Priori Property Steering|engine/03 §3.4]] via [[Engine/04 Interface-JEPA Predictive Layer|engine/04 §3.4]], [[Technical stack/02 Developability Predictor Stack|tech/05]]; VHH campaigns | planned A → B |\n| `omni-cal-binders-v1` — calibration designs | Planned cluster-disjoint binders with oracle-scorable panels; a future manifest records membership, $n$, folds, and `splits.json` | < 1 GB | calibrate | [[Engine/07 Cross-Reactivity Coverage-Gap Instrument|engine/07 §3.2 and §6.1]] | planned A → B, review permitting |\n| Smorodina cognate / decoy panel | 106 cognate VHH–antigen complexes from 91 PDB entries. The abstract reports 11,342 decoys; the stated complete ordered shuffle gives $106^2-106=11{,}130$. Both values remain in the discrepancy record. | 6 GB (complexes and pairing table) | benchmark, panel | [[Engine/07 Cross-Reactivity Coverage-Gap Instrument|engine/07 §4.1]], [[Engine/06 Complex Prediction|engine/06]], [[Technical stack/0"
+        },
+        {
+          "file": "Data curation & availability/01 Source approval.md",
+          "local_ref": 21,
+          "paragraph": "| Claim | Proposition used by the registry | Population and method | Complete local original and exact locator |\n|---|---|---|---|\n| `src-snac-roster` | SNAC-DB reports 15,523 curated complexes and 13,919 filtered SAbDab complexes in its expanded comparison. After the stated Fc trimming and independent Foldseek-Multimer clustering, it reports 31–37% more clusters across TM-score thresholds 0.60–0.95 and multi-chain-antigen proportions of 33.5% and 15.3%, respectively. | Common 31 March 2025 cutoff and protein-antigen / Fc rules; SNAC-DB biological-assembly output and filtered SAbDab output are clustered independently. | `literature/full-text/snac-db.md`, §2.1.2, Figure 4b, §§S2.2–S2.3, and Figure S5. |\n| `src-snac-benchmark` | The SNAC-DB benchmark contains 113 antibody–antigen complexes (38 public and 75 proprietary) and 101 VHH–antigen complexes (28 public and 73 proprietary). | The paper's temporal and structural-novelty selection procedure; access is assessed separately for each object. | `literature/full-text/snac-db.md`, Figure 2 and §4.2. |\n| `src-foldbench-roster` | FoldBench reports 1,522 biological assemblies across nine tasks, including 172 antibody–antigen pairs: 123 antibodies, 46 nanobodies, and 3 scFvs. | The post-cutoff, low-homology construction described by the authors [1]. | `literature/full-text/foldbench.md`, Abstract, dataset-construction section, and antibody–antigen subsection. |\n| `src-chimera-roster` | Chimera-Bench reports 20,509 initial SAbDab entr"
+        },
+        {
+          "file": "Data curation & availability/03 Claim approval.md",
+          "local_ref": 15,
+          "paragraph": "| Claim | Approved proposition | Scope and conditions | Complete original and locator | Primary consumers |\n|---|---|---|---|---|\n| `BIO-ANARCI-01` | ANARCI aligns receptor sequences to HMMs, classifies the variable-domain type from the highest-scoring admitted alignment, and renders five numbering schemes including IMGT [1]. | The HMM database, supported domain and species set, and bit-score rule described by Dunbar and Deane. | `literature/full-text/PMC4708101.xml`, Algorithm, Sections 2.1–2.2. | [[Engine/05 Maturation and Modification|engine/05]], [[Engine/08 Immunoglobulin Contract and Nanobody Constraints|engine/08]] |\n| `BIO-IMGT-01` | IMGT V-domain positions supply stable region ranges and a defined long-CDR3 insertion order. | IMGT unique-numbering convention. | `literature/official-docs/imgt-v-domain-numbering.html`, V-domain delimitations; `literature/official-docs/imgt-cdr3-gaps.html`, long-CDR3 gap ordering. | [[Engine/05 Maturation and Modification|engine/05]], [[Engine/08 Immunoglobulin Contract and Nanobody Constraints|engine/08]] |\n| `BIO-IGBLAST-01` | IgBLAST aligns immunoglobulin sequences against germline V, D, and J databases and reports domain annotations under its input and database configuration [2]. | Nucleotide and protein input have different recoverable information; amino-acid input supports translated-reference similarity without synonymous lineage reconstruction. | `literature/full-text/PMC3692102.xml`, Abstract, Algorithm, and Output sections; `l"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 47,
+      "ident": "doi:10.5281/zenodo.17978681",
+      "authors_short": "Fromm+Elofsson (Zenodo)",
+      "held_fulltext_path": "literature/full-text/fromm-elofsson-abag-structure-prediction.md",
+      "integration_sites": [
+        {
+          "file": "Engine/06 Complex Prediction.md",
+          "local_ref": 2,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| antibody-antigen pose benchmarking | [1], [2] | source protocols and source-scoped pose-selection difficulty | local runnable benchmark assets and Omniverso results |\n| confidence versus cognate discrimination | [3] | source-scoped warning that structural confidence is a poor specificity proxy | a qualified pair-specific off-target model |\n| public/proprietary benchmark scope | [4] | source roster and domain-shift context | locally received, licensed, checksum-verified target roster |\n| generated-candidate admission incidence | project definition | population BAI consumed by F-BAI | untouched assayed $P_{\\mathrm{gen}}$ cohort |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 12,
+          "paragraph": "Two further biological facts constrain the epitope target. The apparent contact geometry can be masked by dynamic glycan shields on the antigen; grafting sampled glycan conformers to a supplied protein structure and reporting accessibility across the conformer ensemble is the source-backed way to assess whether a proposed epitope is even reachable [18]. And known-complex structure-prediction studies show that co-folded pose ranking is a distinct problem from pose recovery: the useful pose may be present in a multi-seed ensemble while being scored poorly by the ranker [12]. The engine therefore separates the generator from the pose-selecting judge and keeps them accountable to different endpoints ([[Engine/06 Complex Prediction]])."
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 12,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| Antibody displacement in binning experiments is reversible, dose-dependent and can be driven by structurally adjacent or minimally overlapping epitopes. | [7] | [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |\n| CHIMERA-Bench defines an epitope-conditioned antibody-design benchmark with curated epitope/paratope annotations and cluster-separated epitope-group, antigen-fold and temporal splits. | [8] | [[Engine/02 Antigen Conditioning]], [[Engine/06 Complex Prediction]] |\n| FoldBench defines a low-homology structure benchmark whose antibody-antigen arm holds 172 pairs; source-reported pose-ranking failures increase as sampling expands. | [9] | [[Engine/06 Complex Prediction]] |\n| SNAC-DB provides a curated antibody and nanobody complex dataset with independent Foldseek-Multimer clustering. | [10] | [[Engine/06 Complex Prediction]], [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |\n| Multi-seed antibody-antigen structure prediction can contain a useful pose while ranking that pose poorly; pose-selection must be measured separately from pose recovery. | [12] | [[Engine/06 Complex Prediction]] |\n| Co-folding confidence scores show weak discrimination between cognate and shuffled VHH-antigen pairs in the reported benchmark. | [11] | [[Engine/06 Complex Prediction]], [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 48,
+      "ident": "arxiv:1810.04650",
+      "authors_short": "Sener+Koltun (MTL-MOO)",
+      "held_fulltext_path": "literature/full-text/sener-koltun_1810.04650.md",
+      "integration_sites": [
+        {
+          "file": "Engine/03 A-Priori Property Steering.md",
+          "local_ref": 1,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| multi-gradient optimisation | [1], [2] | min-norm convex combination as an optimisation construction | antibody-specific benefit of the decoder metric |\n| generic PSR assay | [3] | candidate-level polyspecificity/developability proxy | retain a separate pair oracle for named off-targets |\n| Wasserstein sensitivity | [4] | mathematical reference for transport-ball objectives | calibrated campaign radius and solver guarantee |\n| flow and guidance base | [5] | continuous-flow training context | validate the conditioned antibody sampler through the registered engine gates |\n| pair-specific biological binding oracle | project interface | `pair_binding_probability` consumed by F-SPEC | primary assay-trained oracle with held-out target-family validation |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 49,
+      "ident": "doi:10.64898/2026.03.02.709004",
+      "authors_short": "Smorodina+ (iPTM)",
+      "held_fulltext_path": "literature/full-text/smorodina-iptm-cognate-discrimination.md",
+      "integration_sites": [
+        {
+          "file": "Engine/04 Interface-JEPA Predictive Layer.md",
+          "local_ref": 2,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| generic polyspecificity reagent response | [1] | candidate-level assay target and developability context | pair-specific off-target inference |\n| cognate-pair structure scoring | [2] | primary comparison context for cognate discrimination | Interface-JEPA head performance |\n| JEPA representation design | [3] | context encoder, EMA target encoder, predictor and representation-space target precedent | local antibody-interface targets, collapse controls and F-J1a/b/c plus F-J3 qualification |\n| Bradley-Terry assay comparison | project definition | same-assay mutation preference consumed by maturation | matched assay pairs and head-specific calibration |"
+        },
+        {
+          "file": "Engine/06 Complex Prediction.md",
+          "local_ref": 3,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| antibody-antigen pose benchmarking | [1], [2] | source protocols and source-scoped pose-selection difficulty | local runnable benchmark assets and Omniverso results |\n| confidence versus cognate discrimination | [3] | source-scoped warning that structural confidence is a poor specificity proxy | a qualified pair-specific off-target model |\n| public/proprietary benchmark scope | [4] | source roster and domain-shift context | locally received, licensed, checksum-verified target roster |\n| generated-candidate admission incidence | project definition | population BAI consumed by F-BAI | untouched assayed $P_{\\mathrm{gen}}$ cohort |"
+        },
+        {
+          "file": "Engine/07 Cross-Reactivity Coverage-Gap Instrument.md",
+          "local_ref": 2,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| generic PSR endpoint | [1] | candidate-level generic polyspecificity context | pair-specific panel binding |\n| co-folder confidence and specificity | [2] | source-scoped cognate-discrimination limitation | validated pair-binding oracle for deployment panels |\n| fixed-horizon risk-control theory | [3] | marginal expected-risk control for exchangeable, non-increasing, right-continuous losses satisfying the source bounds and endpoint condition | a frozen generator-selected population and a verified mapping to every theorem assumption |\n| non-exchangeable shift model | project definition | descriptive $P_{\\mathrm{cal}}$/$P_{\\mathrm{gen}}$ gap | admitted density-ratio model, outcome-transport assumptions, and primary method original |\n| antibody-antigen benchmark domain shift | [4] | source-specific public/proprietary benchmark context | an assayed Omniverso $P_{\\mathrm{gen}}$ cohort |\n| proteome and tissue annotations | project definition | versioned project-manifest requirement | official database snapshots and action-specific terms records |\n| pair-specific self-proteome assay | project interface | pair oracle record schema | primary experimental panel with matched candidate-antigen pairs |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 51,
+      "ident": "doi:10.1371/journal.pone.0100736",
+      "authors_short": "Sydow+ (Asn/Asp)",
+      "held_fulltext_path": "literature/full-text/sydow-asn-asp-degradation-sites.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 17,
+          "paragraph": "The construction uses standard unbalanced-transport ingredients under the conventions in the stored originals. [15,16,17]### 7.4 A separate debiased comparison"
+        },
+        {
+          "file": "Engine/05 Maturation and Modification.md",
+          "local_ref": 3,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| antibody affinity benchmark | [1] | benchmark task and source-reported evaluation protocol | `unavailable_assets`; activate with local dataset objects, license, split, and runnable manifest |\n| nucleotide SHM context | [2] | context-dependent mutation-supply construction in the source scope | `unavailable_assets`; activate F-M5 with exact motifs and fixed-horizon comparison |\n| structural chemical liabilities | [3] | structure-aware Asn/Asp motif interpretation in the tested conditions | calibrate each additional chemistry and formulation condition |\n| generic polyspecificity | [4] | candidate-level PSR endpoint | retain a separate pair oracle for named off-targets |\n| amino-acid germline analysis | [5] | IgBLAST algorithmic context | use observed nucleotide input for allele, V(D)J, and lineage fields |\n| scaffold-specific humanization substitutions | project profile schema | profile-bound edit constraints | attach primary scaffold experiment, exact construct scope, and F-VHH |"
+        },
+        {
+          "file": "Engine/09 Liability, Immunogenicity and Glycan Channels.md",
+          "local_ref": 1,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| Asn/Asp degradation | [1] | structural refinement of sequence motifs under the source's tested conditions | calibration for each Omniverso construct and stress protocol |\n| computational developability descriptors | [2] | source-scoped clinical-stage reference distributions | campaign-specific assay association and thresholds |\n| antibody humanness | [3] | separate repertoire-likeness/humanness endpoint | versioned model assets and local validation |\n| MHC-II presentation prediction | [4] | 15-mer input, internal core, and version-4.0 method context | pinned executable version, official documentation snapshot, and assay calibration |\n| glycan shielding | [5] | `BIO-GLYCOSHIELD-01`: ensemble accessibility in the source's declared scope | conformer assets and F-GLY held-out predictive validation |\n| glycan effect on binding | project gate definition | F-GLY-REF reference-measure and assay arms | matched glycosylated/deglycosylated or site-mutant pair assays |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 52,
+      "ident": "arxiv:1910.12958",
+      "authors_short": "Séjourné+ (Unbalanced Sinkhorn)",
+      "held_fulltext_path": "literature/full-text/sejourne-unbalanced-sinkhorn_1910.12958.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 8,
+          "paragraph": "Clamped tokens lie outside $\\mathcal S_d(c)$ and are joined with the design state to form $s_m$. Continuous coordinate flow and categorical jump generators can be combined through generator superposition when their domains and conditioning are declared. Discrete flow models apply this construction to multimodal protein co-design, and generator matching provides the common Markov-generator formulation. [8,7]### 6.1 Decoded chirality statistic"
+        },
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 9,
+          "paragraph": "**Figure 10. Unbalanced optimal transport refines a learned contact prediction into a nonnegative plan while permitting unmatched exposure mass.** **A,** $C_{\\mathrm{pred}}$ is the learned conditioning output, $\\Gamma^{(0)}$ is an optional nonnegative solver initialization and $\\Gamma^*_{\\mathrm{UOT}}$ is the accepted optimiser result with its residual, tolerance and cost digest. Consumers name the object they read. The contact-first factorization treats $\\Gamma$ as an explicit intermediate between antigen context and the generated antibody. [[Engine/02 Antigen Conditioning#4. Contact-plan objective]] **B,** In the declared two-by-two example, $\\mu_R=\\mu_E=(0.5,0.5)$ and $\\Gamma=\\operatorname{diag}(0.4,0.3)$. Row and column marginals are both $(0.4,0.3)$, transported contact mass is $0.7$, and $0.3$ remains unmatched against each unit-mass marginal. The generalized divergence $\\mathrm{KL}_{\\mathrm{gen}}((0.4,0.3)\\mid(0.5,0.5))$ is approximately $0.05749$. [[Engine/00 Mathematical Foundations#11.2 Generalised KL divergence]] **C,** With zero diagonal transport cost, $\\rho_{\\mathrm{OT}}=1$ and $\\varepsilon_{\\mathrm{OT}}=0.1$, the row penalty, column penalty and entropic-reference penalty are approximately $0.05749$, $0.05749$ and $0.05427$. Their sum is $0.16926$. All terms are dimensionless under the registered cost and exposure scales. [[Engine/00 Mathematical Foundations#11.3 Entropic unbalanced objective]] **D,** The directional antibody-to-epitope objective may use a recta"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 53,
+      "ident": "arxiv:2507.09466",
+      "authors_short": "Geffner+ (La-Proteina)",
+      "held_fulltext_path": "literature/full-text/la-proteina_2507.09466.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 2,
+          "paragraph": "The eight-dimensional latent and the decoder shapes follow the partially latent protein representation in which $\\mathrm C\\alpha$ coordinates remain explicit while sequence and other atoms are decoded from a fixed-width residue latent. [2]"
+        },
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 5,
+          "paragraph": "The partially latent representation follows the architectural precedent of La-Proteina. Omniverso supplies the antibody contexts, factorization and gates. [5]"
+        },
+        {
+          "file": "Engine/01 Generative Substrate.md",
+          "local_ref": 1,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| partially latent all-atom generation | [1] | precedent for an atom-to-latent generative construction | antibody and paired-Fv validity |\n| equivariant protein flows | [2], [3] | relevant backbone-flow comparison arms | matched Omniverso schedule and all-atom results |\n| discrete sequence/structure generation | [4] | explicit categorical-flow control | antibody-interface parity |\n| decoder geometry | [5], [6] | mathematical context for Jacobian geometry and manifold flows | empirical value of $G_\\phi$ |\n| joint VH/VL de novo generation | project definition | `FV_DE_NOVO` state profile | F-PAIR, paired geometry, assembled-interface, and product gates |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 54,
+      "ident": "arxiv:2302.00482",
+      "authors_short": "Tong+ (OT-CFM)",
+      "held_fulltext_path": "literature/full-text/ot-cfm_2302.00482.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 3,
+          "paragraph": "For an unanchored monomer, the global rigid-motion action is $x_i\\mapsto Rx_i+t$, with $R\\in\\mathrm{SO}(3)$ and $t\\in\\mathbb R^3$; the gauge removes $t$. In a context-anchored task, a global augmentation transforms antibody and context together, and their relative translation remains. Rotation equivariance requires the coordinate field to transform with the jointly rotated inputs. Geometry-aware protein flows exploit this separation of translational and rotational structure. [3,4]### 1.3 Nondimensionalisation"
+        },
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 3,
+          "paragraph": "A minibatch contains several base states and several data endpoints. A coupling decides which base state is paired with which endpoint. Random pairing can create long, crossing paths. Minibatch optimal transport coupling favors a lower-cost assignment and can shorten those paths. [3]"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 56,
+      "ident": "doi:10.1073/pnas.1711720115",
+      "authors_short": "van de Bovenkamp+ (Fab-glycans)",
+      "held_fulltext_path": "literature/full-text/van-de-bovenkamp_10.1073_pnas.1711720115.pdf",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 18,
+          "paragraph": "Sequence motifs identify candidate Asn/Asp degradation sites, while local structure and stress conditions contribute to interpretation. [17] Variable-domain N-linked sequons carry position, context and predicted occupancy. [18]"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 17,
+          "paragraph": "| Engine channel | Biological question answered | Primary source(s) | Owning chapter |\n|---|---|---|---|\n| Generative substrate | Which continuous state permits joint transport of $C\\alpha$ geometry and per-residue latent identity, while a frozen decoder returns sequence and all-atom coordinates? | La-Proteina precedent for partially-latent flow | [[Engine/01 Generative Substrate]] |\n| Antigen conditioning | Does the generated CDR pose actually depend on the target antigen surface, or is it a framework-only artefact? | CHIMERA-Bench epitope-group splits [8] | [[Engine/02 Antigen Conditioning]] |\n| A-priori property steering | Can side-panel objectives (off-target, developability, humanness proxies) bend the sampler without breaking antigen-dependence? | Developability reference distributions [14]; PSR reagent as a generic polyspecificity readout [15] | [[Engine/03 A-Priori Property Steering]] |\n| Interface-JEPA predictive layer | Does the representation predict contacts and complex structure well enough to gate downstream chemistry, without collapse under shuffle? | Cognate-vs-shuffled discrimination limits [11]; PSR endpoint [15] | [[Engine/04 Interface-JEPA Predictive Layer]] |\n| Maturation and modification | Can affinity-maturation-like edits improve a starter candidate without violating a registered mutation budget or introducing new liabilities? | AbBiBench affinity-maturation tasks [13]; nucleotide SHM context [5]; humanness readout [4] | [[Engine/05 Maturation and Modi"
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 17,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| TAP evaluates five sequence- and structure-derived attributes against reference distributions from clinical-stage therapeutic antibodies. | [14] | [[Engine/03 A-Priori Property Steering]], [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| The PSR assay measures generic polyreactivity against a heterogeneous solubilised membrane preparation and supports a candidate-level polyspecificity endpoint. | [15] | [[Engine/03 A-Priori Property Steering]], [[Engine/04 Interface-JEPA Predictive Layer]], [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |\n| Asn/Asp sequence motifs mark candidate chemical-liability sites; observed modification depends materially on structural context and stress conditions. | [16] | [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| Variable-domain N-linked sequons can arise during somatic hypermutation; their effect depends on position, glycan occupancy and antibody context. | [17] | [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| GlycoSHIELD grafts sampled glycan conformers to a supplied structure and reports accessibility over the enumerated conformer ensemble. | [18] | [[Engine/02 Antigen Conditioning]], [[Engine/09 Liability, Immunogenicity and Glycan Channels]] |\n| NetMHCIIpan predicts peptide-MHC-II binding or presentation rank with an internal binding core, and supports pan-allelic HLA-DR/DP/DQ modelling under v"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 57,
+      "ident": "doi:10.1038/s41587-023-01773-0",
+      "authors_short": "van Kempen+ (Foldseek)",
+      "held_fulltext_path": "literature/full-text/10.1038_s41587-023-01773-0.pdf",
+      "integration_sites": [
+        {
+          "file": "Data curation & availability/00 Dataset Registry.md",
+          "local_ref": 13,
+          "paragraph": "| Asset | Planning source or pin | Engineering consumer | Licence label currently reported (not approved) | Primary record locator to preserve | Status and engineering containment |\n|---|---|---|---|---|---|\n| AbNatiV / AbNatiV2 / p-AbNatiV2 | `abnativ` 2.0.8 | [[Technical stack/02 Developability Predictor Stack|tech/05 §1]] | CC BY-NC-SA 4.0 | https://creativecommons.org/licenses/by-nc-sa/4.0/ plus the exact release record | `blocked`; do not acquire, execute, or vendor until both records are hashed and reviewed |\n| ImmunoMatch, ImmunoMatch-$\\kappa$, ImmunoMatch-$\\lambda$ | AntiBERTa2 fine-tunes; release identifier and three weight digests required | [[Engine/08 Immunoglobulin Contract and Nanobody Constraints|engine/08 §7]], F-PAIR | release terms plus any base-model obligations | scientific basis: local corpus `literature/full-text/immunomatch-vh-vl-pairing.md`, Figure 1 and light-chain-specific training section | `blocked`; weight and base-model reviews pending |\n| BioPhi (Sapiens + OASis scorer) | commit and file digests required | [[Engine/05 Maturation and Modification|engine/05 §§3.4, 6.2]]; [[Technical stack/02 Developability Predictor Stack|tech/05 §1]] | platform label pending | scientific basis: [11] | `blocked`; tool and database reviewed separately |\n| NanoMelt | source commit and digest required | [[Technical stack/02 Developability Predictor Stack|tech/05 §1]] | author terms | primary record absent | `blocked`; no execution or vendoring |\n| TEMPRO | source com"
+        },
+        {
+          "file": "Data curation & availability/01 Source approval.md",
+          "local_ref": 9,
+          "paragraph": "| Claim | Proposition used by the registry | Population and method | Complete local original and exact locator |\n|---|---|---|---|\n| `src-snac-roster` | SNAC-DB reports 15,523 curated complexes and 13,919 filtered SAbDab complexes in its expanded comparison. After the stated Fc trimming and independent Foldseek-Multimer clustering, it reports 31–37% more clusters across TM-score thresholds 0.60–0.95 and multi-chain-antigen proportions of 33.5% and 15.3%, respectively. | Common 31 March 2025 cutoff and protein-antigen / Fc rules; SNAC-DB biological-assembly output and filtered SAbDab output are clustered independently. | `literature/full-text/snac-db.md`, §2.1.2, Figure 4b, §§S2.2–S2.3, and Figure S5. |\n| `src-snac-benchmark` | The SNAC-DB benchmark contains 113 antibody–antigen complexes (38 public and 75 proprietary) and 101 VHH–antigen complexes (28 public and 73 proprietary). | The paper's temporal and structural-novelty selection procedure; access is assessed separately for each object. | `literature/full-text/snac-db.md`, Figure 2 and §4.2. |\n| `src-foldbench-roster` | FoldBench reports 1,522 biological assemblies across nine tasks, including 172 antibody–antigen pairs: 123 antibodies, 46 nanobodies, and 3 scFvs. | The post-cutoff, low-homology construction described by the authors [1]. | `literature/full-text/foldbench.md`, Abstract, dataset-construction section, and antibody–antigen subsection. |\n| `src-chimera-roster` | Chimera-Bench reports 20,509 initial SAbDab entr"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 59,
+      "ident": "doi:10.1111/rssb.12489",
+      "authors_short": "Wang+Ramdas (e-BH)",
+      "held_fulltext_path": "literature/full-text/e-values-fdr_2009.02824.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 16,
+          "paragraph": "$\\rho_{\\mathrm{OT}}>0$ controls marginal relaxation and $\\varepsilon_{\\mathrm{OT}}>0$ controls entropic regularisation. $C$ has already been divided by the registered cost scale; $C$, $\\rho_{\\mathrm{OT}}$, $\\varepsilon_{\\mathrm{OT}}$, the generalised KL values and the complete objective are dimensionless. The soft marginal penalties allow mass creation and destruction. [16,15]> [!example] A two-by-two plan\n> Take $\\mu_R=\\mu_E=(0.5,0.5)$,\n>\n> $$\n> C=\\begin{bmatrix}0&2\\\\2&0\\end{bmatrix},\\qquad\n> \\Gamma=\\begin{bmatrix}0.4&0\\\\0&0.3\\end{bmatrix}.\n> $$\n>\n> The transported cost is zero because the plan uses only the diagonal. Both plan marginals are $(0.4,0.3)$, and\n>\n> $$\n> \\mathrm{KL}((0.4,0.3)\\mid(0.5,0.5))\\approx0.0575.\n> $$\n>\n> The product reference has four entries of $0.25$, giving\n>\n> $$\n> \\mathrm{KL}(\\Gamma\\mid\\mu_R\\otimes\\mu_E)\\approx0.5427.\n> $$\n>\n> With $\\rho_{\\mathrm{OT}}=1$ and $\\varepsilon_{\\mathrm{OT}}=0.1$, this candidate has objective\n>\n> $$\n> 2(0.0575)+0.1(0.5427)\\approx0.1693.\n> $$\n>\n> The plan transports mass $0.7$, leaving $0.3$ unmatched in each unit-mass marginal. The two marginal KL terms charge both deficits."
+        },
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 12,
+          "paragraph": "This is the same decoder metric trust radius used by single-objective guidance.\nAcceptance then directly evaluates every scaled loss, the decoder trust region and\nall hard molecular constraints. The complete project derivation is in\n[[Engine/00 Mathematical Foundations#14. Multiple-gradient descent]]. The Euclidean\nminimum-norm construction and common-descent result are sourced to the stored MGDA\noriginals; the decoder metric and finite-step contract are local Omniverso\nderivations. [13,12]Figure 8B follows the deterministic guidance path from typed utilities through hard molecular checks."
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 60,
+      "ident": "doi:10.1093/jrsssb/qkad009",
+      "authors_short": "Waudby-Smith+Ramdas (Betting)",
+      "held_fulltext_path": "literature/full-text/betting-confidence-sequences_2010.09686.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 12,
+          "paragraph": "It is therefore a nonnegative test supermartingale and supplies an e-process under the common null. Under the null, Ville's inequality for a nonnegative supermartingale with starting value at most one bounds the rejection probability at level $\\alpha$: $P_{\\mathcal H_0}(\\exists m:E_m\\ge 1/\\alpha)\\le\\alpha$, which is the safety guarantee that survives optional continuation of the sample-size decision on prior evidence. [14] The SAVI framing casts $E_t$ as a wealth process in a betting game against the null and ties inference to test martingales; it supplies the shared vocabulary — test martingale, Ville's inequality, e-process, confidence sequence — that unifies the sequential-evidence surface in [[Architecture/02 Campaign Execution]] and the campaign-level acceptance rule in [[Benchmarking/02 Acceptance rule]]. [15] An e-BH analysis begins with a family of valid terminal e-values, one for each tested null, and applies the procedure under its theorem's dependence conditions: the e-BH procedure attains false-discovery-rate control at the declared level with no correction for arbitrary dependence between the terminal e-values, so a shared filtration across component gates does not have to be exchanged for a joint independence assumption. [16] The bounded-mean confidence-sequence profile specialises this construction to $X_t\\in[0,1]$ with $\\mathbb E[X_t\\mid\\mathcal F_{t-1}]=\\mu$. Inverting candidate-mean capital processes gives time-uniform coverage, and the predictable plug-in e"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 63,
+      "ident": "arxiv:2306.17775",
+      "authors_short": "Wu+ (Twisted Diffusion)",
+      "held_fulltext_path": "literature/full-text/wu-twisted-diffusion-sampler_2306.17775.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Mathematical Foundations.md",
+          "local_ref": 6,
+          "paragraph": "Resampling therefore transfers ancestry according to the normalised previous weights and resets the new pre-increment weights to equality. Without resampling, the accumulated importance weight is carried forward. This Radon–Nikodym ratio is the algebraic correction for changing the proposal kernel. At finite $N_{\\mathrm p}$, the weighted particle cloud is an empirical approximation to the specified path measure. Twisted diffusion sampling establishes asymptotic exactness for its specified conditional diffusion problem as $N_{\\mathrm p}\\to\\infty$ under the assumptions of its analysis. [6]"
+        },
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 8,
+          "paragraph": "Protein co-design and generator matching provide the stored source basis for discrete generator constructions. The project interface is specified in [[Engine/00 Mathematical Foundations#6. Discrete sequence generators]] and [[Engine/05 Maturation and Modification]]. [8,7]### 5.6 Chirality is checked after hard decoding"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 64,
+      "ident": "doi:10.1038/s41467-025-67127-3",
+      "authors_short": "Xu+ (FoldBench)",
+      "held_fulltext_path": "literature/full-text/foldbench.md",
+      "integration_sites": [
+        {
+          "file": "Engine/06 Complex Prediction.md",
+          "local_ref": 1,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| antibody-antigen pose benchmarking | [1], [2] | source protocols and source-scoped pose-selection difficulty | local runnable benchmark assets and Omniverso results |\n| confidence versus cognate discrimination | [3] | source-scoped warning that structural confidence is a poor specificity proxy | a qualified pair-specific off-target model |\n| public/proprietary benchmark scope | [4] | source roster and domain-shift context | locally received, licensed, checksum-verified target roster |\n| generated-candidate admission incidence | project definition | population BAI consumed by F-BAI | untouched assayed $P_{\\mathrm{gen}}$ cohort |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 9,
+          "paragraph": "| Engine channel | Biological question answered | Primary source(s) | Owning chapter |\n|---|---|---|---|\n| Generative substrate | Which continuous state permits joint transport of $C\\alpha$ geometry and per-residue latent identity, while a frozen decoder returns sequence and all-atom coordinates? | La-Proteina precedent for partially-latent flow | [[Engine/01 Generative Substrate]] |\n| Antigen conditioning | Does the generated CDR pose actually depend on the target antigen surface, or is it a framework-only artefact? | CHIMERA-Bench epitope-group splits [8] | [[Engine/02 Antigen Conditioning]] |\n| A-priori property steering | Can side-panel objectives (off-target, developability, humanness proxies) bend the sampler without breaking antigen-dependence? | Developability reference distributions [14]; PSR reagent as a generic polyspecificity readout [15] | [[Engine/03 A-Priori Property Steering]] |\n| Interface-JEPA predictive layer | Does the representation predict contacts and complex structure well enough to gate downstream chemistry, without collapse under shuffle? | Cognate-vs-shuffled discrimination limits [11]; PSR endpoint [15] | [[Engine/04 Interface-JEPA Predictive Layer]] |\n| Maturation and modification | Can affinity-maturation-like edits improve a starter candidate without violating a registered mutation budget or introducing new liabilities? | AbBiBench affinity-maturation tasks [13]; nucleotide SHM context [5]; humanness readout [4] | [[Engine/05 Maturation and Modi"
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 9,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| Antibody displacement in binning experiments is reversible, dose-dependent and can be driven by structurally adjacent or minimally overlapping epitopes. | [7] | [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |\n| CHIMERA-Bench defines an epitope-conditioned antibody-design benchmark with curated epitope/paratope annotations and cluster-separated epitope-group, antigen-fold and temporal splits. | [8] | [[Engine/02 Antigen Conditioning]], [[Engine/06 Complex Prediction]] |\n| FoldBench defines a low-homology structure benchmark whose antibody-antigen arm holds 172 pairs; source-reported pose-ranking failures increase as sampling expands. | [9] | [[Engine/06 Complex Prediction]] |\n| SNAC-DB provides a curated antibody and nanobody complex dataset with independent Foldseek-Multimer clustering. | [10] | [[Engine/06 Complex Prediction]], [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |\n| Multi-seed antibody-antigen structure prediction can contain a useful pose while ranking that pose poorly; pose-selection must be measured separately from pose recovery. | [12] | [[Engine/06 Complex Prediction]] |\n| Co-folding confidence scores show weak discrimination between cognate and shuffled VHH-antigen pairs in the reported benchmark. | [11] | [[Engine/06 Complex Prediction]], [[Engine/07 Cross-Reactivity Coverage-Gap Instrument]] |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 65,
+      "ident": "doi:10.3389/fimmu.2013.00358",
+      "authors_short": "Yaari+ (S5F)",
+      "held_fulltext_path": "literature/full-text/yaari-s5f-shm-targeting.md",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 14,
+          "paragraph": "The mapping from mutation budget to $u^*$ is calibrated. A sequence-only CTMC edits amino-acid states, while a structure edit kernel updates the coupled coordinate–latent state. An optional S5F-informed proposal uses the stored somatic-hypermutation targeting model to bias proposed mutation locations. Each implementation is recorded as a distinct profile with its own tests. [[Engine/05 Maturation and Modification]] [14]"
+        },
+        {
+          "file": "Engine/05 Maturation and Modification.md",
+          "local_ref": 2,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| antibody affinity benchmark | [1] | benchmark task and source-reported evaluation protocol | `unavailable_assets`; activate with local dataset objects, license, split, and runnable manifest |\n| nucleotide SHM context | [2] | context-dependent mutation-supply construction in the source scope | `unavailable_assets`; activate F-M5 with exact motifs and fixed-horizon comparison |\n| structural chemical liabilities | [3] | structure-aware Asn/Asp motif interpretation in the tested conditions | calibrate each additional chemistry and formulation condition |\n| generic polyspecificity | [4] | candidate-level PSR endpoint | retain a separate pair oracle for named off-targets |\n| amino-acid germline analysis | [5] | IgBLAST algorithmic context | use observed nucleotide input for allele, V(D)J, and lineage fields |\n| scaffold-specific humanization substitutions | project profile schema | profile-bound edit constraints | attach primary scaffold experiment, exact construct scope, and F-VHH |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 5,
+          "paragraph": "| Engine channel | Biological question answered | Primary source(s) | Owning chapter |\n|---|---|---|---|\n| Generative substrate | Which continuous state permits joint transport of $C\\alpha$ geometry and per-residue latent identity, while a frozen decoder returns sequence and all-atom coordinates? | La-Proteina precedent for partially-latent flow | [[Engine/01 Generative Substrate]] |\n| Antigen conditioning | Does the generated CDR pose actually depend on the target antigen surface, or is it a framework-only artefact? | CHIMERA-Bench epitope-group splits [8] | [[Engine/02 Antigen Conditioning]] |\n| A-priori property steering | Can side-panel objectives (off-target, developability, humanness proxies) bend the sampler without breaking antigen-dependence? | Developability reference distributions [14]; PSR reagent as a generic polyspecificity readout [15] | [[Engine/03 A-Priori Property Steering]] |\n| Interface-JEPA predictive layer | Does the representation predict contacts and complex structure well enough to gate downstream chemistry, without collapse under shuffle? | Cognate-vs-shuffled discrimination limits [11]; PSR endpoint [15] | [[Engine/04 Interface-JEPA Predictive Layer]] |\n| Maturation and modification | Can affinity-maturation-like edits improve a starter candidate without violating a registered mutation budget or introducing new liabilities? | AbBiBench affinity-maturation tasks [13]; nucleotide SHM context [5]; humanness readout [4] | [[Engine/05 Maturation and Modi"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 66,
+      "ident": "doi:10.1093/nar/gkt382",
+      "authors_short": "Ye+ (IgBLAST)",
+      "held_fulltext_path": "literature/full-text/PMC3692102.xml",
+      "integration_sites": [
+        {
+          "file": "Engine/00 Overview.md",
+          "local_ref": 16,
+          "paragraph": "The construction uses standard unbalanced-transport ingredients under the conventions in the stored originals. [15,16,17]### 7.4 A separate debiased comparison"
+        },
+        {
+          "file": "Engine/05 Maturation and Modification.md",
+          "local_ref": 5,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| antibody affinity benchmark | [1] | benchmark task and source-reported evaluation protocol | `unavailable_assets`; activate with local dataset objects, license, split, and runnable manifest |\n| nucleotide SHM context | [2] | context-dependent mutation-supply construction in the source scope | `unavailable_assets`; activate F-M5 with exact motifs and fixed-horizon comparison |\n| structural chemical liabilities | [3] | structure-aware Asn/Asp motif interpretation in the tested conditions | calibrate each additional chemistry and formulation condition |\n| generic polyspecificity | [4] | candidate-level PSR endpoint | retain a separate pair oracle for named off-targets |\n| amino-acid germline analysis | [5] | IgBLAST algorithmic context | use observed nucleotide input for allele, V(D)J, and lineage fields |\n| scaffold-specific humanization substitutions | project profile schema | profile-bound edit constraints | attach primary scaffold experiment, exact construct scope, and F-VHH |"
+        },
+        {
+          "file": "Engine/08 Immunoglobulin Contract and Nanobody Constraints.md",
+          "local_ref": 2,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| numbering and domain classification | [1] | ANARCI method and output context | stored official IMGT numbering snapshot and exhaustive parser conformance tests |\n| immunoglobulin sequence analysis | [2] | nearest translated V-reference analysis for protein input | observed nucleotide input for allele, junction, and lineage fields |\n| VH/VL pairing model | [3] | source-scoped pairing-likeness method | physical and expression-level pairing validation |\n| nanobody overview | [4] | review navigation only | primary scaffold-specific substitution and disulfide studies |\n| repertoire CDR3 length prior | project definition | manifest-bound smoothed estimator | admitted repertoire sequences and computed count tables |\n| canonical CDR classes | project status definition | `unavailable_source_and_classifier` field | primary class definitions and validated implementation |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 67,
+      "ident": "arxiv:2310.05297",
+      "authors_short": "Yim+ (FrameFlow)",
+      "held_fulltext_path": "literature/full-text/frameflow_2310.05297.md",
+      "integration_sites": [
+        {
+          "file": "Engine/01 Generative Substrate.md",
+          "local_ref": 2,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| partially latent all-atom generation | [1] | precedent for an atom-to-latent generative construction | antibody and paired-Fv validity |\n| equivariant protein flows | [2], [3] | relevant backbone-flow comparison arms | matched Omniverso schedule and all-atom results |\n| discrete sequence/structure generation | [4] | explicit categorical-flow control | antibody-interface parity |\n| decoder geometry | [5], [6] | mathematical context for Jacobian geometry and manifold flows | empirical value of $G_\\phi$ |\n| joint VH/VL de novo generation | project definition | `FV_DE_NOVO` state profile | F-PAIR, paired geometry, assembled-interface, and product gates |"
+        },
+        {
+          "file": "Engine/10 Research programme and model alternatives.md",
+          "local_ref": 1,
+          "paragraph": "The programme also records alternatives because antibody design will fail if one modelling choice hardens into ideology. The SE(3) frame-flow comparison tests whether residue-frame transport improves backbone realism, long-loop closure or co-folded pose quality enough to justify a more complex manifold state. FrameFlow and FoldFlow-2 supply source precedent for frame-based protein flows [1,2]; Omniverso must still qualify its own antibody masks, decoder and evidence gates. The contact-first arm tests a different causal order: predict or sample a calibrated paratope-epitope contact object first, then condition sequence and pose decoding on that object. The discrete-sequence contingency is the fallback for cases where continuous residue latents hide sequence failure. It retains the $C\\alpha$ pose field but replaces part of the endpoint decoder with a discrete sequence transition or generator-matching profile that exposes amino-acid vocabulary, residue coupling and antigen-dependence directly [3,4]. The paired-Fv extension adds paired VH/VL state, interface masks and paired humanness or pairing-likelihood channels; it lives in a separate format profile because VHH, VH-only and paired-Fv designs carry different framework constraints, liability surfaces and assay failure modes ([[Engine/08 Immunoglobulin Contract and Nanobody Constraints]])."
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 68,
+      "ident": "arxiv:2506.04235",
+      "authors_short": "Zhao+ (AbBiBench)",
+      "held_fulltext_path": "literature/full-text/abbibench_2506.04235.md",
+      "integration_sites": [
+        {
+          "file": "Engine/05 Maturation and Modification.md",
+          "local_ref": 1,
+          "paragraph": "| Topic | Stored original | Approved endpoint and consumer | Implementation acceptance |\n|---|---|---|---|\n| antibody affinity benchmark | [1] | benchmark task and source-reported evaluation protocol | `unavailable_assets`; activate with local dataset objects, license, split, and runnable manifest |\n| nucleotide SHM context | [2] | context-dependent mutation-supply construction in the source scope | `unavailable_assets`; activate F-M5 with exact motifs and fixed-horizon comparison |\n| structural chemical liabilities | [3] | structure-aware Asn/Asp motif interpretation in the tested conditions | calibrate each additional chemistry and formulation condition |\n| generic polyspecificity | [4] | candidate-level PSR endpoint | retain a separate pair oracle for named off-targets |\n| amino-acid germline analysis | [5] | IgBLAST algorithmic context | use observed nucleotide input for allele, V(D)J, and lineage fields |\n| scaffold-specific humanization substitutions | project profile schema | profile-bound edit constraints | attach primary scaffold experiment, exact construct scope, and F-VHH |"
+        },
+        {
+          "file": "Biological analysis/00 Biological rationale.md",
+          "local_ref": 13,
+          "paragraph": "| Engine channel | Biological question answered | Primary source(s) | Owning chapter |\n|---|---|---|---|\n| Generative substrate | Which continuous state permits joint transport of $C\\alpha$ geometry and per-residue latent identity, while a frozen decoder returns sequence and all-atom coordinates? | La-Proteina precedent for partially-latent flow | [[Engine/01 Generative Substrate]] |\n| Antigen conditioning | Does the generated CDR pose actually depend on the target antigen surface, or is it a framework-only artefact? | CHIMERA-Bench epitope-group splits [8] | [[Engine/02 Antigen Conditioning]] |\n| A-priori property steering | Can side-panel objectives (off-target, developability, humanness proxies) bend the sampler without breaking antigen-dependence? | Developability reference distributions [14]; PSR reagent as a generic polyspecificity readout [15] | [[Engine/03 A-Priori Property Steering]] |\n| Interface-JEPA predictive layer | Does the representation predict contacts and complex structure well enough to gate downstream chemistry, without collapse under shuffle? | Cognate-vs-shuffled discrimination limits [11]; PSR endpoint [15] | [[Engine/04 Interface-JEPA Predictive Layer]] |\n| Maturation and modification | Can affinity-maturation-like edits improve a starter candidate without violating a registered mutation budget or introducing new liabilities? | AbBiBench affinity-maturation tasks [13]; nucleotide SHM context [5]; humanness readout [4] | [[Engine/05 Maturation and Modi"
+        },
+        {
+          "file": "Biological analysis/01 Claim-to-source crosswalk.md",
+          "local_ref": 13,
+          "paragraph": "| Biological proposition | Local source | Engine channel that consumes it |\n|---|---|---|\n| Somatic hypermutation targeting and substitution can be modelled from five-nucleotide sequence context. | [5] | [[Engine/05 Maturation and Modification]] |\n| BioPhi/OASis scores sequence humanness against observed human antibody repertoires and reports humanisation experiments under its datasets and scoring procedure. | [4] | [[Engine/05 Maturation and Modification]], [[Engine/08 Immunoglobulin Contract and Nanobody Constraints]] |\n| AbBiBench evaluates mutation-affinity ranking across named antibody-antigen systems and preserves complex context in its benchmark design. | [13] | [[Engine/05 Maturation and Modification]] |"
+        }
+      ],
+      "citation_ready": true
+    },
+    {
+      "n": 70,
+      "ident": "arxiv:2107.07511",
+      "authors_short": "Angelopoulos+Bates (Conformal)",
+      "held_fulltext_path": "literature/gentle-intro-conformal-prediction_2107.07511.md",
+      "integration_sites": [
+        {
+          "file": "Engine/07 Cross-Reactivity Coverage-Gap Instrument.md",
+          "local_ref": 7,
+          "paragraph": "$U^{\\mathrm{boot}}$ is a cluster-bootstrap upper interval endpoint. The report states\nthe resampling unit and number of resamples. The endpoint type is\n`fixed_cohort_empirical_risk`; its permitted consumer is threshold selection on\n$P_{\\mathrm{cal}}$. The stored conformal-risk-control original supplies a distinct\nrisk-control construction for a future profile with its own assumptions. [3] The\nunderlying conformal-prediction framework — a distribution-free calibration procedure\nthat assigns a nonconformity score to each held-out example and inverts the empirical\nquantile to obtain a prediction set with finite-sample marginal coverage at level\n$1-\\alpha$ under exchangeability — is documented in the Angelopoulos and Bates\ntutorial and defines the vocabulary this chapter relies on (nonconformity score,\ncalibration set, marginal coverage, distribution-free guarantee) as well as the\ncovariate-shift and class-conditional extensions the $P_{\\mathrm{cal}}\\to P_{\\mathrm{gen}}$\nreport is disciplined against. [7]\n[Angelopoulos et al., full text](../../Omniverso-production-10.1/literature/full-text/conformal-risk-control_2208.02814.md)\n[Angelopoulos and Bates, full text](../literature/gentle-intro-conformal-prediction_2107.07511.md)"
+        }
+      ],
+      "citation_ready": true
+    }
+  ],
+  "deferred": [
+    {
+      "n": 40,
+      "ident": "doi:10.1038/s41592-021-01358-2",
+      "authors_short": "Palla+ (Squidpy)",
+      "held_fulltext_path": "literature/full-text/10.1038_s41592-021-01358-2.pdf",
+      "reason": "Squidpy is a spatial-omics analysis framework for spatial transcriptomics; Omniverso is antibody design. No project claim depends on spatial-transcriptomics tooling. Full text held; may be re-considered if a Data-curation chapter adds a spatial-omics pipeline. Not forcing an integration."
+    },
+    {
+      "n": 61,
+      "ident": "doi:10.1186/s13059-017-1382-0",
+      "authors_short": "Wolf+ (SCANPY)",
+      "held_fulltext_path": "literature/full-text/10.1186_s13059-017-1382-0.txt",
+      "reason": "SCANPY is a single-cell RNA-seq analysis framework; Omniverso is antibody design. Neither the project prose nor the dataset registry references single-cell RNA-seq inputs. Full text held; not forcing an integration."
+    },
+    {
+      "n": 69,
+      "ident": "doi:10.1038/ncomms14049",
+      "authors_short": "Zheng+ (10x)",
+      "held_fulltext_path": "literature/full-text/10.1038_ncomms14049.pdf",
+      "reason": "Zheng et al. 2017 Nature Communications describes the 10x Genomics Chromium droplet single-cell platform; Omniverso does not consume single-cell RNA-seq data. Full text held; not forcing an integration."
+    }
+  ],
+  "prune_list": [
+    {
+      "n": 28,
+      "ident": "doi:10.1073/pnas.1616408114",
+      "authors_short": "Jain+ (clinical-stage)",
+      "held_fulltext": false,
+      "reason": "No body file on disk — only a 1325-word note. Full text neither in full-text/ nor as a research artefact. Prune the REFERENCES entry; erase the note.",
+      "note_file_if_any": "jain-clinical-stage-mab-biophysics.md"
+    },
+    {
+      "n": 30,
+      "ident": "doi:10.1038/s41586-021-03819-2",
+      "authors_short": "Jumper+ (AlphaFold2)",
+      "held_fulltext": false,
+      "reason": "No body file on disk — the surname 'Jumper' does not appear in any candidate filename; nothing under the DOI slug 10.1038_s41586-021-03819-2.",
+      "note_file_if_any": null
+    },
+    {
+      "n": 36,
+      "ident": "doi:10.1038/s41592-022-01488-1",
+      "authors_short": "Mirdita+ (ColabFold)",
+      "held_fulltext": false,
+      "reason": "No body file on disk — the ColabFold DOI slug (s41592-022-01488) is not represented; no colabfold-* filename exists.",
+      "note_file_if_any": null
+    },
+    {
+      "n": 38,
+      "ident": "doi:10.1016/j.jmb.2010.10.030",
+      "authors_short": "North+ (CDR clusters)",
+      "held_fulltext": false,
+      "reason": "No body file on disk — only a 1295-word note; the paper's own body is not held.",
+      "note_file_if_any": "north-cdr-canonical-clusters.md"
+    },
+    {
+      "n": 50,
+      "ident": "doi:10.1038/s41467-018-04964-5",
+      "authors_short": "Steinegger+Söding (MMseqs2)",
+      "held_fulltext": false,
+      "reason": "No body file on disk — MMseqs2 DOI slug (s41467-018-04964) not represented; no mmseqs/steinegger filename holds the paper body.",
+      "note_file_if_any": null
+    },
+    {
+      "n": 55,
+      "ident": "doi:10.1016/j.cell.2024.01.034",
+      "authors_short": "Tsai+ (GlycoSHIELD-Cell)",
+      "held_fulltext": false,
+      "reason": "No body file on disk that IS the Cell 2024 paper. glycoshield-preprint.md is Gecht et al. 2021 bioRxiv (ref #21) — a different paper by the GlycoSHIELD group. Zero body file for Tsai et al. 2024 Cell.",
+      "note_file_if_any": "glycoshield.md"
+    },
+    {
+      "n": 58,
+      "ident": "doi:10.1038/s41592-019-0686-2",
+      "authors_short": "Virtanen+ (SciPy)",
+      "held_fulltext": false,
+      "reason": "No body file on disk — the SciPy DOI slug (s41592-019-0686) is not represented.",
+      "note_file_if_any": null
+    },
+    {
+      "n": 62,
+      "ident": "doi:10.1038/nmeth.1618",
+      "authors_short": "Wong (Colour blindness)",
+      "held_fulltext": false,
+      "reason": "No body file on disk AND not scientific foundation (colour-blindness / figure design). The user's contract adjudication earmarks this entry for erasure.",
+      "note_file_if_any": null
+    }
+  ]
+}

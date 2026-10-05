@@ -1,0 +1,275 @@
+\chapter{\bi{Sensitivity, local identifiability and uncertainty propagation}{Чувствительность, локальная идентифицируемость и перенос неопределённости}}\label{app:sensitivity-identifiability}
+\chaptermark{\bi{Sensitivity and identifiability}{Чувствительность и идентифицируемость}}
+
+\section{\bi{Parameters, observables and an identifiability map}{Параметры, наблюдаемые величины и отображение идентифицируемости}}
+
+\bi{Let $\theta\in\Theta\subseteq\R^p$ denote a finite vector of scientific or numerical parameters: guidance gains, utility scales, contact-cost coefficients or calibration parameters. Let
+\begin{equation}\label{eq:observable-map}
+ h(\theta)=\E_\theta T(X)\in\R^r
+\end{equation}
+collect declared population observables. An empirical estimate of $h$ can be noisy even when the deterministic map is injective. Conversely, arbitrarily precise measurement cannot identify two parameters that give the same $h$. Structural identifiability concerns the map; practical identifiability also concerns noise, design and sample size.}{Пусть $\theta\in\Theta\subseteq\R^p$ является конечным вектором научных или численных параметров: коэффициентов управления, масштабов полезности, коэффициентов стоимости контактов или параметров калибровки. Определим заданные популяционные наблюдаемые величины
+\begin{equation}\label{eq:observable-map-ru}
+ h(\theta)=\E_\theta T(X)\in\R^r.
+\end{equation}
+Эмпирическая оценка $h$ может быть шумной даже при инъективном детерминированном отображении. Напротив, сколь угодно точное измерение не различит два параметра с одинаковым $h$. Структурная идентифицируемость относится к отображению; практическая дополнительно зависит от шума, плана и размера выборки.}
+
+\begin{definition}[\bi{Local identifiability}{Локальная идентифицируемость}]\label{def:local-identifiability}
+\bi{A parameter $\theta_0$ is locally identifiable through $h$ if a neighbourhood $U$ of $\theta_0$ exists such that $h(\theta)=h(\theta_0)$ and $\theta\in U$ imply $\theta=\theta_0$.}{Параметр $\theta_0$ локально идентифицируем через $h$, если существует окрестность $U$ точки $\theta_0$, в которой равенства $h(\theta)=h(\theta_0)$ и $\theta\in U$ влекут $\theta=\theta_0$.}
+\end{definition}
+
+\begin{theorem}[\bi{Full-column-rank sufficient condition}{Достаточное условие полного столбцового ранга}]\label{thm:local-identifiability-rank}
+\bi{Suppose $h:\R^p\to\R^r$ is continuously differentiable near $\theta_0$, $r\ge p$, and its Jacobian $J_h(\theta_0)$ has column rank $p$. Then $\theta_0$ is locally identifiable through $h$.}{Пусть $h:\R^p\to\R^r$ непрерывно дифференцируема вблизи $\theta_0$, $r\ge p$, а её якобиан $J_h(\theta_0)$ имеет столбцовый ранг $p$. Тогда $\theta_0$ локально идентифицируем через $h$.}
+\end{theorem}
+\begin{proof}
+\bi{Full column rank means that some $p$ rows of $J_h(\theta_0)$ form a nonsingular square matrix. Let $\widetilde h$ retain the corresponding $p$ components of $h$. The inverse-function theorem makes $\widetilde h$ one-to-one on a neighbourhood of $\theta_0$. Equality of the full $h$ implies equality of $\widetilde h$, hence equality of the parameters in that neighbourhood.}{Полный столбцовый ранг означает, что некоторые $p$ строк $J_h(\theta_0)$ образуют невырожденную квадратную матрицу. Пусть $\widetilde h$ сохраняет соответствующие $p$ компонент $h$. Теорема об обратной функции делает $\widetilde h$ взаимно однозначной в окрестности $\theta_0$. Равенство полного $h$ влечёт равенство $\widetilde h$, а значит, равенство параметров в этой окрестности.}
+\end{proof}
+
+\bi{The converse need not hold at a singular point: the scalar map $h(\theta)=\theta^3$ is injective near zero but has zero derivative there. The rank condition is sufficient and numerically useful, not necessary. A small singular value of $J_h$ indicates that a parameter combination changes the observables weakly to first order. It does not establish exact nonidentifiability.}{Обратное утверждение может нарушаться в сингулярной точке: скалярное отображение $h(\theta)=\theta^3$ инъективно вблизи нуля, но имеет там нулевую производную. Ранговое условие достаточно и полезно численно, но не необходимо. Малое сингулярное значение $J_h$ означает, что комбинация параметров слабо меняет наблюдаемые величины в первом порядке. Оно не устанавливает точную неидентифицируемость.}
+
+\section{\bi{Weighted information and parameter directions}{Взвешенная информация и направления параметров}}
+
+\bi{If an estimator $\widehat h$ has covariance $\Sigma_h\succ0$, the local weighted sensitivity matrix is
+\begin{equation}\label{eq:local-information}
+ \mathcal I_h(\theta)=J_h(\theta)^\top\Sigma_h^{-1}J_h(\theta).
+\end{equation}
+For a perturbation $\delta\theta$, the quadratic form
+\begin{equation}\label{eq:information-displacement}
+ \delta\theta^\top\mathcal I_h\delta\theta
+ =\|\Sigma_h^{-1/2}J_h\delta\theta\|_2^2
+\end{equation}
+is the squared first-order change in observables measured in their noise scale. The matrix $\mathcal I_h$ is a design information matrix for the chosen observables and covariance. It equals Fisher information only under a likelihood model whose score produces the same expression.}{Если оценка $\widehat h$ имеет ковариацию $\Sigma_h\succ0$, локальная взвешенная матрица чувствительности равна
+\begin{equation}\label{eq:local-information-ru}
+ \mathcal I_h(\theta)=J_h(\theta)^\top\Sigma_h^{-1}J_h(\theta).
+\end{equation}
+Для возмущения $\delta\theta$ квадратичная форма
+\begin{equation}\label{eq:information-displacement-ru}
+ \delta\theta^\top\mathcal I_h\delta\theta
+ =\|\Sigma_h^{-1/2}J_h\delta\theta\|_2^2
+\end{equation}
+является квадратом изменения наблюдаемых величин первого порядка в масштабе их шума. Это информационная матрица плана для выбранных наблюдаемых и ковариации. Она совпадает с информацией Фишера только в модели правдоподобия, чей градиент приводит к тому же выражению.}
+
+\begin{proposition}[\bi{Variance lower bound for a linearized inverse}{Нижняя граница дисперсии линеаризованной обратной задачи}]\label{prop:linear-inverse-cov}
+\bi{Under the local linear model
+\begin{equation}\label{eq:local-linear-observation}
+ \widehat h=h(\theta_0)+J_h(\theta-\theta_0)+\epsilon,
+ \qquad \E\epsilon=0,\quad\operatorname{Cov}(\epsilon)=\Sigma_h,
+\end{equation}
+with full-column-rank $J_h$, the generalized least-squares estimator has covariance
+\begin{equation}\label{eq:gls-covariance}
+ \operatorname{Cov}(\widehat\theta_{\mathrm{GLS}})
+ =(J_h^\top\Sigma_h^{-1}J_h)^{-1}.
+\end{equation}
+If the smallest eigenvalue of $\mathcal I_h$ approaches zero, the largest variance direction diverges.}{В локальной линейной модели
+\begin{equation}\label{eq:local-linear-observation-ru}
+ \widehat h=h(\theta_0)+J_h(\theta-\theta_0)+\epsilon,
+ \qquad \E\epsilon=0,\quad\operatorname{Cov}(\epsilon)=\Sigma_h,
+\end{equation}
+при полном столбцовом ранге $J_h$ ковариация обобщённой оценки наименьших квадратов равна
+\begin{equation}\label{eq:gls-covariance-ru}
+ \operatorname{Cov}(\widehat\theta_{\mathrm{GLS}})
+ =(J_h^\top\Sigma_h^{-1}J_h)^{-1}.
+\end{equation}
+Если минимальное собственное значение $\mathcal I_h$ стремится к нулю, максимальная дисперсия направления расходится.}
+\end{proposition}
+
+\bi{Adding one observable appends a row to $J_h$ and a covariance block to $\Sigma_h$. It improves information only if its sensitivity is not redundant after accounting for covariance. A highly precise assay of a duplicate observable can add less information than a noisier assay along a previously weak parameter direction. Experimental-design comparisons therefore inspect eigenvectors or singular vectors, not only the trace of $\mathcal I_h$.}{Добавление одной наблюдаемой величины добавляет строку к $J_h$ и ковариационный блок к $\Sigma_h$. Информация увеличивается только тогда, когда чувствительность не избыточна после учёта ковариации. Очень точное измерение дублирующего показателя может добавить меньше информации, чем более шумное измерение вдоль ранее слабого направления параметров. Поэтому сравнение планов анализирует собственные или сингулярные векторы, а не только след $\mathcal I_h$.}
+
+\section{\bi{Sensitivity equations for a continuous flow}{Уравнения чувствительности непрерывного потока}}
+
+\bi{Let the generated state solve
+\begin{equation}\label{eq:parametric-flow}
+ \dot q_t=v(q_t,t,\theta),\qquad q_0=q_0(\theta).
+\end{equation}
+When $v$ is differentiable, the sensitivity matrix $S_t=\partial q_t/\partial\theta\in\R^{D\times p}$ satisfies
+\begin{equation}\label{eq:forward-sensitivity}
+ \dot S_t=
+ \frac{\partial v}{\partial q}(q_t,t,\theta)S_t
+ \frac{\partial v}{\partial\theta}(q_t,t,\theta),
+ \qquad
+ S_0=\frac{\partial q_0}{\partial\theta}.
+\end{equation}
+For an endpoint observable $H(q_T,\theta)$,
+\begin{equation}\label{eq:endpoint-sensitivity}
+ \frac{\dd H}{\dd\theta}
+ =\frac{\partial H}{\partial q}S_T+\frac{\partial H}{\partial\theta}.
+\end{equation}
+Forward sensitivity is direct when $p$ is small.}{Пусть генерируемое состояние решает
+\begin{equation}\label{eq:parametric-flow-ru}
+ \dot q_t=v(q_t,t,\theta),\qquad q_0=q_0(\theta).
+\end{equation}
+При дифференцируемом $v$ матрица чувствительности $S_t=\partial q_t/\partial\theta\in\R^{D\times p}$ удовлетворяет
+\begin{equation}\label{eq:forward-sensitivity-ru}
+ \dot S_t=
+ \frac{\partial v}{\partial q}(q_t,t,\theta)S_t
+ \frac{\partial v}{\partial\theta}(q_t,t,\theta),
+ \qquad
+ S_0=\frac{\partial q_0}{\partial\theta}.
+\end{equation}
+Для конечной наблюдаемой величины $H(q_T,\theta)$
+\begin{equation}\label{eq:endpoint-sensitivity-ru}
+ \frac{\dd H}{\dd\theta}
+ =\frac{\partial H}{\partial q}S_T+\frac{\partial H}{\partial\theta}.
+\end{equation}
+Прямая чувствительность удобна при малом $p$.}
+
+\begin{theorem}[\bi{Continuous adjoint identity}{Тождество непрерывного сопряжённого метода}]\label{thm:continuous-adjoint}
+\bi{Let $H=H(q_T,\theta)+\int_0^TL(q_t,t,\theta)\dd t$ be a scalar objective along the continuous generative trajectory~\cite{ffjord}. Define the row adjoint $a_t$ backward by
+\begin{equation}\label{eq:adjoint-equation}
+ -\dot a_t=a_t\frac{\partial v}{\partial q}
+ +\frac{\partial L}{\partial q},
+ \qquad a_T=\frac{\partial H(q_T,\theta)}{\partial q_T}.
+\end{equation}
+Then
+\begin{equation}\label{eq:adjoint-gradient}
+ \frac{\dd H}{\dd\theta}
+ =a_0\frac{\partial q_0}{\partial\theta}
+ +\frac{\partial H(q_T,\theta)}{\partial\theta}
+ +\int_0^T\left(
+ a_t\frac{\partial v}{\partial\theta}
+ +\frac{\partial L}{\partial\theta}
+ \right)\dd t.
+\end{equation}}{Пусть $H=H(q_T,\theta)+\int_0^TL(q_t,t,\theta)\dd t$ --- скалярный критерий вдоль траектории непрерывной генеративной динамики~\cite{ffjord}. Определим строковый сопряжённый вектор обратным уравнением
+\begin{equation}\label{eq:adjoint-equation-ru}
+ -\dot a_t=a_t\frac{\partial v}{\partial q}
+ +\frac{\partial L}{\partial q},
+ \qquad a_T=\frac{\partial H(q_T,\theta)}{\partial q_T}.
+\end{equation}
+Тогда
+\begin{equation}\label{eq:adjoint-gradient-ru}
+ \frac{\dd H}{\dd\theta}
+ =a_0\frac{\partial q_0}{\partial\theta}
+ +\frac{\partial H(q_T,\theta)}{\partial\theta}
+ +\int_0^T\left(
+ a_t\frac{\partial v}{\partial\theta}
+ +\frac{\partial L}{\partial\theta}
+ \right)\dd t.
+\end{equation}}
+\end{theorem}
+\begin{proof}
+\bi{Differentiate $H$ using~\eqref{eq:forward-sensitivity}. Add zero in the form
+$\int_0^Ta_t\{(\partial_qv)S_t+\partial_\theta v-\dot S_t\}\dd t$.
+Integrate $-a_t\dot S_t$ by parts. The terminal term combines with $\partial_qH\,S_T$ through the boundary condition, the initial term gives $a_0S_0$, and the choice~\eqref{eq:adjoint-equation} cancels every coefficient of $S_t$. The remaining terms are~\eqref{eq:adjoint-gradient}.}{Продифференцируем $H$ с использованием~\eqref{eq:forward-sensitivity-ru}. Добавим нуль в форме
+$\int_0^Ta_t\{(\partial_qv)S_t+\partial_\theta v-\dot S_t\}\dd t$.
+Проинтегрируем $-a_t\dot S_t$ по частям. Конечный член объединяется с $\partial_qH\,S_T$ по граничному условию, начальный даёт $a_0S_0$, а выбор~\eqref{eq:adjoint-equation-ru} сокращает все коэффициенты при $S_t$. Оставшиеся члены совпадают с~\eqref{eq:adjoint-gradient-ru}.}
+\end{proof}
+
+\bi{The continuous adjoint differentiates the exact ODE. A discrete solver with adaptive steps defines a discrete computation whose automatic derivative can differ through step acceptance, interpolation and events. A gradient check compares forward sensitivities, the continuous adjoint and finite differences on a smooth small problem. Agreement there supports the implementation; it does not validate gradients across discontinuous hard gates.}{Непрерывный сопряжённый метод дифференцирует точное ОДУ. Дискретный адаптивный решатель задаёт дискретное вычисление, производная которого может отличаться из-за принятия шагов, интерполяции и событий. Проверка градиента сравнивает прямую чувствительность, непрерывный сопряжённый метод и конечные разности на малой гладкой задаче. Согласие поддерживает реализацию, но не валидирует градиенты через разрывные жёсткие шлюзы.}
+
+\section{\bi{Local and global sensitivity}{Локальная и глобальная чувствительность}}
+
+\bi{The derivative $\partial h/\partial\theta_j$ is local and unit dependent. A dimensionless elasticity is
+\begin{equation}\label{eq:elasticity}
+ E_{kj}=\frac{\theta_j}{h_k}\frac{\partial h_k}{\partial\theta_j},
+\end{equation}
+when both denominator values are nonzero and their signs make the ratio interpretable. Standardized derivatives can also use declared parameter and outcome scales instead of the realized values. Ranking parameters by a derivative at one point can change elsewhere in a nonlinear model.}{Производная $\partial h/\partial\theta_j$ локальна и зависит от единиц. Безразмерная эластичность равна
+\begin{equation}\label{eq:elasticity-ru}
+ E_{kj}=\frac{\theta_j}{h_k}\frac{\partial h_k}{\partial\theta_j},
+\end{equation}
+если оба знаменателя ненулевые и их знаки допускают такую интерпретацию. Стандартизованные производные могут использовать заданные масштабы параметров и исходов вместо фактических значений. Ранжирование параметров по производной в одной точке может измениться в другой области нелинейной модели.}
+
+\bi{For a random parameter vector $\Theta$ and scalar output $Y=f(\Theta)$ with independent components, total variance can be decomposed into main and interaction contributions. A first-order Sobol ratio is
+\begin{equation}\label{eq:sobol-first}
+ S_j=\frac{\operatorname{Var}\{\E(Y\mid\Theta_j)\}}{\operatorname{Var}(Y)},
+\end{equation}
+and the total-effect ratio is
+\begin{equation}\label{eq:sobol-total}
+ S_{T_j}=\frac{\E\{\operatorname{Var}(Y\mid\Theta_{-j})\}}{\operatorname{Var}(Y)}.
+\end{equation}
+These ratios depend on the complete input distribution. Correlated parameters require another decomposition or a conditional interpretation; inserting correlated samples into independent-input formulas changes their meaning.}{Для случайного вектора параметров $\Theta$ и скалярного выхода $Y=f(\Theta)$ с независимыми компонентами полная дисперсия раскладывается на главные эффекты и взаимодействия. Индекс Соболя первого порядка равен
+\begin{equation}\label{eq:sobol-first-ru}
+ S_j=\frac{\operatorname{Var}\{\E(Y\mid\Theta_j)\}}{\operatorname{Var}(Y)},
+\end{equation}
+а индекс полного эффекта равен
+\begin{equation}\label{eq:sobol-total-ru}
+ S_{T_j}=\frac{\E\{\operatorname{Var}(Y\mid\Theta_{-j})\}}{\operatorname{Var}(Y)}.
+\end{equation}
+Эти отношения зависят от полного распределения входов. Коррелированные параметры требуют другого разложения или условной интерпретации; подстановка коррелированных образцов в формулы для независимых входов меняет их смысл.}
+
+\section{\bi{Uncertainty through a threshold and a fixed-size selector}{Неопределённость через порог и отбор фиксированного размера}}
+
+\bi{Smooth delta-method propagation fails at an admission indicator
+\begin{equation}\label{eq:threshold-indicator}
+ A=\mathbf1\{S\ge\tau\}.
+\end{equation}
+If the score has distribution function $F_S$, then $\Prob(A=1)=1-F_S(\tau^-)$ and a perturbation in $\tau$ changes admission according to the score mass near the threshold. When $S$ has density $f_S$ continuous at $\tau$,
+\begin{equation}\label{eq:threshold-derivative}
+ \frac{\dd}{\dd\tau}\Prob(S\ge\tau)=-f_S(\tau).
+\end{equation}
+A high density at the threshold makes yield sensitive even if the calibrated score itself has small mean error.}{Гладкий дельта-метод неприменим к индикатору допуска
+\begin{equation}\label{eq:threshold-indicator-ru}
+ A=\mathbf1\{S\ge\tau\}.
+\end{equation}
+Если оценка имеет функцию распределения $F_S$, то $\Prob(A=1)=1-F_S(\tau^-)$, а возмущение $\tau$ меняет допуск в зависимости от массы оценок вблизи порога. Если $S$ имеет плотность $f_S$, непрерывную в $\tau$,
+\begin{equation}\label{eq:threshold-derivative-ru}
+ \frac{\dd}{\dd\tau}\Prob(S\ge\tau)=-f_S(\tau).
+\end{equation}
+Высокая плотность на пороге делает выход чувствительным даже при малой средней ошибке калиброванной оценки.}
+
+\bi{A fixed-size selector is discontinuous at score ties and near-ties. Let sorted scores satisfy $S_{(1)}\ge\cdots\ge S_{(M)}$ and select the first $N$. The selection margin is
+\begin{equation}\label{eq:selection-margin}
+ \Delta_{\mathrm{sel}}=S_{(N)}-S_{(N+1)}.
+\end{equation}
+If every score perturbation obeys $|\delta S_i|<\Delta_{\mathrm{sel}}/2$, the selected set is unchanged. When the margin is small, bootstrap or posterior score draws propagate selection uncertainty by rerunning the complete selector. Reporting uncertainty only for scores conditional on one selected set omits this boundary variation.}{Отбор фиксированного размера разрывен при равных и близких оценках. Пусть $S_{(1)}\ge\cdots\ge S_{(M)}$, а выбираются первые $N$. Запас отбора равен
+\begin{equation}\label{eq:selection-margin-ru}
+ \Delta_{\mathrm{sel}}=S_{(N)}-S_{(N+1)}.
+\end{equation}
+Если каждое возмущение оценки удовлетворяет $|\delta S_i|<\Delta_{\mathrm{sel}}/2$, выбранное множество не меняется. При малом запасе бутстреп или апостериорные выборки оценок переносят неопределённость повторным запуском полного селектора. Неопределённость оценок при условии одного выбранного множества пропускает эту граничную вариацию.}
+
+\begin{proposition}[\bi{Stability of a top-$N$ set}{Устойчивость множества top-$N$}]\label{prop:topn-stability}
+\bi{Under the strict margin $\Delta_{\mathrm{sel}}>0$, if $\|\delta S\|_\infty<\Delta_{\mathrm{sel}}/2$, every originally selected score remains greater than every originally unselected score after perturbation. Hence the top-$N$ set is unchanged.}{При строгом запасе $\Delta_{\mathrm{sel}}>0$, если $\|\delta S\|_\infty<\Delta_{\mathrm{sel}}/2$, каждая изначально выбранная оценка после возмущения остаётся больше каждой невыбранной. Поэтому множество top-$N$ не меняется.}
+\end{proposition}
+\begin{proof}
+\bi{For selected $i$ and unselected $j$, $S_i-S_j\ge\Delta_{\mathrm{sel}}$. After perturbation,
+$(S_i+\delta S_i)-(S_j+\delta S_j)
+\ge\Delta_{\mathrm{sel}}-2\|\delta S\|_\infty>0$.}{Для выбранного $i$ и невыбранного $j$ выполнено $S_i-S_j\ge\Delta_{\mathrm{sel}}$. После возмущения
+$(S_i+\delta S_i)-(S_j+\delta S_j)
+\ge\Delta_{\mathrm{sel}}-2\|\delta S\|_\infty>0$.}
+\end{proof}
+
+\section{\bi{Distributional perturbations and bounded observables}{Возмущения распределения и ограниченные наблюдаемые}}
+
+\begin{proposition}[\bi{Total-variation sensitivity}{Чувствительность по полной вариации}]\label{prop:tv-sensitivity}
+\bi{If probability laws $P$ and $Q$ satisfy $\operatorname{TV}(P,Q)\le\delta$ and a measurable observable obeys $a\le T\le b$, then
+\begin{equation}\label{eq:tv-expectation-bound}
+ |\E_PT-\E_QT|\le(b-a)\delta.
+\end{equation}}{Если вероятностные законы $P$ и $Q$ удовлетворяют $\operatorname{TV}(P,Q)\le\delta$, а измеримая наблюдаемая величина ограничена как $a\le T\le b$, то
+\begin{equation}\label{eq:tv-expectation-bound-ru}
+ |\E_PT-\E_QT|\le(b-a)\delta.
+\end{equation}}
+\end{proposition}
+\begin{proof}
+\bi{Scale $T$ to $f=(T-a)/(b-a)\in[0,1]$. The variational definition of total variation gives $|\E_Pf-\E_Qf|\le\delta$. Multiply by $b-a$.}{Масштабируем $T$ до $f=(T-a)/(b-a)\in[0,1]$. Вариационное определение полной вариации даёт $|\E_Pf-\E_Qf|\le\delta$. Умножим на $b-a$.}
+\end{proof}
+
+\bi{For a Lipschitz observable on a metric state space, a Wasserstein distance supplies a different bound:
+\begin{equation}\label{eq:wasserstein-observable}
+ |\E_PT-\E_QT|\le L_TW_1(P,Q).
+\end{equation}
+The statement requires $T$ to be $L_T$-Lipschitz under the same ground metric used by $W_1$. A binary hard gate is generally not Lipschitz across its boundary. A smoothed gate can satisfy the inequality, but it then evaluates a different observable. Distributionally robust optimization makes the ground cost and radius part of the scientific specification~\cite{wasserstein-dro}.}{Для липшицевой наблюдаемой на метрическом пространстве состояний расстояние Вассерштейна даёт другую границу:
+\begin{equation}\label{eq:wasserstein-observable-ru}
+ |\E_PT-\E_QT|\le L_TW_1(P,Q).
+\end{equation}
+Утверждение требует, чтобы $T$ была $L_T$-липшицевой относительно той же основной метрики, что используется в $W_1$. Бинарный жёсткий шлюз обычно не липшицев на границе. Сглаженный шлюз может удовлетворять неравенству, но оценивает другую наблюдаемую величину. В распределительно-робастной оптимизации основная стоимость и радиус входят в научную спецификацию~\cite{wasserstein-dro}.}
+
+\begin{table}[htbp]
+\centering
+\caption{\bi{Sensitivity object, scale and valid interpretation.}{Объект чувствительности, масштаб и корректная интерпретация.}}\label{tab:sensitivity-objects}
+\begin{tabularx}{\textwidth}{P{.24\textwidth} P{.29\textwidth} X}
+\hline
+\bi{Object}{Объект}&\bi{Scale}{Масштаб}&\bi{Interpretation}{Интерпретация}\\
+\hline
+$J_h$&\bi{Infinitesimal parameter change}{Бесконечно малое изменение параметра}&\bi{Local observable response; rank gives a sufficient local-identifiability condition}{Локальный отклик; ранг даёт достаточное условие локальной идентифицируемости}\\
+$\mathcal I_h$&\bi{Observable change relative to covariance}{Изменение наблюдаемых относительно ковариации}&\bi{Practical parameter directions for one design}{Практические направления параметров для одного плана}\\
+$S_t$&\bi{One realized flow trajectory}{Одна фактическая траектория потока}&\bi{Derivative of state with respect to declared parameters}{Производная состояния по заданным параметрам}\\
+$S_j,S_{T_j}$&\bi{Full input distribution}{Полное распределение входов}&\bi{Variance contribution under independent-input assumptions}{Вклад в дисперсию при независимых входах}\\
+$\Delta_{\mathrm{sel}}$&\bi{One candidate pool}{Один пул кандидатов}&\bi{Deterministic stability radius of its top-$N$ set}{Детерминированный радиус устойчивости множества top-$N$}\\
+$\operatorname{TV},W_1$&\bi{Two probability laws}{Два вероятностных закона}&\bi{Expectation sensitivity for bounded or Lipschitz observables}{Чувствительность ожидания ограниченных или липшицевых наблюдаемых}\\
+\hline
+\end{tabularx}
+\end{table}
+
+\bi{The scale column in \tabref{tab:sensitivity-objects} prevents a local parameter derivative from being read as a global uncertainty interval.}{Столбец масштаба в \tabref{tab:sensitivity-objects} не позволяет принять локальную производную по параметру за глобальный интервал неопределённости.}
+
+\begin{interpretation}{\bi{Identifiability precedes parameter confidence}{Идентифицируемость предшествует уверенности в параметрах}}
+\bi{A narrow numerical optimiser tolerance cannot make a weak parameter direction identifiable. The observable map, assay covariance and experimental design determine the information available about that direction. Omniverso reports parameter uncertainty only after checking the local sensitivity spectrum and showing how the selected observables constrain the declared parameters.}{Малый численный допуск оптимизатора не делает слабое направление параметров идентифицируемым. Доступная информация определяется отображением наблюдаемых, ковариацией измерений и планом эксперимента. Omniverso сообщает неопределённость параметров после проверки локального спектра чувствительности и показывает, как выбранные наблюдаемые ограничивают заявленные параметры.}
+\end{interpretation}

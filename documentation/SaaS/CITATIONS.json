@@ -1,0 +1,70 @@
+{
+  "section": "SaaS",
+  "vancouver_style": true,
+  "created_utc": "2026-08-27",
+  "note": "All comparator claims cite live fetches. Full pages saved under SaaS/_evidence/ for byte-for-byte verification.",
+  "references": [
+    {
+      "label": "Tamarind Bio home page",
+      "url": "https://www.tamarind.bio/",
+      "resolver": "urllib fetch",
+      "verified_utc": "2026-08-27",
+      "local_evidence": "Omniverso-production-11/SaaS/_evidence/tamarind_home.txt",
+      "verified_claims": [
+        "AI Infrastructure for Biotech R&D — page title",
+        "Tool catalogue including AlphaFold, RFdiffusion, MPNN, GROMACS, Boltz, Chai-1, TAP2, ADMET, and ~100 more",
+        "SOC 2 compliant, secure cloud",
+        "You own your inputs and their derivatives, we provide the software",
+        "Handles high performance compute, parallelisation, and GPU orchestration for the user",
+        "Supporting 10,000+ scientists"
+      ]
+    },
+    {
+      "label": "Tamarind Bio pricing page",
+      "url": "https://www.tamarind.bio/pricing",
+      "resolver": "urllib fetch",
+      "verified_utc": "2026-08-27",
+      "local_evidence": "Omniverso-production-11/SaaS/_evidence/tamarind_pricing.txt",
+      "verified_claims": [
+        "Free tier: 10 Jobs Per Month, Access to All Models, Unlimited Job Data Storage, Email Support, Job Runtime Limits",
+        "Premium tier: Massive Scale, Unlimited Job Runtime, Open API Access, Org-Wide Admin Controls, High Priority Support",
+        "Enterprise tier: Custom Model Hosting, Custom Security Audits, SLA Agreement, SAML SSO",
+        "Academic Plan additional jobs per month with university/government/non-profit email requirement",
+        "Uses Cases listed: Antibody Design, Enzyme Engineering, Peptide Discovery, Small Molecule"
+      ]
+    },
+    {
+      "label": "Neurosnap home page",
+      "url": "https://neurosnap.ai/",
+      "resolver": "urllib fetch",
+      "verified_utc": "2026-08-27",
+      "local_evidence": "Omniverso-production-11/SaaS/_evidence/neurosnap_home.txt",
+      "verified_claims": [
+        "Powering Discovery Across Biology, Chemistry & Materials — hero copy",
+        "Trusted by labs at 5,000+ organizations across 50+ countries",
+        "50,000+ Scientists Globally / 100+ Recent Citations / 1,000,000+ Jobs Submitted",
+        "Pay As You Go $1.00 per credit ($0.90 for verified academics)",
+        "Standard $13.99/month (14 credits, 14 parallel jobs)",
+        "Academic $24.99/month (25 credits, 30 parallel jobs)",
+        "Professional $129.99/month (75 credits, 60 parallel jobs)",
+        "Enterprise tier is Contact Us pricing with commercial license and unlimited users",
+        "API example: POST https://neurosnap.ai/api/job/submit/<tool> with X-API-KEY header",
+        "we do not share data with any third parties",
+        "You do. Neurosnap does not claim ownership of any intellectual property or royalties from your results."
+      ]
+    },
+    {
+      "label": "Neurosnap documentation home",
+      "url": "https://neurosnap.ai/docs/",
+      "resolver": "urllib fetch",
+      "verified_utc": "2026-08-27",
+      "local_evidence": "Omniverso-production-11/SaaS/_evidence/neurosnap_docs.txt",
+      "verified_claims": [
+        "Version 2026.8.3 documentation",
+        "Neurosnap combines a production web application for AI-native molecular discovery with a Python package",
+        "Core platform areas: Services, Use Cases, NeuroFold, API, Security",
+        "Neurosnap SDK is the official Python package for working with Neurosnap programmatically"
+      ]
+    }
+  ]
+}

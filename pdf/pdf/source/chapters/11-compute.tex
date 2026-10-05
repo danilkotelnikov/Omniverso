@@ -1,0 +1,312 @@
+\chapter{\bi{Compute architecture and reproducible training}{Вычислительная архитектура и~воспроизводимое обучение}}\label{ch:compute}
+\section{\bi{Acquisition and execution roles}{Роли получения ресурсов и~исполнения}}
+\bi{Building robust and reproducible models begins with a clear separation of concerns: separating the messy reality of data acquisition from the rigorous discipline of model execution. The acquisition process is inherently interactive and dynamic—it reaches out across networks to download scientific source objects, verify identities and permissions, construct alignments, curate examples, and pack everything into immutable data shards. Finally, it builds a precise runtime image.
+
+Once the resources are prepared, the execution role takes over. Driven entirely by an immutable manifest, execution operates in a strictly isolated environment. It verifies every required object and performs training or evaluation without ever resolving mutable external names or making unrecorded network calls. By running these roles sequentially on a single machine—or physically separating them across different nodes—we establish a strong isolation boundary that guarantees the exact same run will produce the exact same results.}{Создание надёжных и~воспроизводимых моделей начинается с~чёткого разделения обязанностей: отделения хаотичной реальности сбора данных от строгой дисциплины исполнения моделей. Процесс сбора по своей природе интерактивен и~динамичен — он обращается к~сетям для загрузки научных исходных объектов, проверки их идентичности и~прав доступа, построения выравниваний, курирования примеров и~упаковки всего в~неизменяемые блоки данных (шарды). В~завершение он собирает точный образ среды выполнения.
+
+Когда ресурсы подготовлены, управление переходит к~роли исполнения. Руководствуясь исключительно неизменяемым манифестом, исполнение работает в~строго изолированной среде. Оно проверяет каждый необходимый объект и~выполняет обучение или оценку, никогда не обращаясь к~изменяемым внешним именам и~не совершая незарегистрированных сетевых вызовов. Последовательный запуск этих ролей на одной машине — или их физическое разделение на разных узлах — создаёт прочную границу изоляции, гарантирующую, что тот же самый запуск даст в~точности те же результаты.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[
+    scale=0.88, transform shape,
+    node distance=7mm and 9mm,
+    font=\sffamily\footnotesize,
+    enclave_box/.style={
+        draw=RuleGray!70, fill=PaleBlue!15, rounded corners=2mm, line width=0.6pt
+    },
+    sec_box/.style={
+        draw=InkBlue!85, fill=PaleBlue!45, line width=0.65pt,
+        rounded corners=1.2mm, align=center, text=black,
+        minimum height=12mm, text width=38mm, inner sep=3pt,
+        font=\sffamily\scriptsize
+    },
+    rec_box/.style={
+        sec_box, draw=InkTeal!85, fill=PaleTeal!50
+    },
+    gate_box/.style={
+        sec_box, draw=InkOchre!90, fill=PaleOchre!55
+    },
+    pipe_arr/.style={
+        -{Stealth[length=2mm,width=1.5mm]},
+        draw=InkBlue!85, line width=0.8pt
+    }
+]
+
+% Background Enclaves
+\draw[enclave_box, fill=PaleBlue!18] (-0.3, 2.2) rectangle (4.6, -4.5);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=InkBlue!90] at (-0.1, 2.1) {
+    \bi{Acquisition Enclave (Interactive/External)}{Контур сбора (Интерактивный)}
+};
+
+\draw[enclave_box, fill=PaleTeal!18] (11.0, 2.2) rectangle (15.9, -4.5);
+\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=InkTeal!90] at (11.2, 2.1) {
+    \bi{Execution Enclave (Isolated/Deterministic)}{Контур исполнения (Изолированный)}
+};
+
+% Nodes - Acquisition Enclave
+\node[rec_box] (raw) at (2.15, 1.0) {
+    \icondatabase\quad\textbf{\bi{Scientific Sources}{Научные источники}}\\
+    \tiny\bi{PDB, UniProt, OAS, SAbDab}{PDB, UniProt, OAS, SAbDab}\\
+    \tiny\color{black!70}\bi{Network-enabled retrieval}{Сетевая загрузка}
+};
+
+\node[rec_box] (curate) at (2.15, -0.9) {
+    \textbf{\bi{Curation \& Alignment}{Курирование и выравнивание}}\\
+    \tiny\bi{IMGT numbering, paired masks}{Нумерация IMGT, маски цепей}\\
+    \tiny\color{black!70}\bi{Redundancy filtering}{Фильтрация избыточности}
+};
+
+\node[rec_box] (shards) at (2.15, -2.8) {
+    \textbf{\bi{Immutable Shards}{Неизменяемые шарды}}\\
+    \tiny\bi{Content digest: SHA-256}{Хеш содержимого: SHA-256}\\
+    \tiny\color{black!70}\bi{Read-only byte packaging}{Блоки только для чтения}
+};
+
+% Center: Boundary & Manifest Verification
+\node[gate_box, text width=42mm] (manifest) at (7.8, -0.9) {
+    \iconshieldcheck\quad\textbf{\bi{Manifest Admission Gate}{Шлюз допуска манифеста}}\\
+    \tiny\bi{Cryptographic stack lock}{Фиксация стека}\\
+    \tiny\bi{Pinned seeds, resource limits}{Затравки, лимиты ресурсов}\\
+    \tiny\codeid{CampaignManifest.verify()}
+};
+
+% Enclave Separator Lines
+\draw[Crimson!75, line width=1.1pt, dashed] (5.2, 2.3) -- (5.2, -4.6)
+    node[pos=0.04, right, font=\tiny\bfseries\sffamily, text=Crimson!90] {\bi{AIR-GAP / NO NETWORK}{ИЗОЛЯЦИЯ СЕТИ}};
+\draw[InkTeal!75, line width=1.1pt, dashed] (10.4, 2.3) -- (10.4, -4.6)
+    node[pos=0.04, left, font=\tiny\bfseries\sffamily, text=InkTeal!90] {\bi{READ-ONLY MOUNT}{ТОЛЬКО ЧТЕНИЕ}};
+
+% Nodes - Execution Enclave
+\node[sec_box] (train) at (13.45, 1.0) {
+    \iconserver\quad\textbf{\bi{Training \& Assembly}{Обучение и сборка}}\\
+    \tiny\bi{Exact $16P/G$ state memory}{Память $16P/G$}\\
+    \tiny\color{black!70}\bi{FP32 / BF16 mixed-precision}{Смешанная точность}
+};
+
+\node[sec_box] (sample) at (13.45, -0.9) {
+    \textbf{\bi{Sampling \& Judging}{Генерация и оценка}}\\
+    \tiny\bi{Dual-clock transport, UOT}{Двухшкальный перенос, UOT}\\
+    \tiny\color{black!70}\bi{Deterministic pseudo-randomness}{Детерминированный ПСЧ}
+};
+
+\node[sec_box] (replay) at (13.45, -2.8) {
+    \textbf{\bi{Replay Verification}{Проверка воспроизводимости}}\\
+    \tiny\bi{Bitwise identical tensors}{Побитовая идентичность}\\
+    \tiny\color{black!70}\bi{Immutable provenance record}{Запись родословной}
+};
+
+% Connections
+\draw[pipe_arr] (raw) -- (curate);
+\draw[pipe_arr] (curate) -- (shards);
+\draw[pipe_arr] (shards.east) -- node[above, font=\tiny\sffamily, text=InkBlue!90]{\bi{sealed digest}{хеш}} (manifest.south west);
+\draw[pipe_arr] (manifest.north east) -- node[above, font=\tiny\sffamily, text=InkTeal!90]{\bi{authorized}{допуск}} (train.west);
+\draw[pipe_arr] (manifest) -- (sample.west);
+\draw[pipe_arr] (manifest.south east) -- (replay.west);
+\draw[pipe_arr] (train) -- (sample);
+\draw[pipe_arr] (sample) -- (replay);
+
+\end{tikzpicture}
+\caption[\bi{Manifest-verified compute handoff and execution boundaries}{Передача вычислений с~проверкой манифеста и границы исполнения}]{\bi{Cryptographic isolation between data acquisition and deterministic model execution. Scientific object identities cross the air-gap boundary exclusively through a signed \codeid{CampaignManifest}. Downstream compute operates strictly offline with read-only mounts, guaranteeing bitwise reproducibility of weights and generated candidates.}{Криптографическая изоляция между сбором данных и детерминированным исполнением моделей. Идентичности научных объектов пересекают сетевую границу исключительно через подписанный манифест \codeid{CampaignManifest}. Вычислительный контур работает строго автономно с монтированием только для чтения, гарантируя побитовую воспроизводимость весов и сгенерированных кандидатов.}}\label{fig:compute}
+\end{figure}
+
+\bi{To support predictable capacity planning, we define two baseline resource envelopes. Profile A consolidates both roles on a single node equipped with two 40~GB A100 accelerators and 512~GB of host memory. Profile B splits the workload: a CPU-only host with 512~GB of memory handles the heavy lifting of acquisition, while a dedicated execution node—housing four 40~GB A100 accelerators and 192~GB of host memory—takes on the rigorous compute. In either profile, admission logic independently measures storage capacity, interconnect bandwidth, and the memory available after runtime initialisation to ensure the system never overcommits.}{Для предсказуемого планирования мощностей мы определяем два базовых профиля ресурсов. Профиль A объединяет обе роли на одном узле, оснащённом двумя ускорителями A100 по 40~GB и~512~GB оперативной памяти. Профиль B разделяет нагрузку: CPU-узел с~512~GB памяти берёт на себя ресурсоёмкий сбор данных, а~выделенный узел исполнения — с~четырьмя A100 по 40~GB и~192~GB оперативной памяти — берёт на себя строгие вычисления. В~любом профиле логика допуска независимо измеряет ёмкость хранилища, пропускную способность межсоединений и~память, доступную после инициализации среды, чтобы система никогда не превышала своих лимитов.}
+
+\section{\bi{Training memory from tensor ownership}{Память обучения по владельцам тензоров}}
+\bi{Memory constraints often dictate the absolute upper limits of model capacity, especially when training state scales up. To understand these limits, we must track tensor ownership carefully. In our reference data-parallel profile, we keep parameters, gradients, and two Adam optimiser moments in robust FP32 precision, while allowing selected high-throughput operations to execute in BF16 arithmetic. 
+
+For a model with $P$ parameters, the persistent tensor payload demands approximately $16P$ bytes: $4P$ for the parameters themselves, $4P$ for the gradients, and $8P$ for the two optimiser moments. An additional FP32 master copy is only accounted for if the mixed-precision implementation explicitly allocates it. When scaling to a moderate $P=160\times10^6$ parameters, this base arithmetic yields around 2.56~GB of memory usage. Crucially, this figure only covers the persistent state—it does not yet account for the dynamic memory eaten up by forward activations, communication buffers, temporary workspace tensors, or the inevitable allocator fragmentation.\cite{mixed-precision,ddp,zero}}{Ограничения памяти часто диктуют абсолютные верхние пределы ёмкости моделей, особенно при росте состояния обучения. Чтобы понимать эти пределы, мы должны тщательно отслеживать владение тензорами. В~нашем опорном профиле параллелизма по данным (Data Parallelism) мы храним параметры, градиенты и~два момента оптимизатора Adam в~надежном формате FP32, разрешая при этом выполнение отдельных высокопроизводительных операций в~арифметике BF16.
+
+Для модели с~$P$ параметрами постоянная нагрузка тензоров требует примерно $16P$ байт: $4P$ для самих параметров, $4P$ для градиентов и~$8P$ для двух моментов оптимизатора. Дополнительная основная копия (master copy) в~FP32 учитывается только в~том случае, если реализация смешанной точности явно её выделяет. При масштабировании до умеренных $P=160\times10^6$ параметров этот базовый расчёт даёт около 2,56~GB используемой памяти. Важно отметить, что эта цифра покрывает лишь постоянное состояние — она ещё не учитывает динамическую память, поглощаемую прямыми активациями, коммуникационными буферами, временными рабочими тензорами или неизбежной фрагментацией аллокатора.\cite{mixed-precision,ddp,zero}}
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[t]{0.50\linewidth}
+\centering
+\textbf{\footnotesize (a) \bi{Persistent State Scaling ($16P/G$)}{Масштабирование постоянного состояния}}\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.8cm,
+    xlabel={\bi{Parameters $P$, millions}{Параметры $P$, млн}},
+    ylabel={\bi{Persistent state per GPU, GB}{Память на GPU, GB}},
+    legend pos=north west,
+    legend style={font=\tiny, fill=white, fill opacity=0.9, draw=RuleGray!60},
+    xmin=0, xmax=2000,
+    ymin=0, ymax=45,
+    grid=both,
+    grid style={dashed, RuleGray!30},
+    axis lines=left,
+    thick,
+    label style={font=\footnotesize},
+    tick label style={font=\tiny}
+]
+
+% 40 GB Physical limit
+\addplot[Crimson, line width=0.8pt, dashed] coordinates {(0, 40) (2000, 40)};
+\node[anchor=south east, font=\tiny\sffamily, text=Crimson!90] at (axis cs:1980, 40.5) {\bi{40 GB Physical Limit}{Лимит 40 GB}};
+
+% Shaded OOM zone
+\addplot[draw=none, fill=Crimson!10, opacity=0.7] coordinates {
+    (0, 40) (2000, 40) (2000, 45) (0, 45)
+};
+
+% Scaling curves from figures/data/memory.csv
+\addplot[InkBlue, thick] table[x=parameters,y=ddp,col sep=comma]{figures/data/memory.csv};
+\addlegendentry{\bi{Replicated ($G=1$)}{Репликация ($G=1$)}}
+
+\addplot[InkTeal, thick, dashed] table[x=parameters,y=shard2,col sep=comma]{figures/data/memory.csv};
+\addlegendentry{\bi{Sharded ($G=2$)}{Разбиение ($G=2$)}}
+
+\addplot[InkOchre, thick, dashdotted] table[x=parameters,y=shard4,col sep=comma]{figures/data/memory.csv};
+\addlegendentry{\bi{Sharded ($G=4$)}{Разбиение ($G=4$)}}
+
+% Reference model markers
+\addplot[only marks, mark=*, mark size=2pt, InkBlue] coordinates {(160, 2.56) (650, 10.4) (1500, 24.0)};
+\node[anchor=south west, font=\tiny\sffamily, text=InkBlue!90] at (axis cs:160, 2.8) {\bi{Base (160M)}{Base (160M)}};
+\node[anchor=south west, font=\tiny\sffamily, text=InkBlue!90] at (axis cs:650, 10.8) {\bi{ESM-2 (650M)}{ESM-2 (650M)}};
+\node[anchor=south west, font=\tiny\sffamily, text=InkBlue!90] at (axis cs:1500, 24.5) {\bi{Large (1.5B)}{Large (1.5B)}};
+
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\textbf{\footnotesize (b) \bi{Peak Allocation Breakdown ($P=650\text{M}$)}{Декомпозиция пиковой памяти}}\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.8cm,
+    ybar stacked,
+    bar width=6.5mm,
+    xlabel={\bi{Optimization Strategy}{Стратегия оптимизации}},
+    ylabel={\bi{Memory per device, GB}{Память на устройство, GB}},
+    symbolic x coords={DDP, BF16, ZeRO1, ZeRO2-Ckpt},
+    xtick=data,
+    x tick label style={font=\tiny, rotate=20, anchor=east},
+    ymin=0, ymax=45,
+    grid=both,
+    grid style={dashed, RuleGray!30},
+    axis lines=left,
+    label style={font=\footnotesize},
+    tick label style={font=\tiny},
+    legend pos=north east,
+    legend style={font=\tiny, fill=white, fill opacity=0.9, draw=RuleGray!60}
+]
+
+% Persistent Weights & Opt Moments
+\addplot[fill=InkBlue!80, draw=InkBlue] coordinates {
+    (DDP, 10.4) (BF16, 10.4) (ZeRO1, 3.9) (ZeRO2-Ckpt, 2.6)
+};
+\addlegendentry{\bi{Weights \& Moments}{Веса и моменты}}
+
+% Gradients
+\addplot[fill=InkTeal!75, draw=InkTeal] coordinates {
+    (DDP, 2.6) (BF16, 1.3) (ZeRO1, 1.3) (ZeRO2-Ckpt, 0.65)
+};
+\addlegendentry{\bi{Gradients}{Градиенты}}
+
+% Forward Activations
+\addplot[fill=InkOchre!75, draw=InkOchre] coordinates {
+    (DDP, 22.4) (BF16, 12.2) (ZeRO1, 12.2) (ZeRO2-Ckpt, 3.4)
+};
+\addlegendentry{\bi{Activations}{Активации}}
+
+% Workspace & Buffers
+\addplot[fill=BurgundySlate!60, draw=BurgundySlate] coordinates {
+    (DDP, 2.6) (BF16, 2.3) (ZeRO1, 1.8) (ZeRO2-Ckpt, 1.2)
+};
+\addlegendentry{\bi{Buffers \& Work}{Буферы}}
+
+% 40 GB Physical limit line
+\addplot[Crimson, line width=0.8pt, dashed, sharp plot] coordinates {
+    (DDP, 40) (ZeRO2-Ckpt, 40)
+};
+
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption[\bi{Persistent and dynamic training memory allocation}{Память постоянного состояния и динамического обучения}]{\bi{Training memory profiles across model scales and parallelism strategies. (a) Exact $16P/G$ persistent payload scaling on single ($G=1$), dual ($G=2$), and quad ($G=4$) GPU topologies relative to physical 40~GB A100 device limits. (b) Component allocation decomposition for a $P=650\times10^6$ model under standard data parallelism (DDP), mixed precision (BF16), ZeRO stage-1 optimizer sharding, and ZeRO stage-2 with activation recomputation, shrinking dynamic footprint to permit larger batch training.}{Профили памяти обучения по масштабам моделей и стратегиям параллелизма. (a) Точное масштабирование $16P/G$ постоянной памяти для конфигураций с 1, 2 и 4 GPU относительно физического лимита 40~GB ускорителя A100. (b) Декомпозиция компонентов памяти для модели с $P=650\times10^6$ параметров при стандартном DDP, смешанной точности (BF16), шардировании оптимизатора ZeRO-1 и ZeRO-2 с контрольными точками активаций, снижающими динамический след для масштабирования пакета.}}\label{fig:memory}
+\end{figure}
+
+\bi{Intermediate pair representations often dominate the dynamic memory footprint. Consider a tensor shaped $[800, 800, 256]$ allocated in BF16 arithmetic; it immediately demands $800 \times 800 \times 256 \times 2 = 327\,680\,000$ bytes (roughly 327~MB). Similarly, a float32 Predicted Aligned Error (PAE) matrix of shape $[800, 800]$ consumes $2\,560\,000$ bytes. Consequently, sequence length, Multiple Sequence Alignment (MSA) depth, and pair-channel width must be evaluated in separate qualification buckets to avoid Out-Of-Memory (OOM) failures.}{Промежуточные парные представления часто доминируют в~динамическом следе памяти. Рассмотрим тензор формы $[800, 800, 256]$, выделенный в~арифметике BF16; он немедленно требует $800 \times 800 \times 256 \times 2 = 327\,680\,000$ байт (около 327~MB). Аналогично, матрица ожидаемой ошибки выравнивания (PAE) в~формате float32 формы $[800, 800]$ занимает $2\,560\,000$ байт. Следовательно, длина последовательности, глубина множественного выравнивания (MSA) и~ширина парного канала должны оцениваться в~отдельных группах квалификации во избежание ошибок нехватки памяти (OOM).}
+
+\bi{Data-parallel training pairs one process per accelerator with a committed gradient-accumulation rule. The nominal global batch size is derived as $B_{\mathrm{global}} = G \cdot B_{\mathrm{micro}} \cdot A_{\mathrm{acc}}$; any final partial batch merely records its realised size without disrupting the schedule. In a steady state, communication buffers that alias gradient storage do not force an extra full gradient allocation. 
+
+Modern strategies keep this memory under control: Zero-Redundancy Optimizer (ZeRO) sharding shrinks selected persistent tensor classes, though all-gather operations can temporarily materialise full layers during computation. Activation checkpointing trades computation time for saved memory by discarding and recomputing forward activations, while hardware-aware attention algorithms further suppress the need to materialise gigantic intermediate attention matrices.\cite{ddp,zero,checkpointing,flashattention}}{Обучение с~параллелизмом по данным связывает один процесс с~каждым ускоритетелем и~использует фиксированное правило накопления градиентов. Номинальный глобальный размер пакета вычисляется как $B_{\mathrm{global}} = G \cdot B_{\mathrm{micro}} \cdot A_{\mathrm{acc}}$; любой последний неполный пакет просто фиксирует свой фактический размер, не нарушая расписание. В~установившемся режиме коммуникационные буферы, перекрывающиеся с~памятью градиентов, не требуют дополнительного выделения полного массива градиентов.
+
+Современные стратегии держат эту память под контролем: шардирование Zero-Redundancy Optimizer (ZeRO) сжимает выбранные классы постоянных тензоров, хотя операции коллективной сборки (all-gather) могут временно материализовывать полные слои во время вычислений. Сохранение контрольных точек активаций обменивает время вычислений на сэкономленную память путём отбрасывания и~повторного вычисления прямых активаций, а~аппаратно-оптимизированные алгоритмы внимания дополнительно снижают необходимость материализации гигантских промежуточных матриц внимания.\cite{ddp,zero,checkpointing,flashattention}}
+
+\begin{codebox}{\bi{Memory Overhead Estimation}{Оценка накладных расходов памяти}}{python}
+def estimate_persistent_memory(parameters_millions: float, 
+                               shards: int = 1) -> float:
+    """
+    Returns the persistent state memory in GB.
+    Parameters use 4 bytes, Gradients 4 bytes, Adam moments 8 bytes.
+    Total = 16 bytes per parameter.
+    """
+    P = parameters_millions * 1e6
+    bytes_per_param = 16.0
+    
+    total_bytes = P * bytes_per_param
+    sharded_bytes = total_bytes / shards
+    
+    return sharded_bytes / (1024 ** 3)
+
+# For 160M parameters, non-sharded
+print(f"{estimate_persistent_memory(160, 1):.2f} GB") 
+# Expected Output: 2.38 GB (binary) / 2.56 GB (decimal)
+\end{codebox}
+
+\section{\bi{Checkpoint transactions}{Транзакции контрольных точек}}
+\bi{Resilience in long-running experiments relies on atomic, resumable checkpoints. A full checkpoint bundles not just the model parameters, but the entire orchestration state: optimiser moments, scheduler progression, exponential moving averages, optional loss scalers, global step counts, precise data cursors, and the random-number states across every rank. 
+
+The mechanism works in two phases to guarantee consistency. First, each distributed rank safely writes its temporary objects to disk and calculates their cryptographic digests. A central coordinator waits for all nodes to finish; it commits the master manifest \textit{only} after confirming every required object is durable and correctly verified. Updating this single manifest pointer represents the transaction's publication point. If a reader attempts to load a checkpoint during writing, it safely ignores incomplete object sets because the manifest has not yet been published.}{Устойчивость в~длительных экспериментах опирается на атомарные, возобновляемые контрольные точки. Полная контрольная точка объединяет не только параметры модели, но и~всё состояние оркестрации: моменты оптимизатора, прогресс расписания, экспоненциальные скользящие средние, необязательные масштабировщики потерь, счетчики глобальных шагов, точные курсоры данных и~состояния генераторов случайных чисел на каждом процессе.
+
+Механизм работает в~две фазы для гарантии согласованности. Сначала каждый распределённый процесс безопасно записывает свои временные объекты на диск и~вычисляет их криптографические хеши. Центральный координатор ждет завершения всех узлов; он фиксирует главный манифест \textit{только} после подтверждения того, что каждый требуемый объект надёжно сохранён и~корректно проверен. Обновление этого единственного указателя на манифест представляет собой момент публикации транзакции. Если читатель пытается загрузить контрольную точку во время записи, он безопасно игнорирует неполные наборы объектов, поскольку манифест ещё не был опубликован.}
+
+\begin{codebox}{\bi{Atomic Checkpoint Transaction}{Атомарная транзакция контрольной точки}}{python}
+def commit_checkpoint(rank_states, data_cursor, step):
+    # 1. Ranks write raw objects and yield digests (temporary phase)
+    digests = parallel_write_shards(rank_states)
+    
+    # 2. Coordinator verifies durability
+    if not all(verify_on_disk(d) for d in digests):
+        raise TransactionError("Incomplete state writes")
+        
+    # 3. Create absolute manifest
+    manifest = Manifest(
+        step=step,
+        cursor=data_cursor,
+        shards=digests,
+        timestamp=now()
+    )
+    
+    # 4. Atomic publication pointer switch
+    write_manifest_to_disk("manifest_temp.json", manifest)
+    atomic_rename("manifest_temp.json", "manifest_latest.json")
+    return manifest
+\end{codebox}
+
+\bi{This atomic design handles failures gracefully. A crash \textit{before} manifest publication leaves unreferenced temporary objects lying around, which are smoothly cleaned up by a later garbage-collection sweep. A crash \textit{after} publication guarantees a pristine, complete checkpoint is waiting. 
+
+When an experiment resumes, the system selects the last committed manifest and rigorously validates its structural schema, data lineage, precision profile, and world-size constraints. Altering the compute world size (the number of distributed GPUs) can only preserve the intricate optimisation state if the partition conversion, data cursor resumption, and random-number generation semantics are explicitly and mathematically defined.}{Этот атомарный дизайн элегантно обрабатывает сбои. Аварийное завершение \textit{до} публикации манифеста оставляет после себя временные объекты без ссылок, которые позже плавно удаляются процессом сборки мусора. Сбой \textit{после} публикации гарантирует, что нетронутая, полная контрольная точка готова к использованию.
+
+При возобновлении эксперимента система выбирает последний зафиксированный манифест и~строго проверяет его структурную схему, происхождение данных, профиль точности и~ограничения на число процессов (world size). Изменение вычислительного размера мира (количества распределённых GPU) может сохранить сложное состояние оптимизации только в~том случае, если преобразование разбиений, возобновление курсора данных и~семантика генерации случайных чисел заданы явно и~математически строго.}
+
+\section{\bi{Measured qualification and inference budgets}{Измеренная квалификация и~бюджеты вывода}}
+\bi{To guarantee production viability, qualification tests rigorously measure complete optimiser steps—encompassing the forward pass, backward pass, cross-device collectives, weight updates, and the latency of checkpoint intervals. The resulting profiling report distinctly separates the expensive first-step allocation overhead from the steady-state memory peaks, logging both median and tail latencies for varying sequence length buckets. 
+
+Hardware discovery initially selects a plausible candidate profile. However, only physical execution under the exact container image, driver versions, tensor shapes, and precision configuration can establish the true measured limits of the hardware.}{Для гарантии пригодности к эксплуатации квалификационные тесты строго измеряют полные шаги оптимизатора — включая прямой проход, обратный проход, межузловые коллективные операции, обновления весов и~задержку интервалов записи контрольных точек. Полученный отчёт профилирования чётко отделяет дорогостоящие накладные расходы выделения памяти на первом шаге от пиков памяти в~установившемся режиме, регистрируя как медианные, так и~хвостовые задержки для различных групп длин последовательностей.
+
+Обнаружение оборудования изначально выбирает правдоподобный профиль-кандидат. Однако только физическое выполнение под точным образом контейнера, версиями драйверов, формами тензоров и~конфигурацией точности может установить истинные измеренные пределы оборудования.}
+
+\bi{A deterministic judging schedule evaluates every surviving candidate using a fixed, positive seed count, typically $S_{\mathrm{profile}}$. For large-scale planning comparisons, the system evaluates $S=15$ seeds; any alternative that clears the qualification is assessed and calibrated as a wholly separate procedure. 
+
+Our retention policy prioritises reproducibility. We retain full Predicted Aligned Error (PAE) matrices for the 200 top-ranked candidates and for every physics-tier benchmark, while compact summary metrics remain available across all evaluations. To prevent sudden storage exhaustion, a reference campaign automatically reserves a 400~GB capacity cap prior to dispatch. Crucially, retention policies shield any object referenced by an admitted production result from deletion, superseding the ordinary rolling policy that merely keeps the last three unreferenced checkpoint generations.}{Детерминированное расписание оценки тестирует каждого прошедшего отбор кандидата, используя фиксированное положительное количество затравок (seeds), обычно $S_{\mathrm{profile}}$. Для масштабных плановых сравнений система использует $S=15$ затравок; любая альтернатива, прошедшая квалификацию, оценивается и~калибруется как совершенно отдельная процедура.
+
+Наша политика хранения ставит во главу угла воспроизводимость. Мы сохраняем полные матрицы ожидаемой ошибки выравнивания (PAE) для 200 лучших кандидатов и~для всех тестов физического уровня, в~то время как компактные сводные метрики остаются доступными для всех оценок. Чтобы предотвратить внезапное исчерпание хранилища, опорная кампания автоматически резервирует лимит в~400~GB до начала работы. Что особенно важно, политика хранения защищает от удаления любой объект, на который ссылается принятый в~production результат, заменяя обычную политику ротации, которая сохраняет лишь три последних поколения контрольных точек, не имеющих ссылок.}
+
+\bi{Deployment pipelines introduce their own complexities. Compiling models via XLA, capturing CUDA graphs, converting models to TensorRT, applying quantisation, or executing distillation—each of these operations effectively creates an entirely new execution or model profile. 
+
+For every new profile, the system must meticulously measure tensor agreement, paired decision consistency, peak memory, and raw throughput. Distillation, by its nature, alters the learned approximation itself. Thus, every derived profile must strictly fall within the rigorously registered bounds for acceptable tensor drift and paired-decision differences before it is admitted into the final runtime.}{Пайплайны развертывания вносят свои собственные сложности. Компиляция моделей через XLA, захват графов CUDA, преобразование моделей в~TensorRT, применение квантования или выполнение дистилляции — каждая из этих операций фактически создаёт совершенно новый профиль исполнения или модели.
+
+Для каждого нового профиля система должна тщательно измерить согласие тензоров, последовательность парных решений, пиковое потребление памяти и~чистую пропускную способность. Дистилляция, по своей природе, изменяет саму обученную аппроксимацию. Таким образом, каждый производный профиль должен строго укладываться в~жёстко заданные границы допустимого отклонения тензоров и~различий в~парных решениях, прежде чем он будет допущен к~финальной среде выполнения.}

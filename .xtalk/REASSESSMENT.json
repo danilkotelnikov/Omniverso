@@ -1,0 +1,242 @@
+{
+  "reassessment_after_crosstalk": "Honest post-round-2 assessment of what the mathematical documentation of Omniverso now supports, what it does not, and what would change the verdict. Every entry below is derived from .xtalk/round2-repairs.json, the four proof documents (.xtalk/proof-p{1,2,3,4}.md), and the executable verifications (.xtalk/verify-p*.py plus .xtalk/regression-*.py). No claim below is assembled from memory.",
+  "actor": "sci-council-chair",
+  "ts": "2026-09-04T20:35:00Z",
+
+  "what_is_proved": [
+    {
+      "id": "P1(a)*",
+      "statement": "lambda_min(Sigma) >= (tau - d * eta)_+^2 - delta - sqrt((d-1) * kappa)",
+      "hypotheses": [
+        "linear-hinge variance loss with margin tau and floor delta",
+        "empirical batch covariance Sigma has rows h_i in R^d",
+        "eta upper-bounds the mean per-coordinate hinge",
+        "kappa upper-bounds the Frobenius-normalised off-diagonal sum of Sigma"
+      ],
+      "regime_of_bite": "positive lower bound only when d*eta < tau AND (d-1)*kappa < ((tau - d*eta)^2 - delta)^2; for d=256, tau=1, delta=1e-4 this is roughly eta <= 2.5e-3 with matched kappa",
+      "evidence": [".xtalk/proof-p1.md", ".xtalk/verify-p1.py check_random_holds, check_variance_term_tight, check_offdiag_term_tight, envelope_at_margin"],
+      "reproducibility_grade": "R2 (executable verification in the captured kernel)"
+    },
+    {
+      "id": "P1(b)*",
+      "statement": "excess_risk(g) <= M * min(1, sqrt(I(X;Y|h) / 2)) for any predictor g on top of h, bounded loss of range M",
+      "hypotheses": [
+        "loss ell bounded with range M",
+        "chain X -> h -> Y (encoder does not see Y)",
+        "excess_risk defined relative to the Bayes risk with h as sufficient statistic"
+      ],
+      "severed_bridge": "the JEPA training loss L_pred is NOT known to upper-bound I(X;Y|h); Sol's counterexample (X = (U,Y), U perp Y, encoder returns h = U) gives L_pred = 0 and I(X;Y|h) = log|Y|. Therefore P1(b)* cannot be composed with JEPA training as a sufficiency guarantee without a separate assumption bounding I(X;Y|h).",
+      "evidence": [".xtalk/proof-p1.md section (b)", ".xtalk/verify-p1.py sol_p1b_bridge_counterexample, discrete_p1b_check"],
+      "reproducibility_grade": "R2"
+    },
+    {
+      "id": "P2T1",
+      "statement": "the unnormalised twisted-SMC estimator Z_hat_M is unbiased for Z_M under H1-H2",
+      "hypotheses": [
+        "weights bounded (H1)",
+        "measurable transitions and proposals (H2)"
+      ],
+      "evidence": [".xtalk/proof-p2.md", ".xtalk/verify-p2.py Experiments A/B/C for E[Z_hat] near Z_M under multinomial/residual/stratified"],
+      "reproducibility_grade": "R2",
+      "notes": "verified across three regimes (bootstrap SMC, mismatched proposal, deep chain M=50) with 4000 replicates each"
+    },
+    {
+      "id": "P3(a)",
+      "statement": "the entropic unbalanced OT objective F(Gamma) has a unique minimiser Gamma*_eps,rho",
+      "hypotheses": [
+        "eps > 0",
+        "rho > 0",
+        "cost matrix finite",
+        "reference measures mu_R, mu_E strictly positive"
+      ],
+      "evidence": [".xtalk/proof-p3.md", ".xtalk/verify-p3.py uniqueness check across random initialisations, max_plan_diff < 1e-10"],
+      "reproducibility_grade": "R2"
+    },
+    {
+      "id": "P3(b)*",
+      "statement": "0 <= OT_eps - OT_0 <= eps * H(Gamma*_0)",
+      "hypotheses_repaired": [
+        "H is generalised-KL(Gamma || mu_R (x) mu_E) INCLUDING the reference-mass +sum_ij R_ij term, or the convention-independent sandwich eps * H(Gamma*_eps) <= OT_eps - OT_0 <= eps * H(Gamma*_0) is used"
+      ],
+      "tightness": "the UPPER bound is tight to 4% at eps=0.01 on the synthetic 20x10 interface; the LOWER bound depends on the entropy convention",
+      "evidence": [".xtalk/proof-p3.md", ".xtalk/verify-p3.py Experiment 2 gap sweep", ".xtalk/regression-p3b-countmeasure.py"],
+      "reproducibility_grade": "R2"
+    },
+    {
+      "id": "P4(a) (exact CRC threshold)",
+      "statement": "under exchangeability the CRC rule with threshold R_n(lambda) <= alpha - (B_L - alpha)/n produces realised loss <= alpha in expectation, with finite-sample slack O(B/n)",
+      "hypotheses": [
+        "loss L(X,Y,lambda) monotone non-increasing in lambda",
+        "L bounded by B_L (B in P4 notation)",
+        "(X_i, Y_i) exchangeable across calibration + test",
+        "no distribution shift"
+      ],
+      "evidence": [".xtalk/proof-p4.md", ".xtalk/verify-p4.py run_exchangeable: exact_mean_realised_risk close to alpha=0.10"],
+      "reproducibility_grade": "R2"
+    },
+    {
+      "id": "P4(c) weighted CRC under pure covariate shift",
+      "statement": "with exact known density ratios w = dQ/dP on the calibration set and pure covariate shift (P(Y|X) unchanged), weighted CRC's realised risk under Q is <= alpha",
+      "hypotheses": [
+        "weights w known exactly on the calibration set",
+        "P(Y|X) = Q(Y|X) (pure covariate shift, NOT joint shift)",
+        "same monotonicity + boundedness as P4(a)"
+      ],
+      "operational_caveat": "the guarantee is <= alpha, not = alpha; the exact-weights precondition is rarely available in practice; misestimation of w does NOT come with a graceful degradation bound in Angelopoulos et al. 2022",
+      "evidence": [".xtalk/proof-p4.md", ".xtalk/verify-p4.py run_pure_covariate_shift"],
+      "reproducibility_grade": "R2"
+    }
+  ],
+
+  "what_is_false": [
+    {
+      "id": "P1(a) as originally stated",
+      "original_form": "lambda_min >= (tau - sqrt(d*eta))^2 - delta - sqrt(d(d-1)*kappa)",
+      "counterexample": "d=2, tau=3, delta=1e-4, batch = all zeros; original RHS = (3 - sqrt(6))^2 - 1e-4 - 0 = 0.303 > 0 while lambda_min = 0",
+      "finder": "Sol Ultra (adversarial round 1)",
+      "replaced_by": "P1(a)* — corrected form uses (tau - d*eta)_+^2 (linear hinge, not sqrt) and sqrt((d-1)*kappa) (not sqrt(d(d-1)*kappa)); note (d-1), not d",
+      "regression_evidence": ".xtalk/verify-p1.py sol_p1a_counterexample and .xtalk/verify-p1-sweep.csv"
+    },
+    {
+      "id": "P2 Theorem 3 as stated",
+      "original_form": "|E[eta_hat_M(phi)] - eta_M(phi)| <= c(omega_bar, M) / N_p with c = 4 * omega_bar^2 * sum_j Zbar_j^-2",
+      "counterexample": "states {0,1}, identity mutation, multinomial resampling, G_j(1)=1, G_j(0)=1/2, M=12, q=P(X_0=1)=2^-12, N_p=4096, phi=1_{{1}}. Bias >= 0.1321081307 by concavity of the repeated-selection map on K ~ Binom(N_p,q); old bound = 0.0423451173. Violated by factor >3.12",
+      "finder": "Sol Ultra (adversarial round 2)",
+      "citation_pathway": "Chan-Del Moral-Jasra 2017 (Sharp First-Order Feynman-Kac analysis) — semigroup amplification is what (H4)+(H5) alone cannot control",
+      "hypotheses_it_satisfies": "H1, H2, (H4)+(H5) with omega_bar = 1 — every stated precondition of the original theorem",
+      "repair_form": "add uniform continuation-semigroup stability beta_p = sup_{x,y} Q_{p,M}(1)(x) / Q_{p,M}(1)(y); c' = 4 * omega_bar^2 * sum_j beta_j^2 * Zbar_j^-2",
+      "repair_status": "valid but 6.6e5x looser than the true bias on this construction — the repaired constant certifies the counterexample but has no operational content",
+      "regression_evidence": ".xtalk/regression-p2t3-sol.py"
+    },
+    {
+      "id": "P3(c) as originally stated",
+      "original_form": "existence of a universal L1-close rounding of the entropic plan to an admissible {0,1} b-matching",
+      "counterexample": "n_R = n_E = n uniform, mu_R = mu_E = 1/n * 1, C = 0, v_R = v_E = 1 (permutation): entropic minimiser is J/n^2 (uniform), any admissible {0,1} plan is a permutation with L1 gap grows without bound in n while entropic penalty stays O(1)",
+      "finder": "chair (round 1 attack)",
+      "replaced_by": "an LP b-matching cost-gap statement (no L1-closeness claim); the rounding is now scored by the LP relaxation's objective gap only",
+      "regression_evidence": ".xtalk/verify-p3.py counterexample_universal_bound"
+    },
+    {
+      "id": "P4 naive prospective form",
+      "original_form": "realised loss under distribution Q with density ratio W = ||dQ/dP||_inf is bounded by W * alpha whenever W < B_L / alpha",
+      "why_vacuous": "the CRC bound is min(W*alpha, B_L); once W >= B_L / alpha = 10 (for B_L=1, alpha=0.10) the bound is trivially B_L=1 = 100% loss allowed — no guarantee",
+      "empirical_regime_where_it_bites": "vacuous for all realistic covariate-shift regimes in the Omniverso benchmark plan",
+      "replaced_by": "weighted CRC under pure covariate shift with exact known weights (P4(c) above); or Learn-then-Test for the finite-family selection layer",
+      "regression_evidence": ".xtalk/verify-p4.py run_covariate_shift showing vacuous_bound = True at mix_gamma >= 0.30 with distant mu_far"
+    },
+    {
+      "id": "Engine/07 two-threshold selection rule as a nested scalar family",
+      "original_form": "the (t_score, t_gap) two-threshold selection rule is a scalar-parameterised nested family suitable for CRC",
+      "why_false": "the loss is not monotone in a single scalar parameter — two independent thresholds do not form a nested family; independent one-at-a-time bounds are not simultaneously attainable (see .xtalk/verify-p1.py check_envelope_not_rectangle for the analogous JEPA envelope)",
+      "replaced_by": "preregistered monotone scalar path (t_s increasing, t_g decreasing) with a single scalar parameter, OR Learn-then-Test on the finite (t_s, t_g) grid",
+      "regression_evidence": ".xtalk/verify-p4.py run_monotonicity_check"
+    },
+    {
+      "id": "Section 9 four-resamplers-are-interchangeable claim",
+      "original_form": "multinomial, residual, stratified, and systematic resamplers all satisfy the negative-association hypothesis (H4)",
+      "counterexample": "N=4, w=(1,1,1,5)/8, systematic resampling: exact rational computation gives P(O_1=1, O_3=1) = 1/2, P(O_1=1) * P(O_3=1) = 1/4, so Cov(O_1, O_3) = +1/4 > 0",
+      "finder": "chair (round 2 explanation correction)",
+      "replaced_by": "use one of multinomial/residual/stratified; systematic requires additional structure and is not interchangeable",
+      "regression_evidence": ".xtalk/regression-p2res-systematic.py"
+    },
+    {
+      "id": "naive-composition of per-stage guarantees",
+      "original_form": "the composed selection level is bounded by summing per-candidate 1/N_p across pipeline stages",
+      "counterexample": "candidates i.i.d. Unif[0,1], selected by argmax; per-candidate P(Z_i > 1 - 1/N_p) = 1/N_p, but P(max_i Z_i > 1 - 1/N_p) = 1 - (1 - 1/N_p)^{N_p} -> 1 - e^-1 ~= 0.6321. Ratio grows linearly in N_p",
+      "finder": "chair (round 2 composition audit)",
+      "replaced_by": "Learn-then-Test for the finite-family selection layer, PLUS a separate SMC-stability term for particle approximation error (which LTT does NOT repair)",
+      "regression_evidence": ".xtalk/regression-comp-selection.py",
+      "withdrawn_numbers": "the previously composed levels 0.283, 0.165, 0.124, 0.109 are NOT a valid guarantee and have been withdrawn"
+    }
+  ],
+
+  "what_is_vacuous": [
+    {
+      "id": "P2 repaired a-priori constant (c' with semigroup factor)",
+      "why": "on Sol's construction beta_p = 2^(M-p) reaches 4096, so c'/N_p = 8.7e4 for M=12/N_p=4096 — six and a half orders of magnitude above the true bias 0.1321. The bound is valid but has no operational content anywhere the old bound was wrong",
+      "operational_replacement": "R independent replicates with empirical SE; R=8 gives SE 0.1429 and fails to detect Sol's bias, R=32 gives SE 0.0499 (excludes the target), R=128 gives SE 0.0263. R >= 32 is the operative minimum",
+      "budget_delta": "ESS surrogate is retired as an error budget (integrand-blind and genealogy-blind); replaced by measured R-replicate SE"
+    },
+    {
+      "id": "P4 unweighted-CRC guarantee under covariate shift",
+      "why": "the M*alpha bound is capped at B_L=1 once ||w||_inf * alpha >= 1; for alpha=0.10 this is a modest shift of W >= 10, i.e. every operational Omniverso benchmark condition sits inside the vacuous regime",
+      "operational_replacement": "weighted CRC with exact known weights under pure covariate shift; but exact weights are almost never available in practice, so the operational replacement is a preregistered prospective cohort"
+    },
+    {
+      "id": "F-J3 (per-dimension variance falsifier) with median statistic",
+      "why": "F-J3 does not specify WHICH statistic of per-dimension variance v_min applies to. Read as a MEDIAN, a half-collapsed representation (half the dimensions var ~1e-8, half var ~1) passes with median var 0.478 and effective rank 0.485 while true lambda_min = 6.6e-9",
+      "spec_fix_required": "restate F-J3 as MINIMUM per-dimension variance"
+    },
+    {
+      "id": "the a-priori error budget for the entire pipeline",
+      "why": "combining P2T3's loose repaired constant with P4(b)'s vacuous covariate-shift bound produces a composed error certificate that is either loose to the point of being useless or trivially B_L = 100%",
+      "operational_replacement": "measured error via R>=32 SMC replicates AND weighted CRC on a preregistered prospective cohort; no a-priori composed number should be quoted in prose"
+    }
+  ],
+
+  "spec_defects_found": [
+    {
+      "id": "F-J3 unspecified statistic",
+      "location": "Benchmarking/03 Falsifier registry.md, F-J3 row",
+      "defect": "the row does not name which statistic of the per-dimension variance vector v_min it thresholds on; a half-collapsed representation passes under median but fails under minimum",
+      "required_fix": "restate as MINIMUM per-dimension variance across the last-layer coordinates"
+    },
+    {
+      "id": "Engine/07 non-nested two-threshold selector",
+      "location": "documentation/Engine/07 Cross-Reactivity Coverage-Gap Instrument.md",
+      "defect": "presents the (t_score, t_gap) two-threshold selector as a nested scalar family that can be conformalised with CRC; the family is not nested",
+      "required_fix": "either preregister a monotone scalar path (t_s increasing, t_g decreasing) with a single scalar parameter, or replace with Learn-then-Test on the finite grid and cite Angelopoulos et al. 2021 (Learn-then-Test)"
+    },
+    {
+      "id": "Section 9 systematic-resampler interchangeability claim",
+      "location": "documentation/Engine/00 Mathematical Foundations.md § 9",
+      "defect": "lists multinomial, residual, stratified, and systematic as interchangeable resamplers; systematic fails (H4) even on a one-dimensional state space",
+      "required_fix": "drop systematic from the interchangeable list, or add the ordering / grouping precondition under which systematic satisfies negative association"
+    },
+    {
+      "id": "§8.3 unproven ODE branch",
+      "location": "documentation/Engine/00 Mathematical Foundations.md § 8.3",
+      "defect": "an ODE-based justification appears without a proved rate or stability argument in the cross-talk corpus",
+      "required_fix": "either supply the proof or mark the section EXPLORATORY and route through P2T1 (unbiasedness) as the fallback"
+    },
+    {
+      "id": "16 unpowered falsifier rows",
+      "location": "documentation/Benchmarking/03 Falsifier registry.md",
+      "defect": "power analysis has not been recorded for 16 of the 53 falsifier thresholds",
+      "required_fix": "compute minimum detectable effect at n, alpha=0.05, power=0.80 for each row; if MDE exceeds the scientifically meaningful effect, the row is not falsifiable at the registered cohort size and must either grow or be withdrawn"
+    }
+  ],
+
+  "novelty_position": {
+    "defensible_novelty_claim": "The defensible residue is APPLICATION and BENCHMARK novelty — a scoped dated claim of the form: 'as of 2026-09, we have not seen a published pipeline that assembles interface-JEPA pretraining, twisted-SMC guided sampling with an entropic unbalanced-OT contact objective, prospective-conformal designable-call gating, AND a preregistered falsifier registry for antibody-antigen interface design against a hidden cohort of designable / undesignable calls.'",
+    "what_is_NOT_novel_as_a_method": [
+      "conformal calibration on drug-discovery pipelines — Lampa Front Pharmacol 2018, Bai JCIM 2025, Fannjiang PNAS 2022, Jin & Candes Biometrika 2025, TxConformal 2026, ConfHit arXiv:2603.07371, and Boger Nat Commun 2025 (which includes an explicit SARS-CoV-2 antibody-Fab conformal example)",
+      "twisted-SMC / Feynman-Kac particle sampling — Del Moral 2013 book, Chan-Del Moral-Jasra 2017",
+      "entropic unbalanced OT — Chizat-Peyre-Schmitzer-Vialard 2016 and derivatives",
+      "JEPA-style prediction losses on protein encoders — the JEPA family is 2023+ but multiple protein / molecular applications already exist"
+    ],
+    "novelty_sentence_standard": "every prose novelty claim in the documentation must (a) be scoped to a dated literature cutoff, (b) name the difference from the nearest prior art in one sentence, (c) resolve to a citation in documentation/literature/REFERENCES.md, and (d) avoid the words 'first' or 'novel' unscoped"
+  },
+
+  "what_would_change_the_verdict": {
+    "concrete_experiment": "a preregistered prospective cohort of N >= 200 antibody-antigen design tasks (calibration and evaluation both drawn AFTER the encoder's pretraining cutoff), where the Omniverso pipeline produces a designable call for each and the wet-lab reads out binding within a preregistered assay window",
+    "power": {
+      "n_min": 200,
+      "alpha": 0.05,
+      "target_power": 0.80,
+      "detectable_effect": "under H_0: benchmark-to-wet-lab degradation gap >= 30 percentage points; the cohort detects a residual gap of >= 15 percentage points with power 0.80",
+      "reference": "tooling/verify_numerics/check_numerics.py check_power_table for the exact binomial MDE calculation"
+    },
+    "leakage_preconditions": [
+      "the cohort's antigens must be absent from the encoder's pretraining corpus (pretraining-provenance verification, Hermann bioRxiv 2024)",
+      "the cohort's antibody-antigen pairs must not share interface geometry with any training pair (Bushuiev arXiv:2404.10457)",
+      "double-cold splits across antigens AND antibody lineages",
+      "campaign / plate grouping to control for batch effects",
+      "assay window preregistered before any Omniverso design is scored"
+    ],
+    "why_metadata_conjunction_does_not_substitute": "no finite conjunction of temporal, identity, and homology metadata checks catches interface-geometry leakage or encoder-pretraining-corpus leakage; the prospective cohort is required as an independent evaluation object, not derivable from within the training data",
+    "gate_that_would_certify_pass": ".xtalk/verify-math + a hidden-cohort readout falling within the CRC-guaranteed alpha level using the WEIGHTED CRC procedure with weights derived from the pretraining-cutoff / cohort-recruitment shift"
+  },
+
+  "honest_verdict": "This project cannot currently disprove the benchmark-to-wet-lab degradation claim. Its mathematical foundations survive round-2 audit for P1(a)* (with the corrected (d-1) constant), P1(b)* (as a bounded-loss inequality only — the JEPA-loss to I(X;Y|h) bridge is severed), P2T1 (unbiasedness of the unnormalised estimator), P3(a),(b)*,(c-replaced), and P4(a),(c-under-pure-covariate-shift). The a-priori error budget is either loose to the point of being operationally useless (P2T3 repaired) or vacuous (P4(b) unweighted). Any composed prospective guarantee requires Learn-then-Test on the finite selection family plus a measured SMC stability term (R >= 32 replicates), not a summed per-candidate rate. What remains is APPLICATION-level and BENCHMARK-level novelty, and even that is defensible only when phrased as a scoped dated claim against Fannjiang, Boger, Jin & Candes, Bai, TxConformal, ConfHit, and Lampa. Disproving the degradation claim requires a preregistered prospective cohort of N >= 200 pairs recruited after the encoder pretraining cutoff, with double-cold antigen/antibody splits and preregistered assay windows — a wet-lab experiment, not an in-silico gate. The mathematics gets you to the point where such an experiment is worth running; it does not substitute for it."
+}

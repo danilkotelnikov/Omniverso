@@ -1,0 +1,66 @@
+Bootstrap: docker
+From: python:3.12.13-slim-bookworm
+
+%labels
+    org.opencontainers.image.title        omniverso-docs
+    org.opencontainers.image.description  Omniverso documentation + figure toolchain
+    org.opencontainers.image.source       https://github.com/omniverso/omniverso
+    org.opencontainers.image.licenses     MIT
+    org.opencontainers.image.version      11.0.0
+
+%files
+    requirements-docs.txt /opt/omniverso/requirements-docs.txt
+
+%post
+    set -euo pipefail
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    # Pinned system packages match Omniverso-production-10.1/figures/TOOLCHAIN.md.
+    # Ghostscript for PDF rendering / font preflight; ImageMagick for review
+    # montages and format checks; inkscape for SVG->PDF where used; fonts
+    # named in the STYLE_GUIDE.
+    apt-get install -y --no-install-recommends \
+        ghostscript \
+        imagemagick \
+        inkscape \
+        fonts-lmodern \
+        fonts-nimbus-sans \
+        ca-certificates \
+        curl \
+        git
+    rm -rf /var/lib/apt/lists/*
+
+    # Loosen ImageMagick policy for PDF read/write (locked-down by default in
+    # Bookworm; documentation figures need it).
+    if [ -f /etc/ImageMagick-6/policy.xml ]; then
+        sed -ri 's/(<policy domain="coder" rights=")none("[^>]*pattern="PDF")/\1read|write\2/' \
+            /etc/ImageMagick-6/policy.xml || true
+    fi
+
+    python3 -m pip install --no-cache-dir --upgrade pip==24.3.1
+    python3 -m pip install --no-cache-dir -r /opt/omniverso/requirements-docs.txt
+
+%environment
+    export LANG=C.UTF-8
+    export LC_ALL=C.UTF-8
+    export PYTHONDONTWRITEBYTECODE=1
+    export PYTHONUNBUFFERED=1
+    export MPLBACKEND=Agg
+
+%runscript
+    exec "$@"
+
+%test
+    set -euo pipefail
+    python3 --version | grep -q '3.12.13'
+    python3 -c 'import matplotlib, numpy, scipy, PIL, pypdf, yaml, seaborn'
+    python3 -c 'import matplotlib; assert matplotlib.__version__ == "3.10.8"'
+    python3 -c 'import numpy; assert numpy.__version__ == "2.3.5"'
+    python3 -c 'import scipy; assert scipy.__version__ == "1.17.0"'
+    python3 -c 'import PIL; assert PIL.__version__ == "12.2.0"'
+    python3 -c 'import pypdf; assert pypdf.__version__ == "6.10.0"'
+    python3 -c 'import yaml; assert yaml.__version__ == "6.0.3"'
+    python3 -c 'import seaborn; assert seaborn.__version__ == "0.13.2"'
+    which gs        >/dev/null
+    which convert   >/dev/null
+    which inkscape  >/dev/null

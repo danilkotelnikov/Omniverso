@@ -1,0 +1,1364 @@
+[
+  {
+    "key": "plabdab",
+    "title": "The Patent and Literature Antibody Database (PLAbDab): an evolving reference set of functionally diverse, literature-annotated antibody sequences and structures",
+    "authors": [
+      "Abanades, Brennan",
+      "Olsen, Tobias H",
+      "Raybould, Matthew I J",
+      "Aguilar-Sanjuan, Broncio",
+      "Wong, Wing Ki",
+      "Georges, Guy",
+      "Bujotzek, Alexander",
+      "Deane, Charlotte M"
+    ],
+    "doi": "10.1093/nar/gkad1056",
+    "container": "Nucleic Acids Research"
+  },
+  {
+    "key": "abdiche",
+    "title": "Antibodies Targeting Closely Adjacent or Minimally Overlapping Epitopes Can Displace One Another",
+    "authors": [
+      "Abdiche, Yasmina Noubia",
+      "Yeung, Andy Yik",
+      "Ni, Irene",
+      "Stone, Donna",
+      "Miles, Adam",
+      "Morishige, Winse",
+      "Rossi, Andrea",
+      "Strop, Pavel"
+    ],
+    "doi": "10.1371/journal.pone.0169535",
+    "container": "PLOS ONE"
+  },
+  {
+    "key": "chimera-bench",
+    "title": "CHIMERA-Bench: A Benchmark Dataset for Epitope-Specific Antibody Design",
+    "authors": [
+      "Mansoor Ahmed",
+      "Nadeem Taj",
+      "Imdad Ullah Khan",
+      "Hemanth Venkateswara",
+      "Murray Patterson"
+    ],
+    "arxiv": "2603.13431"
+  },
+  {
+    "key": "stochastic-interpolants",
+    "title": "Stochastic Interpolants: A Unifying Framework for Flows and Diffusions",
+    "authors": [
+      "Michael S. Albergo",
+      "Nicholas M. Boffi",
+      "Eric Vanden-Eijnden"
+    ],
+    "arxiv": "2303.08797"
+  },
+  {
+    "key": "conformal-risk",
+    "title": "Conformal Risk Control",
+    "authors": [
+      "Anastasios N. Angelopoulos",
+      "Stephen Bates",
+      "Adam Fisch",
+      "Lihua Lei",
+      "Tal Schuster"
+    ],
+    "arxiv": "2208.02814"
+  },
+  {
+    "key": "prediction-powered",
+    "title": "Prediction-powered inference",
+    "authors": [
+      "Anastasios N. Angelopoulos",
+      "Stephen Bates",
+      "Clara Fannjiang",
+      "Michael I. Jordan",
+      "Tijana Zrnic"
+    ],
+    "doi": "10.1126/science.adi6000",
+    "container": "Science"
+  },
+  {
+    "key": "latent-space-oddity",
+    "title": "Latent Space Oddity: on the Curvature of Deep Generative Models",
+    "authors": [
+      "Georgios Arvanitidis",
+      "Lars Kai Hansen",
+      "Søren Hauberg"
+    ],
+    "arxiv": "1710.11379"
+  },
+  {
+    "key": "i-jepa",
+    "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "authors": [
+      "Mahmoud Assran",
+      "Quentin Duval",
+      "Ishan Misra",
+      "Piotr Bojanowski",
+      "Pascal Vincent",
+      "Michael Rabbat",
+      "Yann LeCun",
+      "Nicolas Ballas"
+    ],
+    "arxiv": "2301.08243"
+  },
+  {
+    "key": "vicreg",
+    "title": "VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning",
+    "authors": [
+      "Adrien Bardes",
+      "Jean Ponce",
+      "Yann LeCun"
+    ],
+    "arxiv": "2105.04906"
+  },
+  {
+    "key": "dockq",
+    "title": "DockQ: A Quality Measure for Protein-Protein Docking Models",
+    "authors": [
+      "Basu, Sankar",
+      "Wallner, Björn"
+    ],
+    "doi": "10.1371/journal.pone.0161879",
+    "container": "PLOS ONE"
+  },
+  {
+    "key": "rfdiffusion-antibody",
+    "title": "Atomically accurate de novo design of antibodies with RFdiffusion",
+    "authors": [
+      "Bennett, Nathaniel R.",
+      "Watson, Joseph L.",
+      "Ragotte, Robert J.",
+      "Borst, Andrew J.",
+      "See, DéJenaé L.",
+      "Weidle, Connor",
+      "Biswas, Riti",
+      "Yu, Yutong",
+      "Shrock, Ellen L.",
+      "Ault, Russell",
+      "Leung, Philip J. Y.",
+      "Huang, Buwei",
+      "Goreshnik, Inna",
+      "Tam, John",
+      "Carr, Kenneth D.",
+      "Singer, Benedikt",
+      "Criswell, Cameron",
+      "Wicky, Basile I. M.",
+      "Vafeados, Dionne",
+      "Garcia Sanchez, Mariana",
+      "Kim, Ho Min",
+      "Vázquez Torres, Susana",
+      "Chan, Sidney",
+      "Sun, Shirley M.",
+      "Spear, Timothy T.",
+      "Sun, Yi",
+      "O’Reilly, Keelan",
+      "Maris, John M.",
+      "Sgourakis, Nikolaos G.",
+      "Melnyk, Roman A.",
+      "Liu, Chang C.",
+      "Baker, David"
+    ],
+    "doi": "10.1038/s41586-025-09721-5",
+    "container": "Nature"
+  },
+  {
+    "key": "pdb",
+    "title": "The Protein Data Bank",
+    "authors": [
+      "Berman, Helen M.",
+      "Westbrook, John",
+      "Feng, Zukang",
+      "Gilliland, Gary",
+      "Bhat, T. N.",
+      "Weissig, Helge",
+      "Shindyalov, Ilya N.",
+      "Bourne, Philip E."
+    ],
+    "doi": "10.1093/nar/28.1.235",
+    "container": "Nucleic Acids Research"
+  },
+  {
+    "key": "multiflow",
+    "title": "Generative Flows on Discrete State-Spaces: Enabling Multimodal Flows with Applications to Protein Co-Design",
+    "authors": [
+      "Andrew Campbell",
+      "Jason Yim",
+      "Regina Barzilay",
+      "Tom Rainforth",
+      "Tommi Jaakkola"
+    ],
+    "arxiv": "2402.04997"
+  },
+  {
+    "key": "checkpointing",
+    "title": "Training Deep Nets with Sublinear Memory Cost",
+    "authors": [
+      "Tianqi Chen",
+      "Bing Xu",
+      "Chiyuan Zhang",
+      "Carlos Guestrin"
+    ],
+    "arxiv": "1604.06174"
+  },
+  {
+    "key": "chizat-uot",
+    "title": "Scaling Algorithms for Unbalanced Transport Problems",
+    "authors": [
+      "Lenaic Chizat",
+      "Gabriel Peyré",
+      "Bernhard Schmitzer",
+      "François-Xavier Vialard"
+    ],
+    "doi": "10.1090/mcom/3303",
+    "arxiv": "1607.05816",
+    "container": "Mathematics of Computation"
+  },
+  {
+    "key": "bepipred",
+    "title": "BepiPred-3.0: Improved B-cell epitope prediction using protein language models",
+    "authors": [
+      "Clifford, Joakim Nøddeskov",
+      "Høie, Magnus Haraldson",
+      "Deleuran, Sebastian",
+      "Peters, Bjoern",
+      "Nielsen, Morten",
+      "Marcatili, Paolo"
+    ],
+    "doi": "10.1002/pro.4497",
+    "container": "Protein Science"
+  },
+  {
+    "key": "flashattention",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "authors": [
+      "Tri Dao",
+      "Daniel Y. Fu",
+      "Stefano Ermon",
+      "Atri Rudra",
+      "Christopher Ré"
+    ],
+    "arxiv": "2205.14135"
+  },
+  {
+    "key": "fairqueue",
+    "title": "Analysis and Simulation of a Fair Queueing Algorithm",
+    "authors": [
+      "Alan Demers",
+      "Srinivasan Keshav",
+      "Scott Shenker"
+    ],
+    "doi": "10.1145/75246.75248",
+    "container": "ACM SIGCOMM Computer Communication Review"
+  },
+  {
+    "key": "proteina-complexa",
+    "title": "Scaling Atomistic Protein Binder Design with Generative Pretraining and Test-Time Compute",
+    "authors": [
+      "Didi, Kieran",
+      "Zhang, Zuobai",
+      "Zhou, Guoqing",
+      "Reidenbach, Danny",
+      "Cao, Zhonglin",
+      "Cha, Sooyoung",
+      "Geffner, Tomas",
+      "Dallago, Christian",
+      "Tang, Jian",
+      "Bronstein, Michael M.",
+      "Steinegger, Martin",
+      "Kucukbenli, Emine",
+      "Vahdat, Arash",
+      "Kreis, Karsten"
+    ],
+    "arxiv": "2603.27950",
+    "container": "International Conference on Learning Representations"
+  },
+  {
+    "key": "anarci",
+    "title": "ANARCI: antigen receptor numbering and receptor classification",
+    "authors": [
+      "Dunbar, James",
+      "Deane, Charlotte M."
+    ],
+    "doi": "10.1093/bioinformatics/btv552",
+    "container": "Bioinformatics"
+  },
+  {
+    "key": "sabdab",
+    "title": "SAbDab: the structural antibody database",
+    "authors": [
+      "Dunbar, James",
+      "Krawczyk, Konrad",
+      "Leem, Jinwoo",
+      "Baker, Terry",
+      "Fuchs, Angelika",
+      "Georges, Guy",
+      "Shi, Jiye",
+      "Deane, Charlotte M."
+    ],
+    "doi": "10.1093/nar/gkt1043",
+    "container": "Nucleic Acids Research"
+  },
+  {
+    "key": "desideri-mgda",
+    "title": "Multiple-gradient descent algorithm (MGDA) for multiobjective optimization",
+    "authors": [
+      "Désidéri, Jean-Antoine"
+    ],
+    "doi": "10.1016/j.crma.2012.03.014",
+    "container": "Comptes Rendus. Mathématique"
+  },
+  {
+    "key": "aintibody",
+    "title": "A blinded, prospective benchmark of in silico antibody discovery anchored to experimental affinity and developability",
+    "authors": [
+      "Erasmus, M. Frank",
+      "Bedinger, Daniel",
+      "Hopkins, Elizabeth",
+      "Ferguson, Ginger",
+      "Strickler, Justine",
+      "Graff, Christilyn P.",
+      "Summers, Samantha R.",
+      "Capehart, Stacy L.",
+      "Slocum, Joshua D.",
+      "Richardson, Crystal",
+      "Kumar, Sumit",
+      "Sun, Zhifei",
+      "Shang, Yujie",
+      "Zhang, Jixian",
+      "Gu, Ming",
+      "Yi, Lixia",
+      "Wellner, Alon",
+      "Zheng, Shuangjia",
+      "Lu, Wei",
+      "Sormanni, Pietro",
+      "Greenig, Matthew",
+      "Zhang, Haiping",
+      "Mann, Brendan T.",
+      "Baghbanzadeh, Mahdi",
+      "Rahnavard, Ali",
+      "Moore, Gregory L.",
+      "Sun, Huaiyu",
+      "Ding, Ying",
+      "Nisthal, Alex",
+      "Kanodia, Jitendra",
+      "Bernett, Matthew J.",
+      "Pélissier, Aurélien",
+      "Shao, Yanjun",
+      "Rodriguez Martinez, Maria",
+      "Ramesh, Karthik",
+      "Nastri, Horacio",
+      "Evers, Andreas",
+      "Abdelatif, Anhar",
+      "Bordner, Andrew J.",
+      "Bordyuh, Mykola",
+      "Heo, Lim",
+      "Kidd, Brian A.",
+      "Serhat Tetikol, H.",
+      "Wei, Shuai",
+      "Shin, Jung-Eun",
+      "Peckner, Ryan",
+      "Manley, Leigh",
+      "Lunge, Ajitesh",
+      "Devasurmutt, Yashas",
+      "Guloglu, Bora",
+      "Copoiu, Liviu",
+      "McGibbon, Miles",
+      "Fernandez-Quintero, Monica L.",
+      "Mishra, Nitesh",
+      "Callaghan, Sean M.",
+      "Swanson, Olivia M.",
+      "Bader, Daniel L. V.",
+      "Ferguson, James A.",
+      "Raghavan, Sai S. R.",
+      "Nemoz, Benjamin",
+      "Maillie, Colleen A.",
+      "Bowman, Charles",
+      "Briney, Bryan",
+      "Ward, Andrew B.",
+      "Marcatili, Paolo",
+      "Akbar, Rahmad",
+      "He, Bing",
+      "Wu, Fandi",
+      "Yao, Jianhua",
+      "Hu, Bin",
+      "Kucer, Michal",
+      "Gibson, Kaetlyn Rose",
+      "Somasundaram, Rahul",
+      "Hung, Li-Wei",
+      "Kaszuba, Tomasz",
+      "Fremont, Daved H.",
+      "Jeong, Hyeongsun",
+      "Kurella, Vinodh Babu",
+      "Malhotra, Shipra",
+      "Kumar, Satyendra",
+      "Liu, Yanyun",
+      "Xu, Lingling",
+      "Misa, Joshua",
+      "John, Alexander Nicholas St.",
+      "Vogt, Jeff",
+      "Dávila-Hernández, Fátima A.",
+      "Xu, Da",
+      "Chungyoun, Michael",
+      "Huggan, Zyaja D.",
+      "Gray, Jeffrey J.",
+      "Parkinson, Jonathan",
+      "Ko, Young Su",
+      "Wang, Wei",
+      "Geiger, Franziska",
+      "Ziegler, Jonathon D.",
+      "Haas, Nikhil",
+      "Challacombe, Chance",
+      "Qamar, Ahmad",
+      "Singh, Akshita",
+      "Tang, Yi-Ching",
+      "An, Zhiqiang",
+      "Jiang, Xiaoqian",
+      "Kim, Yejin",
+      "Zhao, Xinyan",
+      "Swanson, Erik",
+      "Klattig, Jürgen",
+      "Winkler, Karsten",
+      "Bataa, Tschimegma",
+      "Sandig, Volker",
+      "Denzler, Lilian",
+      "Liu, Chunan",
+      "Brezski, Randall J.",
+      "Spector, Laura",
+      "Perea-Schmittle, Katheryn",
+      "D’Angelo, Sara",
+      "Ferrara, Fortunato",
+      "Bradbury, Andrew R. M."
+    ],
+    "doi": "10.1038/s41587-026-03238-6",
+    "container": "Nature Biotechnology"
+  },
+  {
+    "key": "fannjiang",
+    "title": "Conformal prediction under feedback covariate shift for biomolecular design",
+    "authors": [
+      "Clara Fannjiang",
+      "Stephen Bates",
+      "Anastasios N. Angelopoulos",
+      "Jennifer Listgarten",
+      "Michael I. Jordan"
+    ],
+    "doi": "10.1073/pnas.2204569119",
+    "container": "Proceedings of the National Academy of Sciences"
+  },
+  {
+    "key": "abdb",
+    "title": "AbDb: antibody structure database—a database of PDB-derived antibody structures",
+    "authors": [
+      "Ferdous, Saba",
+      "Martin, Andrew C R"
+    ],
+    "doi": "10.1093/database/bay040",
+    "container": "Database"
+  },
+  {
+    "key": "fromm",
+    "title": "Evaluating deep learning based structure prediction methods on antibody–antigen complexes",
+    "authors": [
+      "Fromm, Samuel",
+      "Ludaic, Marko",
+      "Elofsson, Arne"
+    ],
+    "doi": "10.1093/bioinformatics/btag136",
+    "container": "Bioinformatics"
+  },
+  {
+    "key": "la-proteina",
+    "title": "La-Proteina: Atomistic Protein Generation via Partially Latent Flow Matching",
+    "authors": [
+      "Tomas Geffner",
+      "Kieran Didi",
+      "Zhonglin Cao",
+      "Danny Reidenbach",
+      "Zuobai Zhang",
+      "Christian Dallago",
+      "Emine Kucukbenli",
+      "Karsten Kreis",
+      "Arash Vahdat"
+    ],
+    "arxiv": "2507.09466"
+  },
+  {
+    "key": "resampling",
+    "title": "Negative association, ordering and convergence of resampling methods",
+    "authors": [
+      "Mathieu Gerber",
+      "Nicolas Chopin",
+      "Nick Whiteley"
+    ],
+    "doi": "10.1214/18-AOS1746",
+    "arxiv": "1707.01845",
+    "container": "The Annals of Statistics"
+  },
+  {
+    "key": "ffjord",
+    "title": "FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models",
+    "authors": [
+      "Will Grathwohl",
+      "Ricky T. Q. Chen",
+      "Jesse Bettencourt",
+      "Ilya Sutskever",
+      "David Duvenaud"
+    ],
+    "arxiv": "1810.01367"
+  },
+  {
+    "key": "anarcii",
+    "title": "ANARCII enables alignment-free antigen receptor numbering using a generalised language model",
+    "authors": [
+      "Greenshields-Watson, Alexander",
+      "Agarwal, Parth",
+      "Robinson, Sarah A.",
+      "Williams, Benjamin Heathcote",
+      "Gordon, Gemma L.",
+      "Capel, Henriette L.",
+      "Li, Yushi",
+      "Spoendlin, Fabian C.",
+      "Aguilar-Sanjuan, Broncio",
+      "Boyles, Fergus",
+      "Deane, Charlotte M."
+    ],
+    "doi": "10.1038/s42003-026-10186-z",
+    "container": "Communications Biology"
+  },
+  {
+    "key": "immunomatch",
+    "title": "ImmunoMatch learns and predicts cognate pairing of heavy and light immunoglobulin chains",
+    "authors": [
+      "Guo, Dongjun",
+      "Dunn-Walters, Deborah K.",
+      "Fraternali, Franca",
+      "Ng, Joseph C. F."
+    ],
+    "doi": "10.1038/s41592-025-02913-x",
+    "container": "Nature Methods"
+  },
+  {
+    "key": "snac",
+    "title": "SNAC-DB: An ML-ready database for antibody and NANOBODY® VHH–antigen complexes with expanded structural diversity and real-world benchmarking",
+    "authors": [
+      "Gupta, Abhinav",
+      "Rivero, Bryan Munoz",
+      "Li, Ruijiang",
+      "Roel‐Touris, Jorge",
+      "Nanfack, Yves Fomekong",
+      "Wendt, Maria",
+      "Qiu, Yu",
+      "Furtmann, Norbert"
+    ],
+    "doi": "10.1002/pro.70655",
+    "container": "Protein Science"
+  },
+  {
+    "key": "harvey-psr",
+    "title": "An in silico method to assess antibody fragment polyreactivity",
+    "authors": [
+      "Harvey, Edward P.",
+      "Shin, Jung-Eun",
+      "Skiba, Meredith A.",
+      "Nemeth, Genevieve R.",
+      "Hurley, Joseph D.",
+      "Wellner, Alon",
+      "Shaw, Ada Y.",
+      "Miranda, Victor G.",
+      "Min, Joseph K.",
+      "Liu, Chang C.",
+      "Marks, Debora S.",
+      "Kruse, Andrew C."
+    ],
+    "doi": "10.1038/s41467-022-35276-4",
+    "container": "Nature Communications"
+  },
+  {
+    "key": "linearizability",
+    "title": "Linearizability: A Correctness Condition for Concurrent Objects",
+    "authors": [
+      "Maurice P. Herlihy",
+      "Jeannette M. Wing"
+    ],
+    "doi": "10.1145/78969.78972",
+    "container": "ACM Transactions on Programming Languages and Systems"
+  },
+  {
+    "key": "generator-matching",
+    "title": "Generator Matching: Generative modeling with arbitrary Markov processes",
+    "authors": [
+      "Peter Holderrieth",
+      "Marton Havasi",
+      "Jason Yim",
+      "Neta Shaul",
+      "Itai Gat",
+      "Tommi Jaakkola",
+      "Brian Karrer",
+      "Ricky T. Q. Chen",
+      "Yaron Lipman"
+    ],
+    "arxiv": "2410.20587"
+  },
+  {
+    "key": "foldflow-2",
+    "title": "Sequence-Augmented SE(3)-Flow Matching For Conditional Protein Backbone Generation",
+    "authors": [
+      "Guillaume Huguet",
+      "James Vuckovic",
+      "Kilian Fatras",
+      "Eric Thibodeau-Laufer",
+      "Pablo Lemos",
+      "Riashat Islam",
+      "Cheng-Hao Liu",
+      "Jarrid Rector-Brooks",
+      "Tara Akhound-Sadegh",
+      "Michael Bronstein",
+      "Alexander Tong",
+      "Avishek Joey Bose"
+    ],
+    "arxiv": "2405.20313"
+  },
+  {
+    "key": "jain",
+    "title": "Biophysical properties of the clinical-stage antibody landscape",
+    "authors": [
+      "Jain, Tushar",
+      "Sun, Tingwan",
+      "Durand, Stéphanie",
+      "Hall, Amy",
+      "Houston, Nga Rewa",
+      "Nett, Juergen H.",
+      "Sharkey, Beth",
+      "Bobrowicz, Beata",
+      "Caffry, Isabelle",
+      "Yu, Yao",
+      "Cao, Yuan",
+      "Lynaugh, Heather",
+      "Brown, Michael",
+      "Baruah, Hemanta",
+      "Gray, Laura T.",
+      "Krauland, Eric M.",
+      "Xu, Yingda",
+      "Vásquez, Maximiliano",
+      "Wittrup, K. Dane"
+    ],
+    "doi": "10.1073/pnas.1616408114",
+    "container": "Proceedings of the National Academy of Sciences"
+  },
+  {
+    "key": "skempi",
+    "title": "SKEMPI 2.0: an updated benchmark of changes in protein–protein binding energy, kinetics and thermodynamics upon mutation",
+    "authors": [
+      "Jankauskaitė, Justina",
+      "Jiménez-García, Brian",
+      "Dapkūnas, Justas",
+      "Fernández-Recio, Juan",
+      "Moal, Iain H"
+    ],
+    "doi": "10.1093/bioinformatics/bty635",
+    "container": "Bioinformatics"
+  },
+  {
+    "key": "vhh-review",
+    "title": "The Therapeutic Potential of Nanobodies",
+    "authors": [
+      "Jovčevska, Ivana",
+      "Muyldermans, Serge"
+    ],
+    "doi": "10.1007/s40259-019-00392-z",
+    "container": "BioDrugs"
+  },
+  {
+    "key": "metric-fm",
+    "title": "Metric Flow Matching for Smooth Interpolations on the Data Manifold",
+    "authors": [
+      "Kacper Kapuśniak",
+      "Peter Potaptchik",
+      "Teodora Reu",
+      "Leo Zhang",
+      "Alexander Tong",
+      "Michael Bronstein",
+      "Avishek Joey Bose",
+      "Francesco Di Giovanni"
+    ],
+    "arxiv": "2405.14780"
+  },
+  {
+    "key": "wasserstein-dro",
+    "title": "Wasserstein Distributionally Robust Optimization: Theory and Applications in Machine Learning",
+    "authors": [
+      "Daniel Kuhn",
+      "Peyman Mohajerin Esfahani",
+      "Viet Anh Nguyen",
+      "Soroosh Shafieezadeh-Abadeh"
+    ],
+    "arxiv": "1908.08729"
+  },
+  {
+    "key": "imgt",
+    "title": "IMGT unique numbering for immunoglobulin and T cell receptor variable domains and Ig superfamily V-like domains",
+    "authors": [
+      "Lefranc, Marie-Paule",
+      "Pommié, Christelle",
+      "Ruiz, Manuel",
+      "Giudicelli, Véronique",
+      "Foulquier, Elodie",
+      "Truong, Lisa",
+      "Thouvenin-Contet, Valérie",
+      "Lefranc, Gérard"
+    ],
+    "doi": "10.1016/s0145-305x(02)00039-3",
+    "container": "Developmental & Comparative Immunology"
+  },
+  {
+    "key": "origin-1",
+    "title": "Origin-1: a generative AI platform for de novo antibody design against novel epitopes",
+    "authors": [
+      "Levine, Simon",
+      "King, Jonathan Edward",
+      "Stern, Jacob",
+      "Grayson, David",
+      "Wang, Raymond",
+      "Yin, Rui",
+      "Lupo, Umberto",
+      "Kulytė, Paulina",
+      "Brand, Ryan Matthew",
+      "Bertin, Tristan",
+      "Pfingsten, Robert",
+      "Cejovic, Jovan",
+      "Chung, Chelsea",
+      "Luton, Breanna K.",
+      "Hagemann, Andrew",
+      "Haile, Robel",
+      "Medina, Elliot",
+      "Panwar, Pankaj",
+      "Dubrovskyi, Oleksii",
+      "LaCombe, Chase",
+      "Anderson, Zahra",
+      "Mildh, Derrik",
+      "Benjamin, Scott",
+      "Kaiser, Joe",
+      "Ferron, Joseph",
+      "Sarrico, Marta",
+      "Kershner, Alexandria",
+      "Mishra, Apurva",
+      "Ejan, Kai R.",
+      "Marsh, Emily K.",
+      "Bringas, Paul",
+      "Vilaychack, Phetsamay",
+      "Chapman, Kyra",
+      "Ripley, Jacob",
+      "Gowda, Muttappa",
+      "Collins, Kathryn M.",
+      "McCloskey, Cailen M.",
+      "Joseph, Jeremiah S.",
+      "Ripley, Rylee",
+      "Abdulhaqq, Shaheed A.",
+      "Spencer, David",
+      "DeVine, Tiffany",
+      "Feltner, Audree",
+      "Guerin, Michael",
+      "Goby, Jeffrey",
+      "Hendricks, Jesse",
+      "Castillo, Danielle",
+      "McClain, Sean",
+      "Ganini, Douglas",
+      "Shpiel, Derek",
+      "Mategko, James",
+      "Garcia, Eder Cruz",
+      "Zabet-Moghaddam, Masoud",
+      "Sutton, John M.",
+      "Guo, Zheyuan",
+      "West, Sean M.",
+      "Iyer, Janani S.",
+      "Shanehsazzadeh, Amir"
+    ],
+    "doi": "10.64898/2026.01.14.699389",
+    "container": "bioRxiv"
+  },
+  {
+    "key": "ddp",
+    "title": "PyTorch Distributed: Experiences on Accelerating Data Parallel Training",
+    "authors": [
+      "Shen Li",
+      "Yanli Zhao",
+      "Rohan Varma",
+      "Omkar Salpekar",
+      "Pieter Noordhuis",
+      "Teng Li",
+      "Adam Paszke",
+      "Jeff Smith",
+      "Brian Vaughan",
+      "Pritam Damania",
+      "Soumith Chintala"
+    ],
+    "arxiv": "2006.15704"
+  },
+  {
+    "key": "flow-matching",
+    "title": "Flow Matching for Generative Modeling",
+    "authors": [
+      "Yaron Lipman",
+      "Ricky T. Q. Chen",
+      "Heli Ben-Hamu",
+      "Maximilian Nickel",
+      "Matt Le"
+    ],
+    "arxiv": "2210.02747"
+  },
+  {
+    "key": "mixed-precision",
+    "title": "Mixed Precision Training",
+    "authors": [
+      "Paulius Micikevicius",
+      "Sharan Narang",
+      "Jonah Alben",
+      "Gregory Diamos",
+      "Erich Elsen",
+      "David Garcia",
+      "Boris Ginsburg",
+      "Michael Houston",
+      "Oleksii Kuchaiev",
+      "Ganesh Venkatesh",
+      "Hao Wu"
+    ],
+    "arxiv": "1710.03740"
+  },
+  {
+    "key": "germinal",
+    "title": "Efficient generation of epitope-targeted antibodies with Germinal",
+    "authors": [
+      "Mille-Fragoso, Luis S.",
+      "Driscoll, Claudia L.",
+      "Wang, John N.",
+      "Dai, Haoyu",
+      "Widatalla, Talal",
+      "Zhang, Jim L.",
+      "Zhang, Xiaowei",
+      "Rao, Bing",
+      "Feng, Liang",
+      "Hie, Brian L.",
+      "Gao, Xiaojing J."
+    ],
+    "doi": "10.1038/s41587-026-03187-0",
+    "container": "Nature Biotechnology"
+  },
+  {
+    "key": "colabfold",
+    "title": "ColabFold: making protein folding accessible to all",
+    "authors": [
+      "Mirdita, Milot",
+      "Schütze, Konstantin",
+      "Moriwaki, Yoshitaka",
+      "Heo, Lim",
+      "Ovchinnikov, Sergey",
+      "Steinegger, Martin"
+    ],
+    "doi": "10.1038/s41592-022-01488-1",
+    "container": "Nature Methods"
+  },
+  {
+    "key": "smc",
+    "title": "Elements of Sequential Monte Carlo",
+    "authors": [
+      "Christian A. Naesseth",
+      "Fredrik Lindsten",
+      "Thomas B. Schön"
+    ],
+    "doi": "10.1561/2200000074",
+    "arxiv": "1903.04797",
+    "container": "Foundations and Trends in Machine Learning"
+  },
+  {
+    "key": "nemhauser",
+    "title": "An analysis of approximations for maximizing submodular set functions—I",
+    "authors": [
+      "G. L. Nemhauser",
+      "L. A. Wolsey",
+      "M. L. Fisher"
+    ],
+    "doi": "10.1007/BF01588971",
+    "container": "Mathematical Programming"
+  },
+  {
+    "key": "netmhciipan",
+    "title": "Accurate prediction of HLA class II antigen presentation across all loci using tailored data acquisition and refined machine learning",
+    "authors": [
+      "Nilsson, Jonas B.",
+      "Kaabinejadian, Saghar",
+      "Yari, Hooman",
+      "Kester, Michel G. D.",
+      "van Balen, Peter",
+      "Hildebrand, William H.",
+      "Nielsen, Morten"
+    ],
+    "doi": "10.1126/sciadv.adj6367",
+    "container": "Science Advances"
+  },
+  {
+    "key": "oas",
+    "title": "Observed Antibody Space: A diverse database of cleaned, annotated, and translated unpaired and paired antibody sequences",
+    "authors": [
+      "Olsen, Tobias H.",
+      "Boyles, Fergus",
+      "Deane, Charlotte M."
+    ],
+    "doi": "10.1002/pro.4205",
+    "container": "Protein Science"
+  },
+  {
+    "key": "biophi",
+    "title": "BioPhi: A platform for antibody design, humanization, and humanness evaluation based on natural antibody repertoires and deep learning",
+    "authors": [
+      "Prihoda, David",
+      "Maamary, Jad",
+      "Waight, Andrew",
+      "Juan, Veronica",
+      "Fayadat-Dilman, Laurence",
+      "Svozil, Daniel",
+      "Bitton, Danny A."
+    ],
+    "doi": "10.1080/19420862.2021.2020203",
+    "container": "mAbs"
+  },
+  {
+    "key": "zero",
+    "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+    "authors": [
+      "Samyam Rajbhandari",
+      "Jeff Rasley",
+      "Olatunji Ruwase",
+      "Yuxiong He"
+    ],
+    "arxiv": "1910.02054"
+  },
+  {
+    "key": "game-stats",
+    "title": "Game-theoretic statistics and safe anytime-valid inference",
+    "authors": [
+      "Aaditya Ramdas",
+      "Peter Grünwald",
+      "Vladimir Vovk",
+      "Glenn Shafer"
+    ],
+    "arxiv": "2210.01948"
+  },
+  {
+    "key": "abnativ",
+    "title": "Assessing antibody and nanobody nativeness for hit selection and humanization with AbNatiV",
+    "authors": [
+      "Ramon, Aubin",
+      "Ali, Montader",
+      "Atkinson, Misha",
+      "Saturnino, Alessio",
+      "Didi, Kieran",
+      "Visentin, Cristina",
+      "Ricagno, Stefano",
+      "Xu, Xing",
+      "Greenig, Matthew",
+      "Sormanni, Pietro"
+    ],
+    "doi": "10.1038/s42256-023-00778-3",
+    "container": "Nature Machine Intelligence"
+  },
+  {
+    "key": "tap-raybould",
+    "title": "Five computational developability guidelines for therapeutic antibody profiling",
+    "authors": [
+      "Raybould, Matthew I. J.",
+      "Marks, Claire",
+      "Krawczyk, Konrad",
+      "Taddese, Bruck",
+      "Nowak, Jaroslaw",
+      "Lewis, Alan P.",
+      "Bujotzek, Alexander",
+      "Shi, Jiye",
+      "Deane, Charlotte M."
+    ],
+    "doi": "10.1073/pnas.1810576116",
+    "container": "Proceedings of the National Academy of Sciences"
+  },
+  {
+    "key": "therasabdab",
+    "title": "Thera-SAbDab: the Therapeutic Structural Antibody Database",
+    "authors": [
+      "Raybould, Matthew I J",
+      "Marks, Claire",
+      "Lewis, Alan P",
+      "Shi, Jiye",
+      "Bujotzek, Alexander",
+      "Taddese, Bruck",
+      "Deane, Charlotte M"
+    ],
+    "doi": "10.1093/nar/gkz827",
+    "container": "Nucleic Acids Research"
+  },
+  {
+    "key": "saltzer",
+    "title": "The Protection of Information in Computer Systems",
+    "authors": [
+      "Jerome H. Saltzer",
+      "Michael D. Schroeder"
+    ],
+    "doi": "10.1109/PROC.1975.9939",
+    "container": "Proceedings of the IEEE"
+  },
+  {
+    "key": "sener-koltun",
+    "title": "Multi-Task Learning as Multi-Objective Optimization",
+    "authors": [
+      "Ozan Sener",
+      "Vladlen Koltun"
+    ],
+    "arxiv": "1810.04650"
+  },
+  {
+    "key": "abbind",
+    "title": "AB-Bind: Antibody binding mutational database for computational affinity predictions",
+    "authors": [
+      "Sirin, Sarah",
+      "Apgar, James R.",
+      "Bennett, Eric M.",
+      "Keating, Amy E."
+    ],
+    "doi": "10.1002/pro.2829",
+    "container": "Protein Science"
+  },
+  {
+    "key": "smorodina",
+    "title": "Structural Plausibility Without Binding Specificity: Limits of AI-Based Antibody-Antigen Structure Prediction Confidence Scores",
+    "authors": [
+      "Smorodina, Eva",
+      "Ali, Montader",
+      "Kropivšek Brumat, Klara",
+      "Salicari, Leonardo",
+      "Miklavc, Samo",
+      "Kappassov, Aibek",
+      "Fu, Chengcheng",
+      "Sormanni, Pietro",
+      "de Marco, Ario",
+      "Greiff, Victor"
+    ],
+    "doi": "10.64898/2026.03.02.709004",
+    "container": "bioRxiv"
+  },
+  {
+    "key": "mmseqs",
+    "title": "MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets",
+    "authors": [
+      "Steinegger, Martin",
+      "Söding, Johannes"
+    ],
+    "doi": "10.1038/nbt.3988",
+    "container": "Nature Biotechnology"
+  },
+  {
+    "key": "sydow",
+    "title": "Structure-Based Prediction of Asparagine and Aspartate Degradation Sites in Antibody Variable Regions",
+    "authors": [
+      "Sydow, Jasmin F.",
+      "Lipsmeier, Florian",
+      "Larraillet, Vincent",
+      "Hilger, Maximiliane",
+      "Mautz, Bjoern",
+      "Mølhøj, Michael",
+      "Kuentzer, Jan",
+      "Klostermann, Stefan",
+      "Schoch, Juergen",
+      "Voelger, Hans R.",
+      "Regula, Joerg T.",
+      "Cramer, Patrick",
+      "Papadimitriou, Apollon",
+      "Kettenberger, Hubert"
+    ],
+    "doi": "10.1371/journal.pone.0100736",
+    "container": "PLoS ONE"
+  },
+  {
+    "key": "sejourne-usinkhorn",
+    "title": "Sinkhorn Divergences for Unbalanced Optimal Transport",
+    "authors": [
+      "Thibault Séjourné",
+      "Jean Feydy",
+      "François-Xavier Vialard",
+      "Alain Trouvé",
+      "Gabriel Peyré"
+    ],
+    "arxiv": "1910.12958"
+  },
+  {
+    "key": "ot-cfm",
+    "title": "Improving and generalizing flow-based generative models with minibatch optimal transport",
+    "authors": [
+      "Alexander Tong",
+      "Kilian Fatras",
+      "Nikolay Malkin",
+      "Guillaume Huguet",
+      "Yanlei Zhang",
+      "Jarrid Rector-Brooks",
+      "Guy Wolf",
+      "Yoshua Bengio"
+    ],
+    "arxiv": "2302.00482"
+  },
+  {
+    "key": "glycoshield",
+    "title": "Rapid simulation of glycoprotein structures by grafting and steric exclusion of glycan conformer libraries",
+    "authors": [
+      "Tsai, Yu-Xi",
+      "Chang, Ning-En",
+      "Reuter, Klaus",
+      "Chang, Hao-Ting",
+      "Yang, Tzu-Jing",
+      "von Bülow, Sören",
+      "Sehrawat, Vidhi",
+      "Zerrouki, Noémie",
+      "Tuffery, Matthieu",
+      "Gecht, Michael",
+      "Grothaus, Isabell Louise",
+      "Colombi Ciacchi, Lucio",
+      "Wang, Yong-Sheng",
+      "Hsu, Min-Feng",
+      "Khoo, Kay-Hooi",
+      "Hummer, Gerhard",
+      "Hsu, Shang-Te Danny",
+      "Hanus, Cyril",
+      "Sikora, Mateusz"
+    ],
+    "doi": "10.1016/j.cell.2024.01.034",
+    "container": "Cell"
+  },
+  {
+    "key": "boltzprot",
+    "title": "BoltzProt-1: Towards Efficient De Novo Binder Design with Good Developability",
+    "authors": [
+      "Uçar, Talip",
+      "Bates, Jack",
+      "Fu, Yunguan",
+      "Shi, Wenxian",
+      "Stark, Hannes",
+      "Nava, Demitri",
+      "Cavalleri, Luca",
+      "Wohlwend, Jeremy",
+      "Corso, Gabriele",
+      "Passaro, Saro"
+    ],
+    "doi": "10.64898/2026.06.23.733997",
+    "container": "bioRxiv"
+  },
+  {
+    "key": "fab-glycosylation",
+    "title": "Adaptive antibody diversification through N-linked glycosylation of the immunoglobulin variable region",
+    "authors": [
+      "van de Bovenkamp, Fleur S.",
+      "Derksen, Ninotska I. L.",
+      "Ooijevaar-de Heer, Pleuni",
+      "van Schie, Karin A.",
+      "Kruithof, Simone",
+      "Berkowska, Magdalena A.",
+      "van der Schoot, C. Ellen",
+      "IJspeert, Hanna",
+      "van der Burg, Mirjam",
+      "Gils, Ann",
+      "Hafkenscheid, Lise",
+      "Toes, René E. M.",
+      "Rombouts, Yoann",
+      "Plomp, Rosina",
+      "Wuhrer, Manfred",
+      "van Ham, S. Marieke",
+      "Vidarsson, Gestur",
+      "Rispens, Theo"
+    ],
+    "doi": "10.1073/pnas.1711720115",
+    "container": "Proceedings of the National Academy of Sciences"
+  },
+  {
+    "key": "foldseek",
+    "title": "Fast and accurate protein structure search with Foldseek",
+    "authors": [
+      "van Kempen, Michel",
+      "Kim, Stephanie S.",
+      "Tumescheit, Charlotte",
+      "Mirdita, Milot",
+      "Lee, Jeongjae",
+      "Gilchrist, Cameron L. M.",
+      "Söding, Johannes",
+      "Steinegger, Martin"
+    ],
+    "doi": "10.1038/s41587-023-01773-0",
+    "container": "Nature Biotechnology"
+  },
+  {
+    "key": "afdb",
+    "title": "AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models",
+    "authors": [
+      "Varadi, Mihaly",
+      "Anyango, Stephen",
+      "Deshpande, Mandar",
+      "Nair, Sreenath",
+      "Natassia, Cindy",
+      "Yordanova, Galabina",
+      "Yuan, David",
+      "Stroe, Oana",
+      "Wood, Gemma",
+      "Laydon, Agata",
+      "Žídek, Augustin",
+      "Green, Tim",
+      "Tunyasuvunakool, Kathryn",
+      "Petersen, Stig",
+      "Jumper, John",
+      "Clancy, Ellen",
+      "Green, Richard",
+      "Vora, Ankur",
+      "Lutfi, Mira",
+      "Figurnov, Michael",
+      "Cowie, Andrew",
+      "Hobbs, Nicole",
+      "Kohli, Pushmeet",
+      "Kleywegt, Gerard",
+      "Birney, Ewan",
+      "Hassabis, Demis",
+      "Velankar, Sameer"
+    ],
+    "doi": "10.1093/nar/gkab1061",
+    "container": "Nucleic Acids Research"
+  },
+  {
+    "key": "betting-cs",
+    "title": "Estimating means of bounded random variables by betting",
+    "authors": [
+      "Ian Waudby-Smith",
+      "Aaditya Ramdas"
+    ],
+    "arxiv": "2010.09686"
+  },
+  {
+    "key": "tfold",
+    "title": "De novo design of epitope-specific antibodies via a structure-driven computational workflow",
+    "authors": [
+      "Wu, Fandi",
+      "Zhao, Yu",
+      "Wu, JiaXiang",
+      "Jiang, Biaobin",
+      "He, Bing",
+      "Huang, Longkai",
+      "Qin, Chenchen",
+      "Xiao, Yang",
+      "Yang, Fan",
+      "Wang, Rubo",
+      "Huang, Ningqiao",
+      "Jia, Huaxian",
+      "Liu, Yuyi",
+      "Lai, Houtim",
+      "Xu, Tingyang",
+      "Wang, Fang",
+      "Wu, Zihan",
+      "Song, Yidong",
+      "Li, Shaoning",
+      "Liu, Wei",
+      "Rong, Yu",
+      "Zhao, Peilin",
+      "Yao, Jianhua"
+    ],
+    "doi": "10.1038/s41467-025-67361-9",
+    "container": "Nature Communications"
+  },
+  {
+    "key": "wu-twisted-diffusion",
+    "title": "Practical and Asymptotically Exact Conditional Sampling in Diffusion Models",
+    "authors": [
+      "Luhuan Wu",
+      "Brian L. Trippe",
+      "Christian A. Naesseth",
+      "David M. Blei",
+      "John P. Cunningham"
+    ],
+    "arxiv": "2306.17775"
+  },
+  {
+    "key": "foldbench",
+    "title": "Benchmarking all-atom biomolecular structure prediction with FoldBench",
+    "authors": [
+      "Xu, Sheng",
+      "Feng, Qiantai",
+      "Qiao, Lifeng",
+      "Wu, Hao",
+      "Shen, Tao",
+      "Cheng, Yu",
+      "Zheng, Shuangjia",
+      "Sun, Siqi"
+    ],
+    "doi": "10.1038/s41467-025-67127-3",
+    "container": "Nature Communications"
+  },
+  {
+    "key": "s5f",
+    "title": "Models of Somatic Hypermutation Targeting and Substitution Based on Synonymous Mutations from High-Throughput Immunoglobulin Sequencing Data",
+    "authors": [
+      "Yaari, Gur",
+      "Vander Heiden, Jason A.",
+      "Uduman, Mohamed",
+      "Gadala-Maria, Daniel",
+      "Gupta, Namita",
+      "Stern, Joel N. H.",
+      "O’Connor, Kevin C.",
+      "Hafler, David A.",
+      "Laserson, Uri",
+      "Vigneault, Francois",
+      "Kleinstein, Steven H."
+    ],
+    "doi": "10.3389/fimmu.2013.00358",
+    "container": "Frontiers in Immunology"
+  },
+  {
+    "key": "igblast",
+    "title": "IgBLAST: an immunoglobulin variable domain sequence analysis tool",
+    "authors": [
+      "Ye, Jian",
+      "Ma, Ning",
+      "Madden, Thomas L.",
+      "Ostell, James M."
+    ],
+    "doi": "10.1093/nar/gkt382",
+    "container": "Nucleic Acids Research"
+  },
+  {
+    "key": "frameflow",
+    "title": "Fast protein backbone generation with SE(3) flow matching",
+    "authors": [
+      "Jason Yim",
+      "Andrew Campbell",
+      "Andrew Y. K. Foong",
+      "Michael Gastegger",
+      "José Jiménez-Luna",
+      "Sarah Lewis",
+      "Victor Garcia Satorras",
+      "Bastiaan S. Veeling",
+      "Regina Barzilay",
+      "Tommi Jaakkola",
+      "Frank Noé"
+    ],
+    "arxiv": "2310.05297"
+  },
+  {
+    "key": "abbibench",
+    "title": "AbBiBench: A Benchmark for Antibody Binding Affinity Maturation and Design",
+    "authors": [
+      "Xinyan Zhao",
+      "Yi-Ching Tang",
+      "Akshita Singh",
+      "Victor J Cantu",
+      "KwanHo An",
+      "Junseok Lee",
+      "Adam E Stogsdill",
+      "Ibraheem M Hamdi",
+      "Ashwin Kumar Ramesh",
+      "Zhiqiang An",
+      "Xiaoqian Jiang",
+      "Yejin Kim"
+    ],
+    "arxiv": "2506.04235"
+  }
+]

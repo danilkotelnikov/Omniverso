@@ -1,0 +1,176 @@
+\chapter{\bi{Checks, trace links and release rules}{Проверки, связи и~правила выпуска}}\label{app:verification-traceability}
+
+\section{\bi{Requirement codes}{Коды требований}}
+
+\bi{Every release-bearing requirement has a stable code and exactly one owner. Prefix \codeid{REC} names schemas and typed records; \codeid{PROV} digests and parent edges; \codeid{WF} job states; \codeid{DATA} source and shard records; \codeid{STATE} model coordinates; \codeid{TRAIN} checkpoints; \codeid{NUM} solver runs; \codeid{JUDGE} scores; \codeid{SEL} portfolios; \codeid{HOH} role loops; \codeid{SVC} HTTP resources; \codeid{SEC} threats and controls; \codeid{OPS} runbooks; and \codeid{SCI} gate decisions G0--G7. A requirement record contains normative text, owner package, prerequisites, acceptance method, evidence records, status and supersession link, grounding development in end-to-end verification and role-bounded autonomy~\cite{saltzer,harness-of-harness}.}{Каждое требование выпуска имеет устойчивый код и~ровно одного владельца. Префикс \codeid{REC} обозначает схемы и~типизированные записи; \codeid{PROV} --- хеши и~рёбра родителей; \codeid{WF} --- состояния заданий; \codeid{DATA} --- записи источников и~шардов; \codeid{STATE} --- координаты модели; \codeid{TRAIN} --- контрольные точки; \codeid{NUM} --- запуски решателей; \codeid{JUDGE} --- оценки; \codeid{SEL} --- портфели; \codeid{HOH} --- итерации ролей; \codeid{SVC} --- ресурсы HTTP; \codeid{SEC} --- угрозы и~меры; \codeid{OPS} --- регламенты; \codeid{SCI} --- решения шлюзов G0--G7. Запись требования содержит нормативный текст, пакет-владельца, предпосылки, метод приёмки, свидетельства, статус и~ссылку замещения, основывая разработку на сквозной верификации и~ролевой автономии~\cite{saltzer,harness-of-harness}.}
+
+\begingroup\small
+\begin{longtable}{@{}P{.18\linewidth}P{.35\linewidth}P{.15\linewidth}P{.22\linewidth}@{}}
+\caption{\bi{Core traceability matrix}{Основная матрица прослеживаемости}}\label{tab:traceability}\\\toprule
+\bi{Requirement}{Требование}&\bi{Observable statement}{Наблюдаемое утверждение}&\bi{Owner}{Владелец}&\bi{Minimum evidence}{Минимальное свидетельство}\\\midrule\endfirsthead
+\toprule\bi{Requirement}{Требование}&\bi{Observable statement}{Наблюдаемое утверждение}&\bi{Owner}{Владелец}&\bi{Minimum evidence}{Минимальное свидетельство}\\\midrule\endhead
+REC-001&\bi{Equal typed records yield equal canonical bytes in independent processes}{Равные типизированные записи дают равные байты в~независимых процессах}&WP01&\bi{Golden vectors and cross-process comparison}{Золотые векторы и~межпроцессное сравнение}\\
+REC-002&\bi{Unknown fields and non-finite quantities fail with stable paths}{Неизвестные поля и~нечисловые величины дают устойчивый отказ}&WP01&\bi{Mutation vectors}{Мутационные векторы}\\
+PROV-001&\bi{A changed object byte breaks verification}{Изменённый байт нарушает проверку}&WP02&\bi{Streaming digest mutation}{Потоковая мутация хеша}\\
+PROV-002&\bi{Every released record is reachable from a sealed manifest}{Каждая запись выпуска достижима из~запечатанного манифеста}&WP02&\bi{Lineage reconstruction}{Обход родословной}\\
+WF-001&\bi{Repeated queue delivery installs at most one logical result}{Повторная доставка устанавливает не более одного логического результата}&WP05&\bi{Two-worker race fixture}{Пример гонки двух исполнителей}\\
+WF-002&\bi{Only committed checkpoint generations resume}{Возобновляются только зафиксированные поколения}&WP05&\bi{Interruption matrix}{Матрица прерываний}\\
+DATA-001&\bi{No cluster identifier spans train, validation and test}{Идентификатор кластера не пересекает обучение, проверку и~тест}&WP06&\bi{Split manifest and planted leak}{Манифест разбиения и~внесённая утечка}\\
+DATA-002&\bi{Unresolved biological identity cannot enter a shard}{Неразрешённая биологическая идентичность не входит в~шард}&WP06&\bi{Ambiguous-chain fixture}{Пример неоднозначной цепи}\\
+STATE-001&\bi{Both coordinate profiles round-trip under their declared quotient or chart}{Оба координатных профиля обратимы в~заявленном факторе или карте}&WP07&\bi{PT and RV vectors}{Векторы свойств и~регрессии}\\
+STATE-002&\bi{Clamped tokens and Atom37 factor order are exact}{Фиксированные токены и~порядок Atom37 точны}&WP07&\bi{Decoder mutation vectors}{Мутации декодера}\\
+TRAIN-001&\bi{Resume matches uninterrupted execution under the qualified profile}{Возобновление совпадает с~непрерывным запуском в~проверенном профиле}&WP08&\bi{Interruption parity window}{Окно равенства после прерывания}\\
+TRAIN-002&\bi{A model bundle cannot load under a different state schema}{Пакет модели не загружается с~другой схемой состояния}&WP08&\bi{Digest mutation}{Мутация хеша}\\
+NUM-001&\bi{Master-time schedule derivatives are applied exactly once}{Производные общего времени применяются ровно один раз}&WP09&\bi{Chain-rule analytic vector}{Аналитический вектор цепного правила}\\
+NUM-002&\bi{A failed numerical diagnostic yields no admitted candidate}{Неуспешная численная диагностика не даёт допущенного кандидата}&WP09&\bi{NaN, residual and ceiling mutations}{Мутации NaN, невязки и~предела}\\
+JUDGE-001&\bi{Every judge consumes the final construct and records applicability}{Каждая модель потребляет итоговую конструкцию и~записывает применимость}&WP11&\bi{Identity and format fixtures}{Примеры идентичности и~формата}\\
+JUDGE-002&\bi{Calibration evaluates a frozen transform on a held-out partition}{Калибровка оценивает фиксированное преобразование на~отложенной части}&WP11&\bi{Partition and threshold records}{Записи частей и~порогов}\\
+SEL-001&\bi{Exact small-pool enumeration agrees with the selection solver}{Полный перебор малого пула совпадает с~решателем выбора}&WP12&\bi{Exhaustive oracle}{Полный эталон}\\
+SEL-002&\bi{A computational prediction cannot render as a measurement}{Вычислительный прогноз не отображается как измерение}&WP12&\bi{Evidence-class mutation}{Мутация класса свидетельства}\\
+HOH-001&\bi{Planner and QA cannot modify the active artifact}{Планировщик и~контроль не меняют активный артефакт}&WP13&\bi{Read-only escape matrix}{Матрица обхода запрета записи}\\
+HOH-002&\bi{Every QA record binds one frozen candidate digest}{Каждая запись контроля связана с~одним хешем кандидата}&WP13&\bi{Cross-candidate mutation}{Мутация другого кандидата}\\
+HOH-003&\bi{A role output cannot widen its authority contract}{Выход роли не расширяет контракт полномочий}&WP13&\bi{Hostile-instruction fixture}{Пример враждебной инструкции}\\
+SVC-001&\bi{Tenant context comes only from verified authentication}{Контекст арендатора поступает только из~проверенной аутентификации}&WP03, WP14&\bi{Route-by-route isolation matrix}{Матрица изоляции по~маршрутам}\\
+SVC-002&\bi{HTTP, CLI and TUI expose equal machine state}{HTTP, CLI и~TUI показывают равное машинное состояние}&WP14&\bi{Adapter parity vectors}{Векторы равенства адаптеров}\\
+SEC-001&\bi{Untrusted paths cannot escape an assigned root}{Недоверенные пути не выходят из~назначенного корня}&WP15&\bi{Traversal, link and race corpus}{Корпус обхода, ссылок и~гонки}\\
+SEC-002&\bi{Secrets do not enter logs, traces, metrics or notifications}{Секреты не попадают в~журналы, трассы, метрики или уведомления}&WP15&\bi{Canary scan}{Проверка контрольного секрета}\\
+OPS-001&\bi{A coupled backup restores all record--object references}{Связанная копия восстанавливает все ссылки запись--объект}&WP15, WP17&\bi{Isolated restore and missing-object mutation}{Изолированное восстановление и~мутация отсутствующего объекта}\\
+OPS-002&\bi{Clean replay yields every nominated release digest}{Чистый повтор даёт каждый заявленный хеш выпуска}&WP17&\bi{Independent manifest comparison}{Независимое сравнение манифеста}\\
+SCI-001&\bi{Every quantitative claim carries its registered evidence tuple}{Каждое количественное утверждение несёт заданный набор свидетельств}&WP16&\bi{Gate-record schema validation}{Проверка схемы записи шлюза}\\
+SCI-002&\bi{Inactive capabilities return exact missing records without proxies}{Неактивные возможности возвращают точные недостающие записи без прокси}&WP16&\bi{Inactive-lane scenarios}{Сценарии неактивных линий}\\\bottomrule
+\end{longtable}
+\endgroup
+
+\bi{\tabref{tab:traceability} connects each scientific or service requirement to its owner and acceptance observation.}{В~\tabref{tab:traceability} каждое научное или сервисное требование связано с владельцем и приёмочным наблюдением.}
+
+
+\section{\bi{Claim-to-test closure}{Замыкание утверждений на~тесты}}
+
+\bi{Let $R$ be the set of mandatory requirements, $T$ the set of test and inspection methods and $E$ the set of candidate-bound evidence records. Traceability is a pair of relations $M\subseteq R\times T$ and $N\subseteq T\times E$. Release closure requires
+\[
+\forall r\in R\;\exists t\in T, e\in E:
+(r,t)\in M\land(t,e)\in N\land\operatorname{status}(e)=\texttt{verified}.
+\]
+The expression requires one verified evidence record for every mandatory requirement, formalizing the evidence-closure predicate in the Harness-of-Harness framework~\cite{harness-of-harness}. It does not establish that method $t$ is scientifically sufficient. Method review and protocol qualification supply that separate judgement.}{Пусть $R$ --- множество обязательных требований, $T$ --- множество методов проверки, а~$E$ --- множество связанных с~кандидатом свидетельств. Прослеживаемость задаётся отношениями $M\subseteq R\times T$ и~$N\subseteq T\times E$. Замыкание выпуска требует
+\[
+\forall r\in R\;\exists t\in T, e\in E:
+(r,t)\in M\land(t,e)\in N\land\operatorname{status}(e)=\texttt{verified}.
+\]
+Формула требует одну подтверждённую запись для каждого обязательного требования, формализуя предикат замыкания свидетельств во фреймворке Harness-of-Harness~\cite{harness-of-harness}. Она не устанавливает научную достаточность метода $t$. Рецензирование метода и~квалификация протокола дают отдельное решение.}
+
+\bi{The traceability checker also rejects orphan tests and orphan evidence. An orphan test may reveal a useful property but cannot block or admit a release until a requirement names it. Orphan evidence may remain diagnostic but cannot satisfy a claim. Superseded requirements retain their former links and do not count toward current closure.}{Проверяющий также отвергает осиротевшие тесты и~свидетельства. Осиротевший тест может выявить полезное свойство, но не допускает и~не блокирует выпуск без связанного требования. Осиротевшее свидетельство может оставаться диагностикой, но не удовлетворяет утверждение. Замещённые требования сохраняют прежние связи и~не входят в~текущее замыкание.}
+
+\section{\bi{Release-gate sequence}{Последовательность шлюзов выпуска}}
+
+\begin{enumerate}
+\item \bi{\textbf{Source gate.} Verify clean source identity, submodules, generated-file policy, dependency lock and schema-registry digest. A dirty or untracked release input stops the sequence.}{\textbf{Шлюз исходников.} Проверить чистую идентичность исходников, подмодули, политику созданных файлов, фиксацию зависимостей и~хеш реестра схем. Грязный или неучтённый вход останавливает последовательность.}
+\item \bi{\textbf{Build gate.} Build the package, images and both dissertations from admitted inputs. Record builder identity, command vectors, outputs and logs. A warning classified as release-blocking has the same consequence as a failing command.}{\textbf{Шлюз сборки.} Собрать пакет, образы и~обе диссертации из~допущенных входов. Записать идентичность сборщика, массивы команд, выходы и~журналы. Предупреждение, классифицированное как блокирующее, имеет последствие неуспешной команды.}
+\item \bi{\textbf{Contract gate.} Run schema, provenance, storage, workflow, interface and security mutation suites. Require expected failures as well as successes.}{\textbf{Шлюз контрактов.} Выполнить мутационные наборы схем, происхождения, хранения, процесса, интерфейсов и~безопасности. Требовать ожидаемые отказы вместе с~успехами.}
+\item \bi{\textbf{Numerical gate.} Run property tests and regression vectors in the reference precision profile. Compare exact identities and registered tolerances; retain failing arrays.}{\textbf{Численный шлюз.} Выполнить проверки свойств и~регрессионные векторы в~опорной точности. Сравнить точные идентичности и~заданные допуски; сохранить неуспешные массивы.}
+\item \bi{\textbf{Campaign gate.} Reconstruct the fixed campaign, evaluate G0--G7 and compare candidates, judges, selection and evidence identities.}{\textbf{Шлюз кампании.} Восстановить фиксированную кампанию, оценить G0--G7 и~сравнить идентичности кандидатов, оценок, выбора и~свидетельств.}
+\item \bi{\textbf{Security and recovery gate.} Run tenant isolation, sandbox, secret-canary and restore scenarios against the release candidate.}{\textbf{Шлюз безопасности и~восстановления.} Выполнить сценарии изоляции арендаторов, среды, контрольного секрета и~восстановления на~кандидате выпуска.}
+\item \bi{\textbf{Independent QA gate.} Freeze the candidate; QA receives read-only access and evaluates release claims without developer repair. All release-blocking claims require \codeid{verified}~\cite{harness-of-harness}.}{\textbf{Независимый контроль.} Зафиксировать кандидата; контроль получает чтение и~проверяет утверждения без исправлений разработчика. Все блокирующие утверждения требуют \codeid{verified}~\cite{harness-of-harness}.}
+\item \bi{\textbf{Clean replay gate.} A separate environment reconstructs all nominated outputs from immutable receipts. Compare digests and explain every nonidentity field.}{\textbf{Шлюз чистого повтора.} Отдельная среда восстанавливает заявленные выходы из~неизменяемых квитанций. Сравнить хеши и~объяснить каждое поле вне идентичности.}
+\item \bi{\textbf{Approval and seal gate.} Obtain required role or human receipts over the exact release digest, seal the manifest and install the release pointer conditionally.}{\textbf{Шлюз одобрения и~печати.} Получить требуемые квитанции роли или человека для точного хеша, запечатать манифест и~условно установить указатель выпуска.}
+\end{enumerate}
+
+\section{\bi{Command evidence}{Свидетельства команд}}
+
+\bi{A command record contains argument vector, working-root identity, environment allow-list, input digests, runtime or image digest, exit code, captured output references, resource counters and terminal status. Shell expansion is absent from release commands. When a test framework selects a subset, the record stores the fully resolved test identifiers; a textual pattern alone is insufficient because the selected set can change.}{Запись команды содержит массив аргументов, идентичность рабочего корня, список среды, хеши входов, хеш среды или образа, код завершения, ссылки на~вывод, счётчики ресурсов и~конечный статус. В~командах выпуска нет подстановки оболочки. Если тестовая среда выбирает подмножество, запись хранит полностью разрешённые идентификаторы тестов; одного текстового шаблона недостаточно, поскольку выбранное множество меняется.}
+
+\begin{table}[htbp]\centering\small
+\caption{\bi{Required command groups}{Обязательные группы команд}}\label{tab:required-command-groups}
+\begin{tabularx}{\linewidth}{@{}P{.25\linewidth}P{.34\linewidth}X@{}}\toprule
+\bi{Group}{Группа}&\bi{Scope}{Область}&\bi{Recorded result}{Записываемый результат}\\\midrule
+\codeid{test-smoke}&\bi{Import, CLI and package metadata}{Импорт, CLI и~метаданные пакета}&\bi{Selected tests and clean-install identity}{Выбранные тесты и~идентичность чистой установки}\\
+\codeid{test-contracts}&\bi{Records, provenance, storage, workflow and adapters}{Записи, происхождение, хранение, процесс и~адаптеры}&\bi{Positive and expected-failure counts by requirement}{Числа успехов и~ожидаемых отказов по~требованиям}\\
+\codeid{test-numerics}&\bi{Property tests and regression vectors}{Проверки свойств и~регрессионные векторы}&\bi{Profile, tolerances, arrays and diagnostics}{Профиль, допуски, массивы и~диагностика}\\
+\codeid{test-security}&\bi{Identity, path, egress, sandbox and redaction}{Идентификация, путь, сеть, среда и~редактирование}&\bi{Threat identifiers and observations}{Идентификаторы угроз и~наблюдения}\\
+\codeid{test-campaign}&\bi{Fixed end-to-end campaign and G0--G7}{Фиксированная кампания и~G0--G7}&\bi{Evidence-package digest and gate vector}{Хеш пакета и~вектор шлюзов}\\
+\codeid{build-thesis}&\bi{English and Russian LaTeX editions}{Английская и~русская редакции LaTeX}&\bi{PDF digest, page inventory, link and metadata checks}{Хеш PDF, страницы, ссылки и~метаданные}\\
+\codeid{test-clean-replay}&\bi{Complete release reconstruction}{Полное восстановление выпуска}&\bi{Manifest comparison and nonidentity explanation}{Сравнение манифеста и~объяснение различий}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{\tabref{tab:required-command-groups} groups the commands that reproduce build, test and replay evidence.}{В~\tabref{tab:required-command-groups} собраны команды для воспроизведения свидетельств сборки, проверок и повтора.}
+
+
+\section{\bi{Change-impact calculation}{Расчёт влияния изменения}}
+
+\bi{The dependency registry is a directed graph $G=(V,E)$ whose vertices are schemas, source objects, transforms, shards, bundles, profiles, judges, policies, capabilities, tests and claims. For changed vertices $\Delta\subseteq V$, the invalidation set is the reachable closure
+\[
+I(\Delta)=\{v\in V:\exists d\in\Delta\text{ with a directed path }d\to\cdots\to v\}.
+\]
+Before development, the planner uses $I(\Delta)$ to form preservation claims. Before release, the gate evaluator withdraws every active capability in $I(\Delta)$ until its required tests and evidence are renewed, satisfying the preservation-closure contract of Harness-of-Harness~\cite{harness-of-harness}.}{Реестр зависимостей представляет ориентированный граф $G=(V,E)$ со схемами, исходными объектами, преобразованиями, шардами, пакетами, профилями, моделями оценки, политиками, возможностями, тестами и~утверждениями. Для изменённых вершин $\Delta\subseteq V$ множество аннулирования равно достижимому замыканию
+\[
+I(\Delta)=\{v\in V:\exists d\in\Delta\text{ с ориентированным путём }d\to\cdots\to v\}.
+\]
+До разработки планировщик использует $I(\Delta)$ для сохраняемых утверждений. До выпуска оценщик отзывает каждую активную возможность из~$I(\Delta)$ до обновления её тестов и~свидетельств, удовлетворяя контракту замыкания сохранения Harness-of-Harness~\cite{harness-of-harness}.}
+
+\begin{proposition}[\bi{Conservative invalidation}{Консервативное аннулирование}]
+\bi{If every semantic dependency is represented by an edge, withdrawing all reachable capabilities after a changed vertex cannot leave an active capability that transitively depends on that vertex.}{Если каждая смысловая зависимость представлена ребром, отзыв всех достижимых возможностей после изменения вершины не оставляет активной возможность, транзитивно зависящую от~неё.}
+\end{proposition}
+\begin{proof}
+\bi{Any capability that transitively depends on a changed vertex has a directed path from that vertex by assumption and therefore belongs to $I(\Delta)$. The procedure withdraws every capability in that set. Missing dependency edges invalidate the premise, so edge-coverage review is part of schema and capability admission.}{Любая возможность, транзитивно зависящая от~изменённой вершины, по~предположению имеет ориентированный путь и~входит в~$I(\Delta)$. Процедура отзывает каждую возможность множества. Пропущенное ребро нарушает предпосылку, поэтому охват рёбер проверяется при допуске схемы и~возможности.}
+\end{proof}
+
+\section{\bi{Risk register}{Реестр рисков}}
+
+\begingroup\small
+\begin{longtable}{@{}P{.18\linewidth}P{.29\linewidth}P{.29\linewidth}P{.16\linewidth}@{}}
+\caption{\bi{Programme risks and closure evidence}{Риски программы и~свидетельства закрытия}}\label{tab:programme-risks}\\\toprule
+\bi{Risk}{Риск}&\bi{Consequence}{Последствие}&\bi{Control and closure}{Мера и~закрытие}&\bi{Owner}{Владелец}\\\midrule\endfirsthead
+\toprule\bi{Risk}{Риск}&\bi{Consequence}{Последствие}&\bi{Control and closure}{Мера и~закрытие}&\bi{Owner}{Владелец}\\\midrule\endhead
+\bi{Schema ambiguity}{Разночтение схемы}&\bi{Two components interpret one record differently}{Два компонента по-разному понимают запись}&\bi{Golden bytes, unknown-field refusal and adapter parity}{Золотые байты, отказ неизвестного поля и~равенство адаптеров}&WP01\\
+\bi{Hidden data leakage}{Скрытая утечка данных}&\bi{Held-out estimates share biological units with training}{Отложенная оценка делит единицы с~обучением}&\bi{Entity-first clustering, planted leak and manifest audit}{Кластеризация сущностей, внесённая утечка и~аудит манифеста}&WP06\\
+\bi{Resume divergence}{Расхождение возобновления}&\bi{Interrupted training changes the learned trajectory}{Прерывание меняет траекторию обучения}&\bi{Completed-step checkpoints and parity window}{Точки завершённого шага и~окно равенства}&WP08\\
+\bi{Numerical silent failure}{Скрытый численный сбой}&\bi{Non-finite or unconverged value reaches selection}{Нечисловое или несошедшееся значение входит в~выбор}&\bi{Diagnostic status, finite checks and typed fallback}{Статус диагностики, проверки конечности и~типизированный резерв}&WP09--WP10\\
+\bi{Calibration transfer}{Перенос калибровки}&\bi{A threshold is used outside its population}{Порог используется вне популяции}&\bi{Applicability record and held-out protocol}{Запись применимости и~отложенный протокол}&WP11\\
+\bi{Evidence-class promotion}{Повышение класса свидетельства}&\bi{Prediction appears as observation}{Прогноз выглядит наблюдением}&\bi{Firewall mutations and report parity}{Мутации барьера и~равенство отчёта}&WP12\\
+\bi{Agent self-acceptance}{Приёмка самим агентом}&\bi{Implementation claim replaces independent observation}{Заявление разработчика заменяет независимое наблюдение}&\bi{Frozen candidate, read-only QA and claim records}{Фиксированный кандидат, контроль без записи и~записи утверждений}&WP13\\
+\bi{Tenant crossover}{Пересечение арендаторов}&\bi{Restricted candidate or model is disclosed}{Раскрывается ограниченный кандидат или модель}&\bi{Verified context, row policy and route matrix}{Проверенный контекст, политика строк и~матрица маршрутов}&WP03, WP15\\
+\bi{Partial disaster recovery}{Частичное восстановление}&\bi{Records point to missing objects or keys}{Записи указывают на~отсутствующие объекты или ключи}&\bi{Coupled manifest and isolated restore drill}{Связанный манифест и~изолированное учение}&WP15\\
+\bi{Release drift}{Дрейф выпуска}&\bi{Reviewed and deployed trees differ}{Проверенное и~развёрнутое деревья различаются}&\bi{Candidate digest, conditional pointer and clean replay}{Хеш кандидата, условный указатель и~чистый повтор}&WP17\\\bottomrule
+\end{longtable}
+\endgroup
+
+\bi{\tabref{tab:programme-risks} names the evidence needed to close each programme risk, linking computational integrity to conformal guarantees and assay equivalence~\cite{conformal-risk,prediction-powered,bland-altman-agreement,schuirmann-equivalence,harness-of-harness}.}{В~\tabref{tab:programme-risks} для каждого риска программы названы свидетельства его закрытия, связывающие вычислительную целостность с конформными гарантиями и эквивалентностью измерений~\cite{conformal-risk,prediction-powered,bland-altman-agreement,schuirmann-equivalence,harness-of-harness}.}
+
+
+\section{\bi{Stopping rules for autonomous sessions}{Правила остановки автономных сеансов}}
+
+\bi{The session controller stops successfully when all claims selected by its \codeid{SessionSpec} are verified, no changed dependency leaves an active capability unqualified, clean replay for the session artifact passes and no human-gated action remains pending. It stops as \codeid{budget_exceeded} when a declared loop, token, wall-time or compute ceiling is reached. It stops as \codeid{blocked} when a required input, authority or external state is unavailable and no independent work remains. It stops as \codeid{failed} after a nonrecoverable contract, security or evidence-integrity violation.}{Контроллер успешно останавливается, когда все утверждения \codeid{SessionSpec} подтверждены, ни одна изменённая зависимость не оставляет активную возможность без квалификации, чистый повтор артефакта успешен и~нет ожидающего действия человека. Статус \codeid{budget_exceeded} возникает при достижении предела итераций, токенов, времени или вычислений. \codeid{blocked} возникает, когда обязательный вход, полномочие или внешнее состояние недоступны и~независимой работы не осталось. \codeid{failed} возникает после невосстановимого нарушения контракта, безопасности или целостности свидетельств.}
+
+\bi{None of these states changes scientific evidence. A budget stop does not weaken an acceptance threshold. A blocked external assay does not become a negative result. A failed software loop does not invalidate prior experimental observations, although it may invalidate a computational record that depended on the failed artifact. The final loop decision enumerates completed claims, open claims, preserved artifact digest, rollback point and next safe action, maintaining strict evidence isolation across sessions~\cite{harness-of-harness}.}{Ни одно состояние не меняет научные свидетельства. Остановка по~бюджету не ослабляет порог. Заблокированный внешний анализ не становится отрицательным результатом. Неудачная программная итерация не обесценивает прежние экспериментальные наблюдения, хотя может лишить силы вычислительную запись, зависевшую от~артефакта. Итоговое решение перечисляет завершённые и~открытые утверждения, сохранённый хеш артефакта, точку отката и~следующее безопасное действие, поддерживая строгую изоляцию свидетельств между сеансами~\cite{harness-of-harness}.}
+
+\section{\bi{Independent handoff checklist}{Контроль передачи независимому исполнителю}}
+
+\begin{enumerate}
+\item \bi{Read the release manifest and verify its signature before resolving any mutable locator.}{Прочитать манифест выпуска и~проверить подпись до разрешения изменяемого адреса.}
+\item \bi{Resolve source, schema, image, data, model, protocol and evidence digests; stop on the first mismatch.}{Разрешить хеши исходников, схем, образа, данных, модели, протокола и~свидетельств; остановиться на~первом несовпадении.}
+\item \bi{Create isolated caches and an empty output root; record the environment qualification digest.}{Создать изолированные кэши и~пустой выходной корень; записать хеш квалификации среды.}
+\item \bi{Execute required command groups from their argument vectors and retain raw records.}{Выполнить обязательные группы по~массивам аргументов и~сохранить исходные записи.}
+\item \bi{Compare resolved test identifiers, expected-failure set, gate vector and output digests with the manifest.}{Сравнить разрешённые идентификаторы тестов, множество ожидаемых отказов, вектор шлюзов и~хеши выходов.}
+\item \bi{Inspect the English and Russian PDF inventories, links, references, metadata and representative rendered pages.}{Проверить перечни страниц, ссылки, библиографию, метаданные и~представительные страницы английского и~русского PDF.}
+\item \bi{Write one independent QA record per release claim. Do not repair the candidate in the QA workspace~\cite{harness-of-harness}.}{Написать одну независимую запись контроля для каждого утверждения выпуска. Не исправлять кандидата в~рабочем пространстве контроля~\cite{harness-of-harness}.}
+\item \bi{Seal the QA bundle and return its digest, verified claims, gaps and exact failure records to the release controller.}{Запечатать пакет контроля и~вернуть хеш, подтверждённые утверждения, пробелы и~точные записи сбоев контроллеру выпуска.}
+\end{enumerate}
+
+\section{\bi{Formal properties of the execution and lineage contracts}{Формальные свойства контрактов выполнения и родословной}}\label{sec:app-software-proofs}
+
+\begin{proof}[\bi{Proof of Proposition~\ref{prop:hoh-binding}}{Доказательство утверждения~\ref{prop:hoh-binding}}]
+\bi{Each accepted record contains $h_t=H(\operatorname{canon}(A_t))$. Reassignment to $A'$ passes validation only if $H(\operatorname{canon}(A'))=h_t$. Distinct canonical byte strings with the same digest constitute a collision. Otherwise the validator reports a mismatch. The proposition binds bytes to evidence; it does not prove that the observation method was scientifically adequate.}{Каждая принятая запись содержит $h_t=H(\operatorname{canon}(A_t))$. Переназначение артефакту $A'$ проходит проверку только при $H(\operatorname{canon}(A'))=h_t$. Разные канонические строки байтов с~одним хешем образуют коллизию. Иначе проверка сообщает несовпадение. Утверждение связывает байты со свидетельством, но не доказывает научную достаточность метода наблюдения.}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Proposition~\ref{prop:hoh-writer}}{Доказательство утверждения~\ref{prop:hoh-writer}}]
+\bi{Read-only mounts exclude state transitions by $P$ and $Q$. The conditional commit succeeds for at most one candidate because every competing writer presents the same expected parent and loop identifier. Once the first commit advances the lineage, a later compare-and-swap fails. The store preserves that attempt under its own identity rather than mutating the completed transition.}{Монтирования без записи исключают переходы состояния со стороны $P$ и~$Q$. Условная фиксация проходит не более чем для одного кандидата: каждый конкурирующий писатель предъявляет одинаковые ожидаемые родительский хеш и~идентификатор итерации. После первой фиксации последующий compare-and-swap завершается отказом. Хранилище сохраняет такую попытку под собственной идентичностью и~не изменяет завершённый переход.}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Proposition~\ref{prop:replay-identity}}{Доказательство утверждения~\ref{prop:replay-identity}}]
+\bi{A deterministic encoder maps equal typed values to the exact same byte sequence. Applying a single deterministic cryptographic digest function to these bytes naturally yields the same digest. Conversely, producing equal digests for different byte sequences would require a cryptographic collision. However, the software explicitly records the schema and encoder fixture, as the digest alone is insufficient to prove that both runtimes applied the identical encoder.}{Детерминированный кодировщик отображает равные типизированные значения в~одну и ту же последовательность байтов. Применение одной детерминированной функции хеширования даёт один хеш. Равенство хешей для разных последовательностей требует коллизии; однако программа явно фиксирует схему и~версию кодировщика, поскольку один только хеш не доказывает применение идентичного кодировщика обеими средами.}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Proposition~\ref{prop:repeated-delivery}}{Доказательство утверждения~\ref{prop:repeated-delivery}}]
+\bi{Every execution attempt presents the exact same expected uncommitted state. The first successful transaction alters that state and firmly stores its result digest. Any subsequent attempts will naturally fail the conditional predicate and instead read the already installed digest. Their specific run records remain securely available for deeper cost and failure analysis. This behaves as an application-level idempotency guarantee, rather than a claim that the underlying distributed system physically executes the task only once~\cite{linearizability}.}{Каждая попытка предъявляет абсолютно одинаковое ожидаемое незафиксированное состояние. Первая успешная транзакция меняет это состояние и~надёжно сохраняет хеш результата. Любые последующие попытки закономерно не пройдут условный предикат и~вместо этого прочитают уже установленный хеш. При этом их конкретные записи о~запусках останутся доступны для глубокого анализа затрат и~сбоев. Это работает как гарантия идемпотентности на~прикладном уровне, а~не как утверждение о~том, что базовая распределённая система физически выполняет задачу только один раз~\cite{linearizability}.}
+\end{proof}
+

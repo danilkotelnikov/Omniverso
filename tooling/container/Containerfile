@@ -1,0 +1,48 @@
+# Omniverso documentation + figure toolchain — OCI (docker/podman) build.
+# Kept in sync with omniverso-docs.def; a change to one MUST update the other
+# and pass tooling/container/validate_specs.py.
+#
+# Build:  docker build -t omniverso/docs:11.0.0 -f Containerfile .
+# Test:   docker run --rm omniverso/docs:11.0.0 python3 -c \
+#           "import matplotlib, numpy, scipy, PIL, pypdf, yaml, seaborn"
+
+FROM python:3.12.13-slim-bookworm
+
+LABEL org.opencontainers.image.title="omniverso-docs" \
+      org.opencontainers.image.description="Omniverso documentation + figure toolchain" \
+      org.opencontainers.image.source="https://github.com/omniverso/omniverso" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.version="11.0.0"
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    MPLBACKEND=Agg
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ghostscript \
+        imagemagick \
+        inkscape \
+        fonts-lmodern \
+        fonts-nimbus-sans \
+        ca-certificates \
+        curl \
+        git \
+ && rm -rf /var/lib/apt/lists/*
+
+# Loosen ImageMagick PDF policy: locked-down by default in Bookworm,
+# documentation figures need read/write on PDF.
+RUN if [ -f /etc/ImageMagick-6/policy.xml ]; then \
+      sed -ri 's/(<policy domain="coder" rights=")none("[^>]*pattern="PDF")/\1read|write\2/' \
+          /etc/ImageMagick-6/policy.xml; \
+    fi
+
+WORKDIR /opt/omniverso
+COPY requirements-docs.txt /opt/omniverso/requirements-docs.txt
+RUN python3 -m pip install --no-cache-dir --upgrade pip==24.3.1 \
+ && python3 -m pip install --no-cache-dir -r /opt/omniverso/requirements-docs.txt
+
+# Default: a shell. Callers override with build/test/verify targets in Makefile.
+CMD ["bash"]

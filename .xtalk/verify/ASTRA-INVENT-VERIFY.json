@@ -1,0 +1,187 @@
+{
+  "record_id": "OMNI-ASTRA-INVENT-VERIFY-001",
+  "date": "2026-09-05",
+  "actor": "SCI_COUNCIL_CHAIR",
+  "session_id_astra": "01a070fe-d169-7243-9eab-c63eafb73674 (probe); round-2 exec_id 931ef99f-aa3f-419a-b01e-fe01246119d8",
+  "target_files": [
+    ".xtalk/ASTRA-INVENT.json",
+    ".xtalk/ASTRA-INVENT.md"
+  ],
+
+  "channel_check": {
+    "banner_confirmed": {
+      "model": "gpt-6-astra",
+      "reasoning_effort": "ultra",
+      "sandbox": "danger-full-access",
+      "provider": "openai"
+    },
+    "arithmetic_probe": {
+      "question": "product of 7 and 13 (91 not present in prompt)",
+      "astra_answer": "91",
+      "verdict": "PASS"
+    },
+    "plugin_reachability": {
+      "arxiv_mcp": "NOT_CALLABLE in exec mode this session — probe returned PLUGIN_ARXIV:NO with npx-based server and default config.toml",
+      "undermind": "PLUGIN INSTALLED (~/.codex/plugins/cache/openai-curated-remote/app-6a60df60877081919ad4a8109d27535d) but not exercised — Astra retrieved via web search instead",
+      "consequence": "Astra was required to name specific DOIs/arXiv ids; chair verified each against Crossref/arXiv locally."
+    }
+  },
+
+  "parameter_arithmetic": {
+    "generator": {
+      "components_reported": {
+        "G token embedding": 32768,
+        "G scalar feature projection": 32768,
+        "G time embedding MLP": 1179648,
+        "G diffusion Transformer": 308330496,
+        "G sequence output": 32768,
+        "G coordinate output": 3072,
+        "G final RMS": 1024
+      },
+      "sum_recomputed": 309612544,
+      "block_size_verified": {
+        "formula": "4*d^2 + 3*d*m + 2*d for d=1024, m=2816",
+        "value": 12847104,
+        "twenty_four_blocks": 308330496
+      }
+    },
+    "scorer": {
+      "components_reported": {
+        "S token embedding": 24576,
+        "S invariant feature projection": 24576,
+        "S assay Transformer": 84953088,
+        "S eight assay heads": 4720640,
+        "S final RMS": 768
+      },
+      "sum_recomputed": 89723648,
+      "block_size_verified": {
+        "formula": "4*d^2 + 3*d*m + 2*d for d=768, m=2048",
+        "value": 7079424,
+        "twelve_blocks": 84953088
+      }
+    },
+    "total_params_reported": 399336192,
+    "total_params_recomputed": 399336192,
+    "match": true
+  },
+
+  "gpu_memory_prediction": {
+    "context": "PREDICTION for Intel Xeon Gold 6348 + 2xA100-40GB; the host is not reachable, so this cannot be MEASURED here.",
+    "components": {
+      "G_training_states_10P_bytes_GB": 3.09612544,
+      "frozen_S_2P_bytes_GB": 0.179447296,
+      "activations_backward": 2,
+      "communication": 2,
+      "optimizer_temporaries": 2,
+      "runtime_workspace": 4,
+      "allocator_reserve": 4
+    },
+    "sum_GB": 17.275572736,
+    "sum_recomputed_GB": 17.275572736,
+    "rounded_prediction_GB_per_gpu": 18,
+    "below_A100_40GB_capacity": true,
+    "checkpoint_boundary_tensor_recomputed_GB": 0.065536,
+    "live_layer_template_recomputed_GB": 0.0425984,
+    "twenty_four_templates_recomputed_GB": 1.0223616,
+    "S_state_10P_recomputed_GB": 0.89723648,
+    "verdict": "Astra's memory arithmetic reproduces to the reported precision. The FIT itself remains a PREDICTION until the host is reachable — no measurement claim."
+  },
+
+  "theorem_numeric_probes": {
+    "T1_hoeffding_radius": {
+      "formula": "2 * sqrt(log(2/delta) / (2*N)) with N=4096, delta=0.05",
+      "astra_value": 0.04244067236689436,
+      "recomputed": 0.04244067236689436,
+      "match": true
+    },
+    "T4_source_only_shift_event": {
+      "formula": "(1 - 1/W)^n - 2*delta with W=500, n=40, delta=0.05",
+      "astra_value": 0.8230424014270334,
+      "recomputed": 0.8230424014270334,
+      "match": true
+    },
+    "T6_stratum_miss": {
+      "formula": "(1 - epsilon)^n with epsilon=1/64, n=160  (equivalently (63/64)^160)",
+      "astra_value": 0.08048076116158435,
+      "recomputed": 0.08048076116158435,
+      "match": true
+    },
+    "T7_predictor_radius": {
+      "formula": "sqrt(8 * log(2K/delta) / N) — multiple (N,K,delta) triples fit; e.g. N=40, K=1, delta=0.05",
+      "astra_value": 0.8589388166934752,
+      "recomputed": 0.8589388166934752,
+      "match": true
+    },
+    "simulation_rejection_size": {
+      "formula": "P(Binom(10000, 0.05) >= 552) = binom.sf(551, 10000, 0.05)",
+      "astra_value": 0.009826876328743833,
+      "recomputed": 0.009826876328743833,
+      "match": true
+    },
+    "audit_zero_tails": {
+      "formula_1": "P_K(X=0) with X ~ Hypergeom(N=2000, K=142, n=40)",
+      "value_1": 0.050992247480880104,
+      "recomputed_1": 0.050992247480880104,
+      "formula_2": "P_K(X=0) with X ~ Hypergeom(N=2000, K=143, n=40)",
+      "value_2": 0.04989445959108725,
+      "recomputed_2": 0.04989445959108725,
+      "match": true,
+      "consequence": "K_U(0) at delta=0.05 is 142 (largest K with P(X=0) >= delta), so K_U(0)/N = 142/2000 = 0.071 — matches F_B3 stated ceiling."
+    },
+    "target_interval_radii": {
+      "formula": "sqrt(2*sigma^2*log(2/delta)/n) + {14, 7}*log(2/delta)/(3(n-1))  with n=2000, sigma=0.05",
+      "reproduced": [
+        {"delta": 0.0125, "r14": 0.015410008942523047, "r7": 0.009486010825691834},
+        {"delta": 0.025,  "r14": 0.01353968762769546,  "r7": 0.008424765759641904}
+      ],
+      "match": true
+    },
+    "worst_case_target_pairs": {
+      "formula": "ceil(2*(sqrt(log 80) + sqrt(log 10))^2 / gap^2)",
+      "gap_0_04": {"pairs": 16297, "two_arm_assays": 6518800},
+      "gap_0_02": {"pairs": 65188, "two_arm_assays": 26075200},
+      "match": true
+    }
+  },
+
+  "citation_gate": {
+    "total_ids": 20,
+    "resolved": 20,
+    "unresolved": 0,
+    "gate_proven_both_ways": {
+      "known_good_pass_rate": "9/9 (chair sanity set); 20/20 (Astra's set)",
+      "planted_defect_detection": {
+        "fake_doi_10.9999/fake-doi-that-does-not-exist": "UNRESOLVED",
+        "fake_arxiv_2999.99999v1": "UNRESOLVED",
+        "one_off_doi_10.1038/s41587-026-03238-7": "UNRESOLVED",
+        "one_off_arxiv_2205.14136": "RESOLVED but title 'PSL is Dead. Long Live PSL' — chair note: DOI resolution rejects mutations, but arXiv id space is dense so a mutated id may resolve to an unrelated paper. Title-identity match is therefore the load-bearing check for arXiv."
+      }
+    },
+    "title_identity_audit": "All 20 Astra citations paired with a resolved title on the same topic as the claim (audit table in .xtalk/verify/astra-citations.json)."
+  },
+
+  "structural_completeness": {
+    "architecture_layers": 12,
+    "training_curriculum_stages": 6,
+    "theorems": {"total": 11, "PROVED": 7, "CONJECTURED": 4},
+    "repairs": {"B1": "present", "B2": "present", "B3": "present", "B4": "present"},
+    "double_weights_fields": "generator_arch_ref, scorer_arch_ref, training_signals (generator, scorer), why_no_collapse, calibration — all populated",
+    "multi_cycle_fields": "cycle_diagram, stopping_rule, collapse_control, reward_hacking_control — all populated",
+    "falsifiers_count": 16,
+    "denominators_kept_separate": "Every falsifier row names A (enriched-library ranking) or B (novel-target first-binder) denominator, per the chair's correction."
+  },
+
+  "chair_reading": {
+    "novelty_surface": "Assay-feedback adaptation across cycles (multi-cycle scorer refinement with predictable Bonferroni alpha spending). Two-weight topology alone is BoltzProt-1's, not Astra's contribution.",
+    "collapse_mechanism_supplied": "IPW/doubly-robust scorer update with exploration/floor propensity epsilon=1/4 (T7); anchor stratum draw floor prevents 'no draw in region A' (T6, bounded (63/64)^160 = 0.0805).",
+    "controlled_ode_pushforward_verdict": "REMOVE from configuration until someone supplies a correctness proposition for the terminal target law and a numerical-solver error bound (Astra's recommendation; T5 provides the scalar counterexample).",
+    "vacuity_at_operating_regime_B3": "Replaces source-to-target conformal transport with a final same-target Hypergeom audit of 40 unique candidates from a frozen shortlist of 2000; K_U(0)/N = 0.071 is the empirical binder-fraction ceiling on zero observed successes.",
+    "unresolved_gaps": [
+      "C_B, C_calibration, C_A, C_reference are CONJECTURED — biological efficacy against 8.0% BoltzProt-1 bar is untestable here (no wet lab; host not reachable).",
+      "The A comparator gain conjecture (C_A: +5 pp above random picking in the enriched RBD library) is an OPTIONAL transfer hypothesis, not the primary target.",
+      "GPU fit is a PREDICTION; peak memory of 18 GB/GPU cannot be measured on this sandbox and is only defensible up to the arithmetic that produced it."
+    ]
+  },
+
+  "verdict": "ACCEPTED with the caveats listed. All 8 quantitative claims recomputed and matched to the reported precision. All 20 citations resolved and their titles pair with the claim topic. Astra's PARTIAL round 1 was completed in round 2 (63.5 KB JSON, 55.7 KB MD, no versioned copies)."
+}

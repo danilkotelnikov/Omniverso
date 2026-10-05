@@ -1,0 +1,7 @@
+# External benchmarks
+
+The `benchmark` stage runs the suites admitted by [[Data curation & availability/00 Dataset Registry]] over the selected portfolio and its retained proposal/judge traces: Chimera-Bench, SNAC-DB, AbBiBench, and FoldBench. Manifests supply availability, licence, sample count, and split construction. Smorodina et al. report weak ipTM discrimination between cognate and shuffled VHH–antigen pairs in their benchmark, which motivates explicit specificity labels. [smorodina-iptm-cognate-discrimination.pdf](../../literature/full-text/smorodina-iptm-cognate-discrimination.md) Fromm et al. report a gap between best-of-many and top-ranked antibody–antigen structures, which motivates reranking. [fromm-elofsson-abag-structure-prediction.pdf](../../literature/full-text/fromm-elofsson-abag-structure-prediction.md) These source results define comparison questions and remain separate from Omniverso results.
+
+Every full-benchmark SNAC-DB figure is accompanied by the public-subset result and public $n$: 38 Ab–Ag and 28 Nb–Ag complexes. The acceptance ladder treats this as a reporting requirement. Omitting the public-subset result is a report defect.
+
+**Availability states.** F-VHH returns `blocked_no_implementation` until the scaffold-profile checker and its reference fixtures exist. F-PAIR returns `source_unavailable` until the pairing model, split manifest, assembled-interface evidence path, and referral contract are registered. Each row retains its disable path in the signed export profile.

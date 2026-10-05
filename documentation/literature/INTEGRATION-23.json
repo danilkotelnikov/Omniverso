@@ -1,0 +1,467 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-09-02",
+  "contract_id": "OMNI-V13-LIT-CONTRACT-001",
+  "papers_total": 23,
+  "integrated": 23,
+  "integrate_deferred": 0,
+  "deferred_keys": [],
+  "by_target_section": {
+    "Engine/00 Mathematical Foundations.md": {
+      "count": 1,
+      "slugs": [
+        "doobs-lagrangian"
+      ],
+      "assigned_ref_numbers": [
+        13
+      ]
+    },
+    "Engine/01 Generative Substrate.md": {
+      "count": 5,
+      "slugs": [
+        "adflip",
+        "fp-abdiff",
+        "igcraft",
+        "ophiuchus-ab",
+        "tfg-flow"
+      ],
+      "assigned_ref_numbers": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "Engine/02 Antigen Conditioning.md": {
+      "count": 1,
+      "slugs": [
+        "agforce"
+      ],
+      "assigned_ref_numbers": [
+        6
+      ]
+    },
+    "Engine/03 A-Priori Property Steering.md": {
+      "count": 1,
+      "slugs": [
+        "mp2d"
+      ],
+      "assigned_ref_numbers": [
+        6
+      ]
+    },
+    "Engine/04 Interface-JEPA Predictive Layer.md": {
+      "count": 1,
+      "slugs": [
+        "clin-jepa"
+      ],
+      "assigned_ref_numbers": [
+        4
+      ]
+    },
+    "Engine/05 Maturation and Modification.md": {
+      "count": 7,
+      "slugs": [
+        "abdpo",
+        "germline-absorbing-diffusion",
+        "residpo",
+        "evostruct",
+        "aiki-genano",
+        "conformab",
+        "proteinguide"
+      ],
+      "assigned_ref_numbers": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Engine/06 Complex Prediction.md": {
+      "count": 3,
+      "slugs": [
+        "raad",
+        "rosettafold-all-atom-rfdiffusionaa",
+        "protlid2"
+      ],
+      "assigned_ref_numbers": [
+        5,
+        6,
+        7
+      ]
+    },
+    "Engine/07 Cross-Reactivity Coverage-Gap Instrument.md": {
+      "count": 2,
+      "slugs": [
+        "surfdiff",
+        "boger-functional-protein-mining"
+      ],
+      "assigned_ref_numbers": [
+        5,
+        6
+      ]
+    },
+    "Engine/10 Research programme and model alternatives.md": {
+      "count": 2,
+      "slugs": [
+        "llm-jepa",
+        "mber"
+      ],
+      "assigned_ref_numbers": [
+        5,
+        6
+      ]
+    }
+  },
+  "records": [
+    {
+      "key": "abdpo_2403.16576",
+      "slug": "abdpo",
+      "theme": "generative_design",
+      "target_section": "Engine/05 Maturation and Modification.md",
+      "target_ref_number": 6,
+      "target_claim": "after the paragraph defining the reproducible proposal kernel K_edit and editing contract",
+      "citation": "Zhou X, Xue D, Chen R, Zheng Z, Wang L, Gu Q. Antigen-Specific Antibody Design via Direct Energy-based Preference Optimization. arXiv preprint arXiv:2403.16576. 2024.",
+      "section_local_reference_line": "Zhou X, Xue D, Chen R, Zheng Z, Wang L, Gu Q. Antigen-Specific Antibody Design via Direct Energy-based Preference Optimization. 2024. arXiv:2403.16576 Local corpus: [abdpo_2403.16576.md](../../Omniverso-production-10.1/literature/full-text/abdpo_2403.16576.md).",
+      "prose_added": "AbDPO fine-tunes a pre-trained conditional diffusion model over CDR sequences and structures using a residue-level decomposed energy preference, applying gradient surgery to mitigate conflicts between attraction and repulsion energy terms during post-hoc optimization of already-sampled antibodies [6]. The method operationalizes a steric clash as van der Waals radii overlap exceeding 0.6\u00c5, giving a quantitative chemistry-check criterion distinct from likelihood-based metrics such as amino acid recovery. This decomposed-energy fine-tuning procedure bears on the maturation and modification kernel because it demonstrates that post-hoc, energy-guided editing of decoded CDR structures can be formalized as a preference-optimization step layered on a frozen generative substrate rather than as retraining of the base model. The reported clash threshold offers a concrete criterion applicable to round-gate validation of edited variants within such a kernel.",
+      "observation_entry": "Antigen-Specific Antibody Design via Direct Energy-based Preference Optimization (AbDPO). The full text at literature/abdpo_2403.16576.md documents a residue-level decomposed energy preference-optimization scheme that fine-tunes a pre-trained CDR sequence-structure diffusion model against self-synthesized antibody samples scored for rationality and binding affinity, using gradient surgery to resolve conflicting attraction and repulsion energy gradients. This observation supports the claim that a generative substrate can be edited post-hoc via an energy-guided kernel rather than through full retraining, informing treatment of round-gated proposal kernels in maturation and modification. Its scope is limited to CDR-H3 co-design evaluated on the RAbD benchmark and does not establish generality to full-antibody or non-CDR structural edits.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/abdpo_2403.16576.md"
+    },
+    {
+      "key": "adflip_2507.14156",
+      "slug": "adflip",
+      "theme": "generative_design",
+      "target_section": "Engine/01 Generative Substrate.md",
+      "target_ref_number": 7,
+      "target_claim": "after the paragraph introducing the frozen decoder and residue mask definitions",
+      "citation": "Yi K, Jamali K, Scheres SHW. All-atom inverse protein folding through discrete flow matching. arXiv preprint arXiv:2507.14156. 2025.",
+      "section_local_reference_line": "Yi K, Jamali K, Scheres SHW. All-atom inverse protein folding through discrete flow matching. 2025. arXiv:2507.14156 Local corpus: [adflip_2507.14156.md](../../Omniverso-production-10.1/literature/full-text/adflip_2507.14156.md).",
+      "prose_added": "ADFLIP formulates inverse protein folding as a discrete flow-matching process that maps a masked amino-acid sequence to a target sequence conditioned on all-atom protein-complex structure, including non-protein ligands, nucleotides, and metal ions. The model progressively incorporates predicted side-chain conformations as structural context during sequence generation, using a multi-scale graph neural network denoiser that integrates atom- and residue-level information. ADFLIP supports ensemble sampling across multiple structural states obtained from NMR-determined structure ensembles, enabling sequence design for dynamic protein complexes rather than single static conformations. This bears on the generative substrate because it demonstrates that a discrete flow-matching backbone, operating over categorical sequence states rather than continuous coordinates, can serve as an alternative generative mechanism to continuous decoder-based transport for all-atom-conditioned antibody design [7].",
+      "observation_entry": "ADFLIP: All-atom Discrete FLow matching Inverse Protein folding. The local source at literature/adflip_2507.14156.md describes a discrete flow-matching generative model that designs protein sequences conditioned on all-atom structural context, including ligands, nucleotides, metal ions, and multi-state NMR ensembles. This observation supports the claim that discrete flow-matching over categorical sequence states is a viable alternative generative substrate for all-atom-conditioned sequence design distinct from continuous-coordinate decoders. The scope is bounded to sequence design conditioned on fixed or ensemble backbone/side-chain structure; the paper does not address antibody-specific conditioning, latent residue geometry, or CDR-focused design constraints.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/adflip_2507.14156.md"
+    },
+    {
+      "key": "agforce_2605.21610",
+      "slug": "agforce",
+      "theme": "generative_design",
+      "target_section": "Engine/02 Antigen Conditioning.md",
+      "target_ref_number": 6,
+      "target_claim": "after the paragraph introducing the registered epitope interface and contact plan figures",
+      "citation": "Ahmed M, Patterson M. AgForce Enables Antigen-conditioned Generative Antibody Design. arXiv preprint arXiv:2605.21610. 2026.",
+      "section_local_reference_line": "Ahmed M, Patterson M. AgForce Enables Antigen-conditioned Generative Antibody Design. 2026. arXiv:2605.21610 Local corpus: [agforce_2605.21610.md](../../Omniverso-production-10.1/literature/full-text/agforce_2605.21610.md).",
+      "prose_added": "Ahmed and Patterson show that equivariant graph neural network methods for CDR design exhibit antigen blindness: dyMEAN produces only 20.9% unique sequences across distinct antigens, with a per-position entropy ratio of 0.40 relative to native diversity, while RAAD and MEAN produce 76.4% and 66.8% unique sequences with entropy ratios of 0.48 and 0.45. The authors attribute this behavior to a cross-entropy ceiling in which the optimal per-position predictor converges to the positional marginal distribution independent of the conditioning context. AgForce, an encoder-decoder architecture combining framework dropout, hyperbolic cross-attention, and an MDN-Potts decoder trained via annealed multiple choice learning, improves amino acid recovery by 8% over the strongest sequence baseline on Chimera-Bench and nearly doubles the effective vocabulary of GNN methods. This bears on \u00a7Antigen Conditioning because it demonstrates that antigen-conditioning mechanisms in CDR generative models can fail while appearing structurally intact, requiring explicit architectural and loss-level interventions to enforce antigen-specific design [6].",
+      "observation_entry": "AgForce Enables Antigen-conditioned Generative Antibody Design. The full text is available at literature/agforce_2605.21610.md. The paper supports the observation that antigen-conditioning mechanisms in CDR generative models can fail through antigen blindness, vocabulary collapse, and a cross-entropy ceiling that drives predictions toward the positional marginal distribution regardless of antigen identity, measured on the Chimera-Bench epitope-group split (2338/292/292 train/val/test) across eleven retrained baseline architectures. This scope is limited to CDR-H3 sequence-structure co-design under equivariant graph neural network and MDN-Potts decoding and does not extend to hapten or small-molecule antigen conditioning.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/agforce_2605.21610.md"
+    },
+    {
+      "key": "fp-abdiff_2511.03113",
+      "slug": "fp-abdiff",
+      "theme": "generative_design",
+      "target_section": "Engine/01 Generative Substrate.md",
+      "target_ref_number": 8,
+      "target_claim": "after the paragraph introducing the two coordinate profiles UNANCHORED_MONOMER and CONTEXT_ANCHORED",
+      "citation": "Chen J, Xiong Y, Li K, Zhang H, Cai X, Hu W, et al. FP-AbDiff: Improving Score-based Antibody Design by Capturing Nonequilibrium Dynamics through the Underlying Fokker-Planck Equation. arXiv preprint arXiv:2511.03113. 2025.",
+      "section_local_reference_line": "Chen J, Xiong Y, Li K, Zhang H, Cai X, Hu W, et al. FP-AbDiff: Improving Score-based Antibody Design by Capturing Nonequilibrium Dynamics through the Underlying Fokker-Planck Equation. 2025. arXiv:2511.03113 Local corpus: [fp-abdiff_2511.03113.md](../../Omniverso-production-10.1/literature/full-text/fp-abdiff_2511.03113.md).",
+      "prose_added": "FP-AbDiff enforces Fokker\u2013Planck equation consistency along the entire reverse diffusion trajectory over the mixed R3\u00d7SO(3) manifold of CDR translations and rotations, coupling a variance-preserving SDE for backbone coordinates with a variance-exploding SDE for residue-frame orientations [8]. On the RAbD benchmark this physics-informed regularizer yields a mean RMSDFv of 0.99 \u00c5 for de novo CDR-H3 design, a reported 25% improvement over the prior AbX model, together with the highest reported Contact Amino Acid Recovery of 39.91% [8]. In six-CDR co-design, the same regularizer reduces average full-chain RMSD by approximately 15% and attains a full-chain Amino Acid Recovery of 45.67% on the CDR-H3 loop [8]. These results support the Omniverso claim that the generative substrate benefits from trajectory-level physical consistency constraints on the C-alpha and orientation state, rather than pointwise denoising-score objectives alone [8].",
+      "observation_entry": "FP-AbDiff: Improving Score-based Antibody Design by Capturing Nonequilibrium Dynamics through the Underlying Fokker\u2013Planck Equation. The full text is retained locally at literature/fp-abdiff_2511.03113.md. This source supports the claim that regularizing a score-based diffusion model with a Fokker\u2013Planck residual over the joint R3\u00d7SO(3) CDR geometry improves structural fidelity (0.99 \u00c5 RMSDFv, 39.91% CAAR on de novo CDR-H3) and six-CDR co-design recovery (45.67% full-chain AAR on CDR-H3) on the RAbD benchmark. Its scope is limited to CDR loop generation conditioned on fixed antibody framework and antigen context, and does not establish generalization beyond the RAbD evaluation setting.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/fp-abdiff_2511.03113.md"
+    },
+    {
+      "key": "germline-absorbing-diffusion_2605.06720",
+      "slug": "germline-absorbing-diffusion",
+      "theme": "generative_design",
+      "target_section": "Engine/05 Maturation and Modification.md",
+      "target_ref_number": 7,
+      "target_claim": "after the paragraph defining the editing contract and K_edit proposal kernel",
+      "citation": "Sanders J, Giancardo L, Guo L, Zhao Y, Sonmez K, Cheng N, et al. Conditional generation of antibody sequences with classifier-guided germline-absorbing discrete diffusion. arXiv preprint arXiv:2605.06720. 2026.",
+      "section_local_reference_line": "Sanders J, Giancardo L, Guo L, Zhao Y, Sonmez K, Cheng N, et al. Conditional generation of antibody sequences with classifier-guided germline-absorbing discrete diffusion. 2026. arXiv:2605.06720 Local corpus: [germline-absorbing-diffusion_2605.06720.md](../../Omniverso-production-10.1/literature/full-text/germline-absorbing-diffusion_2605.06720.md).",
+      "prose_added": "Germline absorbing diffusion replaces the masked-token absorbing state of standard discrete diffusion with the germline sequence itself, restricting the learned trajectory to germline-to-observed somatic variation rather than V(D)J recombination statistics. This substitution raises non-germline residue prediction accuracy from 26% to 46% on held-out antibody sequences, approaching the reported upper bound set by biological variability. In a directed-evolution task optimizing Emibetuzumab affinity for HGFR, classifier-guided sampling under this absorbing process yields designs with 48% higher Boltz-2 predicted antibody-antigen complex scores on average. These results support the Omniverso claim that maturation kernels which restore fixed parent context and clamp germline-consistent identities can model somatic variation while mitigating germline memorization bias [7].",
+      "observation_entry": "Discrete diffusion antibody protein language model with germline absorbing state. This observation is drawn from literature/germline-absorbing-diffusion_2605.06720.md. The paper reports that using the germline sequence as the absorbing state of a discrete diffusion noise process raises non-germline residue prediction accuracy from 26% to 46% and produces designs with 48% higher Boltz-2 predicted antibody-antigen complex scores when optimizing Emibetuzumab affinity for HGFR, supporting claims that maturation processes conditioned on germline context can model somatic variation while reducing germline memorization. The scope is limited to sequence-level discrete diffusion with classifier guidance on antibody protein language models and does not establish structural or wet-lab validation of the generated variants.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/germline-absorbing-diffusion_2605.06720.md"
+    },
+    {
+      "key": "igcraft_2503.19821",
+      "slug": "igcraft",
+      "theme": "generative_design",
+      "target_section": "Engine/01 Generative Substrate.md",
+      "target_ref_number": 9,
+      "target_claim": "after the paragraph on decoder qualification measuring interface chemistry before flow training",
+      "citation": "Greenig M, Zhao H, Radenkovic V, Ramon A, Sormanni P. IgCraft: A versatile sequence generation framework for antibody discovery and engineering. arXiv preprint arXiv:2503.19821. 2025.",
+      "section_local_reference_line": "Greenig M, Zhao H, Radenkovic V, Ramon A, Sormanni P. IgCraft: A versatile sequence generation framework for antibody discovery and engineering. 2025. arXiv:2503.19821 Local corpus: [igcraft_2503.19821.md](../../Omniverso-production-10.1/literature/full-text/igcraft_2503.19821.md).",
+      "prose_added": "IgCraft implements a Bayesian Flow Network over paired VH/VL antibody sequence tokens, using a two-track transformer with cross-chain interaction blocks and an ESM3-derived structure encoder, comprising approximately 300M trainable parameters trained on 118M unpaired VH sequences, 135M unpaired VL sequences, and 1.5M paired VH/VL sequences. A single trained model supports unconditional sampling, sequence inpainting, inverse folding, and CDR grafting without task-specific retraining, and unconditional sampling yields VH/VL novelty of 10.5/2.7 against a reference-set value of 10.2/2.7 and a p-IgGen baseline of 10.4/3.1. CDR grafting was evaluated on a holdout set of 27 paired mouse antibody structures. This supports the Omniverso claim that a single generative substrate, rather than task-specific architectures, can parameterize paired antibody sequence design across unconditional, conditional, and structure-guided regimes [9].",
+      "observation_entry": "IgCraft: A versatile sequence generation framework for antibody discovery and engineering. This observation is drawn from literature/igcraft_2503.19821.md. The paper supports the claim that a Bayesian Flow Network with a two-track transformer architecture (approximately 300M trainable parameters) can act as a single generative substrate for paired human antibody sequence design, spanning unconditional sampling, inpainting, inverse folding, and CDR grafting from one trained model. Its scope is bounded to sequence-level generation over VH/VL tokens trained on 118M/135M unpaired and 1.5M paired sequences and evaluated on holdout sets of 98 structures for inverse folding and 27 mouse antibody structures for CDR grafting; it does not address explicit C\u03b1-trace or all-atom coordinate generation of the kind Omniverso's substrate performs.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/igcraft_2503.19821.md"
+    },
+    {
+      "key": "raad_2501.00013",
+      "slug": "raad",
+      "theme": "generative_design",
+      "target_section": "Engine/06 Complex Prediction.md",
+      "target_ref_number": 5,
+      "target_claim": "after the paragraph describing the judge's declared epitope and antigen-state inputs",
+      "citation": "Wu L, Lin H, Huang Y, Gao Z, Tan C, Liu Y, et al. Relation-Aware Equivariant Graph Networks for Epitope-Unknown Antibody Design and Specificity Optimization. arXiv preprint arXiv:2501.00013. 2024.",
+      "section_local_reference_line": "Wu L, Lin H, Huang Y, Gao Z, Tan C, Liu Y, et al. Relation-Aware Equivariant Graph Networks for Epitope-Unknown Antibody Design and Specificity Optimization. 2024. arXiv:2501.00013 Local corpus: [raad_2501.00013.md](../../Omniverso-production-10.1/literature/full-text/raad_2501.00013.md).",
+      "prose_added": "Wu et al. represent each antigen-antibody complex as an attributed heterogeneous graph with 8 distinct edge relation types spanning sequential, internal-spatial, external-spatial, and global connections, and process this graph with multilayer Relation-Aware Equivariant Graph Networks (RA-EGN) to jointly generate CDR sequence and structure. The framework conditions generation on the complete antigen structure rather than a pre-given static epitope, addressing a candidate search space exceeding 20^60 possible CDR sequences, and targets the 3 CDRs (CDR-H1, CDR-H2, CDR-H3) of the heavy-chain variable domain. This bears on complex prediction because it supports the Omniverso claim that pose and epitope registration can be derived from relational graph message passing over the full antigen state rather than from a declared, fixed epitope [5].",
+      "observation_entry": "Relation-Aware Equivariant Graph Networks for Epitope-Unknown Antibody Design and Specificity Optimization (RAAD). The full text at literature/raad_2501.00013.md describes a heterogeneous-graph representation of antigen-antibody complexes with 8 edge relation types, processed by multilayer RA-EGN layers to co-design CDR sequence and structure conditioned on the complete antigen rather than a declared epitope. This observation supports the complex-prediction claim that pose generation can proceed without a fixed epitope registration, deriving structural and specificity signal directly from antigen-antibody graph relations. The scope is limited to CDR-H1/H2/H3 design in the heavy-chain variable domain and does not extend to multimeric, small-molecule, or membrane-embedded antigen contexts.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/raad_2501.00013.md"
+    },
+    {
+      "key": "residpo_2506.00297",
+      "slug": "residpo",
+      "theme": "generative_design",
+      "target_section": "Engine/05 Maturation and Modification.md",
+      "target_ref_number": 8,
+      "target_claim": "after the paragraph defining the editing contract and K_edit proposal kernel",
+      "citation": "Xue F, Kubaney A, Guo Z, Min JK, Liu G, Yang Y, et al. Improving Protein Sequence Design through Designability Preference Optimization. arXiv preprint arXiv:2506.00297. 2025.",
+      "section_local_reference_line": "Xue F, Kubaney A, Guo Z, Min JK, Liu G, Yang Y, et al. Improving Protein Sequence Design through Designability Preference Optimization. 2025. arXiv:2506.00297 Local corpus: [residpo_2506.00297.md](../../Omniverso-production-10.1/literature/full-text/residpo_2506.00297.md).",
+      "prose_added": "Xue et al. adapt Direct Preference Optimization to protein sequence design by introducing Residue-level Designability Preference Optimization (ResiDPO), which decouples the DPO loss per residue using AlphaFold pLDDT as the reward signal, prioritizing preference reward at low-pLDDT residues and KL regularization at high-pLDDT residues. Fine-tuning LigandMPNN with ResiDPO to produce EnhancedMPNN raises in silico design success rate on an enzyme design benchmark from 6.56% to 17.57%, against a reported RFDiffusion+ProteinMPNN baseline of approximately 3%, and yields an approximately 2-fold improvement in binder design success rate. This supports the Omniverso claim that maturation kernels can be refined post hoc by preference-based fine-tuning toward structural designability rather than sequence recovery alone, without discarding already well-folded regions of a candidate [8].",
+      "observation_entry": "Improving Protein Sequence Design through Designability Preference Optimization. This observation is drawn from literature/residpo_2506.00297.md. The source reports that residue-decoupled DPO fine-tuning of LigandMPNN (ResiDPO/EnhancedMPNN), using AlphaFold pLDDT as a per-residue reward, raises in silico enzyme design success rate from 6.56% to 17.57% and approximately doubles binder design success rate, supporting the general claim that preference-optimization-based fine-tuning can improve structural designability beyond sequence-recovery training objectives. The scope is limited to in silico pLDDT-based designability metrics on the enzyme and binder benchmarks reported by the authors; no wet-lab validation is reported in this excerpt.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/residpo_2506.00297.md"
+    },
+    {
+      "key": "surfdiff",
+      "slug": "surfdiff",
+      "theme": "generative_design",
+      "target_section": "Engine/07 Cross-Reactivity Coverage-Gap Instrument.md",
+      "target_ref_number": 5,
+      "target_claim": "after the paragraph introducing the pair oracle and generic PSR endpoint definitions",
+      "citation": "Jedlitzke B, Wissett O, Nguyen TH, Ghedin E, Sormanni P. SurfDiff: protein surface profiling for selective or broadly reactive epitope prioritisation in binder and immunogen design. 2025. doi:10.64898/2025.12.23.696170.",
+      "section_local_reference_line": "Jedlitzke B, Wissett O, Nguyen TH, Ghedin E, Sormanni P. SurfDiff: protein surface profiling for selective or broadly reactive epitope prioritisation in binder and immunogen design. 2025. doi:10.64898/2025.12.23.696170 Local corpus: [surfdiff.md](../../Omniverso-production-10.1/literature/full-text/surfdiff.md).",
+      "prose_added": "SurfDiff derives residue-level uniqueness and similarity scores from target-only structural and physicochemical comparison, aggregating these into a surface selectivity score that requires no information about the binder's structure, affinity, or chemistry. Across the SARS-CoV-2 receptor-binding domain, surface selectivity scores computed for the COVOX-40 epitope correlate with experimentally measured IC50 fold-changes across viral variants at Pearson R = 0.96, and the approach generalises with a median R = 0.88 across eight additional monoclonal antibodies. This bears on the Cross-Reactivity Coverage-Gap Instrument because it supports the Omniverso claim that panel-relative required-target misses and forbidden-target hits can be estimated from candidate-agnostic, structure/sequence-derived target scoring prior to any binder-specific oracle evaluation [5].",
+      "observation_entry": "SurfDiff: a structure- and sequence-informed framework for protein surface comparison. The full text is stored at literature/surfdiff.md. The observation supports the claim that binder-agnostic, target-only structural and physicochemical scoring predicts cross-reactivity and selectivity gaps across viral variants, cytokine isoforms, GPCR subtypes, and species, as evidenced by a Pearson R = 0.96 correlation with COVOX-40 epitope IC50 fold-changes across SARS-CoV-2 variants. Its scope is limited to scoring derived from target structures alone; it does not model binder-specific pose or pair-binding probability and therefore cannot substitute for the pair-specific oracle used in panel-risk computation.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/surfdiff.md"
+    },
+    {
+      "key": "ophiuchus-ab",
+      "slug": "ophiuchus-ab",
+      "theme": "generative_design",
+      "target_section": "Engine/01 Generative Substrate.md",
+      "target_ref_number": 10,
+      "target_claim": "after the paragraph introducing the frozen decoder mapping continuous state to amino-acid probabilities",
+      "citation": "Zhu Y, Ma J, Yin M, Wu J, Tang L, Zhang Z. Ophiuchus-Ab: A Versatile Generative Foundation Model for Advanced Antibody-Based Immunotherapy. 2026. doi:10.64898/2026.02.02.703197.",
+      "section_local_reference_line": "Zhu Y, Ma J, Yin M, Wu J, Tang L, Zhang Z, et al. Ophiuchus-Ab: A Versatile Generative Foundation Model for Advanced Antibody-Based Immunotherapy. 2026. doi:10.64898/2026.02.02.703197 Local corpus: [ophiuchus-ab.md](../../Omniverso-production-10.1/literature/full-text/ophiuchus-ab.md).",
+      "prose_added": "Ophiuchus-Ab formulates the generative substrate as a diffusion language model trained directly on paired heavy- and light-chain sequences, using an inter-chain-aware cross-attention backbone built on the pre-trained ESM-2 650M and pre-training on around 2.5 million paired antibody sequences drawn from the Observed Antibody Space database. The model assigns independent noise levels per chain, applies focal loss to down-weight well-predicted tokens, and uses complementary masking so that each token position contributes to training, contrasting with the fixed-width residue latent and frozen all-atom decoder used in the Omniverso generative substrate. This supports the Omniverso claim that a diffusion-based process over amino-acid sequence space constitutes a viable generative substrate for antibody design, independent of the explicit C\u03b1-trace parameterization [10].",
+      "observation_entry": "Ophiuchus-Ab: a diffusion-based generative foundation model for paired antibody heavy/light chains. This observation is sourced from literature/ophiuchus-ab.md. The paper reports pre-training on around 2.5 million paired antibody sequences from the Observed Antibody Space database using a diffusion language modeling framework built on ESM-2 650M with inter-chain cross-attention, supporting the use of diffusion-based generation over paired-chain sequence representations as a generative substrate. The scope is limited to sequence-level generation and property prediction; the paper does not report all-atom coordinate generation or structural decoding of the kind used in Omniverso's residue latent and C\u03b1 trace representation.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/ophiuchus-ab.md"
+    },
+    {
+      "key": "evostruct_2605.21485",
+      "slug": "evostruct",
+      "theme": "generative_design",
+      "target_section": "Engine/05 Maturation and Modification.md",
+      "target_ref_number": 9,
+      "target_claim": "after the paragraph defining the editing contract and allowed decoded residue set S_i",
+      "citation": "Ahmed M, Lee S, Khayaz U, Patterson M. EvoStruct: Bridging Evolutionary and Structural Priors for Antibody CDR Design via Protein Language Model Adaptation. arXiv preprint arXiv:2605.21485. 2026.",
+      "section_local_reference_line": "Ahmed M, Lee S, Khayaz U, Patterson M. EvoStruct: Bridging Evolutionary and Structural Priors for Antibody CDR Design via Protein Language Model Adaptation. 2026. arXiv:2605.21485 Local corpus: [evostruct_2605.21485.md](../../Omniverso-production-10.1/literature/full-text/evostruct_2605.21485.md).",
+      "prose_added": "Ahmed et al. report that greedy-decoding GNN baselines for CDR-H3 design collapse to an effective vocabulary (Veff) of 3.0-5.5 against a native Veff of approximately 15.5, and that their EvoStruct adapter, which cross-attends a frozen ESM-2 language model to an E(3)-equivariant GNN's structural context, improves sequence recovery by 16% and reduces perplexity by 43% relative to the best GNN baselines while recovering 2.3x greater amino acid diversity [9]. This bears on \u00a7Maturation and Modification because the sequence-design mask $d_{\\mathrm{res}}$ and allowed residue set $\\mathcal S_i$ in the editing contract govern exactly the CDR-H3 decoding step where such vocabulary collapse is reported to occur. The finding supports the Omniverso claim that maturation kernels drawing on evolutionary substitution priors, rather than structure-only decoders trained de novo, are needed to avoid degenerate amino acid usage at decode time.",
+      "observation_entry": "EvoStruct: Bridging Evolutionary and Structural Priors for Antibody CDR Design via Protein Language Model Adaptation. Local source: literature/evostruct_2605.21485.md. The observation supports the claim that CDR-H3 decoding heads trained purely on structural graph data collapse to an effective vocabulary (Veff 3.0-5.5) far below the native Veff of approximately 15.5, and that cross-attention adaptation of a frozen protein language model with GNN structural context recovers sequence diversity and lowers perplexity relative to GNN-only baselines. Its scope is limited to CDR-H3 loop sequence design conditioned on antigen structure via greedy decoding on the Chimera-Bench benchmark, and it does not address full-complex conformational sampling or affinity maturation beyond sequence recovery metrics.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/evostruct_2605.21485.md"
+    },
+    {
+      "key": "aiki-genano",
+      "slug": "aiki-genano",
+      "theme": "generative_design",
+      "target_section": "Engine/05 Maturation and Modification.md",
+      "target_ref_number": 10,
+      "target_claim": "after the opening paragraph describing sequence and chemistry checks applied by K_edit",
+      "citation": "Meda RS, Doshi J, Iyer E, Shastry S, Mysore V. Aiki-GeNano: Multi-Stage Preference Optimization for Generative Design of Developable Nanobodies. 2026. doi:10.64898/2026.04.28.721526.",
+      "section_local_reference_line": "Meda RS, Doshi J, Iyer E, Shastry S, Mysore V. Aiki-GeNano: Multi-Stage Preference Optimization for Generative Design of Developable Nanobodies. 2026. doi:10.64898/2026.04.28.721526 Local corpus: [aiki-genano.md](../../Omniverso-production-10.1/literature/full-text/aiki-genano.md).",
+      "prose_added": "Aiki-GeNano implements a three-stage language-model alignment pipeline\u2014supervised fine-tuning, Direct Preference Optimization, and Group Reward-Decoupled Policy Optimization (GDPO)\u2014that integrates developability signals directly into epitope-conditioned nanobody generation rather than applying them as a post-hoc filter. Trained on 1.35 million nanobody-epitope pairs across 65 target epitopes and refined with 522,800 DPO preference pairs, the GDPO(DPO) checkpoint raises predicted mean melting temperature by 6.6 \u00b0C over the supervised baseline and halves isomerization-motif severity. Generated sequences differ from the nearest training sequence by a mean of 8.1-9.0 amino acids out of 126, indicating that the reward-optimized policy produces edited variants proximal to, but distinct from, parent sequences. This supports the Omniverso claim that maturation and modification can embed developability optimization within the generative editing kernel itself rather than as a downstream sequence-and-chemistry check [10].",
+      "observation_entry": "Aiki-GeNano: a three-stage language-model alignment pipeline for epitope-conditioned nanobody generation with integrated developability optimization. Source: literature/aiki-genano.md. The paper reports that Group Reward-Decoupled Policy Optimization, applied after supervised fine-tuning and DPO on 1.35 million nanobody-epitope pairs across 65 targets, raises predicted mean melting temperature by 6.6 \u00b0C and halves isomerization-motif severity relative to the supervised baseline, supporting the claim that developability optimization can be integrated directly into generative training rather than imposed as a post-hoc filter. The scope is limited to sequence-based predicted developability metrics (thermal stability, chemical liability motifs, solubility, humanness) for VHH nanobodies and does not establish wet-lab-measured stability, immunogenicity, or binding-affinity outcomes.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/aiki-genano.md"
+    },
+    {
+      "key": "mp2d_2605.05829",
+      "slug": "mp2d",
+      "theme": "generative_design",
+      "target_section": "Engine/03 A-Priori Property Steering.md",
+      "target_ref_number": 6,
+      "target_claim": "after the paragraph introducing the metric MGDA direction and trust-region cap",
+      "citation": "Kong Z, Dong Y, Wu Y, Liang Z, Wu J, Xu H. MP2D: Constrained Monte Carlo Tree-Guided Diffusion for Multi-Objective Protein Sequence Design. arXiv preprint arXiv:2605.05829. 2026.",
+      "section_local_reference_line": "Kong Z, Dong Y, Wu Y, Liang Z, Wu J, Xu H. MP2D: Constrained Monte Carlo Tree-Guided Diffusion for Multi-Objective Protein Sequence Design. 2026. arXiv:2605.05829 Local corpus: [mp2d_2605.05829.md](../../Omniverso-production-10.1/literature/full-text/mp2d_2605.05829.md).",
+      "prose_added": "Multi-Property Protein Diffusion (MP2D) guides a classifier-free conditional masked diffusion language model at inference time using a constrained Monte Carlo Tree Search process governed by Pareto-based rewards, without retraining the generative model. The framework is evaluated on antimicrobial peptide and protein binder design tasks spanning four to five conflicting properties, and a dynamic Pareto frontier constraint is introduced to prevent candidate bloat and maintain balanced trade-offs across objectives during search. MP2D reports consistent outperformance of existing multi-objective baselines across all evaluated objectives. This supports the Omniverso claim that a-priori property steering can compose multiple typed endpoint scores into a single admissible master-clock update via Pareto-guided direction selection and hard-gate admission, rather than requiring per-property retraining of the generative substrate [6].",
+      "observation_entry": "Multi-Property Protein Diffusion: A Unified Framework for Multi-Objective Protein Sequence Optimization. The full text is retained at literature/mp2d_2605.05829.md. The paper supports the claim that multi-objective sequence steering can be performed at inference time via Pareto-guided, MCTS-based search over a fixed conditional masked diffusion model, without retraining, using a dynamic Pareto frontier constraint to bound candidate growth. The scope is limited to antimicrobial peptide and protein binder design tasks with four to five conflicting properties and does not address continuous, gradient-based master-clock steering of geometry-model or structure-prediction endpoints as used in Omniverso's guidance field.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/mp2d_2605.05829.md"
+    },
+    {
+      "key": "clin-jepa_2605.10840",
+      "slug": "clin-jepa",
+      "theme": "representation_eval",
+      "target_section": "Engine/04 Interface-JEPA Predictive Layer.md",
+      "target_ref_number": 4,
+      "target_claim": "after the paragraph introducing the online encoder, latent predictor, and EMA target encoder diagram",
+      "citation": "Yang Y, Arora M, Zhang R, Abed B, Kim J, Choudhary T, et al. Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories. arXiv preprint arXiv:2605.10840. 2026.",
+      "section_local_reference_line": "Yang Y, Arora M, Zhang R, Abed B, Kim J, Choudhary T, et al. Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories. 2026. arXiv:2605.10840 Local corpus: [clin-jepa_2605.10840.md](../../Omniverso-production-10.1/literature/full-text/clin-jepa_2605.10840.md).",
+      "prose_added": "Clin-JEPA co-trains an LLM-based encoder and a 92M-parameter latent trajectory predictor under a shared joint-embedding predictive objective, using an EMA target encoder to supply stop-gradient targets during autoregressive rollout. Over a 48-hour latent rollout horizon on MIMIC-IV ICU trajectories, the co-trained predictor registers -15.7% drift while baseline and ablated configurations diverge across a +3% to +4951% range. The resulting online encoder geometry separates deteriorating from stable patient cohorts by a 4.83x displacement ratio, compared with \u22642.62x for baseline encoders lacking joint predictor training. The same co-trained backbone attains mean AUROC 0.851 on the ICareFM Early Event Prediction benchmark (+0.038 vs baseline average) and 0.883 on eight binary risk tasks (+0.041 vs baseline average) without per-task fine-tuning. These findings support the Omniverso claim that a JEPA-style latent predictor with an EMA target encoder, as instantiated in the Interface-JEPA predictive layer's online encoder / latent predictor / EMA target architecture, stabilizes predictive rollout and yields discriminative latent representations for downstream typed heads [4].",
+      "observation_entry": "Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories. The full-text extraction at literature/clin-jepa_2605.10840.md reports that a five-phase co-training curriculum jointly stabilizing an LLM-based encoder and a 92M-parameter latent predictor reduces 48-hour latent rollout drift to -15.7% versus +3% to +4951% for ablated or frozen-encoder baselines, and increases the deteriorating-versus-stable cohort displacement ratio to 4.83x versus \u22642.62x for baseline encoders. This observation supports claims that joint encoder-predictor training under a JEPA objective with an EMA target improves autoregressive rollout stability and latent discriminability, but the evidence is scoped to single-center MIMIC-IV ICU trajectories over 72-hour windows and does not establish cross-institution or non-ICU generalization.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/clin-jepa_2605.10840.md"
+    },
+    {
+      "key": "llm-jepa_2509.14252",
+      "slug": "llm-jepa",
+      "theme": "representation_eval",
+      "target_section": "Engine/10 Research programme and model alternatives.md",
+      "target_ref_number": 5,
+      "target_claim": "",
+      "citation": "Huang H, LeCun Y, Balestriero R. LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures. arXiv preprint arXiv:2509.14252. 2025.",
+      "section_local_reference_line": "Huang H, LeCun Y, Balestriero R. LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures. 2025. arXiv:2509.14252 Local corpus: [llm-jepa_2509.14252.md](../../Omniverso-production-10.1/literature/full-text/llm-jepa_2509.14252.md).",
+      "prose_added": "LLM-JEPA augments the standard autoregressive language-model loss with a cosine-similarity joint-embedding prediction term computed between paired text and code views, using a tied-weights predictor and a block-causal attention mask to extract both embeddings in two forward passes. On Llama-3.2-1B-Instruct fine-tuned on NL-RX-SYNTH the hybrid objective raises exact-match accuracy from 57.29% (baseline) to 71.46% (LLM-JEPA), p=1.0e-3, and on GSM8K from 32.36% to 36.36%, p=9.6e-5; removing the language-model term entirely (a pure-JEPA ablation) collapses accuracy to 0.00%, producing only empty outputs. This pattern bears on the research programme and model alternatives because it supports the Omniverso claim that embedding-space prediction is a viable training-objective alternative only when hybridized with a generative loss, constraining any JEPA-style contingency arm considered here to retain a decoder-facing generative term rather than replace it [5].",
+      "observation_entry": "LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures. This observation is drawn from literature/llm-jepa_2509.14252.md. It supports the claim that a joint-embedding predictive loss can improve language-model finetuning and pretraining accuracy only when added to, not substituted for, the standard next-token generative loss, since the paper's own gamma=0 ablation shows a pure-JEPA objective collapsing to 0.00% accuracy with empty outputs. Its scope is bounded to text/code-paired token-sequence LLM training on the reported model families and datasets, and it does not establish results for continuous residue-latent or structural generative substrates.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/llm-jepa_2509.14252.md"
+    },
+    {
+      "key": "mber",
+      "slug": "mber",
+      "theme": "representation_eval",
+      "target_section": "Engine/10 Research programme and model alternatives.md",
+      "target_ref_number": 6,
+      "target_claim": "after the paragraph introducing the discrete-sequence contingency arm",
+      "citation": "Swanson E, Nichols M, Ravichandran S, Ogden P. mBER: Controllable de novo antibody design with million-scale experimental screening. 2025. doi:10.1101/2025.09.26.678877.",
+      "section_local_reference_line": "Swanson E, Nichols M, Ravichandran S, Ogden P. mBER: Controllable de novo antibody design with million-scale experimental screening. 2025. doi:10.1101/2025.09.26.678877 Local corpus: [mber.md](../../Omniverso-production-10.1/literature/full-text/mber.md).",
+      "prose_added": "mBER performs backpropagation-based design through a frozen AlphaFold-Multimer network, using ESM2-sampled sequence priors and NanoBodyBuilder2-folded structural templates to constrain VHH framework sequence during optimization, and reports design of 1,153,241 unique VHH binders against 436 targets with significantly elevated on-design hit rates for 65 of 145 (45%) experimentally screened targets [6]. This result bears on the discrete-sequence contingency arm of the research programme because it demonstrates that discrete sequence sampling constrained by format-specific priors, rather than continuous residue-latent transport, can reach double-digit percentage binding rates to specific epitopes, as high as 38% in a filtered set of designs, without additional folding- or language-model training. The reported median on-design hit rate of approximately 0.4%, ranging from 0.02% to 8% across the 78 of 145 targets showing any binding, sets a benchmark scale against which the paired-Fv extension and contact-first arm should be measured before either is qualified as a candidate reference arm for VHH-format design.",
+      "observation_entry": "mBER: an open-source antibody-format binder design system. The full text is retained at literature/mber.md. The observation supports the claim that discrete, format-constrained sequence optimization through a frozen structure-prediction backbone (AlphaFold-Multimer conditioned on ESM2 sequence priors and NanoBodyBuilder2 templates) can achieve experimentally validated VHH binder design at double-digit percentage hit rates against specific epitopes, reporting 1,153,241 designed binders against 436 targets and significantly elevated on-design hit rates for 65/145 (45%) screened targets. Its scope is limited to VHH single-domain format, phage-display-measured hit rates, and AlphaFold-Multimer-based confidence filtering (ipTM); it makes no claim about paired-Fv, continuous residue-latent, or contact-first design arms.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/mber.md"
+    },
+    {
+      "key": "boger-functional-protein-mining",
+      "slug": "boger-functional-protein-mining",
+      "theme": "representation_eval",
+      "target_section": "Engine/07 Cross-Reactivity Coverage-Gap Instrument.md",
+      "target_ref_number": 6,
+      "target_claim": "after the paragraph introducing P_hist \u00b7 P_cal \u00b7 P_gen calibrated risk reports",
+      "citation": "Boger RS, Chithrananda S, Angelopoulos AN, Yoon PH, Jordan MI, Doudna JA. Functional protein mining with conformal guarantees. Nature Communications. 2025;16(1). doi:10.1038/s41467-024-55676-y.",
+      "section_local_reference_line": "Boger RS, Chithrananda S, Angelopoulos AN, Yoon PH, Jordan MI, Doudna JA. Functional protein mining with conformal guarantees. 2025. doi:10.1038/s41467-024-55676-y Local corpus: [boger-functional-protein-mining.md](../../Omniverso-production-10.1/literature/full-text/boger-functional-protein-mining.md).",
+      "prose_added": "The paper reports that false discovery rate control at \u03b1 = 0.1 yields hits for 39.6% of un-annotated genes in JCVI Syn3.0 Mycoplasma mycoides, using conformal risk control combined with isotonic regression and Venn-Abers predictors to convert raw similarity scores into calibrated probabilities. The same FDR control at \u03b1 = .1 retrieves roughly 25% of true positives, while raw Protein-Vec similarity scores for UniProt cluster between .9995 and 1, motivating calibrated thresholds over raw score magnitudes. This bears on the Cross-Reactivity Coverage-Gap Instrument's P_hist, P_cal, and P_gen reports because it demonstrates that a user-specified risk tolerance can be applied post hoc to convert raw pairwise similarity scores from any retrieval model into statistically valid, calibration-set-bound confidence sets [6].",
+      "observation_entry": "Functional Protein Mining with Conformal Guarantees. The source is filed locally at literature/boger-functional-protein-mining.md. The paper supports the claim that raw similarity scores from a protein search or retrieval model can be converted into calibrated, risk-controlled confidence sets via conformal risk control, isotonic regression, and Venn-Abers predictors, reporting FDR control at \u03b1 = 0.1 yielding hits for 39.6% of un-annotated JCVI Syn3.0 genes and retrieval of roughly 25% of true positives. Its scope is limited to sequence/structure-embedding retrieval and enzyme-function annotation benchmarks; it does not address panel-relative cross-reactivity, pair-specific binding oracles, or polyspecificity reagent assays.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/boger-functional-protein-mining.md"
+    },
+    {
+      "key": "rosettafold-all-atom-rfdiffusionaa",
+      "slug": "rosettafold-all-atom-rfdiffusionaa",
+      "theme": "structure_prediction",
+      "target_section": "Engine/06 Complex Prediction.md",
+      "target_ref_number": 6,
+      "target_claim": "after the paragraph noting profile_unavailable status for small-molecule and covalent complex records",
+      "citation": "Krishna R, Wang J, Ahern W, Sturmfels P, Venkatesh P, Kalvet I. Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science. 2024;384(6693). doi:10.1126/science.adl2528.",
+      "section_local_reference_line": "Krishna R, Wang J, Ahern W, Sturmfels P, Venkatesh P, Kalvet I, et al. Generalized biomolecular modeling and design with RoseTTAFold All-Atom. 2024. doi:10.1126/science.adl2528 Local corpus: [rosettafold-all-atom-rfdiffusionaa.md](../../Omniverso-production-10.1/literature/full-text/rosettafold-all-atom-rfdiffusionaa.md).",
+      "prose_added": "RoseTTAFold All-Atom (RFAA) extends complex prediction beyond protein-protein poses by combining sequence-based representations of proteins and nucleic acids with atom-bond graph representations of small molecules within a single three-track network. In blind CAMEO evaluation, RFAA registers high-confidence predictions (PAE Interaction < 10) in 43% of cases, of which 77% achieve ligand RMSD < 2\u00c5, and on cases shared with AutoDock Vina, RFAA reports 32% success versus 8% for Vina. Against the deep-learning docking method DiffDock, RFAA predicts 42% of complexes successfully compared to 38% for DiffDock, and on post-training-cutoff PDB entries RFAA registers 41% success on novel sequence clusters versus 23% on clusters overlapping the training set. These reported benchmarks support the Omniverso claim that complex prediction can generalize to protein-small-molecule and covalently modified assemblies rather than protein-protein poses alone [6].",
+      "observation_entry": "Generalized Biomolecular Modeling and Design with RoseTTAFold All-Atom. Reported in literature/rosettafold-all-atom-rfdiffusionaa.md, this source describes RFAA, a three-track network predicting protein-small-molecule, protein-nucleic-acid, and covalently modified biomolecular assemblies, registering 43% high-confidence CAMEO predictions (PAE Interaction < 10) with 77% of those below 2\u00c5 ligand RMSD. The observation supports claims that all-atom complex prediction extends to non-protein-protein interfaces including small molecules, metals, and covalent modifications. Its scope is limited to structure-prediction and de novo pocket-design benchmarks reported for CAMEO and PDB test sets; it contains no antibody-antigen pose or epitope-registration validation.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/rosettafold-all-atom-rfdiffusionaa.md"
+    },
+    {
+      "key": "conformab",
+      "slug": "conformab",
+      "theme": "structure_prediction",
+      "target_section": "Engine/05 Maturation and Modification.md",
+      "target_ref_number": 11,
+      "target_claim": "after the paragraph introducing the editing contract and K_edit kernel definition",
+      "citation": "Sinha I, Stanton S, Lillington S, Robinson SA, Nerli S, Zadorozhny K. CDR Conformation Aware Antibody Sequence Design with ConformAb. 2025. doi:10.1101/2025.11.12.688095.",
+      "section_local_reference_line": "Sinha I, Stanton S, Lillington S, Robinson SA, Nerli S, Zadorozhny K, et al. CDR Conformation Aware Antibody Sequence Design with ConformAb. 2025. doi:10.1101/2025.11.12.688095 Local corpus: [conformab.md](../../Omniverso-production-10.1/literature/full-text/conformab.md).",
+      "prose_added": "ConformAb designs antibody sequences via a guided discrete diffusion model with masking noise, jointly trained with six CDR-specific canonical-conformation classifiers to steer generation toward the seed's CDR canonical classes during a maturation-style edit of the lead sequence. Wet-lab testing across three antigen targets reports binding rates of 15-60% using fewer than 100 designs per target, with a 3-5x improvement in binding affinity over the seed for two of the three targets, achieved without target-specific training data. ConformAb-predicted canonical classes agree with ABB2 structural assignments at \u226595% for H1, H2, L1, and L2, and at 86% and 90% for H3 and L3 respectively, indicating that the edit preserves the seed's CDR backbone conformation during sequence mutation. This supports the Omniverso claim that a maturation kernel can propose edited sequence variants that retain declared transported CDR loop structure while improving affinity in data-scarce, one-shot lead-optimization settings [11].",
+      "observation_entry": "ConformAb: a guided discrete diffusion model for designing antibody sequences that conform to CDR canonical conformations (Stanton et al., bioRxiv 2025.11.12.688095). Sourced from literature/conformab.md. The paper supports the observation that CDR-conformation-preserving sequence diffusion, guided by canonical-class classifiers, achieves wet-lab binding rates of 15-60% and 3-5x affinity gains over seed across three antigen targets using fewer than 100 designs per target, without target-specific training data. Its scope is limited to one-shot lead optimization of existing binder seeds with defined CDR canonical clusters; it does not address de novo generation against a novel target or complex structure prediction accuracy.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/conformab.md"
+    },
+    {
+      "key": "protlid2_2605.27413",
+      "slug": "protlid2",
+      "theme": "structure_prediction",
+      "target_section": "Engine/06 Complex Prediction.md",
+      "target_ref_number": 7,
+      "target_claim": "after the paragraph citing the stored cognate-discrimination study supporting geometry specificity fields",
+      "citation": "Wei C, Xu F, Sun M, Liu Z, Wang L, Jia T, et al. Ligand-Conditioned Discrete Diffusion for Protein Sequence-Structure Co-Design. arXiv preprint arXiv:2605.27413. 2026.",
+      "section_local_reference_line": "Wei C, Xu F, Sun M, Liu Z, Wang L, Jia T, et al. Ligand-Conditioned Discrete Diffusion for Protein Sequence-Structure Co-Design. 2026. arXiv:2605.27413 Local corpus: [protlid2_2605.27413.md](../../Omniverso-production-10.1/literature/full-text/protlid2_2605.27413.md).",
+      "prose_added": "ProtLiD2 conditions a masked discrete diffusion model on explicit ligand geometry via cross-attention to jointly generate protein sequence and structure tokens, and reports pocket co-design results that bear on complex prediction because they quantify pose accuracy under ligand constraints. The paper reports active-site BB-RMSD reduced from 3.46/3.40 \u00c5 for FAIR/PocketGen to 1.97 \u00c5 for ProtLiD2, and ligand-aware combined pass rates improved over PocketGen from 14.86% to 59.73%, and from 6.08% to 23.49% under stricter docking thresholds. For whole-protein ligand-conditioned design, ProtLiD2 raises TM-score from 0.672 (Complexa) to 0.802 and pLDDT from 64.55 to 73.00. These reported metrics support the Omniverso claim that pose selection and epitope-adjacent geometry can be evaluated through standardized structural accuracy thresholds analogous to those used in the complex-prediction judge's pose scoring [7].",
+      "observation_entry": "ProtLiD2: A Protein Ligand-conditioned Discrete Diffusion model for protein sequence-structure co-design. The full-text source is registered at literature/protlid2_2605.27413.md. The paper reports pocket co-design accuracy gains, reducing active-site BB-RMSD from 3.46/3.40 \u00c5 (FAIR/PocketGen) to 1.97 \u00c5 and raising ligand-aware combined pass rates from 14.86% to 59.73% (and from 6.08% to 23.49% under stricter thresholds), supporting claims about ligand-conditioned pocket and complex pose accuracy metrics. The observation is scoped to the ligand-conditioned sequence-structure co-design benchmarks reported in the source and does not establish antibody-antigen pose prediction performance, which lies outside the paper's evaluated setting.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/protlid2_2605.27413.md"
+    },
+    {
+      "key": "doobs-lagrangian_2410.07974",
+      "slug": "doobs-lagrangian",
+      "theme": "flow_diffusion_math",
+      "target_section": "Engine/00 Mathematical Foundations.md",
+      "target_ref_number": 13,
+      "target_claim": "after the paragraph introducing conditional flow matching and the continuous-normalising-flow layer",
+      "citation": "Du Y, Plainer M, Brekelmans R, Duan C, No\u00e9 F, Gomes CP, et al. Doob's Lagrangian: A Sample-Efficient Variational Approach to Transition Path Sampling. arXiv preprint arXiv:2410.07974. 2024.",
+      "section_local_reference_line": "Du Y, Plainer M, Brekelmans R, Duan C, No\u00e9 F, Gomes CP, et al. Doob's Lagrangian: A Sample-Efficient Variational Approach to Transition Path Sampling. 2024. arXiv:2410.07974 Local corpus: [doobs-lagrangian_2410.07974.md](../../Omniverso-production-10.1/literature/full-text/doobs-lagrangian_2410.07974.md).",
+      "prose_added": "Du et al. formulate Doob's h-transform as a variational optimization over trajectory distributions rather than as a quantity estimated by simulating the reference process and reweighting rare trajectories. Their parameterization enforces the initial and terminal boundary conditions by construction, removing the need for importance-sampling estimators of rare-event probabilities during optimization. This simulation-free, bridge-matching-inspired training objective supports the Omniverso claim that the probability path p\u1d64 and its transport field f\u03b8 can be specified through a regression objective without integrating the governing stochastic differential equation at each training step [13].",
+      "observation_entry": "Doob's Lagrangian: A Sample-Efficient Variational Approach to Transition Path Sampling. This observation is sourced from literature/doobs-lagrangian_2410.07974.md. The paper supports the claim that Doob's h-transform admits a variational, simulation-free reformulation in which boundary conditions are enforced by the model parameterization rather than recovered through trajectory simulation or importance sampling. Its scope is limited to Brownian-motion reference dynamics with known drift and single-endpoint conditioning, and it does not itself establish results for the masked, partially latent molecular state space treated elsewhere in Omniverso.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/doobs-lagrangian_2410.07974.md"
+    },
+    {
+      "key": "tfg-flow_2501.14216",
+      "slug": "tfg-flow",
+      "theme": "flow_diffusion_math",
+      "target_section": "Engine/01 Generative Substrate.md",
+      "target_ref_number": 11,
+      "target_claim": "after the paragraph introducing the frozen decoder and residue latent mapping",
+      "citation": "Lin H, Li S, Ye H, Yang Y, Ermon S, Liang Y, et al. TFG-Flow: Training-free Guidance in Multimodal Generative Flow. arXiv preprint arXiv:2501.14216. 2025.",
+      "section_local_reference_line": "Lin H, Li S, Ye H, Yang Y, Ermon S, Liang Y, et al. TFG-Flow: Training-free Guidance in Multimodal Generative Flow. 2025. arXiv:2501.14216 Local corpus: [tfg-flow_2501.14216.md](../../Omniverso-production-10.1/literature/full-text/tfg-flow_2501.14216.md).",
+      "prose_added": "TFG-Flow introduces a training-free guidance method for multimodal generative flow models that steers continuous coordinates and discrete atom types toward target properties without additional training, combining gradient-based SO(3)-equivariant guidance for continuous variables with unbiased Monte-Carlo importance-sampling guidance for discrete variables inside a flow-matching framework. On quantum-property-targeted molecule generation the method reports an average relative improvement of +20.3% over the best baseline, and on structure-targeted generation it improves similarity to target structures by more than 20% over unconditional generation. These findings support the Omniverso claim that the generative substrate can accommodate plug-and-play, training-free steering of a flow-matching process spanning continuous coordinate and discrete residue-identity variables without retraining the frozen decoder or the flow model itself [11].",
+      "observation_entry": "TFG-Flow: Training-free Guidance in Multimodal Generative Flow. This observation is sourced from literature/tfg-flow_2501.14216.md. The paper reports that combining gradient-based SO(3)-equivariant continuous guidance with Monte-Carlo importance-sampling discrete guidance yields a +20.3% average relative improvement over the best baseline on quantum-property-targeted molecule generation and a similarity improvement of more than 20% over unconditional generation on structure-targeted generation. Its scope is limited to small-molecule multimodal flow models built on a Multiflow/EGNN backbone evaluated on quantum-property and structural-similarity benchmarks, and it does not establish results for antibody-scale residue-latent transport or decoder-qualified all-atom coordinate flows as used in Omniverso.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/tfg-flow_2501.14216.md"
+    },
+    {
+      "key": "proteinguide_2505.04823",
+      "slug": "proteinguide",
+      "theme": "flow_diffusion_math",
+      "target_section": "Engine/05 Maturation and Modification.md",
+      "target_ref_number": 12,
+      "target_claim": "after the paragraph introducing round gates pass acceptance criteria for K_edit",
+      "citation": "Xiong J, Gaur I, Lukarska M, Nisonoff H, Oltrogge LM, Savage DF, et al. ProteinGuide: On-the-fly property guidance for protein sequence generative models. arXiv preprint arXiv:2505.04823. 2025.",
+      "section_local_reference_line": "Xiong J, Gaur I, Lukarska M, Nisonoff H, Oltrogge LM, Savage DF, et al. ProteinGuide: On-the-fly property guidance for protein sequence generative models. 2025. arXiv:2505.04823 Local corpus: [proteinguide_2505.04823.md](../../Omniverso-production-10.1/literature/full-text/proteinguide_2505.04823.md).",
+      "prose_added": "ProteinGuide reframes masked language models and order-agnostic autoregressive models as discrete-state diffusion processes, enabling predictor guidance to steer an inverse-folding or sequence model toward a specified property without retraining the pretrained generative model. In an experimental maturation cycle on the adenine base editor TadA, the authors assay a first library of 2,000 variants (mean log enrichment -0.28\u00b10.01), train a classifier on those measurements, and use it to guide a second library of 2,000 variants (mean log enrichment 0.66\u00b10.02). This two-round design supports the Omniverso claim that maturation proceeds as a guided edit proposal restored against fixed parent context and gated by round acceptance criteria, because the classifier-guided round functions as the guided field steering K_edit toward higher-activity variants [12].",
+      "observation_entry": "ProteinGuide: guide your favorite protein sequence generative model. This observation is drawn from literature/proteinguide_2505.04823.md. The paper supports the claim that a classifier trained on experimental assay data (TadA base-editor activity, two libraries of 2,000 variants each) can guide a pretrained generative model toward a second round of higher-activity designs without retraining, evidenced by the shift in mean log enrichment from -0.28\u00b10.01 (round 1) to 0.66\u00b10.02 (round 2). The scope is limited to predictor-guided discrete diffusion/flow sampling over masked language and order-agnostic autoregressive models; it does not establish generalization to continuous-state generative substrates or to properties lacking a trained predictive model.",
+      "decision": "integrated",
+      "reason": "",
+      "local_full_text": "literature/proteinguide_2505.04823.md"
+    }
+  ]
+}

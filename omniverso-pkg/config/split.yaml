@@ -1,0 +1,30 @@
+# Three-condition split certificate.
+#
+# The cutoff, identity threshold, and homology threshold below are
+# consumed by omniverso-pkg/stages/01b_split.py and by
+# omniverso-pkg/lib/split.py. A test record is DROPPED if any of the
+# three conditions is a leak; the audit trail records which one.
+schema_version: split/1
+
+paths:
+  manifest_in:   data/pkg-data/manifest.json
+  cache_dir:    data/pkg-data/cache
+  splits_out:   data/pkg-data/splits.json
+
+# Every record with deposit_date >= temporal.cutoff goes to test;
+# every record with deposit_date <  temporal.cutoff goes to train.
+temporal:
+  cutoff: "2024-06-01"
+
+# Sequence identity (hamming over the antibody-chain axis) at or above
+# this threshold flags a test record as a leak on the identity axis.
+identity:
+  threshold: 0.90
+
+# Structural fingerprint (Cα distance histogram, 1 Å bins over 0-40 Å)
+# cosine similarity at or above this threshold flags a test record as
+# a leak on the homology axis. The threshold is chosen so an unrelated
+# antibody pair (different targets, unrelated CDR-H3) sits below it —
+# see the test suite for the calibration record.
+homology:
+  threshold: 0.98

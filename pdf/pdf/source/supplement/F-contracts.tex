@@ -1,0 +1,217 @@
+\chapter{\bi{Scientific and engineering specification}{Научная и~инженерная спецификация}}\label{app:contracts}
+\section{\bi{Typed records and invariants}{Типизированные записи и~инварианты}}
+\bi{A record is admitted when its fields, units, object identities and scientific preconditions satisfy its contract. Unknown, inapplicable and failed values are distinct variants. Every identifier in the following tables denotes a scientific or service object, and each digest refers to canonical content. The minimum field sets below are extended only by versioned schemas.}{Запись допускается, когда её поля, единицы, идентичности и~научные предпосылки удовлетворяют соглашению. Неизвестное значение, неприменимость метода и~неудачный расчёт кодируются разными вариантами. Каждый идентификатор таблиц обозначает научный либо сервисный объект, а~каждый хеш относится к~каноническому содержимому. Минимальные наборы полей расширяются через версионированные схемы.}
+\small
+\begin{longtable}{@{}P{.28\linewidth}P{.66\linewidth}@{}}
+\caption{\bi{Core records}{Основные записи}}\label{tab:records}\\\toprule
+\bi{Record}{Запись}&\bi{Required scientific content}{Обязательное научное содержание}\\\midrule\endfirsthead
+\toprule\bi{Record}{Запись}&\bi{Required scientific content}{Обязательное научное содержание}\\\midrule\endhead
+\codeid{CampaignSpec}&\bi{Target and assembly; construct; epitope; required and forbidden panels; output count; budgets; controls; estimands; acceptance rules}{Мишень и~сборка; конструкция; эпитоп; обязательная и~запрещённая панели; число результатов; бюджеты; контроли; показатели и~правила допуска}\\
+\codeid{ArtifactRef}&\bi{Digest; byte count; media type; schema; tenant; parent objects; producer; access scope}{Хеш; число байт; тип содержимого; схема; арендатор; родители; производитель; права}\\
+\codeid{StateSchema}&\bi{Residue and atom axes; $d,e,m$; chart; basis or antigen frame; coordinate scale; latent means and scales; atom convention}{Оси остатков и~атомов; $d,e,m$; координаты; базис или репер антигена; масштаб координат; средние и~масштабы латентов; атомное соглашение}\\
+\codeid{TrainingLock}&\bi{Data and split identities; source mixture; losses; optimiser; precision; global batch; checkpoints; image; platform}{Данные и~разбиения; смесь источников; потери; оптимизатор; точность; глобальный пакет; контрольные точки; образ; оборудование}\\
+\codeid{ModelBundle}&\bi{Field, encoder, decoder and head weights; state schema; training lock; compatible molecular profiles}{Веса поля, кодировщика, декодера и~голов; схема состояния; настройки обучения; совместимые молекулярные профили}\\
+\codeid{SamplingProfile}&\bi{Base law; block clocks; solver; endpoint; guidance; metric; particle law if used; seeds; compute ceiling}{Базовый закон; времена блоков; решатель; конец; управление; метрика; закон частиц при использовании; затравки; предел вычислений}\\
+\codeid{CandidateRecord}&\bi{Canonical sequence; complete construct; residue map; coordinates and masks; parent; realized edits; proposal and selection identities}{Каноническая последовательность; полная конструкция; карта остатков; координаты и~маски; родитель; фактические замены; идентичности генерации и~выбора}\\
+\codeid{JudgeRecord}&\bi{Candidate and target; endpoint type; units; model or assay; pose roster; calibration; uncertainty; missingness and failure reason}{Кандидат и~мишень; тип показателя; единицы; модель или метод; набор поз; калибровка; неопределённость; причина пропуска или сбоя}\\
+\codeid{RunRecord}&\bi{Input and output digests; stage; attempt; runtime; resource use; solver diagnostics; typed disposition}{Хеши входов и~выходов; этап; попытка; среда; расход ресурсов; диагностика решателя; типизированный исход}\\
+\codeid{EvidencePackage}&\bi{Independent units; complete roster; controls; raw observations; analysis; intervals; deviations; approved claim scope}{Независимые единицы; полный список; контроли; исходные наблюдения; анализ; интервалы; отклонения; допустимая область вывода}\\
+\codeid{CapabilityManifest}&\bi{Molecular format; input domain; compatible assets; calibration domain; numerical profile; admissible endpoint consumers}{Формат молекулы; область входов; совместимые ресурсы; область калибровки; численный профиль; допустимые потребители показателей}\\\bottomrule
+\end{longtable}
+
+\bi{The record fields in \tabref{tab:records} connect each generated object to its stated scientific and execution constraints.}{Поля записей в \tabref{tab:records} связывают каждый созданный объект с научными и вычислительными ограничениями.}\normalsize
+
+\bi{The tensor contract requires $d_i\le e_i\le m_i$, positive coordinate and latent scales, finite active values, an orthonormal free-monomer basis or a proper antigen rotation, and exact point masses outside editable token positions. Atom37 coordinates are interpreted only where their atom mask is true. The construct predicate combines numbering, scaffold, length, cysteine and assembly checks: $\mathrm{IgPass}=N_{\mathrm{map}}\land R_{\mathrm{scaf}}\land L_{\mathrm{len}}\land C_{\mathrm{cys}}\land A_{\mathrm{assembly}}$.}{Тензорное соглашение требует $d_i\le e_i\le m_i$, положительных масштабов координат и~латентов, конечных активных значений, ортонормированного базиса свободного мономера либо правильного вращения антигена и~точечных масс вне редактируемых аминокислотных позиций. Координаты Atom37 интерпретируются лишь при истинной атомной маске. Предикат конструкции объединяет нумерацию, каркас, длину, цистеины и~сборку: $\mathrm{IgPass}=N_{\mathrm{map}}\land R_{\mathrm{scaf}}\land L_{\mathrm{len}}\land C_{\mathrm{cys}}\land A_{\mathrm{assembly}}$.}
+
+\section{\bi{Biological channel specifications}{Спецификации биологических каналов}}
+\bi{A clonotype-weighted length prior within species, tissue and chain stratum uses
+$P(\ell\mid c)=(n_{c\ell}+\alpha_0)/(\sum_jn_{cj}+\alpha_0|\mathcal L_c|)$.
+Productive-sequence filters, donor assignment and the supported length set are explicit. A manually chosen interval is an admissibility constraint rather than an inferred repertoire law. A cysteine record separately identifies canonical and scaffold-specific disulphides, free cysteine and a conjugation handle with its measured occupancy and heterogeneity requirements.}{Априорное распределение длины с~весами клонотипов внутри страты вида, ткани и~цепи имеет вид
+$P(\ell\mid c)=(n_{c\ell}+\alpha_0)/(\sum_jn_{cj}+\alpha_0|\mathcal L_c|)$.
+Фильтры продуктивных последовательностей, доноры и~допустимые длины заданы явно. Заданный вручную интервал ограничивает допустимые длины и~не оценивает их распределение в~репертуаре. Запись цистеина отдельно указывает канонические и~каркасные дисульфидные связи, свободный цистеин и~участок конъюгации с~требованиями к~измерению заполнения и~неоднородности.}
+
+\bi{The liability function
+$L_r(s,X;\kappa)=\sum_i m_r(i;s)h_{\psi,r}(i;X,\kappa)$
+combines a motif indicator with structural and assay conditions $\kappa$. The scan flags NG/NS/NT/NN for possible Asn deamidation, DG/DS/DT/DD/DH for possible Asp isomerization, N-X-S/T with X other than proline for N-glycosylation, Met/Trp susceptible to oxidation, and free cysteine. The corresponding experiment specifies buffer, pH, temperature, exposure duration and redox state. A motif flag and a measured degradation probability retain separate types~\cite{sydow}.}{Функция дефектов
+$L_r(s,X;\kappa)=\sum_i m_r(i;s)h_{\psi,r}(i;X,\kappa)$
+объединяет индикатор мотива со структурными и~экспериментальными условиями $\kappa$. Проверка отмечает NG/NS/NT/NN как возможные участки дезамидирования Asn, DG/DS/DT/DD/DH как возможные участки изомеризации Asp, N-X-S/T при X, отличном от пролина, как секвон N-гликозилирования, а~также подверженные окислению Met/Trp и~свободные цистеины. Эксперимент задаёт буфер, pH, температуру, длительность воздействия и~окислительно-восстановительные условия. Флаг мотива и~измеренная вероятность деградации имеют разные типы~\cite{sydow}.}
+
+\bi{MHC-II analysis distinguishes window burden from unique-core burden. For 15-residue windows $w$, nine-residue cores and HLA heterodimers $h$, a window sum is
+$L_{\mathrm{win}}=\sum_w\omega_w\sum_h\pi_h\phi(r_{wh})$.
+A unique-core sum first merges windows mapping to the same absolute core and HLA event. The nominated immunogenicity-surrogate comparison uses the unique-core burden and reports the window sum beside it. HLA weights describe a supported population or are explicitly design weights. EL and BA prediction modes retain separate scales~\cite{netmhciipan}.}{Анализ MHC-II различает нагрузку окон и~уникальных ядер. Для окон $w$ длиной 15 остатков, ядер длиной девять остатков и~гетеродимеров HLA $h$ сумма окон равна
+$L_{\mathrm{win}}=\sum_w\omega_w\sum_h\pi_h\phi(r_{wh})$.
+Перед суммированием уникальных ядер объединяют окна, соответствующие одному ядру с~одинаковыми абсолютными координатами и~одной молекуле HLA. Заданное сравнение суррогата иммуногенности использует уникальные ядра и~приводит рядом сумму окон. Веса HLA описывают подтверждённую популяцию либо явно служат проектными весами. Режимы EL и~BA сохраняют отдельные шкалы~\cite{netmhciipan}.}
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[t]{0.53\linewidth}
+\centering
+\textbf{\footnotesize (a) \bi{Sliding 15-mer windows and shared 9-mer core}{Скользящие 15-членные окна и общее 9-мерное ядро}}\\[2mm]
+\begin{tikzpicture}[x=3.6mm,y=6.2mm]
+% Axis line
+\draw[black!70,line width=.6pt] (0,0) -- (21.5,0);
+\foreach \x in {1,6,9,11,14,15,19,21} {
+  \draw[black!70,line width=.5pt] (\x,-.12) -- (\x,.12);
+}
+\node[below,font=\tiny] at (1,-.15) {1};
+\node[below,font=\tiny\bfseries,text=InkBlue] at (6,-.15) {6 ($p_1$)};
+\node[below,font=\tiny\bfseries,text=InkBlue] at (9,-.15) {9 ($p_4$)};
+\node[below,font=\tiny\bfseries,text=InkBlue] at (11,-.15) {11 ($p_6$)};
+\node[below,font=\tiny\bfseries,text=InkBlue] at (14,-.15) {14 ($p_9$)};
+\node[below,font=\tiny] at (19,-.15) {19};
+\node[below,font=\tiny] at (21,-.15) {21};
+
+% Shared core vertical corridor
+\fill[PaleBlue!70,opacity=0.6] (6,0.3) rectangle (14,4.2);
+\draw[InkBlue!50,densely dashed,line width=0.5pt] (6,0.3) -- (6,4.2);
+\draw[InkBlue!50,densely dashed,line width=0.5pt] (14,0.3) -- (14,4.2);
+
+% Window 1 (1 to 15)
+\draw[fill=PaleTeal!50,draw=black!70,line width=.5pt,rounded corners=1pt] (1,3.4) rectangle (15,4.0);
+\node[anchor=east,font=\tiny\bfseries] at (0.8,3.7) {$W_1$};
+\draw[line width=2.4pt,InkBlue] (6,3.7) -- (14,3.7);
+
+% Window 2 (3 to 17)
+\draw[fill=PaleTeal!50,draw=black!70,line width=.5pt,rounded corners=1pt] (3,2.4) rectangle (17,3.0);
+\node[anchor=east,font=\tiny\bfseries] at (2.8,2.7) {$W_2$};
+\draw[line width=2.4pt,InkBlue] (6,2.7) -- (14,2.7);
+
+% Window 3 (5 to 19)
+\draw[fill=PaleTeal!50,draw=black!70,line width=.5pt,rounded corners=1pt] (5,1.4) rectangle (19,2.0);
+\node[anchor=east,font=\tiny\bfseries] at (4.8,1.7) {$W_3$};
+\draw[line width=2.4pt,InkBlue] (6,1.7) -- (14,1.7);
+
+% Window 4 (6 to 20)
+\draw[fill=PaleTeal!50,draw=black!70,line width=.5pt,rounded corners=1pt] (6,0.4) rectangle (20,1.0);
+\node[anchor=east,font=\tiny\bfseries] at (5.8,0.7) {$W_4$};
+\draw[line width=2.4pt,InkBlue] (6,0.7) -- (14,0.7);
+
+% Anchors callout on top
+\node[above,font=\tiny\bfseries,text=InkBlue] at (10,4.2) {\bi{Conserved 9-mer MHC-II Core ($p_1$--$p_9$)}{Консервативное 9-мерное ядро MHC-II ($p_1$--$p_9$)}};
+
+% Flanking annotations
+\draw[<->,>=stealth,line width=0.4pt,black!60] (1,4.25) -- node[above,font=\tiny]{N-flank} (5.9,4.25);
+\draw[<->,>=stealth,line width=0.4pt,black!60] (14.1,4.25) -- node[above,font=\tiny]{C-flank} (19,4.25);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}
+\centering
+\textbf{\footnotesize (b) \bi{Burden deduplication architecture}{Архитектура объединения нагрузки}}\\[2mm]
+\begin{tikzpicture}[
+    box/.style={draw=RuleGray,fill=white,rounded corners=1mm,line width=0.5pt,font=\tiny,align=center,inner sep=2.5pt},
+    badbox/.style={draw=Crimson!80,fill=BurgundySlate!10,rounded corners=1mm,line width=0.6pt,font=\tiny,align=center,inner sep=2.5pt},
+    goodbox/.style={draw=InkTeal!80,fill=PaleTeal!60,rounded corners=1mm,line width=0.6pt,font=\tiny,align=center,inner sep=2.5pt},
+    arr/.style={-{Stealth[length=1.4mm,width=1.1mm]},line width=0.55pt,draw=black!75}
+]
+% Naive path
+\node[box,fill=PaleOchre!50,text width=5.6cm] (n_in) at (0,3.3) {\bi{Overlapping 15-mer sliding windows $\{W_w\}$}{Скользящие 15-членные окна $\{W_w\}$}};
+\node[badbox,text width=5.6cm] (n_sum) at (0,2.1) {
+    \textbf{\bi{Naive window sum:}{Наивная сумма окон:}} $L_{\mathrm{win}} = \sum_w \omega_w \sum_h \pi_h \phi(r_{wh})$\\[1mm]
+    \textcolor{Crimson}{\bi{\textbf{Fault:} Multiplicity bias ($\times 4$ pseudoreplication)}{\textbf{Ошибка:} Завышение нагрузки ($\times 4$ псевдоповторы)}}
+};
+\draw[arr,Crimson] (n_in) -- (n_sum);
+
+% Separator line
+\draw[RuleGray!60,dashed,line width=0.5pt] (-3.0,1.3) -- (3.0,1.3);
+
+% Deduplicated path
+\node[box,text width=5.6cm] (d_map) at (0,0.5) {\bi{Extract predicted 9-mer core: $c = \pi(W_w, h)$}{Выделение предсказанного ядра: $c = \pi(W_w, h)$}};
+\node[goodbox,text width=5.6cm] (d_dedup) at (0,-0.8) {
+    \textbf{\bi{Unique-core deduplication:}{Объединение уникальных ядер:}}\\[0.8mm]
+    $r_{ch}^\star = \max_{w: \pi(W_w,h)=c} r_{wh}, \quad L_{\mathrm{core}} = \sum_c \sum_h \pi_h \phi(r_{ch}^\star)$\\[0.8mm]
+    \textcolor{InkTeal!90}{\bi{\textbf{Invariant:} 1 biophysical binding event = 1 count}{\textbf{Инвариант:} 1 событие связывания = 1 вес}}
+};
+\draw[arr,InkTeal] (d_map) -- (d_dedup);
+\end{tikzpicture}
+\end{minipage}
+\caption[\bi{Peptide window multiplicity and unique binding core deduplication}{Множественность пептидных окон и объединение уникальных ядер связывания}]{\bi{\textbf{(a)}~Staggered 15-residue sliding windows ($W_1$--$W_4$) traversing a protein sequence. Due to the 9-residue binding groove length of MHC class II heterodimers, multiple overlapping windows project into the identical primary binding core ($p_1$--$p_9$, residues 6--14) with differing $N$- and $C$-terminal flanking extensions. \textbf{(b)}~Structural deduplication architecture. Naively summing raw window predictions ($L_{\mathrm{win}}$) introduces severe pseudoreplication and artificially inflates immunogenicity burden. Omniverso contracts require grouping windows by unique structural core and HLA allele ($c = \pi(W_w, h)$) and computing the deduplicated burden $L_{\mathrm{core}}$, preserving exact biophysical count invariants.}{\textbf{(a)}~Сдвинутые 15-членные скользящие окна ($W_1$--$W_4$) вдоль полипептидной цепи. Ввиду фиксированной длины пептид-связывающей борозды гетеродимеров MHC класса II (9 аминокислотных остатков), несколько перекрывающихся окон проецируются в одно и то же первичное ядро связывания ($p_1$--$p_9$, позиции 6--14), различаясь лишь фланкирующими $N$- и $C$-концевыми остатками. \textbf{(b)}~Архитектура структурной дедупликации. Наивное суммирование оценок окон ($L_{\mathrm{win}}$) создаёт искусственную множественность (псевдоповторы) и завышает риск иммуногенности. Контракты Omniverso требуют группировки окон по уникальному структурному ядру и аллелю HLA ($c = \pi(W_w, h)$) с расчётом дедуплицированной нагрузки $L_{\mathrm{core}}$, гарантируя биофизическую инвариантность подсчёта.}}\label{fig:core}
+\end{figure}
+
+\bi{The three windows in \figref{fig:core} share one mapped nine-residue core, so counting windows as independent binding events would inflate the denominator.}{Три окна на \figref{fig:core} имеют одно сопоставленное ядро из девяти остатков; подсчёт окон как независимых событий связывания завысил бы знаменатель.}
+
+\bi{For glycan scenario $h$ and residue $j$, reachability is the fraction of sampled conformers allowing the nominated probe access. The scenario envelope is
+\[
+[\min_h\widehat\sigma_j^{(h)},\max_h\widehat\sigma_j^{(h)}].
+\]
+Epitope access is the weighted residue mean within a scenario, followed by a minimum across scenarios when a conservative finite-scenario criterion is desired. Required residues can impose an additional minimum. Conformer correlation is handled by trajectory-aware uncertainty; the envelope covers the specified scenarios~\cite{glycoshield}.}{Для сценария гликанов $h$ и~остатка $j$ достижимость равна доле конформеров, допускающих заданный зонд. Огибающая сценариев равна
+\[
+[\min_h\widehat\sigma_j^{(h)},\max_h\widehat\sigma_j^{(h)}].
+\]
+Для оценки доступности эпитопа сначала усредняют доступность остатков с~заданными весами внутри каждого сценария. Консервативный критерий затем выбирает минимум по конечному набору сценариев. Обязательные остатки могут задавать дополнительный минимум. Корреляция конформеров учитывается неопределённостью по траекториям; огибающая охватывает заданные сценарии~\cite{glycoshield}.}
+
+\section{\bi{Component tests and scientific consequences}{Компонентные проверки и~научные последствия}}
+\bi{The registry below contains 53 component identifiers. Numerical thresholds are project operating points or falsification targets; they become a complete test only with a committed independent unit, sample size, interval, comparator and multiplicity rule. Symbolic margins such as $\delta_Q$ or $\epsilon_{\mathrm{geom}}$ are fixed before outcomes and cannot be filled from the observed effect. Diagnostic rows evaluate a method without conferring a biological guarantee.}{Следующий реестр содержит 53 идентификатора компонентов. Численные пороги задают проектные настройки либо границы опровержения; полная проверка дополнительно фиксирует независимую единицу, объём выборки, интервал, сравнение и~множественность. Символические границы, например $\delta_Q$ или $\epsilon_{\mathrm{geom}}$, задаются до исходов и~не подбираются по наблюдаемому эффекту. Диагностические строки оценивают метод без биологической гарантии.}
+\small
+\begin{longtable}{@{}P{.17\linewidth}P{.77\linewidth}@{}}
+\caption{\bi{Component evaluation registry}{Реестр оценки компонентов}}\label{tab:gates}\\\toprule
+\bi{Identifier}{Код}&\bi{Quantity and reference decision}{Величина и~опорное решение}\\\midrule\endfirsthead
+\toprule\bi{Identifier}{Код}&\bi{Quantity and reference decision}{Величина и~опорное решение}\\\midrule\endhead
+F-Gphi&\bi{500 disjoint designs; paired geometry-violation reduction lower bound $\ge0.20$ at matched binding enrichment}{500 независимых по кластерам конструкций; нижняя граница снижения геометрических нарушений $\ge0{,}20$ при равном обогащении связывания}\\
+F-AV&\bi{200 independent simulated streams per arm, horizon 2,000; fixed-horizon crossing diagnostic, upper target 0.15}{200 независимых модельных потоков на вариант, горизонт 2\,000; диагностика пересечений фиксированного горизонта, верхняя цель 0,15}\\
+F-CHI&\bi{1,000 unconditional and 500 conditioned domains; chirality-rate upper bound $\le0.5\%$ and improper-distribution distance $\le0.10$, with dependence-aware units}{1\,000 безусловных и~500 условных доменов; верхняя граница частоты нарушения хиральности $\le0{,}5\%$, расстояния распределений $\le0{,}10$, с~учётом зависимости}\\
+F-KEY&\bi{At least 200 complexes; CDR-H3 recovery noninferiority, RMSD upper bound $\epsilon_{\mathrm{geom}}$, contact-Jaccard lower bound $\kappa_{\mathrm{contact}}$ and chirality}{Не менее 200 комплексов; не меньшая эффективность восстановления CDR-H3, верхний RMSD $\epsilon_{\mathrm{geom}}$, нижний Жаккар контактов $\kappa_{\mathrm{contact}}$ и~хиральность}\\
+F-DIV&\bi{Analytic trace fields, intrinsic density identity, fixed probes and step refinement at declared tolerances}{Аналитические поля следа, равенство внутренней плотности, фиксированные векторы и~уточнение шага при заданных допусках}\\
+F-CB&\bi{Antigen substitution must change sequence/geometry and improve independent true--decoy quality; renumbering must preserve outputs within tolerance}{Замена антигена меняет последовательность и~геометрию с~улучшением независимой оценки истинной пары; перенумерация сохраняет выходы в~допуске}\\
+F-MI&\bi{Per-residue contrastive diagnostic lower bound 0.20 nats, below $\log K$; no automatic mutual-information certificate}{Нижняя граница контрастной диагностики на остаток 0,20 нат, ниже $\log K$; без автоматического сертификата взаимной информации}\\
+F-EPI&\bi{1,000 designs; separate lower bounds on epitope precision, recall and F1}{1\,000 конструкций; отдельные нижние границы точности, полноты и~F1 эпитопа}\\
+F-CYC&\bi{2,000 contrast pairs, at least 100 per stratum; every stratum's accuracy lower bound $\ge0.70$}{2\,000 контрастных пар, не менее 100 на страту; нижняя граница точности каждой страты $\ge0{,}70$}\\
+F-J1a&\bi{At least 200 designs with ten nested decoys each; standardized cognate-margin lower bound reaches its registered floor}{Не менее 200 конструкций с~десятью вложенными ложными парами; нижняя граница стандартизованного когнатного запаса достигает заданного минимума}\\
+F-J1b&\bi{The same independent design units; paired cognate--decoy AUC lower bound $\ge0.80$}{Те же независимые конструкции; нижняя граница парной AUC когнатных и~ложных пар $\ge0{,}80$}\\
+F-J1c&\bi{99,999 within-design permutations; Monte Carlo $p\le10^{-3}$ under the registered exchangeability null}{99\,999 перестановок внутри конструкции; Монте-Карло $p\le10^{-3}$ при заданной нулевой гипотезе обменности}\\
+F-J2&\bi{1,500 survivors; recall lower bound $\ge0.90$ at 15\% triage and improvement $\ge0.10$ over each comparator}{1\,500 кандидатов; нижняя граница полноты $\ge0{,}90$ при отборе 15\% и~прирост $\ge0{,}10$ над каждым сравнением}\\
+F-J3&\bi{At least 200 complexes; joint raw-variance/covariance feasibility and downstream task gain; effective rank reported separately}{Не менее 200 комплексов; совместная допустимость исходной дисперсии и~ковариации, прирост последующей задачи; эффективный ранг отдельно}\\
+F-J4&\bi{2,000 target--decoy pairs per head/consumer; external-margin change lower bound $\ge0$}{2\,000 пар мишень–контроль на голову и~потребителя; нижняя граница изменения внешнего запаса $\ge0$}\\
+F-J5&\bi{Held-out interval-violation upper bound $\le\beta+\epsilon_{\mathrm{cov}}$ for the nominated endpoint}{Верхняя граница нарушений интервала на отложенной выборке $\le\beta+\epsilon_{\mathrm{cov}}$ для заданного показателя}\\
+F-J6&\bi{Upper bounds on absolute residual correlation 0.30 and score correlation 0.60; conditional-information diagnostic 0.10 nats; rejected-minus-admitted hit-rate difference upper bound 0.05}{Верхние границы абсолютной корреляции остатков 0,30 и~оценок 0,60; диагностика условной информации 0,10 нат; верхняя граница разности долей связывающих кандидатов среди отклонённых и~допущенных 0,05}\\
+F-J7&\bi{At least 1,000 fixed simulated streams; crossing-frequency and delay diagnostics}{Не менее 1\,000 фиксированных модельных потоков; диагностика частоты и~задержки пересечений}\\
+F-J8&\bi{At least 300 constructs per format; Fv AUC lower bound 0.70 and Fv/VHH AUC-ratio lower bound 0.85}{Не менее 300 конструкций на формат; нижняя граница AUC Fv 0,70 и~отношения AUC Fv/VHH 0,85}\\
+F-SPEC&\bi{1,000 paired designs; positive registered decoy-margin improvement and on-target noninferiority}{1\,000 парных конструкций; положительный заданный прирост запаса к~ложной паре и~не меньшая эффективность по мишени}\\
+F-UGAP&\bi{Production/reference particle ensembles of 8/256; bounded-functional discrepancy upper target 0.5 reference standard deviations}{Рабочий и~опорный ансамбли 8/256 частиц; верхняя цель расхождения ограниченных функционалов 0,5 опорного стандартного отклонения}\\
+F-TTS&\bi{Twelve antigens, 200 designs per arm and antigen; diagnostic enrichment gain 0.10 and diversity ratio 0.80}{Двенадцать антигенов, 200 конструкций на вариант и~антиген; диагностический прирост обогащения 0,10 и~отношение разнообразия 0,80}\\
+F-ENT&\bi{Entropic ambiguity: registered rank-agreement gain plus hit-rate and target--decoy noninferiority}{Энтропийная неопределённость: заданный прирост согласия рангов, не меньшая доля хитов и~запас мишень–контроль}\\
+F-MN&\bi{Every realized common-descent inequality; held-out hypervolume improvement and objective safeguards}{Каждое фактическое неравенство общего убывания; прирост гиперобъёма на отложенной выборке и~ограничения отдельных целей}\\
+F-Dev&\bi{Soft/hard correlation, absolute error and boundary disagreement; 1,000 paired designs with liability, core-load, binding and diversity safeguards}{Корреляция мягкого суррогата с~точным правилом, абсолютная ошибка и~пороговые расхождения; 1\,000 пар с~ограничениями дефектов, ядер, связывания и~разнообразия}\\
+F-MAT&\bi{Shortlist yield and affinity ranking improve over parent and comparator; every emitted humanness/developability floor is met}{Выход списка и~ранжирование аффинности улучшаются относительно родителя и~сравнения; каждый результат соблюдает минимумы сходства с~репертуаром и~пригодности}\\
+F-M4&\bi{300 parents per length decile, budgets 1--10; edit-count deviation upper bound $\le\max(1,0.2k)$ and invertible calibration}{300 родителей на дециль длины, бюджеты 1--10; верхнее отклонение числа замен $\le\max(1,0{,}2k)$ и~обратимая калибровка}\\
+F-M5&\bi{Nucleotide mutation-supply comparison requires observed nucleotide context and a separate fixed-horizon protocol}{Сравнение нуклеотидной мутационной модели требует наблюдаемого контекста и~отдельного протокола фиксированного горизонта}\\
+F-M6&\bi{At least 100 parents; humanness-gain lower bound 0.05, affinity-preservation fraction lower bound 0.90, no newly adjudicated liability}{Не менее 100 родителей; нижняя граница прироста сходства 0,05 и~доли сохранения аффинности 0,90, без нового подтверждённого дефекта}\\
+F-M7&\bi{500 accepted variants; introduced-CDR-liability upper bound 0.02, with acceptance yield}{500 принятых вариантов; верхняя граница частоты новых дефектов CDR 0,02, с~выходом допуска}\\
+F-M8&\bi{At least 200 parents; diagnostic schedule-yield gain 0.08 and edit-budget fidelity}{Не менее 200 родителей; диагностический прирост выхода расписания 0,08 и~соблюдение бюджета замен}\\
+F-JUDGE&\bi{At least 200 targets; native-ranker improvements 0.05 DockQ and 0.10 enrichment, random improvements 0.01, physics noninferiority}{Не менее 200 мишеней; приросты 0,05 DockQ и~0,10 обогащения над встроенным рангом, 0,01 над случайным, не меньшая эффективность против физики}\\
+F-BAI&\bi{1,000 evaluated candidates; joint bad-admission upper bound 0.10, admission yield and admitted-failure fraction reported}{1\,000 оценённых кандидатов; верхняя граница совместной частоты ошибочного допуска 0,10, с~выходом допуска и~долей неудач допущенных}\\
+F-IND&\bi{500 designs; residual Spearman diagnostic band 0.25 and failure-side bound 0.35}{500 конструкций; диагностическая полоса корреляции Спирмена остатков 0,25 и~граница со стороны неудачи 0,35}\\
+F-C1&\bi{200 targets; ranking versus point regression improves DockQ by 0.01 and enrichment by 0.02 on the registered lower limits}{200 мишеней; ранжирование против точечной регрессии улучшает DockQ на 0,01 и~обогащение на 0,02 по заданным нижним границам}\\
+F-C2&\bi{At least 100 cases per epitope arm; recall 0.70 and Jaccard 0.50; off-epitope rejection lower bound 0.90, on-epitope upper bound 0.10}{Не менее 100 случаев в~каждой группе; полнота 0,70 и~индекс Жаккара 0,50; нижняя граница доли отклонённых внеэпитопных поз 0,90, верхняя граница доли отклонённых поз на эпитопе 0,10}\\
+F-C3&\bi{At least 30 labelled target--binder state comparisons; AUC lower bound 0.70}{Не менее 30 размеченных сравнений состояний мишень–связывающая молекула; нижняя граница AUC 0,70}\\
+F-C4&\bi{600 fixed offline cases; cost-reduction target 30\%, bad-admission upper 0.10, DockQ margin 0.02 and enrichment margin 0.05}{600 фиксированных случаев при автономной оценке; цель снижения затрат 30\%, верхняя граница ошибочного допуска 0,10, границы DockQ 0,02 и~обогащения 0,05}\\
+F-COV&\bi{1,000 designs in at least eight antigen clusters; leave-one-cluster-out upper excess risk 0.20 for both signs}{1\,000 конструкций не менее чем в~восьми кластерах; верхний избыток риска исключённого кластера 0,20 для обоих знаков}\\
+F-DIL&\bi{300 designs; panel-dilution absolute risk-change upper bound 0.02}{300 конструкций; верхняя граница абсолютного изменения риска при разбавлении панели 0,02}\\
+F-ORAC&\bi{200 pairs, at least 60 assayed; rectified inter-oracle error upper bound 0.15 and positive rank-correlation lower bound}{200 пар, не менее 60 измеренных; верхняя граница ошибки моделей после коррекции 0,15 и~положительная нижняя ранговая корреляция}\\
+F-BIN&\bi{At least 40 positive ordered competition pairs; displacement upper bound 0.15 and direction reversal 0.10; shared-binder dependence retained}{Не менее 40 положительных упорядоченных конкурентных пар; верхние границы доли вытеснения 0,15 и~смены направления 0,10; зависимость общих молекул учитывается}\\
+F-SET&\bi{400 designs in 20 panels and at least eight clusters; panel FDP upper target 0.30, diversity-gain lower target 0.05}{400 конструкций в~20 панелях и~не менее восьми кластерах; верхняя цель FDP панели 0,30, нижний прирост разнообразия 0,05}\\
+F-SIGN&\bi{1,000 designs; nonempty empirically acceptable signed-threshold set, with registered simultaneous validation if claimed}{1\,000 конструкций; непустое эмпирически допустимое множество порогов знаков, с~заданной совместной проверкой при таком утверждении}\\
+F-DEP&\bi{400 labels; conditional-information diagnostic bands 0.05 and 0.15 nats}{400 меток; диагностические полосы условной информации 0,05 и~0,15 нат}\\
+F-IMGT&\bi{At least 600 domains; whole-map agreement lower bound 0.995, zero unexplained disagreements or invalid indices}{Не менее 600 доменов; нижняя граница согласия полной карты 0,995, ноль необъяснённых расхождений и~недопустимых индексов}\\
+F-VHH&\bi{Every panel member satisfies its nominated scaffold, cysteine, length and topology rules}{Каждый член панели соблюдает заданные правила каркаса, цистеинов, длины и~топологии}\\
+F-LIAB&\bi{Adjudicated-liability reduction with measured affinity noninferiority and registered charge/hydrophobicity safeguards}{Снижение подтверждённых дефектов при не меньшей измеренной аффинности и~заданных ограничениях заряда и~гидрофобности}\\
+F-CAN&\bi{Canonical-loop classification requires a named catalogue, numbering map and geometric assignment tolerance}{Классификация канонических петель требует заданного каталога, карты нумерации и~геометрического допуска}\\
+F-PAIR&\bi{Pairing-likeness and physical assembly use separately labelled comparisons and format-specific source populations}{Сходство пар с~репертуаром и~физическая сборка используют раздельно размеченные сравнения и~популяции своего формата}\\
+F-IMM&\bi{300 pairs; relative unique-core-load reduction lower bound 25\% with germline, nativeness, pose and measured-affinity safeguards}{300 пар; нижняя граница относительного снижения нагрузки уникальных ядер 25\% при сохранении зародышевой идентичности, репертуарного соответствия, позы и~измеренной аффинности}\\
+F-GLY&\bi{120 complexes; stratified contact odds-ratio lower bound 2.0 for high versus low accessibility}{120 комплексов; нижняя граница стратифицированного отношения шансов контакта 2,0 при высокой по сравнению с~низкой доступностью}\\
+F-GLY-REF&\bi{1,000 calibration and 400 assay-labelled designs; coverage-gap change upper bound 0.02 and unshielded-versus-shielded off-target binding odds-ratio lower bound 2.0}{1\,000 калибровочных и~400 экспериментально размеченных конструкций; верхняя граница изменения разрыва покрытия 0,02 и~нижняя граница отношения шансов внецелевого связывания для открытых по сравнению с~экранированными поверхностями 2,0}\\\bottomrule
+\end{longtable}
+
+\bi{The gate conditions in \tabref{tab:gates} define observable failures before release rather than relying on a composite score alone.}{Условия допуска в \tabref{tab:gates} задают наблюдаемые причины отказа до выпуска вместо одного суммарного балла.}\normalsize
+
+\section{\bi{The adaptive campaign validation family}{Семейство проверки адаптивной кампании}}
+\bi{Four additional identifiers qualify the protocol in \secref{sec:adaptive}. \codeid{F-ADAPT-SUPPORT} verifies nonempty strata, the exact mixture and recorded propensities. \codeid{F-ADAPT-DRIFT} checks every accepted scorer update against its historical-panel constraint and reports cumulative drift. \codeid{F-ADAPT-AUDIT} verifies the frozen shortlist, uniform sampling and exclusion of audit outcomes from fitting. \codeid{F-ADAPT-COMPARATOR} checks concurrent arm eligibility, common endpoint and equal assay budgets. These four identifiers belong to an explicitly separate campaign schema.}{Четыре дополнительных идентификатора проверяют протокол из~раздела~\ref{sec:adaptive}. \codeid{F-ADAPT-SUPPORT} проверяет непустые страты, точную смесь и~записанные вероятности. \codeid{F-ADAPT-DRIFT} проверяет каждое принятое обновление по исторической панели и~сообщает накопленный сдвиг. \codeid{F-ADAPT-AUDIT} проверяет фиксированный список, равномерную выборку и~исключение аудита из обучения. \codeid{F-ADAPT-COMPARATOR} проверяет допустимость одновременных вариантов, общий показатель и~равные бюджеты измерений. Эти идентификаторы входят в~явно отдельную схему кампании.}
+
+\section{\bi{Evidence tuples, multiplicity and failure records}{Наборы свидетельств, множественность и~записи сбоев}}
+\bi{A complete test record is
+$\mathcal E=(\mathcal P,U,n,T,I,\alpha,\tau,\mathcal M)$:
+population $\mathcal P$, independent unit $U$, committed sample size $n$, statistic $T$, interval construction $I$, error level $\alpha$, threshold $\tau$ and multiplicity rule $\mathcal M$.
+The realized record adds exclusions, failed observations, interval endpoints and the exact decision. A bootstrap over candidate rows is inappropriate for a target-level claim when candidates share a target; resample the declared independent clusters under rigorous statistical inference and covariate controls~\cite{prediction-powered,fannjiang}.}{Полная запись проверки имеет вид
+$\mathcal E=(\mathcal P,U,n,T,I,\alpha,\tau,\mathcal M)$:
+популяция $\mathcal P$, независимая единица $U$, фиксированный размер $n$, статистика $T$, интервал $I$, уровень ошибки $\alpha$, порог $\tau$ и~правило множественности $\mathcal M$.
+Фактическая запись добавляет исключения, неудачные наблюдения, границы интервала и~точное решение. Бутстреп строк кандидатов не подходит для вывода о~мишенях при общей мишени кандидатов; повторно выбираются заданные независимые кластеры по~принципам строгого статистического вывода и~контроля ковариат~\cite{prediction-powered,fannjiang}.}
+
+\bi{A failed calculation records the failed object, detector, attempt, last valid state, numerical diagnostics and admissible recovery action. Scientific-input failures return to curation, numerical failures return to a qualified solver policy, and storage failures retry the same content identity. Approval of a changed object never rewrites the previous result. These rules connect mathematical preconditions, experimental decisions and service recovery through the same immutable object graph and end-to-end auditability contracts~\cite{saltzer,harness-of-harness,linearizability}.}{Неудачный расчёт сохраняет объект сбоя, детектор, попытку, последнее допустимое состояние, численную диагностику и~допустимое восстановление. Ошибки научного входа требуют повторного курирования; численные ошибки обрабатывают по проверенному правилу решателя. После ошибки хранения повторно передают объект с~тем же хешем содержимого. Допуск изменённого объекта не переписывает прежний результат. Эти правила связывают математические предпосылки, экспериментальные решения и~восстановление сервиса одним неизменяемым графом объектов на основе сквозной проверяемости~\cite{saltzer,harness-of-harness,linearizability}.}

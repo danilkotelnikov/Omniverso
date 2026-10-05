@@ -1,0 +1,46 @@
+\maketitle
+\pagenumbering{roman}
+\chapter*{\bi{Abstract}{Аннотация}}
+\addcontentsline{toc}{chapter}{\bi{Abstract}{Аннотация}}
+\begingroup\small\setstretch{1.10}
+\bi{An antibody design problem begins with a molecular target and ends with a decision about which constructs to test. Between these two points lie distinct mathematical questions: how to generate sequence and geometry together, how to express contact preferences without fixing a single pose, how to retain diversity while controlling measured risks, and how to reproduce the calculation across computing environments. Omniverso connects these questions through a conditional probability model and a sequence of explicitly defined decisions.}{Задача проектирования антител начинается с выбора молекулярной мишени и заканчивается решением о том, какие конструкции передать на экспериментальную проверку. Между этими этапами возникают разные математические задачи: совместная генерация последовательности и геометрии, задание предпочтительных контактов без фиксации единственной позы, сохранение разнообразия при контроле измеряемых рисков и воспроизведение расчётов в разных вычислительных средах. В Omniverso эти задачи связаны условной вероятностной моделью и последовательностью явно определённых решений.}
+
+\bi{The generative state combines backbone coordinates with residue latents. A coordinate chart removes free global translation for isolated molecules and preserves pose relative to a fixed antigen. A partially latent flow transports this state under separate coordinate and latent clocks; an atom-aware decoder supplies amino-acid identities and the remaining coordinates. Antigen conditioning combines molecular context, epitope masks and a nonnegative contact plan. Predictive interface embeddings, a decoder-induced metric and constrained multiobjective descent supply complementary controls on the generated distribution. A stochastic formulation defines a separate particle approximation with explicit transition probabilities and weight corrections.}{Генеративное состояние объединяет координаты остова и латентные переменные остатков. Координатная карта исключает свободную общую трансляцию изолированной молекулы и сохраняет позу относительно фиксированного антигена. Поток в частично латентном пространстве переносит это состояние по отдельным временным шкалам координат и латентных переменных; декодер с учётом состава атомов восстанавливает аминокислотную последовательность и остальные координаты. Условие по антигену включает молекулярный контекст, маску эпитопа и неотрицательный план контактов. Предсказательные представления интерфейса, метрика декодера и многокритериальный спуск с ограничениями задают дополнительные способы управления распределением молекул. Стохастическая формулировка определяет отдельное приближение методом частиц с явными вероятностями переходов и поправками весов.}
+
+\bi{The theoretical results establish coordinate invariance, positive definiteness of the regularized metric, conditions for nondegenerate representation covariance, common descent of differentiable objectives, existence and uniqueness of entropic contact transport, unbiased estimation of unnormalized particle quantities, and finite-sample risk bounds under stated sampling assumptions. Counterexamples delimit the interpretation of prediction losses, normalized particle estimates and joint admission risk. Exact calculations illustrate these distinctions without substituting numerical examples for molecular experiments.}{Теоретические результаты устанавливают инвариантность координат, положительную определённость регуляризованной метрики, условия невырожденности ковариации представлений, совместное убывание дифференцируемых критериев, существование и единственность энтропийного плана контактов, несмещённость оценок ненормированных величин методом частиц и границы риска для конечных выборок при сформулированных предпосылках. Контрпримеры уточняют смысл потерь предсказания, нормированных оценок по частицам и совместного риска допуска. Точные расчёты иллюстрируют эти различия; молекулярные эксперименты имеют собственные наблюдения и критерии.}
+
+\bi{The engineering specification extends the same definitions to data admission, distributed training, checkpoint transactions, independent molecular judges, fixed-size portfolios, a terminal interface and a service with tenant isolation. Experimental protocols identify the biological unit, control groups, terminal sample size, interval estimator and multiplicity rule before selection. \HoH{} governs autonomous development sessions through a planner, a single-writer developer and an independent quality role that binds each claim to versioned evidence. The resulting research programme makes the relation between a molecular proposal, a statistical statement and an executable calculation explicit.}{Инженерная спецификация распространяет эти определения на допуск данных, распределённое обучение, транзакционную запись контрольных точек, независимую оценку молекул, портфели фиксированного размера, терминальный интерфейс и сервис с изоляцией организаций. Экспериментальные протоколы определяют биологическую единицу наблюдения, контрольные группы, конечный размер выборки, интервальную оценку и правило множественных проверок до отбора. \HoH{} управляет автономными сеансами разработки посредством планировщика, разработчика с единственным правом записи и независимой роли контроля качества, которая связывает каждое утверждение с версионированным свидетельством. Такая постановка явно связывает молекулярное предложение, статистическое утверждение и воспроизводимый расчёт.}
+\par\endgroup
+\begingroup\sloppy\tableofcontents\endgroup
+\clearpage
+\begingroup\sloppy\listoffigures\endgroup
+\clearpage
+\begingroup\sloppy\listoftables\endgroup
+\chapter*{\bi{Notation}{Обозначения}}
+\markboth{\bi{Notation}{Обозначения}}{}
+\addcontentsline{toc}{chapter}{\bi{Notation}{Обозначения}}
+\begingroup\small
+\begin{longtable}{@{}P{.22\textwidth}P{.72\textwidth}@{}}
+\toprule
+\bi{Symbol}{Символ}&\bi{Definition}{Определение}\\\midrule
+$c$&\bi{Fixed molecular and experimental condition.}{Фиксированное молекулярное и экспериментальное условие.}\\
+$X=(s,x,M)$&\bi{Assembled construct: sequence, coordinates and atom mask.}{Собранная конструкция: последовательность, координаты и маска атомов.}\\
+$m,e,d$&\bi{Active, transported and sequence-editable residue masks; $d\preceq e\preceq m$.}{Маски активных, переносимых и редактируемых по последовательности остатков; $d\preceq e\preceq m$.}\\
+$n_m,n_e,n_d$&\bi{Numbers of residues selected by the respective masks.}{Числа остатков, выбранных соответствующими масками.}\\
+$q=(q_x,q_z)$&\bi{Dimensionless intrinsic state; $q_z$ has eight channels per transported residue.}{Безразмерное внутреннее состояние; $q_z$ содержит восемь каналов на переносимый остаток.}\\
+$\ell_0,\sigma_{z,r}$&\bi{Coordinate scale in \AA\ and latent scale in channel $r$.}{Масштаб координат в \AA\ и масштаб латентного канала $r$.}\\
+$u,t_x,t_z$&\bi{Master time and the coordinate and latent clocks, all dimensionless.}{Общее время и временные шкалы координат и латентных переменных; все безразмерны.}\\
+$v_\theta,f_\theta$&\bi{Block-clock velocity and master-time drift.}{Скорость по отдельной шкале и поле по общему времени.}\\
+$\phi,\theta,\psi$&\bi{Decoder, generator and independent judge parameters.}{Параметры декодера, генератора и независимой оценочной модели.}\\
+$h_\phi,G_\phi$&\bi{Differentiable decoder features and their regularized metric.}{Дифференцируемые признаки декодера и их регуляризованная метрика.}\\
+$\Gamma,C,\mu_R,\mu_E$&\bi{Contact plan, cost matrix, paratope masses and epitope masses.}{План контактов, матрица стоимости, массы паратопа и эпитопа.}\\
+$\varepsilon,\rho$&\bi{Entropy coefficient and marginal-relaxation penalty.}{Коэффициент энтропии и штраф за отклонение маргинальных масс.}\\
+$N,N_{\mathrm p},S$&\bi{Portfolio size, particle count and judge-seed count.}{Размер портфеля, число частиц и число случайных инициализаций оценочной модели.}\\
+$R,\widehat R_n,\alpha$&\bi{Population risk, empirical risk and prescribed error level.}{Популяционный риск, эмпирический риск и заданный уровень ошибки.}\\
+$P,Q,\mathcal F_t$&\bi{Calibration law, deployment law and information available through step $t$.}{Закон калибровочной выборки, закон применения и информация до шага $t$ включительно.}\\
+\bottomrule
+\end{longtable}
+\endgroup
+\input{frontmatter-registers.tex}
+\clearpage
+\pagenumbering{arabic}

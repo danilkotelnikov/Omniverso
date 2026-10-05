@@ -1,0 +1,3311 @@
+{
+  "generated_at": "2026-08-31",
+  "source_records_total": 236,
+  "distribution_by_evidence_class": {
+    "abstract_only": 86,
+    "full_text_held": 85,
+    "note_without_source": 18,
+    "official_documentation": 47
+  },
+  "cited_in_15_sections": {
+    "cited_dois_normalized": [
+      "10.1002/pro.4497",
+      "10.1007/s40259-019-00392-z",
+      "10.1016/j.cell.2024.01.034",
+      "10.1016/j.crma.2012.03.014",
+      "10.1016/j.jmb.2010.10.030",
+      "10.1038/s41467-018-04964-5",
+      "10.1038/s41467-022-35276-4",
+      "10.1038/s41467-025-67127-3",
+      "10.1038/s41586-024-07487-w",
+      "10.1038/s41586-025-08857-8",
+      "10.1038/s41586-025-09721-5",
+      "10.1038/s41587-023-01773-0",
+      "10.1038/s41592-025-02913-x",
+      "10.1038/s43588-022-00372-4",
+      "10.1056/nejmoa074943",
+      "10.1073/pnas.1616408114",
+      "10.1073/pnas.1711720115",
+      "10.1073/pnas.1810576116",
+      "10.1080/19420862.2021.2020203",
+      "10.1080/19420862.2025.2593055",
+      "10.1093/bioadv/vbac046",
+      "10.1093/bioinformatics/bt",
+      "10.1093/bioinformatics/btac016",
+      "10.1093/nar/gkaa379",
+      "10.1093/nar/gkt382",
+      "10.1101/2021.08.04.455134",
+      "10.1101/2025.07.11.662141",
+      "10.1126/sciadv.adj6367",
+      "10.1371/journal.pone.0100736",
+      "10.1371/journal.pone.0169535",
+      "10.3389/fimmu.2013.00358",
+      "10.5281/zenodo.15870002",
+      "10.5281/zenodo.17978681",
+      "10.64898/2026.01.14.699389",
+      "10.64898/2026.03.02.709004",
+      "10.64898/2026.04.22.720253"
+    ],
+    "cited_arxiv": [
+      "1607.05816",
+      "1710.11379",
+      "1803.00567",
+      "1810.04650",
+      "1906.07801",
+      "1908.08729",
+      "1910.12958",
+      "2009.02824",
+      "2010.09686",
+      "2208.02814",
+      "2210.01948",
+      "2210.02747",
+      "2301.08243",
+      "2302.00482",
+      "2302.03660",
+      "2303.08797",
+      "2306.17775",
+      "2310.05297",
+      "2402.04997",
+      "2405.14780",
+      "2405.20313",
+      "2410.20587",
+      "2506.04235",
+      "2507.09466",
+      "2603.13431",
+      "2603.27950"
+    ],
+    "cited_pmc": [
+      "PMC10672173",
+      "PMC3692102",
+      "PMC4708101",
+      "PMC5218414",
+      "PMC5828577",
+      "PMC6410772",
+      "PMC6985073",
+      "PMC7319546",
+      "PMC8837241"
+    ]
+  },
+  "sources": {
+    "a-quiet-failure-in_2607.06605": {
+      "primary_path": "a-quiet-failure-in_2607.06605.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2607.06605"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "abbibench_2506.04235": {
+      "primary_path": "abbibench_2506.04235.md",
+      "body_path": "full-text/abbibench_2506.04235.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2506.04235"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "abdev-competition-outcomes": {
+      "primary_path": "abdev-competition-outcomes.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "abdiche-adjacent-epitopes-displacement": {
+      "primary_path": "abdiche-adjacent-epitopes-displacement.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "abdiche-high-throughput-epitope-binning": {
+      "primary_path": "abdiche-high-throughput-epitope-binning.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "abdpo_2403.16576": {
+      "primary_path": "abdpo_2403.16576.md",
+      "body_path": "abdpo_2403.16576.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2403.16576"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "ablang_antibody-lm": {
+      "primary_path": "ablang_antibody-lm.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1093/bioadv/vbac046"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC9710568"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "ablooper_cdr-loops": {
+      "primary_path": "ablooper_cdr-loops.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1093/bioinformatics/btac016"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC8963302"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "abnativ2-nativeness-pairing": {
+      "primary_path": "abnativ2-nativeness-pairing.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "acode_2605.03360": {
+      "primary_path": "acode_2605.03360.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2605.03360"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "adflip_2507.14156": {
+      "primary_path": "adflip_2507.14156.md",
+      "body_path": "adflip_2507.14156.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2507.14156"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "affinityflow_2502.10365": {
+      "primary_path": "affinityflow_2502.10365.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2502.10365"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "agforce_2605.21610": {
+      "primary_path": "agforce_2605.21610.md",
+      "body_path": "agforce_2605.21610.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2605.21610"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "aiki-genano": {
+      "primary_path": "aiki-genano.md",
+      "body_path": "aiki-genano.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "akbar_paratope-epitope-vocabulary": {
+      "primary_path": "akbar_paratope-epitope-vocabulary.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1016/j.celrep.2021.108856"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "allogen_2606.05474": {
+      "primary_path": "allogen_2606.05474.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.05474"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "alphafold3_abramson2024": {
+      "primary_path": "alphafold3_abramson2024.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1038/s41586-024-07487-w"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC11168924"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "anarci-numbering": {
+      "primary_path": "anarci-numbering.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": [
+          "PMC4708101",
+          "PMC3692102"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "anewomni_biomolecular-interactions_2026": {
+      "primary_path": "anewomni_biomolecular-interactions_2026.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2503.19300"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "antifold-inverse-folding": {
+      "primary_path": "antifold-inverse-folding.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "arsiwala-developability-htp": {
+      "primary_path": "arsiwala-developability-htp.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1080/19420862.2025.2593055"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC12674332"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "barber-conformal-beyond-exchangeability_2202.13415": {
+      "primary_path": "barber-conformal-beyond-exchangeability_2202.13415.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2202.13415"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "bennett-rfdiffusion-de-novo-antibodies": {
+      "primary_path": "bennett-rfdiffusion-de-novo-antibodies.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1038/s41586-025-09721-5"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "bepipred-3.0_epitope": {
+      "primary_path": "bepipred-3.0_epitope.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1002/pro.4497"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC9679979"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "biophi_humanness": {
+      "primary_path": "biophi_humanness.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1080/19420862.2021.2020203"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC8837241"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "boger-functional-protein-mining": {
+      "primary_path": "boger-functional-protein-mining.md",
+      "body_path": "boger-functional-protein-mining.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "bori-bru-nanobody-smallmolecule-benchmark": {
+      "primary_path": "bori-bru-nanobody-smallmolecule-benchmark.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1101/2024.10.10.615955",
+          "10.1101/2024.11.19.624167",
+          "10.1126/science.adu2454",
+          "10.48550/arXiv.2505.02022",
+          "10.1101/2025.02.03.636309",
+          "10.1101/2025.07.11.662141",
+          "10.1101/2022.07.21.500999",
+          "10.48550/arXiv.2412.10966",
+          "10.1101/2025.04.22.649862",
+          "10.5281/ZENODO.591637",
+          "10.25080/Majora-92bf1922-00a"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "burns-diffusion-posterior-sampler-failures_2605.30330": {
+      "primary_path": "burns-diffusion-posterior-sampler-failures_2605.30330.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2605.30330"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "chai-2": {
+      "primary_path": "chai-2.md",
+      "body_path": "chai-2.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "chen-neural-ode_1806.07366": {
+      "primary_path": "chen-neural-ode_1806.07366.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1806.07366"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "chimera-bench_2603.13431": {
+      "primary_path": "chimera-bench_2603.13431.md",
+      "body_path": "full-text/chimera-bench_2603.13431.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2603.13431"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "chizat-scaling-unbalanced-ot_1607.05816": {
+      "primary_path": "chizat-scaling-unbalanced-ot_1607.05816.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1090/mcom/3303"
+        ],
+        "arxiv": [
+          "1803.00567",
+          "1607.05816"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "chung-cetuximab-alpha-gal-anaphylaxis": {
+      "primary_path": "chung-cetuximab-alpha-gal-anaphylaxis.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1056/NEJMoa074943"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC2361129"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "clin-jepa_2605.10840": {
+      "primary_path": "clin-jepa_2605.10840.md",
+      "body_path": "clin-jepa_2605.10840.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2605.10840"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "conformab": {
+      "primary_path": "conformab.md",
+      "body_path": "conformab.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "conformal-candidate-certification-for_2606.15217": {
+      "primary_path": "conformal-candidate-certification-for_2606.15217.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.15217"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "conformal-risk-control_2208.02814": {
+      "primary_path": "conformal-risk-control_2208.02814.md",
+      "body_path": "full-text/conformal-risk-control_2208.02814.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2208.02814"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "contact_2605.21600": {
+      "primary_path": "contact_2605.21600.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2605.21600"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "dawid-lecun-lvebm_2306.02572": {
+      "primary_path": "dawid-lecun-lvebm_2306.02572.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2306.02572"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "desideri-mgda": {
+      "primary_path": "desideri-mgda.md",
+      "body_path": "full-text/desideri-mgda.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "ding-class-conditional-conformal_2306.09335": {
+      "primary_path": "ding-class-conditional-conformal_2306.09335.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2306.09335"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "doobs-h-transform-motif-scaffolding_2312.09236": {
+      "primary_path": "doobs-h-transform-motif-scaffolding_2312.09236.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2312.09236"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "doobs-lagrangian_2410.07974": {
+      "primary_path": "doobs-lagrangian_2410.07974.md",
+      "body_path": "doobs-lagrangian_2410.07974.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2410.07974"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "easynano_2606.12772": {
+      "primary_path": "easynano_2606.12772.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.12772"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "emyx_2606.19377": {
+      "primary_path": "emyx_2606.19377.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.19377"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "evostruct_2605.21485": {
+      "primary_path": "evostruct_2605.21485.md",
+      "body_path": "evostruct_2605.21485.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2605.21485"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "fannjiang-conformal-feedback-covariate-shift_2202.03613": {
+      "primary_path": "fannjiang-conformal-feedback-covariate-shift_2202.03613.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2202.03613"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "farran-anytime-valid-calibration-monitoring_2603.13156": {
+      "primary_path": "farran-anytime-valid-calibration-monitoring_2603.13156.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2603.13156"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "feng-guidance-of-flow-matching_2502.02150": {
+      "primary_path": "feng-guidance-of-flow-matching_2502.02150.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2502.02150"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "fewstep-cofolding-with-allatom_2606.08375": {
+      "primary_path": "fewstep-cofolding-with-allatom_2606.08375.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.08375"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "flexible-flows-for-biological_2606.10543": {
+      "primary_path": "flexible-flows-for-biological_2606.10543.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.10543"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "flow-matching_2210.02747": {
+      "primary_path": "flow-matching_2210.02747.md",
+      "body_path": "full-text/flow-matching_2210.02747.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2210.02747"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "foldbench": {
+      "primary_path": "foldbench.md",
+      "body_path": "full-text/foldbench.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1038/s41467-025-67127-3"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "foldflow-2_2405.20313": {
+      "primary_path": "foldflow-2_2405.20313.md",
+      "body_path": "full-text/foldflow-2_2405.20313.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2405.20313"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "fp-abdiff_2511.03113": {
+      "primary_path": "fp-abdiff_2511.03113.md",
+      "body_path": "fp-abdiff_2511.03113.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2511.03113"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "frameflow_2310.05297": {
+      "primary_path": "frameflow_2310.05297.md",
+      "body_path": "full-text/frameflow_2310.05297.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2310.05297"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "fromm-elofsson-abag-structure-prediction": {
+      "primary_path": "fromm-elofsson-abag-structure-prediction.md",
+      "body_path": "full-text/fromm-elofsson-abag-structure-prediction.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.5281/zenodo.17978681"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "generalized-conformal-predictive-systems_2606.11044": {
+      "primary_path": "generalized-conformal-predictive-systems_2606.11044.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.11044"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "generator-matching_2410.20587": {
+      "primary_path": "generator-matching_2410.20587.md",
+      "body_path": "full-text/generator-matching_2410.20587.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2410.20587"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "gentle-intro-conformal-prediction_2107.07511": {
+      "primary_path": "gentle-intro-conformal-prediction_2107.07511.md",
+      "body_path": "gentle-intro-conformal-prediction_2107.07511.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2107.07511"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "germinal-epitope-targeted-de-novo-antibodies": {
+      "primary_path": "germinal-epitope-targeted-de-novo-antibodies.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "germline-absorbing-diffusion_2605.06720": {
+      "primary_path": "germline-absorbing-diffusion_2605.06720.md",
+      "body_path": "germline-absorbing-diffusion_2605.06720.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2605.06720"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "gibbs-candes-adaptive-conformal_2106.00170": {
+      "primary_path": "gibbs-candes-adaptive-conformal_2106.00170.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2106.00170"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "glycoshield": {
+      "primary_path": "glycoshield.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1016/j.cell.2024.01.034",
+          "10.1101/2021.08.04.455134"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "grathwohl-ffjord_1810.01367": {
+      "primary_path": "grathwohl-ffjord_1810.01367.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1810.01367"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "grunwald-de-heide-koolen-safe-testing_qkae011": {
+      "primary_path": "grunwald-de-heide-koolen-safe-testing_qkae011.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1214/23-STS894"
+        ],
+        "arxiv": [
+          "2210.01948"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "guidance-breaks-the-fitted_2607.07665": {
+      "primary_path": "guidance-breaks-the-fitted_2607.07665.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2607.07665"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "hartman-feynman-kac-protein-steering_2511.09216": {
+      "primary_path": "hartman-feynman-kac-protein-steering_2511.09216.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2511.09216"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "harvey-psr-polyreactivity": {
+      "primary_path": "harvey-psr-polyreactivity.md",
+      "body_path": "full-text/harvey-psr-polyreactivity.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "hitawala-gray-af3-nanobody-docking": {
+      "primary_path": "hitawala-gray-af3-nanobody-docking.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "i-jepa_2301.08243": {
+      "primary_path": "i-jepa_2301.08243.md",
+      "body_path": "full-text/i-jepa_2301.08243.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2301.08243"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "igcraft_2503.19821": {
+      "primary_path": "igcraft_2503.19821.md",
+      "body_path": "igcraft_2503.19821.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2503.19821"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "igfold_antibody-structure": {
+      "primary_path": "igfold_antibody-structure.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1038/s41467-023-38063-x"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC10129313"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "iglm-infilling-antibody": {
+      "primary_path": "iglm-infilling-antibody.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1016/j.cels.2023.10.001"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "imapep_paratope-epitope-cnn": {
+      "primary_path": "imapep_paratope-epitope-cnn.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.3390/ijms25105434"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC11121317"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "immunomatch-vh-vl-pairing": {
+      "primary_path": "immunomatch-vh-vl-pairing.md",
+      "body_path": "full-text/immunomatch-vh-vl-pairing.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "jain-clinical-stage-mab-biophysics": {
+      "primary_path": "jain-clinical-stage-mab-biophysics.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "jin-candes-conformal-selection_2210.01408": {
+      "primary_path": "jin-candes-conformal-selection_2210.01408.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2210.01408"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "joubbi_dl-antibody-design-review": {
+      "primary_path": "joubbi_dl-antibody-design-review.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1093/bib/bbae307"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC11221890"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "keri-multispecific-antibody_tbad027": {
+      "primary_path": "keri-multispecific-antibody_tbad027.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "kim-lookahead-sample-reward-guidance_2602.03211": {
+      "primary_path": "kim-lookahead-sample-reward-guidance_2602.03211.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2602.03211"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "koefoed-optimal-antibody-mixture-egfr": {
+      "primary_path": "koefoed-optimal-antibody-mixture-egfr.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "kuo-tessier-multiobjective-antibody-design": {
+      "primary_path": "kuo-tessier-multiobjective-antibody-design.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1038/s44222-026-00444-4"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "la-proteina_2507.09466": {
+      "primary_path": "la-proteina_2507.09466.md",
+      "body_path": "full-text/la-proteina_2507.09466.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2507.09466"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "latent-space-oddity_1710.11379": {
+      "primary_path": "latent-space-oddity_1710.11379.md",
+      "body_path": "full-text/latent-space-oddity_1710.11379.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1710.11379"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "learn-then-test_2110.01052": {
+      "primary_path": "learn-then-test_2110.01052.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2208.02814",
+          "2110.01052"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "ligandmpnn": {
+      "primary_path": "ligandmpnn.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "llm-jepa_2509.14252": {
+      "primary_path": "llm-jepa_2509.14252.md",
+      "body_path": "llm-jepa_2509.14252.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2509.14252"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "lsd-latent-structure-diffusion_2504.09374": {
+      "primary_path": "lsd-latent-structure-diffusion_2504.09374.md",
+      "body_path": "lsd-latent-structure-diffusion_2504.09374.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2504.09374"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "maccallum-antibody-combining-site-topography": {
+      "primary_path": "maccallum-antibody-combining-site-topography.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1006/jmbi.1996.0548"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "mber": {
+      "primary_path": "mber.md",
+      "body_path": "mber.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "metric-flow-matching_2405.14780": {
+      "primary_path": "metric-flow-matching_2405.14780.md",
+      "body_path": "full-text/metric-flow-matching_2405.14780.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2405.14780"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "mp2d_2605.05829": {
+      "primary_path": "mp2d_2605.05829.md",
+      "body_path": "mp2d_2605.05829.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2605.05829"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "multiflow-discrete-flow-models_2402.04997": {
+      "primary_path": "multiflow-discrete-flow-models_2402.04997.md",
+      "body_path": "multiflow-discrete-flow-models_2402.04997.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2402.04997"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "muyldermans-nanobody-review": {
+      "primary_path": "muyldermans-nanobody-review.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1146/annurev-animal-021419-083831"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC6985073",
+          "PMC8048825"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "nair-jin-yang-candes-diversifying-conformal-selections_2506.16229": {
+      "primary_path": "nair-jin-yang-candes-diversifying-conformal-selections_2506.16229.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2506.16229"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "netmhciipan-mhc-class-ii": {
+      "primary_path": "netmhciipan-mhc-class-ii.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "non-exchangeable-conformal-risk-control_2310.01262": {
+      "primary_path": "non-exchangeable-conformal-risk-control_2310.01262.md",
+      "body_path": "non-exchangeable-conformal-risk-control_2310.01262.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2310.01262"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "nonasymptotic-error-bounds-for_2607.04780": {
+      "primary_path": "nonasymptotic-error-bounds-for_2607.04780.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2607.04780"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "norden-polyspecificity-cell-arrays": {
+      "primary_path": "norden-polyspecificity-cell-arrays.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1080/19420862.2024.2393785"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC11346545"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "north-cdr-canonical-clusters": {
+      "primary_path": "north-cdr-canonical-clusters.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "not-all-prediction-targets_2607.00647": {
+      "primary_path": "not-all-prediction-targets_2607.00647.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2607.00647"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "ophiuchus-ab": {
+      "primary_path": "ophiuchus-ab.md",
+      "body_path": "ophiuchus-ab.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "origin-1": {
+      "primary_path": "origin-1.md",
+      "body_path": "origin-1.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "ot-cfm_2302.00482": {
+      "primary_path": "ot-cfm_2302.00482.md",
+      "body_path": "full-text/ot-cfm_2302.00482.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2302.00482"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "paradeep_paratope": {
+      "primary_path": "paradeep_paratope.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.3389/fbinf.2025.1684042"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC12626946"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "peyre-cuturi-computational-ot_1803.00567": {
+      "primary_path": "peyre-cuturi-computational-ot_1803.00567.md",
+      "body_path": "full-text/peyre-cuturi-computational-ot_1803.00567.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1803.00567"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "pmlm-pairwise-masked-lm_2110.15527": {
+      "primary_path": "pmlm-pairwise-masked-lm_2110.15527.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2110.15527"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "polymer-graph-jepa_2506.18194": {
+      "primary_path": "polymer-graph-jepa_2506.18194.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2506.18194"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "ppi-prediction-powered-inference_2301.09633": {
+      "primary_path": "ppi-prediction-powered-inference_2301.09633.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2311.01453",
+          "2301.09633"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "ppiflow-insilico-maturation": {
+      "primary_path": "ppiflow-insilico-maturation.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "prohiflo_2606.11243": {
+      "primary_path": "prohiflo_2606.11243.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.11243"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "proteina-complexa_2603.27950": {
+      "primary_path": "proteina-complexa_2603.27950.md",
+      "body_path": "proteina-complexa_2603.27950.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2603.27950"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "proteinguide_2505.04823": {
+      "primary_path": "proteinguide_2505.04823.md",
+      "body_path": "proteinguide_2505.04823.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2505.04823"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "protlid2_2605.27413": {
+      "primary_path": "protlid2_2605.27413.md",
+      "body_path": "protlid2_2605.27413.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2605.27413"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "raad_2501.00013": {
+      "primary_path": "raad_2501.00013.md",
+      "body_path": "raad_2501.00013.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2501.00013"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "ramdas-game-theoretic-statistics-savi_2210.01948": {
+      "primary_path": "ramdas-game-theoretic-statistics-savi_2210.01948.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1214/23-STS894"
+        ],
+        "arxiv": [
+          "2210.01948",
+          "2010.09686",
+          "2009.02824",
+          "2009.03167"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "ramdas-ruf-larsson-koolen-admissible-anytime-valid_2009.03167": {
+      "primary_path": "ramdas-ruf-larsson-koolen-admissible-anytime-valid_2009.03167.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2009.03167"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "ramesh-mardani-noise-trajectory-search_2506.03164": {
+      "primary_path": "ramesh-mardani-noise-trajectory-search_2506.03164.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2506.03164"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "raybould-therapeutic-antibody-profiler": {
+      "primary_path": "raybould-therapeutic-antibody-profiler.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "residpo_2506.00297": {
+      "primary_path": "residpo_2506.00297.md",
+      "body_path": "residpo_2506.00297.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2506.00297"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "riemannian-brownian-vae_2002.05227": {
+      "primary_path": "riemannian-brownian-vae_2002.05227.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2002.05227"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "riemannian-flow-matching_2302.03660": {
+      "primary_path": "riemannian-flow-matching_2302.03660.md",
+      "body_path": "full-text/riemannian-flow-matching_2302.03660.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2302.03660"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "ripoll-interface-cnn_plos": {
+      "primary_path": "ripoll-interface-cnn_plos.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1371/journal.pcbi.1008864"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC8032195"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "robert-absolut-synthetic-abag": {
+      "primary_path": "robert-absolut-synthetic-abag.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1101/2021.07.06.451258"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "rosettafold-all-atom-rfdiffusionaa": {
+      "primary_path": "rosettafold-all-atom-rfdiffusionaa.md",
+      "body_path": "rosettafold-all-atom-rfdiffusionaa.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "schweiger-cremers-ram-trust-region-noise-search_2603.14504": {
+      "primary_path": "schweiger-cremers-ram-trust-region-noise-search_2603.14504.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2603.14504"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "sejourne-unbalanced-sinkhorn-divergences_1910.12958": {
+      "primary_path": "sejourne-unbalanced-sinkhorn-divergences_1910.12958.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1910.12958"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "sema-2.0_epitope": {
+      "primary_path": "sema-2.0_epitope.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1093/nar/gkae386"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC11223818"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "sener-koltun-mtl-as-moo_1810.04650": {
+      "primary_path": "sener-koltun-mtl-as-moo_1810.04650.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1810.04650"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "smorodina-iptm-cognate-discrimination": {
+      "primary_path": "smorodina-iptm-cognate-discrimination.md",
+      "body_path": "full-text/smorodina-iptm-cognate-discrimination.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "snac-db": {
+      "primary_path": "snac-db.md",
+      "body_path": "full-text/snac-db.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "snell-quantile-risk-control_2212.13629": {
+      "primary_path": "snell-quantile-risk-control_2212.13629.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2212.13629"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "starr-breadth-escape-resistance": {
+      "primary_path": "starr-breadth-escape-resistance.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "stochastic-interpolants_2303.08797": {
+      "primary_path": "stochastic-interpolants_2303.08797.md",
+      "body_path": "full-text/stochastic-interpolants_2303.08797.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2303.08797"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "surfdiff": {
+      "primary_path": "surfdiff.md",
+      "body_path": "surfdiff.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "surveying-the-adaptive-landscapes_2606.21351": {
+      "primary_path": "surveying-the-adaptive-landscapes_2606.21351.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.21351"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "svdd-developable-antibodies_2507.02670": {
+      "primary_path": "svdd-developable-antibodies_2507.02670.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2507.02670"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "sydow-asn-asp-degradation-sites": {
+      "primary_path": "sydow-asn-asp-degradation-sites.md",
+      "body_path": "full-text/sydow-asn-asp-degradation-sites.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": [
+          "PMC6343770",
+          "PMC6343779"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "taft-deep-mutational-learning-escape": {
+      "primary_path": "taft-deep-mutational-learning-escape.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "tfg-flow_2501.14216": {
+      "primary_path": "tfg-flow_2501.14216.md",
+      "body_path": "tfg-flow_2501.14216.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2501.14216"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "the-reward-was-in_2606.19162": {
+      "primary_path": "the-reward-was-in_2606.19162.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2606.19162"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "tibshirani-conformal-covariate-shift_1904.06019": {
+      "primary_path": "tibshirani-conformal-covariate-shift_1904.06019.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1904.06019"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "uehara-inference-time-alignment-review_2501.09685": {
+      "primary_path": "uehara-inference-time-alignment-review_2501.09685.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2501.09685"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "uehara-reward-guided-iterative-refinement_2502.14944": {
+      "primary_path": "uehara-reward-guided-iterative-refinement_2502.14944.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2502.14944"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "uehara-rl-finetuning-diffusion-tutorial_2407.13734": {
+      "primary_path": "uehara-rl-finetuning-diffusion-tutorial_2407.13734.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2407.13734"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "unimomo_2503.19300": {
+      "primary_path": "unimomo_2503.19300.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2503.19300"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "van-de-bovenkamp-fab-n-glycosylation": {
+      "primary_path": "van-de-bovenkamp-fab-n-glycosylation.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1073/pnas.1711720115"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC5828577"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "vincke-universal-humanised-vhh-scaffold": {
+      "primary_path": "vincke-universal-humanised-vhh-scaffold.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.1074/jbc.M806889200"
+        ],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "wang-ramdas-fdr-e-values_2009.02824": {
+      "primary_path": "wang-ramdas-fdr-e-values_2009.02824.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2009.02824"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "wasserstein-dro_1908.08729": {
+      "primary_path": "wasserstein-dro_1908.08729.md",
+      "body_path": "full-text/wasserstein-dro_1908.08729.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1908.08729"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "waudby-smith-ramdas-betting-bounded-means_2010.09686": {
+      "primary_path": "waudby-smith-ramdas-betting-bounded-means_2010.09686.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2010.09686"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "wu-twisted-diffusion-sampler_2306.17775": {
+      "primary_path": "wu-twisted-diffusion-sampler_2306.17775.md",
+      "body_path": "full-text/wu-twisted-diffusion-sampler_2306.17775.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2306.17775"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "xu-ramdas-online-multiple-testing-e-values_2311.06412": {
+      "primary_path": "xu-ramdas-online-multiple-testing-e-values_2311.06412.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2311.06412"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "yaari-s5f-shm-targeting": {
+      "primary_path": "yaari-s5f-shm-targeting.md",
+      "body_path": "full-text/yaari-s5f-shm-targeting.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": [
+          "PMC3828525"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "yang-doubly-robust-conformal-covariate-shift_2203.01761": {
+      "primary_path": "yang-doubly-robust-conformal-covariate-shift_2203.01761.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2203.01761"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "ye-igblast": {
+      "primary_path": "ye-igblast.md",
+      "body_path": null,
+      "evidence_class": "note_without_source",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "yu-rethinking-tts-flow-matching_2511.22242": {
+      "primary_path": "yu-rethinking-tts-flow-matching_2511.22242.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2511.22242"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "zeng-epitope-prediction-review": {
+      "primary_path": "zeng-epitope-prediction-review.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [
+          "10.3390/antib12030052"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC10443277"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "zhu-simeone-post-hoc-conformal-selection_2604.11305": {
+      "primary_path": "zhu-simeone-post-hoc-conformal-selection_2604.11305.md",
+      "body_path": null,
+      "evidence_class": "abstract_only",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2604.11305"
+        ],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "sejourne-unbalanced-sinkhorn_1910.12958": {
+      "primary_path": "full-text/sejourne-unbalanced-sinkhorn_1910.12958.md",
+      "body_path": "full-text/sejourne-unbalanced-sinkhorn_1910.12958.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1910.12958"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC6985073": {
+      "primary_path": "full-text/PMC6985073.xml",
+      "body_path": "full-text/PMC6985073.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1007/s40259-019-00392-z"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC6985073"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "chizat-unbalanced-transport_1607.05816": {
+      "primary_path": "full-text/chizat-unbalanced-transport_1607.05816.md",
+      "body_path": "full-text/chizat-unbalanced-transport_1607.05816.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1607.05816"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC3692102": {
+      "primary_path": "full-text/PMC3692102.xml",
+      "body_path": "full-text/PMC3692102.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1093/nar/gkt382"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC3692102"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC10672173": {
+      "primary_path": "full-text/PMC10672173.xml",
+      "body_path": "full-text/PMC10672173.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1126/sciadv.adj6367"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC10672173"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "multiflow_2402.04997": {
+      "primary_path": "full-text/multiflow_2402.04997.md",
+      "body_path": "full-text/multiflow_2402.04997.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2402.04997"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "10.1038_ncomms14049": {
+      "primary_path": "full-text/10.1038_ncomms14049.pdf",
+      "body_path": "full-text/10.1038_ncomms14049.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "PMC9729196": {
+      "primary_path": "full-text/PMC9729196.xml",
+      "body_path": "full-text/PMC9729196.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1038/s41467-022-35276-4"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC9729196"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "sener-koltun_1810.04650": {
+      "primary_path": "full-text/sener-koltun_1810.04650.md",
+      "body_path": "full-text/sener-koltun_1810.04650.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "1810.04650"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "betting-confidence-sequences_2010.09686": {
+      "primary_path": "full-text/betting-confidence-sequences_2010.09686.pdf",
+      "body_path": "full-text/betting-confidence-sequences_2010.09686.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "game-theoretic-statistics_2210.01948": {
+      "primary_path": "full-text/game-theoretic-statistics_2210.01948.pdf",
+      "body_path": "full-text/game-theoretic-statistics_2210.01948.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "glycoshield-preprint": {
+      "primary_path": "full-text/glycoshield-preprint.md",
+      "body_path": "full-text/glycoshield-preprint.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "10.1038_s41587-023-01773-0": {
+      "primary_path": "full-text/10.1038_s41587-023-01773-0.pdf",
+      "body_path": "full-text/10.1038_s41587-023-01773-0.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "10.1038_s43588-022-00372-4": {
+      "primary_path": "full-text/10.1038_s43588-022-00372-4.pdf",
+      "body_path": "full-text/10.1038_s43588-022-00372-4.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "e-values-fdr_2009.02824": {
+      "primary_path": "full-text/e-values-fdr_2009.02824.md",
+      "body_path": "full-text/e-values-fdr_2009.02824.md",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [
+          "2009.02824"
+        ],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "safe-testing_1906.07801": {
+      "primary_path": "full-text/safe-testing_1906.07801.pdf",
+      "body_path": "full-text/safe-testing_1906.07801.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "PMC5218414": {
+      "primary_path": "full-text/PMC5218414.xml",
+      "body_path": "full-text/PMC5218414.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1371/journal.pone.0169535"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC5218414"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC8837241": {
+      "primary_path": "full-text/PMC8837241.xml",
+      "body_path": "full-text/PMC8837241.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1080/19420862.2021.2020203"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC8837241"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC5828577": {
+      "primary_path": "full-text/PMC5828577.html",
+      "body_path": "full-text/PMC5828577.html",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": [
+          "PMC5828577"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "10.1126_science.abj8754": {
+      "primary_path": "full-text/10.1126_science.abj8754.xml",
+      "body_path": "full-text/10.1126_science.abj8754.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1126/science.abj8754"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC7612213"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "PMC4708101": {
+      "primary_path": "full-text/PMC4708101.xml",
+      "body_path": "full-text/PMC4708101.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1093/bioinformatics/btv552"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC4708101"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC3828525": {
+      "primary_path": "full-text/PMC3828525.xml",
+      "body_path": "full-text/PMC3828525.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.3389/fimmu.2013.00358"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC3828525"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC12800276": {
+      "primary_path": "full-text/PMC12800276.xml",
+      "body_path": "full-text/PMC12800276.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1038/s41467-025-67127-3"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC12800276"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC6410772": {
+      "primary_path": "full-text/PMC6410772.xml",
+      "body_path": "full-text/PMC6410772.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1073/pnas.1810576116"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC6410772"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "10.1186_s13059-017-1382-0": {
+      "primary_path": "full-text/10.1186_s13059-017-1382-0.txt",
+      "body_path": "full-text/10.1186_s13059-017-1382-0.txt",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1186/s13059-017-1382-0"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC5802054"
+        ]
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "PMC7319546": {
+      "primary_path": "full-text/PMC7319546.xml",
+      "body_path": "full-text/PMC7319546.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1093/nar/gkaa379"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC7319546"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC12791012": {
+      "primary_path": "full-text/PMC12791012.xml",
+      "body_path": "full-text/PMC12791012.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1038/s41592-025-02913-x"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC12791012"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "PMC4069079": {
+      "primary_path": "full-text/PMC4069079.xml",
+      "body_path": "full-text/PMC4069079.xml",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [
+          "10.1371/journal.pone.0100736"
+        ],
+        "arxiv": [],
+        "pmc": [
+          "PMC4069079"
+        ]
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "10.1038_s41592-021-01358-2": {
+      "primary_path": "full-text/10.1038_s41592-021-01358-2.pdf",
+      "body_path": "full-text/10.1038_s41592-021-01358-2.pdf",
+      "evidence_class": "full_text_held",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": false
+    },
+    "__official__/imgt-cdr3-gaps.html": {
+      "primary_path": "official-docs/imgt-cdr3-gaps.html",
+      "body_path": "official-docs/imgt-cdr3-gaps.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/imgt-v-domain-numbering.html": {
+      "primary_path": "official-docs/imgt-v-domain-numbering.html",
+      "body_path": "official-docs/imgt-v-domain-numbering.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/ncbi-igblast-documentation.html": {
+      "primary_path": "official-docs/ncbi-igblast-documentation.html",
+      "body_path": "official-docs/ncbi-igblast-documentation.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/netmhciipan-4.3-service.html": {
+      "primary_path": "official-docs/netmhciipan-4.3-service.html",
+      "body_path": "official-docs/netmhciipan-4.3-service.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-ampere-architecture-whitepaper.pdf": {
+      "primary_path": "official-docs/nvidia-ampere-architecture-whitepaper.pdf",
+      "body_path": "official-docs/nvidia-ampere-architecture-whitepaper.pdf",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-cublas.html": {
+      "primary_path": "official-docs/nvidia-cublas.html",
+      "body_path": "official-docs/nvidia-cublas.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-cuda-best-practices.html": {
+      "primary_path": "official-docs/nvidia-cuda-best-practices.html",
+      "body_path": "official-docs/nvidia-cuda-best-practices.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-cuda-compatibility.html": {
+      "primary_path": "official-docs/nvidia-cuda-compatibility.html",
+      "body_path": "official-docs/nvidia-cuda-compatibility.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-cuda-forward-compatibility.html": {
+      "primary_path": "official-docs/nvidia-cuda-forward-compatibility.html",
+      "body_path": "official-docs/nvidia-cuda-forward-compatibility.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-cuda-release-notes.html": {
+      "primary_path": "official-docs/nvidia-cuda-release-notes.html",
+      "body_path": "official-docs/nvidia-cuda-release-notes.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-cudnn-support-matrix.html": {
+      "primary_path": "official-docs/nvidia-cudnn-support-matrix.html",
+      "body_path": "official-docs/nvidia-cudnn-support-matrix.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-dcgm-feature-overview.html": {
+      "primary_path": "official-docs/nvidia-dcgm-feature-overview.html",
+      "body_path": "official-docs/nvidia-dcgm-feature-overview.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/nvidia-gpu-performance.html": {
+      "primary_path": "official-docs/nvidia-gpu-performance.html",
+      "body_path": "official-docs/nvidia-gpu-performance.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-matrix-multiplication.html": {
+      "primary_path": "official-docs/nvidia-matrix-multiplication.html",
+      "body_path": "official-docs/nvidia-matrix-multiplication.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-mixed-precision.html": {
+      "primary_path": "official-docs/nvidia-mixed-precision.html",
+      "body_path": "official-docs/nvidia-mixed-precision.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-nccl-environment.html": {
+      "primary_path": "official-docs/nvidia-nccl-environment.html",
+      "body_path": "official-docs/nvidia-nccl-environment.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/nvidia-nccl-overview.html": {
+      "primary_path": "official-docs/nvidia-nccl-overview.html",
+      "body_path": "official-docs/nvidia-nccl-overview.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/nvidia-nccl-troubleshooting.html": {
+      "primary_path": "official-docs/nvidia-nccl-troubleshooting.html",
+      "body_path": "official-docs/nvidia-nccl-troubleshooting.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/nvidia-nsight-compute.html": {
+      "primary_path": "official-docs/nvidia-nsight-compute.html",
+      "body_path": "official-docs/nvidia-nsight-compute.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/nvidia-nsight-systems.html": {
+      "primary_path": "official-docs/nvidia-nsight-systems.html",
+      "body_path": "official-docs/nvidia-nsight-systems.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/nvidia-tensorrt-benchmarking.html": {
+      "primary_path": "official-docs/nvidia-tensorrt-benchmarking.html",
+      "body_path": "official-docs/nvidia-tensorrt-benchmarking.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/nvidia-tensorrt-capabilities.html": {
+      "primary_path": "official-docs/nvidia-tensorrt-capabilities.html",
+      "body_path": "official-docs/nvidia-tensorrt-capabilities.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/nvidia-tensorrt-optimization.html": {
+      "primary_path": "official-docs/nvidia-tensorrt-optimization.html",
+      "body_path": "official-docs/nvidia-tensorrt-optimization.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/pytorch-activation-checkpoint.html": {
+      "primary_path": "official-docs/pytorch-activation-checkpoint.html",
+      "body_path": "official-docs/pytorch-activation-checkpoint.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-amp-examples.html": {
+      "primary_path": "official-docs/pytorch-amp-examples.html",
+      "body_path": "official-docs/pytorch-amp-examples.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-amp.html": {
+      "primary_path": "official-docs/pytorch-amp.html",
+      "body_path": "official-docs/pytorch-amp.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/pytorch-async-dcp-recipe.html": {
+      "primary_path": "official-docs/pytorch-async-dcp-recipe.html",
+      "body_path": "official-docs/pytorch-async-dcp-recipe.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-compile.html": {
+      "primary_path": "official-docs/pytorch-compile.html",
+      "body_path": "official-docs/pytorch-compile.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-compiler-graph-breaks.html": {
+      "primary_path": "official-docs/pytorch-compiler-graph-breaks.html",
+      "body_path": "official-docs/pytorch-compiler-graph-breaks.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-compiler-recompilation.html": {
+      "primary_path": "official-docs/pytorch-compiler-recompilation.html",
+      "body_path": "official-docs/pytorch-compiler-recompilation.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-compiler-troubleshooting.html": {
+      "primary_path": "official-docs/pytorch-compiler-troubleshooting.html",
+      "body_path": "official-docs/pytorch-compiler-troubleshooting.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-cuda-memory.html": {
+      "primary_path": "official-docs/pytorch-cuda-memory.html",
+      "body_path": "official-docs/pytorch-cuda-memory.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-cuda-semantics.html": {
+      "primary_path": "official-docs/pytorch-cuda-semantics.html",
+      "body_path": "official-docs/pytorch-cuda-semantics.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/pytorch-dcp-recipe.html": {
+      "primary_path": "official-docs/pytorch-dcp-recipe.html",
+      "body_path": "official-docs/pytorch-dcp-recipe.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-ddp-tutorial.html": {
+      "primary_path": "official-docs/pytorch-ddp-tutorial.html",
+      "body_path": "official-docs/pytorch-ddp-tutorial.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-ddp.html": {
+      "primary_path": "official-docs/pytorch-ddp.html",
+      "body_path": "official-docs/pytorch-ddp.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/pytorch-distributed-checkpoint.html": {
+      "primary_path": "official-docs/pytorch-distributed-checkpoint.html",
+      "body_path": "official-docs/pytorch-distributed-checkpoint.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/pytorch-fsdp.html": {
+      "primary_path": "official-docs/pytorch-fsdp.html",
+      "body_path": "official-docs/pytorch-fsdp.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/pytorch-fsdp2.html": {
+      "primary_path": "official-docs/pytorch-fsdp2.html",
+      "body_path": "official-docs/pytorch-fsdp2.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/pytorch-nccl-environment.html": {
+      "primary_path": "official-docs/pytorch-nccl-environment.html",
+      "body_path": "official-docs/pytorch-nccl-environment.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-pinned-memory.html": {
+      "primary_path": "official-docs/pytorch-pinned-memory.html",
+      "body_path": "official-docs/pytorch-pinned-memory.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-previous-versions.html": {
+      "primary_path": "official-docs/pytorch-previous-versions.html",
+      "body_path": "official-docs/pytorch-previous-versions.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/pytorch-profiler.html": {
+      "primary_path": "official-docs/pytorch-profiler.html",
+      "body_path": "official-docs/pytorch-profiler.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/pytorch-reproducibility.html": {
+      "primary_path": "official-docs/pytorch-reproducibility.html",
+      "body_path": "official-docs/pytorch-reproducibility.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": true,
+      "cited_topical": false
+    },
+    "__official__/pytorch-tuning-guide.html": {
+      "primary_path": "official-docs/pytorch-tuning-guide.html",
+      "body_path": "official-docs/pytorch-tuning-guide.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/torch-tensorrt-dynamic-shapes.html": {
+      "primary_path": "official-docs/torch-tensorrt-dynamic-shapes.html",
+      "body_path": "official-docs/torch-tensorrt-dynamic-shapes.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    },
+    "__official__/torch-tensorrt-saving-models.html": {
+      "primary_path": "official-docs/torch-tensorrt-saving-models.html",
+      "body_path": "official-docs/torch-tensorrt-saving-models.html",
+      "evidence_class": "official_documentation",
+      "ids": {
+        "dois": [],
+        "arxiv": [],
+        "pmc": []
+      },
+      "cited_strict": false,
+      "cited_topical": true
+    }
+  }
+}

@@ -1,0 +1,102 @@
+\chapter{\bi{Algorithms and reproducible calculations}{Алгоритмы и воспроизводимые расчёты}}\label{app:algorithms}
+\section{\bi{The dependency order of one design calculation}{Порядок зависимостей одного расчёта}}
+\bi{The following pseudocode makes the scientific dependency order explicit under the Harness-of-Harness (HoH) lifecycle~\cite{harness-of-harness,saltzer}. Every object read by a stage has already passed its schema, identity and capability checks. The output count is part of the campaign before sampling. A stage emits a result or a typed failure, and a failed candidate remains in the campaign's accounting.}{Следующий псевдокод явно задаёт научный порядок зависимостей в рамках жизненного цикла Harness-of-Harness (HoH)~\cite{harness-of-harness,saltzer}. Каждый читаемый этапом объект уже прошёл проверки схемы, идентичности и применимости. Число результатов входит в кампанию до генерации. Этап возвращает результат либо типизированный сбой; неудачный кандидат сохраняется в учёте кампании.}
+\begin{lstlisting}[language=Python]
+def campaign(spec, model, data, platform):
+    verify_identity(spec, model, data, platform)
+    require_positive_integer(spec.output_count)
+    condition = assemble_antigen_and_construct(spec)
+    lock = commit(spec, model, condition, platform)
+    proposals = sample(model, condition, lock.sampling)
+    candidates = hard_decode_and_check(proposals, lock)
+    judged = judge_fixed_roster(candidates, lock.judging)
+    feasible = enforce_construct_and_risk_rules(judged, lock)
+    panel = select_exactly(feasible, spec.output_count, lock)
+    require(len(panel) == spec.output_count)
+    evidence = analyse_registered_endpoints(panel, judged, lock)
+    return commit_result(panel, evidence, parent=lock.digest)
+\end{lstlisting}
+\bi{A source adapter reads FASTA, mmCIF or an assay table into a canonical object; downstream stages consume the canonical schema~\cite{pdb}. mmCIF preserves assembly and residue identity that a simplified coordinate export can lose. Tabular measurements retain units and censoring as columns. Dense arrays retain dtype, shape, axis meaning, masks and checksums. Compression changes storage representation, while the decoded scientific-object identity follows the nominated canonical encoding.}{Адаптер источника читает FASTA, mmCIF или таблицу измерений в канонический объект; последующие этапы используют каноническую схему~\cite{pdb}. mmCIF сохраняет идентичность сборки и остатков, которую упрощённый экспорт координат может потерять. Табличные измерения хранят единицы и цензурирование в отдельных столбцах. Плотные массивы сохраняют тип, форму, смысл осей, маски и контрольные суммы. Сжатие меняет представление хранения, а идентичность восстановленного научного объекта определяется заданным каноническим кодированием.}
+
+\section{\bi{Joint-flow integration with an explicit correction}{Интегрирование совместного потока с явной коррекцией}}
+\begin{lstlisting}[language=Python]
+def drift(u, q, condition, profile):
+    tx, tz, dtx, dtz = profile.clocks(u)
+    vx, vz = field(q, tx, tz, condition)
+    base = concatenate(dtx * vx, dtz * vz)
+    return base
+
+def heun_step(u, q, step, condition, profile):
+    k1 = drift(u, q, condition, profile)
+    k2 = drift(u + step, q + step * k1, condition, profile)
+    proposed = q + step * (k1 + k2) / 2
+    require_finite(proposed)
+    if profile.guidance:
+        gradients = scaled_loss_gradients(proposed, condition)
+        metric = decoder_metric_operator(proposed, condition)
+        direction = minimum_norm_direction(metric, gradients)
+        proposed = common_armijo_correction(proposed, direction)
+    return proposed
+\end{lstlisting}
+\bi{This splitting algorithm separates a Heun flow step from a locally checked correction~\cite{flow-matching,ffjord}. The Heun component has the order described in \chapref{ch:numerics}; the full splitting scheme needs its own convergence analysis. A combined guided drift under a Riemannian metric and multiple objectives is another profile~\cite{latent-space-oddity,desideri-mgda}. At a hard projection, re-evaluate every required inequality on the realized state. Density tracking follows the chosen complete map, not only the uncorrected Heun component.}{Алгоритм расщепления отделяет шаг потока Хойна от локально проверенной коррекции~\cite{flow-matching,ffjord}. Компонент Хойна имеет порядок, указанный в~главе~\ref{ch:numerics}; полная схема расщепления требует собственного анализа сходимости. Объединённое управляемое поле с римановой метрикой и несколькими критериями задаёт другой профиль~\cite{latent-space-oddity,desideri-mgda}. После точной проекции все необходимые неравенства повторно проверяются на фактическом состоянии. Плотность отслеживается по выбранному полному отображению, а не только по некорректированному компоненту Хойна.}
+
+\section{\bi{Particle weights across optional resampling}{Веса частиц при необязательном перевыборе}}
+\begin{lstlisting}[language=Python]
+particles = draw_base(N)
+weights = uniform_weights(N)
+log_Z = 0.0
+for j in range(horizon):
+    if should_resample(weights, past):
+        particles = unbiased_resample(particles, weights)
+        weights = uniform_weights(N)
+    children, log_K_over_R = propose(particles, j, past)
+    log_v = log(weights) + log_potential(children, j) + log_K_over_R
+    log_a = logsumexp(log_v)
+    require_finite(log_a)
+    weights = exp(log_v - log_a)
+    log_Z += log_a
+    particles = children
+return particles, weights, log_Z
+\end{lstlisting}
+\bi{The carried weights appear inside each incremental normalization~\cite{smc,resampling}. Resetting them without resampling would change the estimator. The transition ratio refers to the actual proposal law, including truncation or rejection normalisers when present~\cite{wu-twisted-diffusion}. Log-domain arithmetic prevents avoidable underflow, but it cannot repair a zero-support proposal or an incorrect ratio.}{Переносимые веса входят в каждую приращённую нормировку~\cite{smc,resampling}. Их сброс без перевыбора изменил бы оценку. Отношение переходов относится к фактическому закону предложения, включая нормировки усечения или отбраковки~\cite{wu-twisted-diffusion}. Логарифмическая арифметика предотвращает устранимую потерю малых чисел, но не исправляет нулевую поддержку предложения или неверное отношение.}
+
+\section{\bi{Selection propensities under feedback}{Вероятности отбора при обратной связи}}
+\begin{lstlisting}[language=Python]
+freeze(generator, scorer, calibrators)
+chosen = []
+for draw in range(40):
+    pool = remaining_distinct_candidates()
+    u = uniform_stratum_then_candidate(pool)
+    q = softmax(score(pool) / 0.15)
+    p = 0.25 * u + 0.75 * q
+    x = categorical_draw(pool, p)
+    commit_draw(x, propensity=p[x], reference=u[x])
+    chosen.append(x)
+    remove_from_pool(x)
+outcomes = assay_without_replacement(chosen)
+commit_all_outcomes(outcomes)
+update_scorer_under_registered_replay_rule()
+\end{lstlisting}
+\bi{The sample is drawn from $p$, so $p[x]$ is the probability required by Proposition~\ref{prop:ipw}~\cite{fannjiang,prediction-powered}. The probability is recomputed after each removal. A Gaussian generator density, even if known exactly, is not this categorical selection probability. The final audit uses another sampler: a uniform subset of size 40 from the frozen list of 2,000.}{Выборка берётся из $p$, поэтому $p[x]$ обозначает вероятность из утверждения~\ref{prop:ipw}~\cite{fannjiang,prediction-powered}. Она пересчитывается после каждого удаления. Плотность гауссовского генератора, даже точно известная, не совпадает с этой категориальной вероятностью отбора. Конечный аудит использует другой механизм: равномерное подмножество размера 40 из фиксированного списка 2\,000.}
+
+\section{\bi{Executable finite-sample arithmetic}{Исполняемые расчёты конечной выборки}}
+\bi{The code below reproduces the exact binomial sums and finite-population intervals in the mathematical supplements. It enumerates all count outcomes rather than simulating a biological experiment. The complete calculation also produces the contact-mass, exploration and memory tables used by the figures.}{Код ниже воспроизводит точные биномиальные суммы и интервалы конечной популяции математических приложений. Он перебирает все значения счётчика, а не имитирует биологический эксперимент. Полный расчёт также создаёт таблицы контактной массы, исследования множества и памяти для рисунков.}
+\lstinputlisting[language=Python,firstline=21,lastline=34]{supplement/calculations.py}
+\bi{A numerical verification compares independently derived values: $\E\widehat Z=2$, hypergeometric endpoints $H_U(0)=142$ and $H_L(7)=172$, the Gaussian score identity on an analytic Gaussian endpoint, and the contact optimum's first-order residual. Tolerances describe floating-point comparison; exact integer counts remain exact.}{Численная проверка сравнивает независимо выведенные значения: $\E\widehat Z=2$, гипергеометрические границы $H_U(0)=142$ и $H_L(7)=172$, формулу градиента логарифма плотности при аналитическом гауссовском конце и невязку условий первого порядка контактного решения. Допуски относятся к числам с плавающей точкой; целочисленные счётчики остаются точными.}
+
+\section{\bi{Complexity and implementation choices}{Сложность и выбор реализации}}
+\begin{table}[H]\centering\small
+\caption{\bi{Leading computational objects}{Основные вычислительные объекты}}\label{tab:complexity}
+\begin{tabularx}{\linewidth}{@{}P{.28\linewidth}P{.28\linewidth}X@{}}\toprule
+\bi{Operation}{Операция}&\bi{Leading storage or work}{Основная память или работа}&\bi{Implementation consequence}{Следствие для реализации}\\\midrule
+\bi{Packed transport state}{Упакованное состояние}&$D=11n_e-3$ \bi{or}{или} $11n_e$&\bi{Remove padding before vector calculus}{Исключить дополнение до векторных операций}\\
+\bi{Dense contact plan}{Плотный план контактов}&$O(n_{\mathrm{Ab}}n_{\mathrm{Ag}})$&\bi{Exploit declared masks or sparsity}{Использовать заданные маски или разреженность}\\
+\bi{Dense metric}{Плотная метрика}&$O(D^2)$&\bi{Use Jacobian products and iterative solves}{Использовать произведения якобиана и итерации}\\
+\bi{Pair tensor}{Парный тензор}&$O(L^2c_{\mathrm{pair}})$&\bi{Bucket lengths and measure activation peaks}{Группировать длины и измерять пики активаций}\\
+\bi{Heun trajectory}{Траектория Хойна}&$2T$ \bi{field calls}{вызовов поля}&\bi{Count critics and decoders separately}{Отдельно считать оценочные модели и декодеры}\\
+\bi{Rectangular judge}{Прямоугольная оценка}&$N_{\mathrm{surv}}S_{\mathrm{profile}}$&\bi{Reserve the complete fixed ensemble}{Резервировать весь фиксированный ансамбль}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{The resource terms in \tabref{tab:complexity} identify which dimensions control memory or arithmetic work in each algorithm.}{Оценки ресурсов в \tabref{tab:complexity} показывают, какие размерности определяют память и вычисления каждого алгоритма.}
+\bi{These expressions count mathematical objects under dense storage and the nominated algorithms. Sparse kernels, fused attention~\cite{flashattention} and checkpointing~\cite{checkpointing} change realized allocation and work. Qualification therefore measures both the leading tensor counts and the complete process, including host transfers, collectives and artifact writes.}{Эти выражения считают математические объекты при плотном хранении и заданных алгоритмах. Разреженные ядра, объединённые операции внимания~\cite{flashattention} и контрольные точки~\cite{checkpointing} меняют фактические выделения и работу. Поэтому квалификация измеряет ведущие тензоры и полный процесс, включая передачи с узла, коллективные операции и запись результатов.}

@@ -1,0 +1,315 @@
+{
+  "section": "Workflow",
+  "note": "One entry per unique identifier cited in this section. Vancouver numbers are per-file; this file lists the union across files with a running index for machine consumption.",
+  "per_file": {
+    "00 Overview.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "01 Delivery contract.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "02 Phases G0-G7.md": {
+      "arxiv": [
+        "2603.27950",
+        "2507.09466",
+        "2303.08797",
+        "2410.20587"
+      ],
+      "doi": [],
+      "urls": [
+        "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html",
+        "https://docs.nvidia.com/nsight-systems/UserGuide/index.html"
+      ]
+    },
+    "03 Gate ledger.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "04 Phase decomposition.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "05 Phase-to-gate crosswalk.md": {
+      "arxiv": [
+        "2603.27950"
+      ],
+      "doi": [],
+      "urls": []
+    },
+    "06 Campaign execution.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "07 Inactive lanes.md": {
+      "arxiv": [
+        "2303.08797",
+        "2410.20587",
+        "2507.09466"
+      ],
+      "doi": [],
+      "urls": []
+    },
+    "08 Agent orchestration.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    },
+    "09 Requalification and invalidation.md": {
+      "arxiv": [],
+      "doi": [],
+      "urls": []
+    }
+  },
+  "citations": [
+    {
+      "vancouver_number": 1,
+      "identifier": "2303.08797",
+      "identifier_type": "arxiv",
+      "resolved_title": "Stochastic Interpolants: A Unifying Framework for Flows and Diffusions",
+      "resolver": "arxiv",
+      "local_corpus_path": "literature/full-text/stochastic-interpolants_2303.08797.md",
+      "status": "resolved"
+    },
+    {
+      "vancouver_number": 2,
+      "identifier": "2410.20587",
+      "identifier_type": "arxiv",
+      "resolved_title": "Generator Matching: Generative modeling with arbitrary Markov processes",
+      "resolver": "arxiv",
+      "local_corpus_path": "literature/full-text/generator-matching_2410.20587.md",
+      "status": "resolved"
+    },
+    {
+      "vancouver_number": 3,
+      "identifier": "2507.09466",
+      "identifier_type": "arxiv",
+      "resolved_title": "La-Proteina: Atomistic Protein Generation via Partially Latent Flow Matching",
+      "resolver": "arxiv",
+      "local_corpus_path": "literature/full-text/la-proteina_2507.09466.md",
+      "status": "resolved"
+    },
+    {
+      "vancouver_number": 4,
+      "identifier": "2603.27950",
+      "identifier_type": "arxiv",
+      "resolved_title": "Scaling Atomistic Protein Binder Design with Generative Pretraining and Test-Time Compute",
+      "resolver": "arxiv",
+      "local_corpus_path": "literature/proteina-complexa_2603.27950.md",
+      "status": "resolved"
+    },
+    {
+      "vancouver_number": 5,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/full-text/e-values-fdr_2009.02824.pdf",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/full-text/e-values-fdr_2009.02824.pdf",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 6,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/full-text/game-theoretic-statistics_2210.01948.pdf",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/full-text/game-theoretic-statistics_2210.01948.pdf",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 7,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/full-text/safe-testing_1906.07801.pdf",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/full-text/safe-testing_1906.07801.pdf",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 8,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/nvidia-nccl-overview.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/nvidia-nccl-overview.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 9,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/nvidia-nccl-troubleshooting.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/nvidia-nccl-troubleshooting.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 10,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/nvidia-nsight-compute.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/nvidia-nsight-compute.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 11,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/nvidia-nsight-systems.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/nvidia-nsight-systems.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 12,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-compile.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-compile.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 13,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-ddp.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-ddp.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 14,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-distributed-checkpoint.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-distributed-checkpoint.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 15,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-fsdp.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-fsdp.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 16,
+      "identifier": "local:Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-fsdp2.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/../Omniverso-production-10.1/literature/official-docs/pytorch-fsdp2.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 17,
+      "identifier": "local:Omniverso-production-10.1/development-plan.md",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/development-plan.md",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 18,
+      "identifier": "local:Omniverso-production-10.1/literature/full-text/generator-matching_2410.20587.md",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/full-text/generator-matching_2410.20587.md",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 19,
+      "identifier": "local:Omniverso-production-10.1/literature/full-text/la-proteina_2507.09466.md",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/full-text/la-proteina_2507.09466.md",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 20,
+      "identifier": "local:Omniverso-production-10.1/literature/full-text/stochastic-interpolants_2303.08797.md",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/full-text/stochastic-interpolants_2303.08797.md",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 21,
+      "identifier": "local:Omniverso-production-10.1/literature/full-text/sydow-asn-asp-degradation-sites.md",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/full-text/sydow-asn-asp-degradation-sites.md",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 22,
+      "identifier": "local:Omniverso-production-10.1/literature/official-docs/nvidia-nccl-overview.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/official-docs/nvidia-nccl-overview.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 23,
+      "identifier": "local:Omniverso-production-10.1/literature/official-docs/nvidia-nsight-systems.html",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/official-docs/nvidia-nsight-systems.html",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 24,
+      "identifier": "local:Omniverso-production-10.1/literature/proteina-complexa_2603.27950.md",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/proteina-complexa_2603.27950.md",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 25,
+      "identifier": "local:Omniverso-production-10.1/literature/van-de-bovenkamp-fab-n-glycosylation.md",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/literature/van-de-bovenkamp-fab-n-glycosylation.md",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 26,
+      "identifier": "local:Omniverso-production-10.1/tech/06",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.1/tech/06",
+      "status": "local"
+    },
+    {
+      "vancouver_number": 27,
+      "identifier": "local:Omniverso-production-10.5-latex.pdf",
+      "identifier_type": "local",
+      "resolved_title": null,
+      "resolver": "local-file",
+      "local_corpus_path": "Omniverso-production-10.5-latex.pdf",
+      "status": "local"
+    }
+  ]
+}

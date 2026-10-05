@@ -1,0 +1,84 @@
+# Omniverso data-stage configuration.
+#
+# Two modes:
+#
+#   --source web     fetch antibody-antigen PDB entries from RCSB, then
+#                    clean, renumber, and deduplicate. Requires network
+#                    access to data.rcsb.org and files.rcsb.org.
+#   --source local   read a precalculated bundle produced by an earlier
+#                    web run, verify every checksum, and materialise the
+#                    same working directory. No network.
+#
+# Every field below is consumed by omniverso-pkg/stages/01_data.py.
+schema_version: data/1
+
+# Where the stage writes. Every path is repo-relative.
+paths:
+  work_dir:     data/pkg-data
+  cache_dir:    data/pkg-data/cache
+  clean_dir:    data/pkg-data/clean
+  bundle_dir:   data/pkg-data/bundle
+  manifest:     data/pkg-data/manifest.json
+  state_dir:    data/pkg-data/.partial
+
+# RCSB endpoints. Only the endpoints named here are ever contacted;
+# any other URL is a failure.
+network:
+  files_base:   https://files.rcsb.org/download
+  entry_api:    https://data.rcsb.org/rest/v1/core/entry
+  user_agent:   omniverso-data/0.1
+  timeout_s:    30
+  max_retries:  3
+  backoff_s:    2.0
+
+# QC thresholds — these mirror documentation/Data pre- and postprocessing/
+# 00 Preprocessing contract.md §2.
+qc:
+  resolution_max_A:      4.0
+  min_atom_occupancy:    0.50
+  reject_missing_cdrs:   true
+
+# Deduplication threshold — sequences at or above this identity to any
+# already-accepted record are dropped. IMGT CDR-H3 identity is the axis;
+# 100% duplicates are always removed regardless.
+dedup:
+  identity_threshold: 0.95
+  method: hamming_over_min_length
+
+# Web mode — the SEED list. Twenty antibody-antigen complexes,
+# hand-picked from the SAbDab summary snapshots. Every ID below was
+# resolved end-to-end by omniverso-pkg/stages/01_data.py --source web
+# in the packaging session — fetch_entry_metadata succeeded and
+# fetch_mmcif produced a canonical record — but only 7BZ5 was probed
+# individually against data.rcsb.org before the list was committed;
+# the other nineteen are validated by the manifest.json digest that
+# the stage writes, which is checked in local mode on every rerun.
+web:
+  entries:
+    - 7bz5   # SARS-CoV-2 RBD + CB6 Fab
+    - 6xdg   # SARS-CoV-2 RBD + REGN10933/REGN10987
+    - 7k8s   # SARS-CoV-2 RBD + S2H14
+    - 6vxx   # SARS-CoV-2 spike closed (used as negative-example scaffold)
+    - 1n8z   # Herceptin/trastuzumab + HER2
+    - 1adq   # anti-IgG Fab
+    - 1a2y   # HyHEL-63 Fab + lysozyme
+    - 3hfm   # HyHEL-10 Fab + lysozyme
+    - 1bj1   # VEGF + Fab
+    - 4hf5   # anti-CD4 Fab + CD4
+    - 2vxq   # anti-PD-L1 Fab
+    - 5tzu   # anti-PD-1 Fab + PD-1
+    - 4jpk   # anti-CTLA-4 Fab + CTLA-4
+    - 4dkf   # anti-influenza HA Fab + HA
+    - 3ztj   # anti-CD20 Fab + CD20 peptide
+    - 3l5x   # anti-HIV-1 gp120 Fab
+    - 1yjd   # anti-lysozyme scFv + HEL
+    - 1mqk   # Fab-antigen complex (control)
+    - 2fjg   # anti-VEGF Fab
+    - 3kj4   # anti-hCG Fab
+
+# Local mode — where the precalculated bundle sits and its expected
+# top-level manifest digest. If bundle_manifest_sha256 is null, the
+# stage computes it on read and writes it back; otherwise it verifies.
+local:
+  bundle_root:            data/pkg-data/bundle
+  bundle_manifest_sha256: null

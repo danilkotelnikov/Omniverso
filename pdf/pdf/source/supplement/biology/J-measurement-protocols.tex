@@ -1,0 +1,265 @@
+\chapter{\bi{Normative measurement protocols}{Нормативные протоколы измерений}}\label{app:bio-protocols}
+
+\section{\bi{Protocol qualification}{Квалификация протокола}}
+\bi{A protocol enters campaign use only after qualification on disclosed positive and negative controls. Qualification establishes the working range, repeatability, quantification limits, carryover rule, sample-volume requirement and failure criteria under the exact molecular format and matrix. A platform name does not qualify a method: sensor chemistry, immobilization orientation, reagent source and analysis model remain part of the protocol identity.}{Протокол используется в~кампании только после квалификации на раскрытых положительных и~отрицательных контролях. Квалификация устанавливает рабочий диапазон, повторяемость, пределы количественного определения, правило переноса, требуемый объём образца и~критерии отказа для точного молекулярного формата и~матрицы. Название платформы не~квалифицирует метод: химия сенсора, ориентация иммобилизации, источник реагента и~модель анализа остаются частью идентичности протокола.}
+
+\begin{table}[htbp]\centering\small
+\caption{\bi{Protocol-qualification outputs}{Результаты квалификации протокола}}\label{tab:protocol-qualification}
+\begin{tabularx}{\linewidth}{@{}P{.23\linewidth}P{.30\linewidth}X@{}}\toprule
+\bi{Output}{Результат}&\bi{How it is estimated}{Способ оценки}&\bi{Use in campaign}{Использование в~кампании}\\\midrule
+\bi{Working range}{Рабочий диапазон}&\bi{Control dilution or concentration series spanning response}{Ряд разведений или концентраций контроля, охватывающий отклик}&\bi{Defines admissible interpolation; values outside are bounds or re-runs}{Задаёт допустимую интерполяцию; внешние значения становятся границами или повторяются}\\
+\bi{Repeatability}{Повторяемость}&\bi{Replicated controls across positions and runs}{Повторные контроли по позициям и~запускам}&\bi{Sets technical quality limits and informs precision planning}{Задаёт технические пределы качества и~планирование точности}\\
+\bi{Quantification limits}{Пределы количественного определения}&\bi{Blank and low-level control distributions under the frozen rule}{Распределения пустых и~низкоуровневых контролей по фиксированному правилу}&\bi{Determines censoring rather than forced point values}{Определяет цензурирование вместо принудительных точечных значений}\\
+\bi{Specificity of reagents}{Специфичность реагентов}&\bi{Target, unrelated construct and matrix controls}{Мишень, неродственная конструкция и~контроли матрицы}&\bi{Separates target signal from tag, Fc or detection background}{Отделяет сигнал мишени от фона метки, Fc или детекции}\\
+\bi{Carryover and drift}{Перенос и~дрейф}&\bi{Interleaved blanks and bracketing controls}{Чередующиеся пустые пробы и~контроли в~начале и~конце}&\bi{Defines correction and invalidation rules}{Задаёт правила поправки и~аннулирования}\\
+\bi{Sample stability}{Стабильность образца}&\bi{Held-sample and freeze--thaw comparison}{Сравнение выдержанного образца и~циклов замораживания--оттаивания}&\bi{Sets handling window and sample-unit policy}{Задаёт окно обработки и~правило аликвотирования}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{The qualification outputs in \tabref{tab:protocol-qualification} define the reference distribution from which investigation limits are set.}{Результаты квалификации в \tabref{tab:protocol-qualification} задают опорное распределение для установления пределов расследования.}
+
+\bi{Qualification estimates are stored with their sampling units. A coefficient of variation across repeated reads of one well does not qualify between-run repeatability. The protocol names whether each limit is based on reads, wells, sensors, lots, plates, days or operators.}{Оценки квалификации хранятся с~единицами выборки. Коэффициент вариации повторных считываний одной лунки не~квалифицирует межсерийную повторяемость. Протокол указывает, основан ли каждый предел на считываниях, лунках, сенсорах, сериях, планшетах, днях или операторах.}
+
+\section{\bi{Sample receipt and chain of custody}{Приём образца и~прослеживаемость}}
+\begin{enumerate}
+\item \bi{Scan the sample-unit identifier and resolve the released lot, construct digest, concentration method, buffer, storage condition and freeze--thaw count.}{Считать идентификатор аликвоты и~определить выпущенную серию, хеш конструкции, метод определения концентрации, буфер, условия хранения и~число циклов замораживания--оттаивания.}
+\item \bi{Inspect volume, visible particles and container integrity without changing the sample. Record a failure before any rescue action.}{Проверить объём, видимые частицы и~целостность контейнера без изменения образца. Зарегистрировать отказ до любого исправляющего действия.}
+\item \bi{Prepare dilutions from the registered stock value and uncertainty. Record every transfer, dilution factor and destination well or sensor.}{Приготовить разведения по зарегистрированной концентрации исходного раствора и~её неопределённости. Записать каждый перенос, коэффициент разведения и~целевую лунку или сенсор.}
+\item \bi{Randomize coded candidates after required controls and balance constraints are placed.}{Рандомизировать кодированных кандидатов после размещения обязательных контролей и~ограничений баланса.}
+\item \bi{Seal the run map, then acquire data. Any manual relocation becomes an amendment with the original and final positions.}{Зафиксировать карту запуска, затем проводить измерение. Любое ручное перемещение оформляется поправкой с~исходным и~конечным положениями.}
+\end{enumerate}
+
+\bi{The chain-of-custody record follows physical material. Copying a measurement to another candidate because the sequences are similar is forbidden. Pooling aliquots creates a new sample record with all parents and mixing proportions.}{Реестр перемещений следует за физическим материалом. Перенос измерения на другого кандидата из-за сходства последовательностей запрещён. Объединение аликвот создаёт новую запись образца со всеми родителями и~долями смешения.}
+
+\section{\bi{Label-free kinetic binding protocol}{Протокол безметочного кинетического связывания}}
+\subsection{\bi{Pre-run qualification}{Проверки перед запуском}}
+\bi{Select ligand setup and density using controls before testing candidates. The chosen density must produce measurable response while limiting transport and rebinding artefacts. Prepare a target dose series that brackets the anticipated response change and includes zero soluble partner. Use at least one reference sensor or channel that reproduces matrix and immobilization chemistry without the target interaction. If regeneration is used, qualify retained activity and carryover across the maximum planned cycle count.}{Ориентация и~плотность лиганда выбираются на контролях до проверки кандидатов. Выбранная плотность должна давать измеримый отклик и~ограничивать артефакты массопереноса и~повторного связывания. Ряд концентраций мишени охватывает ожидаемый переход и~включает нулевую концентрацию аналита. Используется хотя бы один опорный сенсор или канал, воспроизводящий матрицу и~химию иммобилизации без целевого взаимодействия. Если применяется регенерация, квалифицируются сохранение активности и~перенос на максимальном запланированном числе циклов.}
+
+\subsection{\bi{Acquisition sequence}{Последовательность измерения}}
+\begin{enumerate}
+\item \bi{Equilibrate samples, sensors and running buffer under the registered handling window.}{Уравновесить образцы, сенсоры и~рабочий буфер в~заданном окне обработки.}
+\item \bi{Acquire baseline, loading or capture, second baseline, association and dissociation segments with fixed durations.}{Зарегистрировать базовую линию, нагрузку или захват, вторую базовую линию, ассоциацию и~диссоциацию с~фиксированными длительностями.}
+\item \bi{Interleave blanks and positive controls across the run; avoid placing all controls in one temporal block.}{Чередовать пустые и~положительные контроли по всему запуску; не~размещать все контроли в~одном временном блоке.}
+\item \bi{Export raw signal, acquisition timestamps, sensor identity, loading response and all instrument flags before analysis.}{Экспортировать исходный сигнал, временные метки, идентичность сенсора, отклик нагрузки и~все флаги прибора до анализа.}
+\end{enumerate}
+
+\subsection{\bi{Analysis and rejection rules}{Правила анализа и~отклонения}}
+\bi{Apply the locked control-based adjustment and inspect uncorrected and corrected traces. Fit the dose series globally to the registered model. Inspect residuals by time and dose, parameter profiles, fitted $R_{\max}$ and effect of dropping individual doses. Reject intrinsic one-to-one reading when traces show unresolved heterogeneity, avidity, transport constraint or dominant rebinding. An alternative model requires a mechanistic reason and its own qualification. BLI method studies support explicit control of loading and rebinding rather than automatic acceptance of a converged fit~\cite{abdiche-octet}.}{Применить фиксированную поправку по опорному каналу и~проверить исходные и~скорректированные кривые. Глобально аппроксимировать ряд концентраций заданной моделью. Проверить остатки по времени и~концентрации, профили параметров, оценённое $R_{\max}$ и~чувствительность к~исключению отдельных концентраций. Отклонить собственную интерпретацию один-к-одному при неразрешённой неоднородности, авидности, ограничении массопереносом или преобладающем повторном связывании. Альтернативная модель требует механистической причины и~собственной квалификации. Исследования BLI обосновывают явный контроль нагрузки и~повторного связывания вместо автоматического принятия сошедшейся аппроксимации~\cite{abdiche-octet}.}
+
+\begin{table}[htbp]\centering\small
+\caption{\bi{Kinetic-run quality states}{Состояния качества кинетического запуска}}\label{tab:kinetic-quality}
+\begin{tabularx}{\linewidth}{@{}P{.20\linewidth}P{.33\linewidth}X@{}}\toprule
+\bi{State}{Состояние}&\bi{Condition}{Условие}&\bi{Released result}{Выпускаемый результат}\\\midrule
+\codeid{pass_intrinsic}&\bi{Controls pass; one-to-one model identifiable; diagnostics acceptable}{Контроли пройдены; модель один-к-одному идентифицируема; диагностика приемлема}&$k_{\mathrm{on}},k_{\mathrm{off}},K_D$ \bi{with uncertainty}{с~неопределённостью}\\
+\codeid{pass_apparent}&\bi{Signal interpretable but valency or heterogeneity prevents intrinsic rates}{Сигнал интерпретируем, но валентность или неоднородность мешают собственным скоростям}&\bi{Apparent endpoint with named model and condition}{Кажущаяся конечная точка с~указанной моделью и~условием}\\
+\codeid{censored}&\bi{Interaction lies beyond qualified range with valid controls}{Взаимодействие вне квалифицированного диапазона при корректных контролях}&\bi{Upper or lower bound}{Верхняя или нижняя граница}\\
+\codeid{inconclusive}&\bi{Controls or diagnostics fail}{Контроли или диагностика не~пройдены}&\bi{No affinity value; cause code and raw trace retained}{Без значения аффинности; сохранены код причины и~исходная кривая}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\bi{The states in \tabref{tab:kinetic-quality} keep an invalid run separate from a valid run with no detected binding.}{Состояния в \tabref{tab:kinetic-quality} отделяют недействительный запуск от допустимого запуска без обнаруженного связывания.}
+
+\section{\bi{Solution-equilibrium protocol}{Протокол равновесного измерения в~растворе}}
+\bi{Use a solution-equilibrium method when surface measurements approach their qualified limit, depend on setup or require an orthogonal check. Equilibrate a fixed or variable-concentration binding partner with a concentration series long enough for the registered system. Measure free or bound species with a calibrated readout. Fit mass accounting and binding equilibrium jointly, including active concentration when independently measured or identifiable. High-throughput solution measurements have documented surface-dependent discrepancies and therefore provide a distinct readout model~\cite{syrin-solution-affinity}.}{Метод равновесия в~растворе используется, когда поверхностные измерения приближаются к~квалифицированному пределу, зависят от ориентации или требуют ортогонального подтверждения. Фиксированное или титруемое количество партнёра уравновешивается с~рядом концентраций достаточно долго для заданной системы. Свободная или связанная форма измеряется калиброванным методом. Материальный баланс и~равновесие связывания аппроксимируются совместно, включая активную концентрацию, если она независимо измерена или идентифицируема. Для высокопроизводительных равновесных методов в~растворе описаны расхождения с~поверхностными измерениями, поэтому они дают отдельную модель наблюдения~\cite{syrin-solution-affinity}.}
+
+\bi{The protocol reports total prepared concentrations, equilibrium duration, matrix, detection reagent and evidence that the endpoint remained stable over the sampling window. Failure to reach equilibrium invalidates an equilibrium $K_D$ interpretation even when the dose--response curve is smooth.}{Протокол сообщает общие приготовленные концентрации, длительность установления равновесия, матрицу, реагент детекции и~свидетельство стабильности конечной точки в~окне отбора. Отсутствие равновесия исключает интерпретацию $K_D$ даже при гладкой кривой концентрация--отклик.}
+
+\section{\bi{Epitope-competition protocol}{Протокол эпитопной конкуренции}}
+\bi{The blocking experiment uses both directions when material permits. For each ordered pair $(i,j)$, saturate or preincubate with blocker $i$, measure detector $j$, and include detector-only, blocker-only, blank and known overlapping/non-overlapping controls. The blocker level is justified by its own binding curve rather than by one common mass concentration. The continuous residual-access matrix $B$ and uncertainty are released before any clustering.}{При наличии материала конкуренция проверяется в~обоих направлениях. Для каждой упорядоченной пары $(i,j)$ антиген насыщается или предварительно инкубируется с~блокатором $i$, затем измеряется детектор $j$; включаются детектор без блокатора, блокатор без детектора, пустая проба и~известные перекрывающийся и~неперекрывающийся контроли. Уровень блокатора обосновывается собственной кривой связывания, а~не общей массовой концентрацией. Непрерывная матрица остаточной доступности $B$ и~её неопределённость выпускаются до кластеризации.}
+
+\bi{A directed competition result supports interference under the protocol. It does not identify shared atoms. Concentration- and order-dependent displacement reported in published studies motivates retaining both directions and experimental conditions~\cite{abdiche}.}{Направленный результат конкуренции подтверждает взаимное влияние в~рамках протокола. Он не~определяет общие атомы. Описанная в~литературе зависимость вытеснения от концентрации и~порядка обосновывает сохранение обоих направлений и~экспериментальных условий~\cite{abdiche}.}
+
+\section{\bi{Size-exclusion chromatography (SEC), differential scanning fluorimetry (DSF) and dynamic light scattering (DLS)}{Эксклюзионная хроматография (SEC), дифференциальная сканирующая флуориметрия (DSF) и~динамическое светорассеяние (DLS)}}
+\subsection{\bi{Size-exclusion chromatography}{Эксклюзионная хроматография}}
+\bi{Qualify the column and mobile phase with format-matched controls. Fix injection mass or concentration range, flow, detection wavelengths, integration baseline and peak windows. Include a system-suitability mixture or disclosed control across sequences of runs. Export the full chromatogram and pressure trace. Report principal, early and late peak areas under the locked rule; do not rename every early peak as aggregate without orthogonal identity evidence.}{Квалифицировать колонку и~подвижную фазу на соответствующих формату контролях. Зафиксировать массу ввода или диапазон концентраций, поток, длины волн детекции, базовую линию интегрирования и~окна пиков. Включить смесь пригодности системы или раскрытый контроль по серии запусков. Экспортировать полную хроматограмму и~кривую давления. Сообщать площади основного, ранних и~поздних пиков по фиксированному правилу; не~называть каждый ранний пик агрегатом без ортогонального подтверждения идентичности.}
+
+\subsection{\bi{Differential scanning fluorimetry}{Дифференциальная сканирующая флуориметрия}}
+\bi{Fix protein concentration, dye, buffer, plate, heating rate and acquisition interval. Randomize candidates across positions with repeated controls. Preserve raw fluorescence curves. Fit the registered curve model only when the baseline and thermal change are visible; report each resolved thermal change separately. Niesen and colleagues describe the physical basis and fitting use of DSF as a protein-stability screen~\cite{niesen-dsf}.}{Зафиксировать концентрацию белка, краситель, буфер, планшет, скорость нагрева и~интервал считывания. Рандомизировать кандидатов по позициям с~повторными контролями. Сохранить исходные флуоресцентные кривые. Применять заданную модель перехода только при наблюдаемых базовой линии и~переходе; каждый разрешённый переход сообщать раздельно. Низен и~соавторы описывают физическую основу и~аппроксимацию DSF как скрининга стабильности белка~\cite{niesen-dsf}.}
+
+\subsection{\bi{Dynamic light scattering}{Динамическое светорассеяние}}
+\bi{Control dust, container, equilibration and sample concentration because rare large particles dominate scattering. Record count rate, correlation quality and every acquisition rather than only the instrument summary. Report intensity-weighted distribution as such. A mass-fraction interpretation requires an explicit optical and particle model.}{Контролировать пыль, контейнер, уравновешивание и~концентрацию образца, поскольку редкие крупные частицы доминируют в~рассеянии. Сохранять скорость счёта, качество корреляционной функции и~каждое измерение, а~не только сводку прибора. Распределение, взвешенное по интенсивности, так и~обозначается. Интерпретация как массовой доли требует явной оптической и~частичной модели.}
+
+\section{\bi{Polyreactivity and off-target protocol}{Протокол полиреактивности и~побочных мишеней}}
+\bi{The panel runs target, named paralogs or off-targets, generic polyspecificity reagent, abundant matrix proteins and blanks at matched candidate concentrations. Construct-matched negative antibodies control Fc, tag or scaffold background. The polyspecificity reagent (PSR) method supplies a source-backed generic polyreactivity readout, but the report confines its claim to that reagent and protocol~\cite{harvey-psr}.}{Панель проверяет мишень, заданные паралоги или побочные мишени, общий реагент полиспецифичности, распространённые белки матрицы и~пустые пробы при сопоставленных концентрациях кандидата. Отрицательные антитела того же формата контролируют фон Fc, метки или каркаса. Метод с~реагентом полиспецифичности (PSR) даёт обоснованный источником общий показатель полиреактивности, но отчёт ограничивает утверждение этим реагентом и~протоколом~\cite{harvey-psr}.}
+
+\bi{Panel thresholds are estimated from disclosed controls before candidate labels are decoded. A failed panel member is repeated according to one prespecified rule, preferably with an orthogonal orientation or fresh lot. Repeating until a negative value appears is forbidden. Coverage gaps list target classes and matrices absent from the panel.}{Пороги панели оцениваются по раскрытым контролям до декодирования меток кандидатов. Непройденный элемент панели повторяется по одному заранее заданному правилу, предпочтительно в~ортогональной ориентации или на свежей серии. Повторение до получения отрицательного значения запрещено. Пробелы покрытия перечисляют классы мишеней и~матрицы, отсутствующие в~панели.}
+
+\section{\bi{Chemical-stress protocol}{Протокол химического стресса}}
+\bi{Select stress arms from nominated liabilities and intended handling. Each arm uses a matched unstressed sample unit from the same lot. Measure site-resolved modification where available, molecular-state profile and binding or potency at aligned sampling points. A motif without measured change remains a nominated risk; a measured modification without endpoint loss remains a chemical change under the tested setting. Structure-based Asn/Asp work supports local adjustment but does not replace the stress assay~\cite{sydow}.}{Стрессовые ветви выбираются по предполагаемым химическим рискам и~предполагаемому обращению с~материалом. Каждая ветвь использует соответствующую ненагруженную аликвоту из той же серии. При наличии измеряются локализованная модификация, профиль молекулярных форм и~связывание или активность в~согласованных точках. Мотив без измеренного изменения остаётся предполагаемым риском; измеренная модификация без потери конечной точки остаётся химическим изменением в~проверенном условии. Структурные исследования Asn/Asp поддерживают локальное уточнение, но не~заменяют стрессовое измерение~\cite{sydow}.}
+
+\section{\bi{Cell-surface binding protocol}{Протокол связывания с~поверхностью клеток}}
+\begin{enumerate}
+\item \bi{Verify target-positive and matched negative-cell identity, viability and target expression with an independent reagent.}{Проверить идентичность положительных и~соответствующих отрицательных клеток, жизнеспособность и~экспрессию мишени независимым реагентом.}
+\item \bi{Prepare a candidate concentration series with secondary-only, isotype or scaffold, positive and unstained controls as required.}{Приготовить ряд концентраций кандидата с~контролями только со вторичным реагентом, изотипом или каркасом, положительным и~неокрашенным контролями согласно задаче.}
+\item \bi{Randomize coded candidates across acquisition order and process samples under a fixed timing window.}{Рандомизировать кодированных кандидатов по порядку измерения и~обрабатывать образцы в~фиксированном временном окне.}
+\item \bi{Lock compensation, viability and population gates from controls before comparing candidate identities.}{Зафиксировать компенсацию, гейт жизнеспособности и~гейты популяций по контролям до сравнения идентичностей кандидатов.}
+\item \bi{Export event-level data, gate hierarchy, counts and summary endpoints.}{Экспортировать данные отдельных событий, иерархию гейтов, числа событий и~сводные конечные точки.}
+\end{enumerate}
+
+\bi{The primary contrast compares target-positive and matched negative cells at the same concentration and batch. A positive soluble-antigen result cannot substitute for this contrast. If viability differs by candidate or concentration, binding summaries are interpreted inside the viable population and the viability effect is reported separately.}{Основной контраст сравнивает положительные и~соответствующие отрицательные клетки при одинаковых концентрации и~серии. Положительный результат для растворимого антигена не~заменяет этот контраст. Если жизнеспособность зависит от кандидата или концентрации, показатели связывания интерпретируются внутри жизнеспособной популяции, а~эффект на жизнеспособность сообщается отдельно.}
+
+\section{\bi{Functional concentration--response protocol}{Протокол функциональной кривой концентрация--отклик}}
+\bi{The protocol states the biological mechanism, cell or biochemical system, stimulation state, timing, normalization controls and primary response. Concentrations cover the anticipated dynamic range and include zero candidate. The positive control defines assay competence; it does not normalize away a failed run. Raw response, normalized response and model fit remain linked.}{Протокол задаёт биологический механизм, клеточную или биохимическую систему, состояние стимуляции, время, контроли нормирования и~основной отклик. Концентрации охватывают ожидаемый динамический диапазон и~включают нулевую концентрацию кандидата. Положительный контроль определяет пригодность анализа; он не~нормирует неудачный запуск до приемлемого вида. Исходный отклик, нормированный отклик и~аппроксимация остаются связанными.}
+
+\bi{Release $EC_{50}$ or $IC_{50}$ only when the observed range and model diagnostics identify it. Report endpoint direction, plateaus, slope, uncertainty and tested concentration range. The concentration parameter describes the assay system and is not equated with affinity.}{Выпускать $EC_{50}$ или $IC_{50}$ только при их идентификации наблюдаемым диапазоном и~диагностикой модели. Сообщать направление конечной точки, плато, наклон, неопределённость и~проверенный диапазон концентраций. Концентрационный параметр описывает систему анализа и~не~приравнивается к~аффинности.}
+
+\section{\bi{Cross-run control charts}{Контрольные карты между запусками}}
+\bi{Disclosed controls are tracked across qualified runs. A control chart contains the raw endpoint, protocol digest, reagent lot and instrument state. Investigation limits trigger review; they do not authorize deletion of candidate values. A protocol or reagent change starts a bridge study rather than silently extending the previous control distribution.}{Раскрытые контроли отслеживаются между квалифицированными запусками. Контрольная карта содержит исходную конечную точку, хеш протокола, партию реагента и~состояние прибора. Пределы расследования запускают проверку, а~не разрешают удаление значений кандидатов. Изменение протокола или реагента начинает мостовое исследование вместо незаметного продолжения прежнего контрольного распределения.}
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}
+\centering
+\textbf{\footnotesize (a) \bi{Shewhart individuals ($X$) chart}{Контрольная карта индивидуальных значений ($X$)}}\\[1.5mm]
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.8cm,
+    axis lines=left,
+    axis line style={black!75,line width=.5pt},
+    tick style={black!65,line width=.45pt},
+    tick align=outside,
+    tick label style={font=\tiny,color=black!85},
+    label style={font=\scriptsize,color=black},
+    xlabel={\bi{Qualified run index $i$}{Номер квалифицированного запуска $i$}},
+    ylabel={\bi{Normalized control response $X_i$}{Нормированный отклик контроля $X_i$}},
+    xmin=0.5, xmax=14.5,
+    ymin=0.80, ymax=1.20,
+    xtick={1,3,5,7,9,11,13},
+    ytick={0.85,0.90,0.95,1.00,1.05,1.10,1.15},
+    yticklabels={0.85 (LCL),0.90 (LWL),0.95,1.00,1.05,1.10 (UWL),1.15 (UCL)},
+    ymajorgrids=true,
+    major grid style={black!10,line width=.35pt}
+]
+% In-control +- 1 sigma band
+\addplot[draw=none,fill=PaleTeal!70] coordinates {
+    (0.5,0.95) (14.5,0.95) (14.5,1.05) (0.5,1.05)
+};
+
+% Action Limits (+- 3 sigma)
+\addplot[Crimson,line width=0.85pt,solid] coordinates {(0.5,1.15)(14.5,1.15)};
+\addplot[Crimson,line width=0.85pt,solid] coordinates {(0.5,0.85)(14.5,0.85)};
+
+% Warning Limits (+- 2 sigma)
+\addplot[DeepAmber,line width=0.75pt,densely dashed] coordinates {(0.5,1.10)(14.5,1.10)};
+\addplot[DeepAmber,line width=0.75pt,densely dashed] coordinates {(0.5,0.90)(14.5,0.90)};
+
+% Center line
+\addplot[InkBlue,line width=0.9pt,solid] coordinates {(0.5,1.00)(14.5,1.00)};
+
+% Lot transition boundary
+\draw[RuleGray,line width=0.6pt,dashed] (axis cs:9.5,0.80) -- (axis cs:9.5,1.20);
+\node[font=\tiny,text=black!60,anchor=south west,rotate=90] at (axis cs:9.3,0.82) {\bi{Reagent lot B switch}{Смена серии реагента}};
+
+% Run points
+\addplot[InkBlue,line width=0.9pt,mark=*,mark size=1.8pt] coordinates {
+    (1,1.02)(2,0.98)(3,1.04)(4,0.97)(5,1.03)(6,1.01)(7,0.99)(8,1.05)(9,0.96)(10,0.91)
+};
+% Point crossing warning limit
+\addplot[only marks,mark=*,mark size=2.4pt,Crimson] coordinates {(11,0.88)};
+% Recovery points
+\addplot[InkBlue,line width=0.9pt,mark=*,mark size=1.8pt] coordinates {
+    (11,0.88)(12,0.94)(13,0.99)(14,1.01)
+};
+
+% Investigation trigger callout
+\node[draw=Crimson!80,fill=BurgundySlate!10,rounded corners=1mm,font=\tiny,text=Crimson,inner sep=2pt,align=center] at (axis cs:11.8,0.84) {
+    \bi{Warning crossed\\$\implies$ Investigation}{Пересечён LWL\\$\implies$ Экспертиза}
+};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\centering
+\textbf{\footnotesize (b) \bi{Moving range ($mR$) dispersion chart}{Карта скользящего размаха ($mR$)}}\\[1.5mm]
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.8cm,
+    axis lines=left,
+    axis line style={black!75,line width=.5pt},
+    tick style={black!65,line width=.45pt},
+    tick align=outside,
+    tick label style={font=\tiny,color=black!85},
+    label style={font=\scriptsize,color=black},
+    xlabel={\bi{Qualified run index $i$}{Номер квалифицированного запуска $i$}},
+    ylabel={\bi{Moving range $mR_i = |X_i - X_{i-1}|$}{Скользящий размах $mR_i = |X_i - X_{i-1}|$}},
+    xmin=1.5, xmax=14.5,
+    ymin=0, ymax=0.20,
+    xtick={2,4,6,8,10,12,14},
+    ytick={0,0.05,0.10,0.163},
+    yticklabels={0,0.05 ($\overline{mR}$),0.10,0.163 ($\mathrm{UCL}_{mR}$)},
+    ymajorgrids=true,
+    major grid style={black!10,line width=.35pt}
+]
+% UCL line for mR (D4 * mean_mR = 3.267 * 0.05 = 0.163)
+\addplot[Crimson,line width=0.85pt,solid] coordinates {(1.5,0.163)(14.5,0.163)};
+\node[font=\tiny,text=Crimson,anchor=south east] at (axis cs:14.3,0.165) {$\mathrm{UCL}_{mR}=0.163$};
+
+% Mean mR line
+\addplot[InkTeal,line width=0.85pt,dashed] coordinates {(1.5,0.05)(14.5,0.05)};
+
+% In-control mR band
+\addplot[draw=none,fill=PaleTeal!50] coordinates {
+    (1.5,0) (14.5,0) (14.5,0.163) (1.5,0.163)
+};
+
+% Moving range points
+\addplot[InkTeal,line width=0.9pt,mark=square*,mark size=1.6pt] coordinates {
+    (2,0.04)(3,0.06)(4,0.07)(5,0.06)(6,0.02)(7,0.02)(8,0.06)(9,0.09)(10,0.05)(11,0.03)(12,0.06)(13,0.05)(14,0.02)
+};
+
+% Stability callout
+\node[draw=InkTeal!70,fill=white,rounded corners=1mm,font=\tiny,text=InkTeal!90,inner sep=2pt,align=center] at (axis cs:7.5,0.13) {
+    \bi{Dispersion in-control ($mR < \mathrm{UCL}$)\\Within-run precision validated}{Дисперсия в норме ($mR < \mathrm{UCL}$)\\Внутрисерийная точность в допуске}
+};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption[\bi{Bioanalytical Shewhart statistical process control (SPC) system}{Биоаналитическая система статистического контроля качества Шухарта (SPC)}]{\bi{\textbf{(a)}~Shewhart individuals ($X$) chart for longitudinal tracking of assay qualification controls. The target band ($\pm 1\sigma$, shaded), Warning/Investigation Limits ($\mathrm{LWL/UWL} = \mu \pm 2\sigma$, dashed), and Action Limits ($\mathrm{LCL/UCL} = \mu \pm 3\sigma$, solid) define operational gates. A reagent lot switch at Run~10 introduces a downward drift, with Run~11 crossing the lower warning limit (red marker), triggering an investigation protocol before release. \textbf{(b)}~Moving range ($mR = |X_i - X_{i-1}|$) dispersion chart tracking consecutive run differences against $\mathrm{UCL}_{mR} = 3.267\,\overline{mR}$, verifying within-sequence analytical precision throughout the campaign.}{\textbf{(a)}~Контрольная карта индивидуальных значений Шухарта ($X$) для продольного мониторинга контрольных образцов анализа. Целевой коридор ($\pm 1\sigma$), пределы расследования ($\mathrm{LWL/UWL} = \mu \pm 2\sigma$, пунктир) и пределы действия ($\mathrm{LCL/UCL} = \mu \pm 3\sigma$, сплошная линия) формируют операционные шлюзы допуска. Смена партии реагента на цикле~10 вызывает систематический сдвиг, при этом цикл~11 пересекает нижний предел предупреждения (красный маркер), инициируя протокол экспертизы до выпуска серии. \textbf{(b)}~Карта скользящего размаха ($mR = |X_i - X_{i-1}|$), отслеживающая попарную разность последовательных запусков относительно $\mathrm{UCL}_{mR} = 3{,}267\,\overline{mR}$ и подтверждающая аналитическую воспроизводимость на всём протяжении кампании.}}\label{fig:control-chart}
+\end{figure}
+
+\bi{The synthetic run sequence in \figref{fig:control-chart} stays within the illustrated investigation limits; the actual limits must come from protocol qualification.}{Условная последовательность запусков на \figref{fig:control-chart} остаётся внутри показанных пределов расследования; реальные пределы устанавливаются при квалификации протокола.}
+
+\section{\bi{Protocol-release checklist}{Проверка выпуска протокола}}
+\begin{enumerate}
+\item \bi{Constructs, molecular formats, conditions and primary endpoint are explicit.}{Конструкции, молекулярные форматы, условия и~основная конечная точка заданы явно.}
+\item \bi{Controls answer instrument, reagent, matrix and target-specific failure questions.}{Контроли проверяют ошибки прибора, реагента, матрицы и~специфичности к~мишени.}
+\item \bi{Randomization unit and replicate hierarchy match the planned inference.}{Единица рандомизации и~иерархия повторов соответствуют планируемому выводу.}
+\item \bi{Working range, censoring and invalidation rules are fixed.}{Рабочий диапазон, правила цензурирования и~аннулирования зафиксированы.}
+\item \bi{Raw exports and every correction have immutable schemas.}{Исходные экспорты и~каждая поправка имеют неизменяемые схемы.}
+\item \bi{The fit model, diagnostics and parameter-release conditions are fixed.}{Модель аппроксимации, диагностика и~условия выпуска параметров зафиксированы.}
+\item \bi{All terminal quality states and cause codes are defined.}{Все конечные состояния качества и~коды причин определены.}
+\item \bi{Independent replay regenerates the released result table from locked inputs.}{Независимое повторение воспроизводит выпущенную таблицу результатов из заблокированных входов.}
+\end{enumerate}
+
+\section{\bi{Minimum candidate evidence dossier}{Минимальное досье свидетельств кандидата}}
+\bi{A candidate can enter a portfolio decision only when the dossier in \tabref{tab:candidate-dossier} resolves every applicable row. ``Not applicable'' requires a format or campaign rule; it cannot replace a missing result. ``Not measured'' remains an explicit coverage gap.}{Кандидат может участвовать в~портфельном решении только после разрешения каждой применимой строки досье из \tabref{tab:candidate-dossier}. Статус «неприменимо» требует правила формата или кампании и~не~может заменять отсутствующий результат. Статус «не измерено» остаётся явным пробелом покрытия.}
+
+\scriptsize
+\begin{longtable}{@{}P{.22\linewidth}P{.31\linewidth}P{.39\linewidth}@{}}
+\caption{\bi{Candidate evidence dossier}{Досье свидетельств кандидата}}\label{tab:candidate-dossier}\\\toprule
+\bi{Dossier element}{Элемент досье}&\bi{Required evidence}{Необходимое свидетельство}&\bi{Permitted terminal states}{Допустимые конечные состояния}\\\midrule\endfirsthead
+\toprule\bi{Dossier element}{Элемент досье}&\bi{Required evidence}{Необходимое свидетельство}&\bi{Permitted terminal states}{Допустимые конечные состояния}\\\midrule\endhead
+\bi{Construct identity}{Идентичность конструкции}&\bi{Sequence, numbering, format, links, antigen and oligomeric-state digest}{Хеш последовательности, нумерации, формата, связей, антигена и~олигомерного состояния}&\bi{Resolved; blocking conflict}{Разрешено; блокирующее расхождение}\\
+\bi{Format and chemistry}{Формат и~химия}&\bi{Domain, cysteine, protected-position and liability ledger}{Реестр домена, цистеинов, защищённых позиций и~химических рисков}&\bi{Pass; fail with cause; unresolved}{Пройдено; отказ с~причиной; неразрешено}\\
+\bi{Predicted interface}{Предсказанный интерфейс}&\bi{Pose ensemble, selected pose, contacts and diagnostics}{Ансамбль поз, выбранная поза, контакты и~диагностика}&\bi{Predicted in support; extrapolative; failed geometry}{Поддержанный прогноз; экстраполяция; ошибка геометрии}\\
+\bi{Expression and identity}{Экспрессия и~идентичность}&\bi{Lot recovery, molecular identity and sample-release state}{Выход серии, молекулярная идентичность и~состояние выпуска образца}&\bi{Released; failed; censored by material}{Выпущено; отказ; цензурировано по материалу}\\
+\bi{Target binding}{Связывание с~мишенью}&\bi{Concentration-dependent direct-binding result with controls}{Зависящий от концентрации результат прямого связывания с~контролями}&\bi{Positive; negative within sensitivity; inconclusive}{Положительно; отрицательно в~пределах чувствительности; неинтерпретируемо}\\
+\bi{Affinity}{Аффинность}&\bi{Admitted intrinsic or apparent estimate, interval or bound}{Допущенная собственная или кажущаяся оценка, интервал или граница}&\bi{Estimated; bounded; model-unidentified}{Оценено; ограничено; модель неидентифицируема}\\
+\bi{Epitope}{Эпитоп}&\bi{Directed competition, perturbation or structural evidence}{Направленная конкуренция, возмущение или структурное свидетельство}&\bi{Consistent; inconsistent; untested}{Согласуется; не~согласуется; не~проверено}\\
+\bi{Specificity}{Специфичность}&\bi{Named off-target and polyreactivity panel with coverage report}{Заданная панель побочных мишеней и~полиреактивности с~отчётом покрытия}&\bi{Pass within panel; fail; coverage gap}{Пройдено в~границах панели; отказ; пробел покрытия}\\
+\bi{Molecular state}{Молекулярные формы}&\bi{SEC and any required orthogonal identity result}{SEC и~необходимый ортогональный результат идентификации}&\bi{Conforming; nonconforming; method-limited}{Соответствует; не~соответствует; ограничено методом}\\
+\bi{Thermal and colloidal behaviour}{Тепловое и~коллоидное поведение}&\bi{Raw curves and released transition or dispersion endpoints}{Исходные кривые и~выпущенные показатели перехода или дисперсии}&\bi{Pass; fail; transition-unidentified}{Пройдено; отказ; переход неидентифицируем}\\
+\bi{Stress and liabilities}{Стресс и~молекулярные риски}&\bi{Matched unstressed/stressed samples and site or endpoint results}{Сопоставленные ненагруженные/нагруженные образцы и~локальные или итоговые результаты}&\bi{Pass; fail; nominated risk unmeasured}{Пройдено; отказ; предполагаемый риск не~измерен}\\
+\bi{Cell context}{Клеточный контекст}&\bi{Matched target-positive and target-negative response}{Сопоставленный отклик положительных и~отрицательных по мишени клеток}&\bi{Target-dependent; no contrast; not applicable}{Зависит от мишени; нет контраста; неприменимо}\\
+\bi{Functional endpoint}{Функциональная конечная точка}&\bi{Mechanism-specific result with valid controls}{Механизм-специфичный результат с~корректными контролями}&\bi{Pass; fail; bound; not in campaign scope}{Пройдено; отказ; граница; вне области кампании}\\
+\bi{HLA-risk proxy}{Показатель риска HLA}&\bi{Registered allele panel, peptide rule, model and rank summary}{Заданная панель аллелей, правило пептидов, модель и~сводка рангов}&\bi{Predicted risk stratum; unsupported allele scope}{Предсказанный слой риска; неподдерживаемая область аллелей}\\
+\bi{Decision record}{Запись решения}&\bi{Hard gates, Pareto comparison, diversity relation and reviewer disposition}{Жёсткие фильтры, сравнение Парето, отношение разнообразия и~решение рецензента}&\bi{Advance; hold; reject; repeat named assay}{Продвинуть; удержать; отклонить; повторить заданный анализ}\\\bottomrule
+\end{longtable}
+\normalsize
+
+\bi{The dossier stores contradictory results rather than resolving them by deletion. A clean solution assay and an uninterpretable surface assay can coexist. The gate record states which endpoint governed and why the other result did not.}{Досье сохраняет противоречивые результаты вместо их устранения удалением. Чистый анализ в~растворе и~неинтерпретируемый поверхностный анализ могут сосуществовать. Запись решения указывает, какая конечная точка определила решение и~почему второй результат его не~определял.}
+
+\begin{interpretation}{\bi{Protocol boundary}{Граница протокола}}
+\bi{A qualified protocol makes a result interpretable within its range and conditions. It does not transfer automatically to another construct format, reagent lot, matrix, instrument configuration or biological endpoint.}{Квалифицированный протокол делает результат интерпретируемым в~своём диапазоне и~условиях. Он не~переносится автоматически на другой формат конструкции, партию реагента, матрицу, конфигурацию прибора или биологическую конечную точку.}
+\end{interpretation}

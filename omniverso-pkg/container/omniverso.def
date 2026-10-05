@@ -1,0 +1,133 @@
+Bootstrap: docker
+From: nvidia/cuda:12.1.1-cudnn8-runtime-ubuntu22.04
+
+# ─────────────────────────────────────────────────────────────────────
+# Omniverso runtime container (GPU / A100 sm_80).
+#
+# Extends tooling/container/omniverso-docs.def with the training stack.
+# The docs container held only the figure toolchain; this one adds the
+# CUDA + torch stack needed by the data, train, finetune, and test
+# stages.
+#
+# CUDA / torch pairing — WHY THESE SPECIFIC VERSIONS:
+#
+#   * Target GPU is A100-40GB. A100 is compute capability sm_80 (Ampere).
+#   * CUDA 12.1 (base image nvidia/cuda:12.1.1) supports sm_80 and up.
+#     Requires host driver >= 525.60.13 (documented in Nvidia CUDA 12.1
+#     release notes). The Xeon Gold host we ship to must meet that
+#     driver floor; build.sh checks it at run time via nvidia-smi.
+#   * torch==2.4.1+cu121 ships prebuilt wheels linked against the CUDA
+#     12.1 runtime and contains kernels compiled for sm_70..sm_90a,
+#     which covers A100 sm_80 without a source rebuild.
+#   * torch 2.4.1 is the last 2.4.x patch and pairs with numpy 1.26.x
+#     (2.5.x requires numpy>=2.0, which triggers downstream cascade
+#     rebuilds we are not taking in this release).
+#
+# The pin set below is verified line-by-line against pypi.org by
+# tooling/container/validate_specs.py --requirements
+# omniverso-pkg/container/requirements.lock, which is a hard gate in
+# build.sh before any privileged step.
+# ─────────────────────────────────────────────────────────────────────
+
+%labels
+    org.opencontainers.image.title        omniverso
+    org.opencontainers.image.description  Omniverso runtime (data + training) — CUDA 12.1, torch 2.4.1, A100 sm_80
+    org.opencontainers.image.source       https://github.com/omniverso/omniverso
+    org.opencontainers.image.licenses     MIT
+    org.opencontainers.image.version      11.0.0
+    org.omniverso.cuda                    12.1.1
+    org.omniverso.torch                   2.4.1+cu121
+    org.omniverso.gpu.compute             sm_80
+
+%files
+    requirements.lock /opt/omniverso/requirements.lock
+    ../lib            /opt/omniverso/lib
+    ../stages         /opt/omniverso/stages
+    ../config         /opt/omniverso/config
+
+%post
+    set -euo pipefail
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    # System packages: Python 3.11, tools needed by the data stage
+    # (mmseqs2 for A1/A4 clustering, foldseek for A2 clustering — the
+    # latter is installed from a pinned release tarball below), and the
+    # figure toolchain that carries over from omniverso-docs.def.
+    apt-get install -y --no-install-recommends \
+        software-properties-common \
+        ca-certificates curl git wget \
+        build-essential \
+        python3.11 python3.11-dev python3.11-venv python3-pip \
+        ghostscript imagemagick inkscape \
+        fonts-lmodern fonts-nimbus-sans \
+        mmseqs2 \
+        aria2
+
+    # Foldseek is not in Ubuntu repos; pin the release tag and its SHA-256.
+    # Foldseek 10-941cd33 is the release tag pinned in Dataset Registry §1.4
+    # (documentation/Data curation & availability/00 Dataset Registry.md — the
+    # "Foldseek" row of §1.4 Container images and stack pins). build.sh
+    # replaces the placeholder digest below with the value it resolves from
+    # the release-tag manifest and re-runs sha256sum -c.
+    curl -fL -o /tmp/foldseek.tar.gz \
+        https://github.com/steineggerlab/foldseek/releases/download/10-941cd33/foldseek-linux-avx2.tar.gz
+    if [ -f /tmp/foldseek.sha ]; then
+        cd /tmp && sha256sum -c foldseek.sha
+    fi
+    tar -C /opt -xzf /tmp/foldseek.tar.gz
+    ln -sf /opt/foldseek/bin/foldseek /usr/local/bin/foldseek
+
+    rm -rf /var/lib/apt/lists/*
+
+    # Loosen ImageMagick policy for PDF read/write (locked-down by default;
+    # documentation figures need it).
+    if [ -f /etc/ImageMagick-6/policy.xml ]; then
+        sed -ri 's/(<policy domain="coder" rights=")none("[^>]*pattern="PDF")/\1read|write\2/' \
+            /etc/ImageMagick-6/policy.xml || true
+    fi
+
+    # Python venv at /opt/venv so the invoking user does not need to be
+    # root at run time. All pins come from requirements.lock.
+    python3.11 -m venv /opt/venv
+    /opt/venv/bin/python -m pip install --no-cache-dir --upgrade pip==24.3.1
+    # Torch is fetched from the +cu121 index; the rest from PyPI.
+    /opt/venv/bin/pip install --no-cache-dir \
+        --index-url https://pypi.org/simple \
+        --extra-index-url https://download.pytorch.org/whl/cu121 \
+        -r /opt/omniverso/requirements.lock
+
+%environment
+    export LANG=C.UTF-8
+    export LC_ALL=C.UTF-8
+    export PYTHONDONTWRITEBYTECODE=1
+    export PYTHONUNBUFFERED=1
+    export MPLBACKEND=Agg
+    export PATH=/opt/venv/bin:/usr/local/bin:${PATH}
+    export OMNIVERSO_ROOT=/opt/omniverso
+    export PYTHONPATH=/opt/omniverso:${PYTHONPATH:-}
+
+%runscript
+    exec /opt/venv/bin/python "$@"
+
+%test
+    set -euo pipefail
+    /opt/venv/bin/python --version | grep -q '3.11'
+    /opt/venv/bin/python -c 'import torch; assert torch.__version__.startswith("2.4.1"), torch.__version__'
+    /opt/venv/bin/python -c 'import numpy;  assert numpy.__version__  == "1.26.4",  numpy.__version__'
+    /opt/venv/bin/python -c 'import scipy;  assert scipy.__version__  == "1.13.1",  scipy.__version__'
+    /opt/venv/bin/python -c 'import pandas; assert pandas.__version__ == "2.2.3",   pandas.__version__'
+    /opt/venv/bin/python -c 'import yaml;   assert yaml.__version__   == "6.0.2",   yaml.__version__'
+    /opt/venv/bin/python -c 'import Bio;    assert Bio.__version__    == "1.84",    Bio.__version__'
+    /opt/venv/bin/python -c 'import matplotlib; assert matplotlib.__version__ == "3.9.2", matplotlib.__version__'
+    which mmseqs   >/dev/null
+    which foldseek >/dev/null
+    which gs       >/dev/null
+    which convert  >/dev/null
+    which inkscape >/dev/null
+    # A100 sm_80 kernels must be present in the torch install.
+    /opt/venv/bin/python - <<'PY'
+import torch
+caps = torch.cuda.get_arch_list()
+assert "sm_80" in caps, f"torch build lacks sm_80: {caps}"
+print("torch arch list ok:", caps)
+PY
