@@ -1,0 +1,24 @@
+tau = 1, delta = 1e-4, d = 256, lambda_0 = 0.1
+  tau^2 - delta - lambda_0 = 8999/10000 = 0.8999
+  kappa_max(eta=0), divisor d-1 = 255: 80982001/25500000000 = 0.003175764745   -> 3.18e-3  (3.1758e-3)
+  kappa_max(eta=0), divisor d   = 256: 0.003163359414   -> 3.16e-3  (3.1634e-3)
+  bound at (eta=0, kappa_max[d-1]) = 0.1000000000   (exactly lambda_0 = 0.1)
+  bound at (eta=0, kappa=3.16e-3)  = 0.10224 > 0.1  (3.16e-3 is allowed but is not the maximum)
+  eta_max(kappa=0) = (tau - sqrt(delta + lambda_0))/d = 0.0026703678  -> 2.67e-3 (unchanged)
+  exact corner (eta_max, kappa_max): bound = 2*lambda_0 + delta - tau^2 = -0.7999
+  bound at as printed (2.67e-3, 3.16e-3)      = -0.7976   (text says about -0.8)
+  bound at after the fix (2.67e-3, 3.18e-3)   = -0.8004   (text says about -0.8)
+
+Table in .xtalk/proof-p1.md (kappa^max(eta), tau=1, delta=1e-4, d=256, lambda_0=0.1):
+        eta   printed  divisor 256  divisor 255
+          0  3.16e-03     3.16e-03     3.18e-03   matches 256
+     0.0005  1.70e-03     1.70e-03     1.71e-03   matches 256
+      0.001  8.03e-04     8.03e-04     8.06e-04   matches 256
+     0.0015  3.05e-04     3.05e-04     3.06e-04   matches 256
+      0.002  7.44e-05     7.44e-05     7.47e-05   matches 256
+     0.0025  3.40e-06     3.40e-06     3.41e-06   matches 256
+  rows reproduced with divisor 256: 6 of 6;  with divisor 255: 0 of 6
+  The vault table is the ceiling of the weaker bound sqrt(d*kappa). It is right for that bound
+  and wrong for the bound that Mathematical Foundations states.
+
+Equality example (d=256, a=1/510): lambda_min = 1/2 = tau^2 - sqrt((d-1) kappa): the (d-1) form is sharp.

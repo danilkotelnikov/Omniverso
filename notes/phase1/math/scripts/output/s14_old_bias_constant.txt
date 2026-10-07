@@ -1,0 +1,11 @@
+Cross-check of the dynamic programme against brute-force enumeration (N = 4, M = 3, q = 1/4):
+  convention vault: brute force = 791636585256377747/1634321083500000000 = 0.484382532446   DP = 0.484382532446
+  convention MF   : brute force = 114297244681110173/276710448000000000 = 0.413057206575   DP = 0.413057206575
+
+N = 4096, M = 12, q = 2^-12.  target eta_M(1_1) = 0.5000610426
+  sum_j Zbar_j^-2 = 43.36140008;  printed constant gives |bias| <= 4*sum/N = 0.0423451173
+  convention vault: E[eta_hat] = 0.3052054178,  bias = 0.1948556248,  bias / printed bound = 4.60
+  convention MF   : E[eta_hat] = 0.2556669988,  bias = 0.2443940438,  bias / printed bound = 5.77
+
+The exact bias exceeds the printed a-priori bound under both conventions. The printed constant is not a bound.
+(The vault's earlier Jensen argument gave bias >= 0.1321; the exact value is larger.)

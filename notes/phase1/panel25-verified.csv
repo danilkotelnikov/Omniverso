@@ -1,0 +1,26 @@
+pdb,antigen,format,n_antibodies,method,resolution_A,deposit_date,release_date,antigen_aa,cx40,cx70,grade,rcsb_title
+13HA,CD30,Fab,1,X-ray,2.0,2026-05-05,2026-09-30,101,0,0,A,The structure of Fab_C1 in complex with CD30
+9VWO,Oncostatin M,VHH,1,X-ray,2.45,2025-07-17,2026-07-22,187,0,0,A,human OSM in complex with Nb3.30
+9S6K,Rel (C. tepidum),VHH,1,X-ray,3.15,2025-08-01,2026-08-12,346,0,0,A,Structure of C. tepidum Rel in an open state in complex with Nb898
+9Q1Z,Measles virus H,Fab,1,EM,3.05,2025-08-14,2026-07-01,617,0,0,A,Structure of the Measles virus Hemagglutinin ectodomain in complex with neutralizing antibody 1C02
+9LY5,B7-H3,Fab,1,EM,2.98,2025-02-19,2026-03-04,448,0,0,A,antibody 20G5 Fab in complex with human B7-H3 (IgC)
+9P8X,GITR,Fab,1,X-ray,2.86,2025-06-23,2025-12-31,130,0,0,A,Crystal structure of GITR in complex with ligand-non-competitive Ab#1 Fab fragment
+9LEO,Langya virus G,Fab,2,EM,2.92,2025-01-07,2025-10-01,447,0,0,A,LayV-G Head in complex of LayG-1069 and LayG-1133
+9UK5,Canine IL-31,Fab,1,X-ray,1.9,2025-04-17,2025-10-29,144,0,0,A,crystal structure of the complex of interleukin-31 and its antibody
+9UZB,Kasokero virus L endonuclease,Fab,1,X-ray,1.9,2025-05-16,2025-12-31,295,0,0,A,Crystal structure of Kasokero virus cap-snatching endonuclease in apo form
+9NSD,P. vivax CSS-PTRAMP,VHH,1,X-ray,3.14,2025-03-16,2026-01-21,279,0,0,A,Crystal structure of PvCSS-PvPTRAMP in complex with nanobody D7
+9X0J,IL-33,Fab,2,EM,2.57,2025-09-30,2026-03-18,158,1,1,B,IL-33 and Etokimab fab and Tozorakimab fab ternary complex structure
+13BR,AZGP1,Fab,1,EM,3.1,2026-04-28,2026-07-15,284,1,1,B,Cryo-EM structure of AZGP1-Fab complex
+9ZMQ,CCHFV nucleoprotein,Fab,1,X-ray,2.79,2025-12-11,2026-09-30,482,1,0,B,X-ray crystallographic structure of CCHFV nucleocapsid-protein Afg09-2990 bound with 9D5-Fab.
+12QJ,CbpE,Fab,1,EM,3.35,2026-04-15,2026-06-03,394,2,0,B,Pneumococcal choline binding CbpE surface protein bounds to 5992-2 Fab
+9MYL,IZUMO1 (mouse),Fab,1,X-ray,3.177,2025-01-22,2025-03-19,238,3,0,B,Fertilization IZUMO1 Protein Ectodomain in Complex with Anti-sperm Antibody OBF13
+9PUO,Leptin,Fab,1,X-ray,3.1,2025-07-31,2025-11-05,146,1,1,B,Neutralizing monoclonal antibody Fab fragment bound to leptin
+9QRV,VWF CK domain (macaque),Fab,1,X-ray,2.5,2025-04-04,2026-02-11,113,2,1,B,Crystal Structure of an anti-VWF CK Domain Fab in Complex with the C-Terminal CK Domain of Cynomolgus Monkey von Willebrand Factor.
+9NCD,Ara h 9,Fab,1,X-ray,1.6,2025-02-15,2026-02-18,93,4,0,B,Crystal structure of the peanut allergen Ara h 9 with bound Fab IGX-3103 and antiFab nanobody
+9RXI,Cathepsin D1 (S. mansoni),VHH,1,X-ray,2.59,2025-07-11,2026-01-28,381,8,0,B,Schistosoma mansoni Cathepsin D1 bound to Nb10C9
+32NZ,CD44 HABD,scFv,1,X-ray,1.8,2026-07-17,2026-08-12,134,2,2,B-high,An activating H90 ScFv bound to the hyaluronan-binding domain of human CD44
+9TH6,SARS-CoV-2 nsp14,VHH,1,X-ray,2.267,2025-12-02,2026-02-11,547,6,6,B-high,nsp14 of SARS-CoV-2 in complex with a camelid nanobody
+23VF,CEACAM1,Fab,1,X-ray,1.793,2026-02-20,2026-08-26,110,17,16,B-high,Crystal structure of CEACAM1 in complex with MG1124 antibody
+9Y7M,HCMV assemblin,Fab,1,EM,2.57,2025-09-10,2026-05-27,263,9,9,B-high,HCMV Protease in complex with Fab5 - Class 2
+21RN,Mouse MPO,Fab,2,EM,2.95,2025-12-23,2026-09-16,476,25,25,B-high,Cryo-EM structure of mouse myeloperoxidase in complex with Fab fragments of antibodies mAb-A24 and mAb-A46
+9S8W,Heparanase,Fab,1,X-ray,3.49,2025-08-05,2025-09-24,386,16,16,B-high,Human heparanase in complex with neutralizing antibody A54 Fab fragment

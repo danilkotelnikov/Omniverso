@@ -1,0 +1,47 @@
+==============================================================================
+(1) The example of Mathematical Foundations, section 9: p0 uniform on {0,1}, identity kernel,
+    identity resampling map, Psi_1 = Psi_2 = (1,2), N = 2, resampling skipped.
+    target Z = E[Psi_1 Psi_2] = 5/2
+    outcomes (unweighted product, carried-weight estimator, probability):
+       [0, 0] unweighted = 1  carried = 1  prob = 1/4
+       [0, 1] unweighted = 9/4  carried = 5/2  prob = 1/2
+       [1, 1] unweighted = 4  carried = 4  prob = 1/4
+    E[unweighted product] = 19/8 = 2.375   E[carried-weight] = 5/2 = 2.5
+
+(2) Closed form for the unweighted product without resampling, identity kernel:
+    E[prod_k mean_i Psi_k(x_i)] over two steps = (1/N) E[Psi_1 Psi_2] + (1-1/N) E[Psi_1] E[Psi_2]
+    so the bias is  -(1-1/N) Cov(Psi_1(X), Psi_2(X)).  Its sign follows the covariance.
+    Psi_1 = Psi_2 = (1,2)   (positive covariance): N=1: Z=5/2, E[unweighted]=5/2=2.50000, E[carried]=5/2  bias of unweighted = +0.00000
+    Psi_1 = Psi_2 = (1,2)   (positive covariance): N=2: Z=5/2, E[unweighted]=19/8=2.37500, E[carried]=5/2  bias of unweighted = -0.12500
+    Psi_1 = Psi_2 = (1,2)   (positive covariance): N=3: Z=5/2, E[unweighted]=7/3=2.33333, E[carried]=5/2  bias of unweighted = -0.16667
+    Psi_1 = Psi_2 = (1,2)   (positive covariance): N=4: Z=5/2, E[unweighted]=37/16=2.31250, E[carried]=5/2  bias of unweighted = -0.18750
+    Psi_1 = (1,2), Psi_2 = (2,1)  (negative covariance): N=1: Z=2, E[unweighted]=2=2.00000, E[carried]=2  bias of unweighted = +0.00000
+    Psi_1 = (1,2), Psi_2 = (2,1)  (negative covariance): N=2: Z=2, E[unweighted]=17/8=2.12500, E[carried]=2  bias of unweighted = +0.12500
+    Psi_1 = (1,2), Psi_2 = (2,1)  (negative covariance): N=3: Z=2, E[unweighted]=13/6=2.16667, E[carried]=2  bias of unweighted = +0.16667
+    Psi_1 = (1,2), Psi_2 = (2,1)  (negative covariance): N=4: Z=2, E[unweighted]=35/16=2.18750, E[carried]=2  bias of unweighted = +0.18750
+
+(3) Exact regression of the unbiasedness theorem on random finite models.
+    Checked:  E[Z_hat] = Z  and  E[gamma_hat(phi)] = gamma(phi)  for the carried-weight estimator,
+    for every resampler with mean-unbiased offspring counts and every schedule.
+    225 (model, resampler, schedule) configurations: E[Z_hat] = Z and E[gamma_hat(phi)] = gamma(phi) exactly in all.
+    Same models, multinomial: unweighted product exact when every step resamples (all checked);
+    biased in 36 of 36 runs under the other four schedules (never, pattern 1,0, pattern 0,1, ESS<0.9N).
+    (8.1 s)
+
+    Negative control: a resampler whose offspring counts are NOT mean-unbiased (all to the heaviest particle)
+    Z = 159/32 = 4.968750;  E[Z_hat] with argmax resampling = 4.581250  (differs: True)
+
+(4) The monograph's formula has no k = 0 factor. With G_0 != 1 or a proposal q_0 != p_0 it is biased
+    even when every step resamples.
+    Z = 3.046875;  product k=0..K: E = 3.046875 (exact: True);  product k=1..K (monograph): E = 2.688281 (exact: False)
+
+(5) Mean-unbiased resampling is enough for E[Z_hat] = Z but not for the normalised estimator.
+    Collapse resampler (all N offspring to one ancestor drawn from the weights).
+    Model: x0 ~ Bernoulli(1/2), identity kernel, Psi_1 = 1, Psi_2 = (1/3, 1), phi(x) = x.
+    Z = 2/3, eta(phi) = 3/4
+    N=2: E[Z_hat] = 2/3 (= Z: True);  E[eta_hat(phi)] = 1/2;  bias = -0.2500
+    N=3: E[Z_hat] = 2/3 (= Z: True);  E[eta_hat(phi)] = 1/2;  bias = -0.2500
+    N=4: E[Z_hat] = 2/3 (= Z: True);  E[eta_hat(phi)] = 1/2;  bias = -0.2500
+    N=6: E[Z_hat] = 2/3 (= Z: True);  E[eta_hat(phi)] = 1/2;  bias = -0.2500
+    The bias of eta_hat does not shrink with N. Conditional unbiasedness of the offspring counts
+    does not give consistency of the normalised estimator.

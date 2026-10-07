@@ -1,0 +1,51 @@
+--- a/pdf/pdf/source/chapters/formal/17-uot-smc.tex
++++ b/pdf/pdf/source/chapters/formal/17-uot-smc.tex
+@@ -173,32 +173,32 @@
+ \end{equation}
+ Ключевым условием корректности является абсолютная непрерывность: мера $\widetilde{M}_k(x_{k-1}, \cdot)$ обязана доминировать над $M_k(x_{k-1}, \cdot)$ всюду на носителе $G_k > 0$. Если эвристическое управление генерирует переходы вне носителя базовой диффузии, никакой конечный вес не восстановит утраченный носитель, что разрушает математическую строгость.}
+ 
+-\begin{theorem}[\bi{Asymptotic consistency and unbiased partition estimation}{Асимптотическая состоятельность и несмещённая оценка статсуммы}]\label{thm:smc-consistency-formal}
+-\bi{Let $K < \infty$ be a fixed time horizon. Assume that every potential $G_k$ is uniformly bounded and strictly positive ($0 < G_k \le C_G$), that the proposal kernels $\widetilde{M}_k$ satisfy absolute continuity with bounded Radon--Nikodym derivatives, and that resampling is conditionally unbiased. Let $\{X_k^i, W_k^i\}_{i=1}^N$ denote the interacting particle system. Then, for any bounded measurable test function $\varphi$:
+-\begin{equation}\label{eq:smc-consistency-formal}
+-\eta_K^N(\varphi) = \sum_{i=1}^N W_K^i \, \varphi(X_K^i) \xrightarrow[N \to \infty]{\Prob} \eta_K(\varphi).
+-\end{equation}
+-Furthermore, the cumulative product of mean particle weights:
++\begin{theorem}[\bi{Unbiased partition estimation and asymptotic consistency}{Несмещённая оценка статсуммы и асимптотическая состоятельность}]\label{thm:smc-consistency-formal}
++\bi{Let $K < \infty$ be a fixed time horizon. Assume that every potential $G_k$ is uniformly bounded and strictly positive ($0 < G_k \le C_G$) and that the proposal kernels $\widetilde{M}_k$ dominate the target transitions with bounded Radon--Nikodym derivatives. The initial particles $X_0^i$ are drawn independently from $\widetilde{M}_0$. Before each step $k \ge 1$ the system either resamples or holds, and this decision may depend on everything observed before step $k$. A resampling step is conditionally unbiased in the sense of \eqref{eq:resampling-unbiasedness}. Let $\beta_{k-1}^i = 1/N$ for a particle that follows a resampling step and $\beta_{k-1}^i = W_{k-1}^i$ (the normalized weight) for a particle that follows a held step, with $\beta_{-1}^i = 1/N$. Let $w_0^i = G_0(X_0^i)\,\dd M_0/\dd\widetilde{M}_0\,(X_0^i)$ and $w_k^i = \widetilde{G}_k(X_{k-1}^{a_i}, X_k^i)$ for $k \ge 1$, where $a_i$ is the ancestor index of particle $i$. The estimator of the partition function is
+ \begin{equation}\label{eq:unbiased-partition-estimate}
+-\widehat{Z}_K^N = \prod_{k=1}^K \left( \frac{1}{N} \sum_{i=1}^N w_k^i \right)
++\widehat{Z}_K^N = \prod_{k=0}^K \bar{\ell}_k, \qquad \bar{\ell}_k = \sum_{i=1}^N \beta_{k-1}^i \, w_k^i .
+ \end{equation}
+-is a strictly unbiased estimator of the true partition function for all $N \ge 1$:
++For every $N \ge 1$ and every such schedule it is unbiased:
+ \begin{equation}\label{eq:exact-unbiasedness}
+-\E\left[ \widehat{Z}_K^N \right] = Z_K.
+-\end{equation}}{Пусть $K < \infty$ — фиксированный временной горизонт. Предположим, что каждый потенциал $G_k$ равномерно ограничен и строго положителен ($0 < G_k \le C_G$), ядра предложения $\widetilde{M}_k$ абсолютно непрерывны с ограниченными производными Радона--Никодима, а схема ресэмплинга условно несмещена. Пусть $\{X_k^i, W_k^i\}_{i=1}^N$ обозначает систему взаимодействующих частиц. Тогда для любой ограниченной измеримой функции $\varphi$:
++\E\left[ \widehat{Z}_K^N \right] = Z_K .
++\end{equation}
++If the system resamples before every step, then $\bar{\ell}_k = N^{-1}\sum_i w_k^i$. If some step is held, the product of unweighted means $\prod_k N^{-1}\sum_i w_k^i$ is biased in general. If, in addition, the state space is a cubifiable subset of $\R^d$ and the system resamples before every step with a scheme that satisfies the conditions of Theorem~1 of~\cite{resampling} (multinomial, residual and stratified resampling do), then for any bounded measurable test function $\varphi$:
+ \begin{equation}\label{eq:smc-consistency-formal}
+ \eta_K^N(\varphi) = \sum_{i=1}^N W_K^i \, \varphi(X_K^i) \xrightarrow[N \to \infty]{\Prob} \eta_K(\varphi).
+-\end{equation}
+-Более того, накопленное произведение средних весов частиц:
++\end{equation}}{Пусть $K < \infty$ — фиксированный горизонт. Предположим, что каждый потенциал $G_k$ равномерно ограничен и строго положителен ($0 < G_k \le C_G$), а ядра предложения $\widetilde{M}_k$ доминируют целевые переходы с ограниченными производными Радона--Никодима. Начальные частицы $X_0^i$ независимо разыгрываются из $\widetilde{M}_0$. Перед каждым шагом $k \ge 1$ система либо выполняет ресэмплинг, либо пропускает его; решение может зависеть от всего, что наблюдалось до шага $k$. Ресэмплинг условно несмещён в смысле \eqref{eq:resampling-unbiasedness}. Положим $\beta_{k-1}^i = 1/N$ для частицы после ресэмплинга и $\beta_{k-1}^i = W_{k-1}^i$ (нормированный вес) для частицы после пропущенного шага, $\beta_{-1}^i = 1/N$. Пусть $w_0^i = G_0(X_0^i)\,\dd M_0/\dd\widetilde{M}_0\,(X_0^i)$ и $w_k^i = \widetilde{G}_k(X_{k-1}^{a_i}, X_k^i)$ при $k \ge 1$, где $a_i$ — индекс предка частицы $i$. Оценка статистической суммы имеет вид
+ \begin{equation}\label{eq:unbiased-partition-estimate}
+-\widehat{Z}_K^N = \prod_{k=1}^K \left( \frac{1}{N} \sum_{i=1}^N w_k^i \right)
++\widehat{Z}_K^N = \prod_{k=0}^K \bar{\ell}_k, \qquad \bar{\ell}_k = \sum_{i=1}^N \beta_{k-1}^i \, w_k^i .
+ \end{equation}
+-является строго несмещённой оценкой истинной статистической суммы при любом $N \ge 1$:
++При любом $N \ge 1$ и любом таком расписании она несмещена:
+ \begin{equation}\label{eq:exact-unbiasedness}
+-\E\left[ \widehat{Z}_K^N \right] = Z_K.
++\E\left[ \widehat{Z}_K^N \right] = Z_K .
++\end{equation}
++Если ресэмплинг выполняется перед каждым шагом, то $\bar{\ell}_k = N^{-1}\sum_i w_k^i$. Если какой-либо шаг пропущен, произведение невзвешенных средних $\prod_k N^{-1}\sum_i w_k^i$ в общем случае смещено. Если, кроме того, пространство состояний — кубифицируемое подмножество $\R^d$, а ресэмплинг выполняется перед каждым шагом по схеме, удовлетворяющей условиям теоремы~1 работы~\cite{resampling} (таковы мультиномиальная, остаточная и стратифицированная схемы), то для любой ограниченной измеримой функции $\varphi$:
++\begin{equation}\label{eq:smc-consistency-formal}
++\eta_K^N(\varphi) = \sum_{i=1}^N W_K^i \, \varphi(X_K^i) \xrightarrow[N \to \infty]{\Prob} \eta_K(\varphi).
+ \end{equation}}
+ \end{theorem}
+-\bi{The inductive consistency proof and tower-property unbiasedness derivation are detailed in Supplementary Appendix~\ref{app:formal-transport-smc} (Proof sketch of Theorem~\ref{thm:smc-consistency-formal}).}{Индуктивное доказательство состоятельности и вывод несмещённости через свойство башни подробно приведены в дополнительном Приложении~\ref{app:formal-transport-smc} (схема доказательства теоремы~\ref{thm:smc-consistency-formal}).}
++\bi{Unbiasedness is proved in Theorem~\ref{thm:smc} of Supplementary Appendix~\ref{app:particles}; the inductive consistency proof is sketched in Supplementary Appendix~\ref{app:formal-transport-smc} (Proof sketch of Theorem~\ref{thm:smc-consistency-formal}). Conditional unbiasedness of resampling does not give consistency: a scheme that sends all $N$ offspring to one ancestor drawn from the weights is conditionally unbiased and leaves $\widehat{Z}_K^N$ unbiased, but the bias of $\eta_K^N(\varphi)$ then does not shrink with $N$.}{Несмещённость доказана в теореме~\ref{thm:smc} дополнительного Приложения~\ref{app:particles}; схема индуктивного доказательства состоятельности приведена в дополнительном Приложении~\ref{app:formal-transport-smc} (схема доказательства теоремы~\ref{thm:smc-consistency-formal}). Условной несмещённости ресэмплинга для состоятельности недостаточно: схема, отправляющая всех $N$ потомков одному предку, выбранному по весам, условно несмещена и сохраняет несмещённость $\widehat{Z}_K^N$, однако смещение $\eta_K^N(\varphi)$ при этом не убывает с ростом $N$.}
+ 
+ 
+ \begin{figure}[htbp]

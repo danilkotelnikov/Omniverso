@@ -1,0 +1,11 @@
+--- a/documentation/Engine/00 Mathematical Foundations.md	
++++ b/documentation/Engine/00 Mathematical Foundations.md	
+@@ -447,7 +447,7 @@
+ > \lambda_{\min}(\hat\Sigma)\ \ge\ (\tau-d\eta)_+^{\,2}-\delta-\sqrt{(d-1)\,\kappa}.
+ > $$
+ 
+-The proof combines Weyl's inequality [21] with two elementary lemmas: a linear-hinge concentration $\min_i[\hat\Sigma]_{ii}\ge(\tau-d\eta)_+^{\,2}-\delta$, and the row-Gershgorin bound $\|O\|_2\le\sqrt{(d-1)\kappa}$ on the hollow off-diagonal $O$ (tighter than the Frobenius bound $\sqrt{d\kappa}$ by a factor $\sqrt{(d-1)/d}$). Executable verification is at [`.xtalk/verify-p1.py`](.xtalk/verify-p1.py) and its sweep record at [`.xtalk/verify-p1-sweep.csv`](.xtalk/verify-p1-sweep.csv).
++The proof combines Weyl's inequality [21] with two elementary lemmas: a linear-hinge concentration $\min_i[\hat\Sigma]_{ii}\ge(\tau-d\eta)_+^{\,2}-\delta$, and a trace argument on the hollow off-diagonal $O$: its eigenvalues sum to zero, so $\|O\|_2\le\sqrt{(d-1)/d}\,\|O\|_F\le\sqrt{(d-1)\kappa}$ (tighter than the Frobenius bound $\sqrt{d\kappa}$ by a factor $\sqrt{(d-1)/d}$). The row-Gershgorin bound gives only $\sqrt{d(d-1)\kappa}$. Executable verification is at [`.xtalk/verify-p1.py`](.xtalk/verify-p1.py) and its sweep record at [`.xtalk/verify-p1-sweep.csv`](.xtalk/verify-p1-sweep.csv).
+ 
+ (H3) is necessary. $\hat\Sigma$ has rank at most $B-1$; at $B\le d$ the minimum eigenvalue is zero identically and no positive bound can hold, so any use of P1(a)* on batches smaller than $d+1$ is inadmissible.
+ 

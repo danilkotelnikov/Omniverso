@@ -1,0 +1,11 @@
+--- a/documentation/Engine/00 Mathematical Foundations.md	
++++ b/documentation/Engine/00 Mathematical Foundations.md	
+@@ -463,7 +463,7 @@
+ $$
+ Each is a ceiling on one variable at a fixed value of the other; the two single-variable ceilings are not simultaneously attainable at their respective maxima. A rectangle $(\eta,\kappa)\le(\eta^{\max}(\kappa=0),\kappa^{\max}(\eta=0))$ has its upper-right corner *outside* the feasible region, and picking that corner returns a negative bound. Certifying $\lambda_0$ requires a *joint* choice along the frontier.
+ 
+-At the numerical operating regime $\tau=1$, $\delta=10^{-4}$, $d=256$, $\lambda_0=0.1$, the frontier admits $\eta^{\max}(\kappa=0)=2.67\times 10^{-3}$ and $\kappa^{\max}(\eta=0)\approx 3.16\times 10^{-3}$; the corner $(2.67\times 10^{-3},3.16\times 10^{-3})$ evaluates to bound $\approx-0.8$. The full sweep at [`.xtalk/verify-p1-sweep.csv`](.xtalk/verify-p1-sweep.csv) shows the bound is non-vacuous at $d\le 256$ and $\eta,\kappa\lesssim 10^{-3}$; at $d\ge 1024$ it demands $\eta\lesssim 10^{-4}$, near the edge of typical training precision.
++At the numerical operating regime $\tau=1$, $\delta=10^{-4}$, $d=256$, $\lambda_0=0.1$, the frontier admits $\eta^{\max}(\kappa=0)=2.67\times 10^{-3}$ and $\kappa^{\max}(\eta=0)\approx 3.18\times 10^{-3}$ (exactly $0.8999^{2}/255$); the corner $(2.67\times 10^{-3},3.18\times 10^{-3})$ evaluates to bound $\approx-0.8$. The full sweep at [`.xtalk/verify-p1-sweep.csv`](.xtalk/verify-p1-sweep.csv) shows the bound is non-vacuous at $d\le 256$ and $\eta,\kappa\lesssim 10^{-3}$; at $d\ge 1024$ it demands $\eta\lesssim 10^{-4}$, near the edge of typical training precision.
+ 
+ **Gate consequence.** F-J3 as registered in [[Benchmarking/03 Falsifier registry]] tests *median* per-dimension variance and a rank proxy. Neither implies the minimum-eigenvalue floor of P1(a)*: on a half-collapsed representation ($d=256$, half the coordinates at variance $10^{-8}$) the median clears any reasonable floor while the true $\lambda_{\min}(\hat\Sigma)\approx 6.6\times 10^{-9}$. The tightening is registered in [[Engine/04 Interface-JEPA Predictive Layer]] §6.1.
+ 

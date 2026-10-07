@@ -1,0 +1,13 @@
+--- a/pdf/pdf/source/chapters/formal/17-uot-smc.tex
++++ b/pdf/pdf/source/chapters/formal/17-uot-smc.tex
+@@ -235,8 +235,8 @@
+ };
+ 
+ \node[obox, align=center, text width=21mm, left=3mm of weight] (accum) {
+-  \bi{\textbf{Normalizer}\\\footnotesize $\widehat{Z}_k = \widehat{Z}_{k-1} \bar{w}_k$\\\scriptsize Unbiased sum}{
+-      \textbf{Статсумма}\\\footnotesize $\widehat{Z}_k = \widehat{Z}_{k-1} \bar{w}_k$\\\scriptsize Несмещ. сумма}
++  \bi{\textbf{Normalizer}\\\footnotesize $\widehat{Z}_k = \widehat{Z}_{k-1} \bar{\ell}_k$\\\scriptsize Unbiased sum}{
++      \textbf{Статсумма}\\\footnotesize $\widehat{Z}_k = \widehat{Z}_{k-1} \bar{\ell}_k$\\\scriptsize Несмещ. сумма}
+ };
+ 
+ % Connecting Arrows

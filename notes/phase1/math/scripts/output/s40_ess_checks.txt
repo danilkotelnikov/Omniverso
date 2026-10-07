@@ -1,0 +1,5 @@
+2977 random weight vectors (N = 1..9, with zero weights allowed): all statements hold exactly.
+Mathematical Foundations section 9 examples:
+  W = ['1/4', '1/4', '1/4', '1/4']: ESS = 4 = 4.0000
+  W = ['17/20', '1/20', '1/20', '1/20']: ESS = 100/73 = 1.3699
+ESS statements in S40 are correct as written.

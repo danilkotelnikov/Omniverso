@@ -1,0 +1,45 @@
+--- a/pdf/pdf/source/chapters/formal/17-uot-smc.tex
++++ b/pdf/pdf/source/chapters/formal/17-uot-smc.tex
+@@ -407,24 +407,34 @@
+ по свойству башни условного математического ожидания.}
+ 
+ \begin{theorem}[\bi{Zero-variance particle filter under perfect twisting}{Фильтр частиц с нулевой дисперсией при идеальном наклоне}]\label{thm:zero-variance}
+-\bi{If an SMC sampler uses the twisted transition kernels $\widetilde{M}_k = M_k^h$ and initial law $\widetilde{M}_0(\dd x_0) \propto M_0(\dd x_0) G_0(x_0) h_0(x_0)$, then the incremental importance weights are identically constant across all particles and all time steps:
++\bi{Let $h_K \equiv 1$ and $h_{k-1}(x) = \int M_k(x, \dd y)\, G_k(x, y)\, h_k(y)$, so that $h_k$ is the function \eqref{eq:backward-information-function}. Define the twisted potentials
++\begin{equation}\label{eq:twisted-potentials}
++G_0^h(x_0) = G_0(x_0)\, h_0(x_0), \qquad G_k^h(x_{k-1}, x_k) = G_k(x_{k-1}, x_k)\, \frac{h_k(x_k)}{h_{k-1}(x_{k-1})}, \quad k \ge 1.
++\end{equation}
++Because $h_K \equiv 1$, the factors $h_k$ cancel along every path: $G_0^h \prod_{k=1}^K G_k^h = G_0 \prod_{k=1}^K G_k$. The path measure $\gamma_K$ and the constant $Z_K$ do not change. Run an SMC sampler for the potentials $G^h$ with the initial law $\widetilde{M}_0(\dd x_0) = M_0(\dd x_0)\, G_0(x_0)\, h_0(x_0) / Z_K$ and the twisted kernels $\widetilde{M}_k = M_k^h$. Its incremental weights $w_0 = G_0^h\, \dd M_0 / \dd \widetilde{M}_0$ and $w_k = G_k^h\, \dd M_k / \dd M_k^h$ are constant:
+ \begin{equation}\label{eq:constant-weights}
+-\widetilde{G}_k(X_{k-1}^i, X_k^i) \equiv 1 \qquad \forall i \in \{1, \dots, N\}, \quad k \in \{1, \dots, K\}.
++w_0(X_0^i) \equiv Z_K, \qquad w_k(X_{k-1}^i, X_k^i) \equiv 1 \qquad \forall i \in \{1, \dots, N\}, \quad k \in \{1, \dots, K\}.
+ \end{equation}
+-Consequently, the particle estimator of the normalizing constant achieves zero Monte Carlo variance:
++Consequently, for every $N \ge 1$, every resampling rule and every resampling schedule, the estimator \eqref{eq:unbiased-partition-estimate} of Theorem~\ref{thm:smc-consistency-formal} equals the normalizing constant:
+ \begin{equation}\label{eq:zero-variance}
+-\operatorname{Var}\left( \widehat{Z}_K^N \right) = 0 \qquad \forall N \ge 1.
+-\end{equation}}{Если алгоритм SMC использует наклонённые переходные ядра $\widetilde{M}_k = M_k^h$ и начальный закон $\widetilde{M}_0(\dd x_0) \propto M_0(\dd x_0) G_0(x_0) h_0(x_0)$, то приращения важностных весов тождественно постоянны для всех частиц на всех шагах:
++\widehat{Z}_K^N = Z_K \quad \text{surely}, \qquad \operatorname{Var}\left( \widehat{Z}_K^N \right) = 0 .
++\end{equation}}{Пусть $h_K \equiv 1$ и $h_{k-1}(x) = \int M_k(x, \dd y)\, G_k(x, y)\, h_k(y)$; тогда $h_k$ — функция \eqref{eq:backward-information-function}. Определим наклонённые потенциалы
++\begin{equation}\label{eq:twisted-potentials}
++G_0^h(x_0) = G_0(x_0)\, h_0(x_0), \qquad G_k^h(x_{k-1}, x_k) = G_k(x_{k-1}, x_k)\, \frac{h_k(x_k)}{h_{k-1}(x_{k-1})}, \quad k \ge 1.
++\end{equation}
++Так как $h_K \equiv 1$, множители $h_k$ сокращаются вдоль любой траектории: $G_0^h \prod_{k=1}^K G_k^h = G_0 \prod_{k=1}^K G_k$. Мера пути $\gamma_K$ и константа $Z_K$ не меняются. Запустим SMC для потенциалов $G^h$ с начальным законом $\widetilde{M}_0(\dd x_0) = M_0(\dd x_0)\, G_0(x_0)\, h_0(x_0) / Z_K$ и наклонёнными ядрами $\widetilde{M}_k = M_k^h$. Приращения его весов $w_0 = G_0^h\, \dd M_0 / \dd \widetilde{M}_0$ и $w_k = G_k^h\, \dd M_k / \dd M_k^h$ постоянны:
+ \begin{equation}\label{eq:constant-weights}
+-\widetilde{G}_k(X_{k-1}^i, X_k^i) \equiv 1 \qquad \forall i \in \{1, \dots, N\}, \quad k \in \{1, \dots, K\}.
++w_0(X_0^i) \equiv Z_K, \qquad w_k(X_{k-1}^i, X_k^i) \equiv 1 \qquad \forall i \in \{1, \dots, N\}, \quad k \in \{1, \dots, K\}.
+ \end{equation}
+-В результате оценка нормировочной константы достигает нулевой дисперсии Монте-Карло:
++Следовательно, при любом $N \ge 1$, любом правиле и любом расписании ресэмплинга оценка \eqref{eq:unbiased-partition-estimate} из теоремы~\ref{thm:smc-consistency-formal} равна нормировочной константе:
+ \begin{equation}\label{eq:zero-variance}
+-\operatorname{Var}\left( \widehat{Z}_K^N \right) = 0 \qquad \forall N \ge 1.
++\widehat{Z}_K^N = Z_K \quad \text{на любой реализации}, \qquad \operatorname{Var}\left( \widehat{Z}_K^N \right) = 0 .
+ \end{equation}}
+ \end{theorem}
+ \bi{The telescoping weight cancellation and zero-variance derivation are established in Supplementary Appendix~\ref{app:formal-transport-smc} (Proof of Theorem~\ref{thm:zero-variance}).}{Телескопическое сокращение весов и вывод нулевой дисперсии установлены в дополнительном Приложении~\ref{app:formal-transport-smc} (доказательство теоремы~\ref{thm:zero-variance}).}
+ 
++\bi{The weights \eqref{eq:incremental-weight-formal} of the untwisted potentials are not constant under the same proposal. With $\widetilde{M}_k = M_k^h$ they equal $\widetilde{G}_k = h_{k-1}(x_{k-1}) / h_k(x_k)$, and the initial weight is $G_0\, \dd M_0 / \dd \widetilde{M}_0 = Z_K / h_0(x_0)$. Along every path the product of these weights equals $Z_K$, so a sampler without resampling has equal cumulative weights. Resampling according to the factors $\widetilde{G}_k$ adds randomness, and the variance of $\widehat{Z}_K^N$ is then positive in general (Example~\ref{ex:untwisted-variance}). Zero variance is a property of $\widehat{Z}_K^N$ alone. Without resampling the particles are an i.i.d. sample from $\eta_K$, and $\eta_K^N(\varphi)$ keeps the variance $\operatorname{Var}_{\eta_K}(\varphi)/N$.}{Веса \eqref{eq:incremental-weight-formal} ненаклонённых потенциалов при том же предложении непостоянны. При $\widetilde{M}_k = M_k^h$ они равны $\widetilde{G}_k = h_{k-1}(x_{k-1}) / h_k(x_k)$, а начальный вес равен $G_0\, \dd M_0 / \dd \widetilde{M}_0 = Z_K / h_0(x_0)$. Вдоль любой траектории произведение этих весов равно $Z_K$, поэтому у схемы без ресэмплинга накопленные веса одинаковы. Ресэмплинг по множителям $\widetilde{G}_k$ добавляет случайность, и дисперсия $\widehat{Z}_K^N$ тогда в общем случае положительна (пример~\ref{ex:untwisted-variance}). Нулевая дисперсия — свойство одной лишь оценки $\widehat{Z}_K^N$. Без ресэмплинга частицы образуют независимую выборку из $\eta_K$, и $\eta_K^N(\varphi)$ сохраняет дисперсию $\operatorname{Var}_{\eta_K}(\varphi)/N$.}
++
+ 
+ \bi{In practical biomolecular design, evaluating the exact conditional expectation in \eqref{eq:backward-information-function} requires integrating over all future conformational paths, which is analytically intractable. Instead, Omniverso employs the Interface-JEPA energy predictor ($a_\theta(h(X_k), c)$) trained as an amortized backward value function:
+ \begin{equation}\label{eq:neural-twisting}

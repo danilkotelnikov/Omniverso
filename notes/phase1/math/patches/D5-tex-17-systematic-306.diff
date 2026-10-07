@@ -1,0 +1,20 @@
+--- a/pdf/pdf/source/chapters/formal/17-uot-smc.tex
++++ b/pdf/pdf/source/chapters/formal/17-uot-smc.tex
+@@ -303,7 +303,7 @@
+ \item \textbf{Multinomial Resampling:} Draws $N$ ancestor indices independently from the categorical distribution $\operatorname{Multinomial}(N; W_k^1, \dots, W_k^N)$. While analytically tractable, it exhibits maximal sampling variance: $\operatorname{Var}(N_k^i \mid \mathcal{F}_{k-1}) = N W_k^i (1 - W_k^i)$.
+ \item \textbf{Residual Resampling:} Allocates deterministic integer copies $\lfloor N W_k^i \rfloor$, then draws the remaining $R = N - \sum_i \lfloor N W_k^i \rfloor$ particles via multinomial sampling on residuals $N W_k^i - \lfloor N W_k^i \rfloor$. This strictly reduces variance.
+ \item \textbf{Stratified Resampling:} Divides the interval $[0, 1)$ into $N$ equal strata $[(i-1)/N, i/N)$ and draws an independent uniform variable $U_i \sim \mathcal{U}[(i-1)/N, i/N)$ within each stratum to invert the cumulative weight distribution.
+-\item \textbf{Systematic Resampling:} Draws a single uniform offset $U \sim \mathcal{U}[0, 1/N)$ and evaluates deterministic comb points $U_i = U + (i-1)/N$. Systematic resampling minimizes conditional variance and guarantees that $|N_k^i - N W_k^i| < 1$. Furthermore, the offspring counts satisfy negative association, suppressing catastrophic particle clustering.
++\item \textbf{Systematic Resampling:} Draws a single uniform offset $U \sim \mathcal{U}[0, 1/N)$ and evaluates deterministic comb points $U_i = U + (i-1)/N$. Systematic resampling minimizes the conditional variance of each offspring count and guarantees that $|N_k^i - N W_k^i| < 1$. Its offspring counts are not negatively associated: the shared offset can move the counts of two particles together, and the consistency of the weighted estimator then depends on the order of the particles~\cite{resampling}.
+ \end{enumerate}}{Для исключения систематического смещения молекулярных оценок механизм генерации потомков обязан быть \emph{условно несмещённым}:
+ \begin{equation}\label{eq:resampling-unbiasedness}
+ \E\left[ N_k^i \;\Big|\; \mathcal{F}_{k-1} \right] = N W_k^i \qquad \forall i \in \{1, \dots, N\}.
+@@ -313,7 +313,7 @@
+ \item \textbf{Мультиномиальный ресэмплинг:} независимо разыгрывает $N$ предков из категориального распределения $\operatorname{Multinomial}(N; W_k^1, \dots, W_k^N)$. Обладает максимальной дисперсией выборки: $\operatorname{Var}(N_k^i \mid \mathcal{F}_{k-1}) = N W_k^i (1 - W_k^i)$.
+ \item \textbf{Остаточный ресэмплинг:} детерминированно выделяет $\lfloor N W_k^i \rfloor$ копий, а оставшиеся $R = N - \sum_i \lfloor N W_k^i \rfloor$ частиц разыгрывает мультиномиально по остаткам. Это строго снижает дисперсию.
+ \item \textbf{Стратифицированный ресэмплинг:} разбивает интервал $[0, 1)$ на $N$ равных отрезков $[(i-1)/N, i/N)$ и выбирает независимые случайные точки $U_i \sim \mathcal{U}[(i-1)/N, i/N)$ для обращения функции распределения.
+-\item \textbf{Систематический ресэмплинг:} разыгрывает единственный сдвиг $U \sim \mathcal{U}[0, 1/N)$ и строит детерминированную сетку $U_i = U + (i-1)/N$. Он минимизирует дисперсию и гарантирует $|N_k^i - N W_k^i| < 1$. Числа потомков удовлетворяют свойству отрицательной ассоциации, подавляя скучивание частиц.
++\item \textbf{Систематический ресэмплинг:} разыгрывает единственный сдвиг $U \sim \mathcal{U}[0, 1/N)$ и строит детерминированную сетку $U_i = U + (i-1)/N$. Он минимизирует условную дисперсию каждого числа потомков и гарантирует $|N_k^i - N W_k^i| < 1$. Числа потомков не обладают отрицательной ассоциацией: общий сдвиг может двигать счётчики двух частиц согласованно, и состоятельность взвешенной оценки тогда зависит от порядка частиц~\cite{resampling}.
+ \end{enumerate}}
+ 
+ \begin{theorem}[\bi{Central Limit Theorem for particle observables}{Центральная предельная теорема для наблюдаемых частиц}]\label{thm:smc-clt}

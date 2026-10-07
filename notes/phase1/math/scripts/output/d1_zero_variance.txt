@@ -1,0 +1,144 @@
+==============================================================================
+Model C (hand example): a,b; K=1; M_0 uniform; G_0 = 1; M_1 = identity; G_1(x,y) = g(x), g(a)=1, g(b)=3
+  h_0 = ['1', '3']  Z = 2  q0 = ['1/4', '3/4']
+  untwisted weights: w_0 = ['2', '2/3']  G~_1 = ['1', '3']  products: ['2', '2']
+  N=2, resample before step 1, untwisted weights: law of Z_hat = {'4/3': '27/128', '2': '5/8', '8/3': '9/64', '4': '3/128'}
+  E = 2, E[Z_hat^2] = 17/4, Var = 1/4
+  no resampling: Var = 0.  Twisted weights (w_0 = 2, w_1 = 1): Z_hat = 2 in every case, Var = 0.
+==============================================================================
+Model A (two states): S=2 states, K=2 steps
+  Z = 55/32  (=1.718750)
+  h_0 = ['93/64', '127/64']
+  h_1 = ['19/8', '9/8']
+  h_2 = ['1', '1']
+  Untwisted incremental weights  G~_k = G_k dM_k/dM^h_k = h_{k-1}(x)/h_k(y):
+    k=1: distinct values ['127/152', '127/72', '31/24', '93/152']
+    k=2: distinct values ['19/8', '9/8']
+  all untwisted incremental weights equal 1? -> False
+  path weight w_0 * prod_k G~_k equals Z on all 8 paths with positive probability
+  twisted weights: w_0 = Z and w_k = 1 for every (x,y) with M^h_k(x,y) > 0: verified
+------------------------------------------------------------------------------
+  N = 1 particles, multinomial resampling. Target Z = 55/32 = 1.718750
+    weights             schedule              estimator                            E           Var
+    twisted (corrected) resample every step   carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) resample every step   unweighted, k=0..K            1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) resample every step   unweighted, k=1..K (TeX)      1.000000      0.000000   [Var = 0]
+    twisted (corrected) no resampling         carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) no resampling         unweighted, k=0..K            1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) no resampling         unweighted, k=1..K (TeX)      1.000000      0.000000   [Var = 0]
+    twisted (corrected) no resampling         mean cumulative weight        1.718750      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       resample every step   carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       resample every step   unweighted, k=0..K            1.718750      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       resample every step   unweighted, k=1..K (TeX)      1.759801      0.068871
+    TeX untwisted       no resampling         carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       no resampling         unweighted, k=0..K            1.718750      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       no resampling         unweighted, k=1..K (TeX)      1.759801      0.068871
+    TeX untwisted       no resampling         mean cumulative weight        1.718750      0.000000   [exact E = Z]   [Var = 0]
+    bootstrap (ref.)    resample every step   carried-weight (MF)           1.718750      2.772461   [exact E = Z]
+    bootstrap (ref.)    resample every step   unweighted, k=0..K            1.718750      2.772461   [exact E = Z]
+    bootstrap (ref.)    resample every step   unweighted, k=1..K (TeX)      1.718750      2.772461   [exact E = Z]
+    bootstrap (ref.)    no resampling         carried-weight (MF)           1.718750      2.772461   [exact E = Z]
+    bootstrap (ref.)    no resampling         unweighted, k=0..K            1.718750      2.772461   [exact E = Z]
+    bootstrap (ref.)    no resampling         unweighted, k=1..K (TeX)      1.718750      2.772461   [exact E = Z]
+    bootstrap (ref.)    no resampling         mean cumulative weight        1.718750      2.772461   [exact E = Z]
+    twisted, no resampling: the particles are an iid sample of eta_K, so for phi(x)=x the estimate of eta_K(phi)
+    has E = 13/55 (exact) and Var = Var_eta(phi)/N = 546/3025 = 0.180496  (not zero).
+------------------------------------------------------------------------------
+  N = 2 particles, multinomial resampling. Target Z = 55/32 = 1.718750
+    weights             schedule              estimator                            E           Var
+    twisted (corrected) resample every step   carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) resample every step   unweighted, k=0..K            1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) resample every step   unweighted, k=1..K (TeX)      1.000000      0.000000   [Var = 0]
+    twisted (corrected) no resampling         carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) no resampling         unweighted, k=0..K            1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) no resampling         unweighted, k=1..K (TeX)      1.000000      0.000000   [Var = 0]
+    twisted (corrected) no resampling         mean cumulative weight        1.718750      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       resample every step   carried-weight (MF)           1.718750      0.103984   [exact E = Z]
+    TeX untwisted       resample every step   unweighted, k=0..K            1.718750      0.103984   [exact E = Z]
+    TeX untwisted       resample every step   unweighted, k=1..K (TeX)      1.739766      0.138181
+    TeX untwisted       no resampling         carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       no resampling         unweighted, k=0..K            1.879838      0.029067
+    TeX untwisted       no resampling         unweighted, k=1..K (TeX)      1.898024      0.051989
+    TeX untwisted       no resampling         mean cumulative weight        1.718750      0.000000   [exact E = Z]   [Var = 0]
+    bootstrap (ref.)    resample every step   carried-weight (MF)           1.718750      1.345123   [exact E = Z]
+    bootstrap (ref.)    resample every step   unweighted, k=0..K            1.718750      1.345123   [exact E = Z]
+    bootstrap (ref.)    resample every step   unweighted, k=1..K (TeX)      1.718750      1.345123   [exact E = Z]
+    bootstrap (ref.)    no resampling         carried-weight (MF)           1.718750      1.386230   [exact E = Z]
+    bootstrap (ref.)    no resampling         unweighted, k=0..K            1.953125      1.276367
+    bootstrap (ref.)    no resampling         unweighted, k=1..K (TeX)      1.953125      1.276367
+    bootstrap (ref.)    no resampling         mean cumulative weight        1.718750      1.386230   [exact E = Z]
+    twisted, no resampling: the particles are an iid sample of eta_K, so for phi(x)=x the estimate of eta_K(phi)
+    has E = 13/55 (exact) and Var = Var_eta(phi)/N = 273/3025 = 0.090248  (not zero).
+------------------------------------------------------------------------------
+  N = 3 particles, multinomial resampling. Target Z = 55/32 = 1.718750
+    weights             schedule              estimator                            E           Var
+    twisted (corrected) resample every step   carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) resample every step   unweighted, k=0..K            1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) resample every step   unweighted, k=1..K (TeX)      1.000000      0.000000   [Var = 0]
+    twisted (corrected) no resampling         carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) no resampling         unweighted, k=0..K            1.718750      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) no resampling         unweighted, k=1..K (TeX)      1.000000      0.000000   [Var = 0]
+    twisted (corrected) no resampling         mean cumulative weight        1.718750      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       resample every step   carried-weight (MF)           1.718750      0.095782   [exact E = Z]
+    TeX untwisted       resample every step   unweighted, k=0..K            1.718750      0.095782   [exact E = Z]
+    TeX untwisted       resample every step   unweighted, k=1..K (TeX)      1.732803      0.118983
+    TeX untwisted       no resampling         carried-weight (MF)           1.718750      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       no resampling         unweighted, k=0..K            1.932494      0.020202
+    TeX untwisted       no resampling         unweighted, k=1..K (TeX)      1.944099      0.033964
+    TeX untwisted       no resampling         mean cumulative weight        1.718750      0.000000   [exact E = Z]   [Var = 0]
+    bootstrap (ref.)    resample every step   carried-weight (MF)           1.718750      0.885127   [exact E = Z]
+    bootstrap (ref.)    resample every step   unweighted, k=0..K            1.718750      0.885127   [exact E = Z]
+    bootstrap (ref.)    resample every step   unweighted, k=1..K (TeX)      1.718750      0.885127   [exact E = Z]
+    bootstrap (ref.)    no resampling         carried-weight (MF)           1.718750      0.924154   [exact E = Z]
+    bootstrap (ref.)    no resampling         unweighted, k=0..K            2.031250      0.810221
+    bootstrap (ref.)    no resampling         unweighted, k=1..K (TeX)      2.031250      0.810221
+    bootstrap (ref.)    no resampling         mean cumulative weight        1.718750      0.924154   [exact E = Z]
+    twisted, no resampling: the particles are an iid sample of eta_K, so for phi(x)=x the estimate of eta_K(phi)
+    has E = 13/55 (exact) and Var = Var_eta(phi)/N = 182/3025 = 0.060165  (not zero).
+==============================================================================
+Model B (three steps, three states): S=3 states, K=3 steps
+  Z = 2339/384  (=6.091146)
+  h_0 = ['213/64', '105/32', '55/16']
+  h_1 = ['9/4', '33/16', '9/4']
+  h_2 = ['3/2', '3/2', '3/2']
+  h_3 = ['1', '1', '1']
+  Untwisted incremental weights  G~_k = G_k dM_k/dM^h_k = h_{k-1}(x)/h_k(y):
+    k=1: distinct values ['35/22', '35/24', '5/3', '55/36', '71/44', '71/48']
+    k=2: distinct values ['11/8', '3/2']
+    k=3: distinct values ['3/2']
+  all untwisted incremental weights equal 1? -> False
+  path weight w_0 * prod_k G~_k equals Z on all 54 paths with positive probability
+  twisted weights: w_0 = Z and w_k = 1 for every (x,y) with M^h_k(x,y) > 0: verified
+------------------------------------------------------------------------------
+  N = 2 particles, multinomial resampling. Target Z = 2339/384 = 6.091146
+    weights             schedule              estimator                            E           Var
+    twisted (corrected) resample every step   carried-weight (MF)           6.091146      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) resample every step   unweighted, k=0..K            6.091146      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) resample every step   unweighted, k=1..K (TeX)      1.000000      0.000000   [Var = 0]
+    twisted (corrected) no resampling         carried-weight (MF)           6.091146      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) no resampling         unweighted, k=0..K            6.091146      0.000000   [exact E = Z]   [Var = 0]
+    twisted (corrected) no resampling         unweighted, k=1..K (TeX)      1.000000      0.000000   [Var = 0]
+    twisted (corrected) no resampling         mean cumulative weight        6.091146      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       resample every step   carried-weight (MF)           6.091146      0.016917   [exact E = Z]
+    TeX untwisted       resample every step   unweighted, k=0..K            6.091146      0.016917   [exact E = Z]
+    TeX untwisted       resample every step   unweighted, k=1..K (TeX)      3.322941      0.006727
+    TeX untwisted       no resampling         carried-weight (MF)           6.091146      0.000000   [exact E = Z]   [Var = 0]
+    TeX untwisted       no resampling         unweighted, k=0..K            6.096916      0.000042
+    TeX untwisted       no resampling         unweighted, k=1..K (TeX)      3.326097      0.001743
+    TeX untwisted       no resampling         mean cumulative weight        6.091146      0.000000   [exact E = Z]   [Var = 0]
+    bootstrap (ref.)    resample every step   carried-weight (MF)           6.091146      9.733266   [exact E = Z]
+    bootstrap (ref.)    resample every step   unweighted, k=0..K            6.091146      9.733266   [exact E = Z]
+    bootstrap (ref.)    resample every step   unweighted, k=1..K (TeX)      3.328125      1.432092
+    bootstrap (ref.)    no resampling         carried-weight (MF)           6.091146     10.535343   [exact E = Z]
+    bootstrap (ref.)    no resampling         unweighted, k=0..K            6.094681      9.747558
+    bootstrap (ref.)    no resampling         unweighted, k=1..K (TeX)      3.327094      1.423959
+    bootstrap (ref.)    no resampling         mean cumulative weight        6.091146     10.535343   [exact E = Z]
+    twisted, no resampling: the particles are an iid sample of eta_K, so for phi(x)=x the estimate of eta_K(phi)
+    has E = 7312/7017 (exact) and Var = Var_eta(phi)/N = 15881569/49238289 = 0.322545  (not zero).
+==============================================================================
+D1 summary of the exact results above:
+  * With the monograph's untwisted weights G~_k = h_{k-1}/h_k the weights are NOT 1.
+  * Their product along every path is Z, so the mean cumulative weight (no resampling)
+    has zero variance; the carried-weight estimator with no resampling equals it.
+  * With resampling at every step the same weights give Var > 0 (rows 'TeX untwisted').
+  * With the twisted weights (w_0 = Z, w_k = 1) every estimator is Z, for every N and schedule.

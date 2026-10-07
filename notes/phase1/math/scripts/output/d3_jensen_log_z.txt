@@ -1,0 +1,32 @@
+(a) Z_hat in {1/3, 1}, each with probability 1/2
+    E[Z_hat]       = 2/3 = 0.6666666667
+    E[log Z_hat]   = -0.5493061443   (= -(1/2) log 3)
+    log E[Z_hat]   = -0.4054651081   (= log(2/3))
+    bias of log    = -0.1438410362   (= (1/2) log(3/4) = -0.1438410362)
+
+(b) supplement C, tab:particle-bias. X ~ Bernoulli(1/2), G(0) = 1, G(1) = 3, Z = 2.
+    Z_hat = 1 + 2K/n, K ~ Bin(n,1/2);  pi_hat(1) = 3K/(n+2K).
+      n  E Z_hat   log2-E log Z_hat   3/4-E pi_hat(1)   printed table   match
+      1        2           0.143841          0.250000   0.143841 0.250000   True
+      2        2           0.071921          0.125000   0.071921 0.125000   True
+      4        2           0.034115          0.056250   0.034115 0.056250   True
+      8        2           0.016364          0.025769   0.016364 0.025769   True
+     16        2           0.007997          0.012287   0.007997 0.012287   True
+     32        2           0.003952          0.005999   0.003952 0.005999   True
+     64        2           0.001965          0.002964   0.001965 0.002964   True
+
+(c) SMC estimator on a finite model (two states, K = 2; model A of d1_zero_variance.py).
+    Carried-weight estimator, multinomial resampling at every step, bootstrap proposals.
+    Z = 55/32 = 1.718750, log Z = 0.541597
+     N   E[Z_hat]   E[log Z_hat]   log E[Z_hat]   bias of log  P(Z_hat=0)
+     1   1.718750       0.202733       0.541597     -0.338865           0
+     2   1.718750       0.328029       0.541597     -0.213568           0
+     3   1.718750       0.389791       0.541597     -0.151806           0
+    In every row E[log Z_hat] < log E[Z_hat]: the log estimate is biased low, while exp(log estimate) is unbiased.
+
+(d) Remark. Because E[Z_hat] = Z, Markov's inequality gives P(Z_hat >= Z/delta) <= delta, so
+    log Z_hat + log(delta) is below log Z with probability at least 1 - delta.
+    delta = 0.50: P(Z_hat >= Z/delta) = 0.170625 <= 0.50   (cost log(1/delta) = 0.693 nats)
+    delta = 0.20: P(Z_hat >= Z/delta) = 0.000000 <= 0.20   (cost log(1/delta) = 1.609 nats)
+    delta = 0.10: P(Z_hat >= Z/delta) = 0.000000 <= 0.10   (cost log(1/delta) = 2.303 nats)
+    delta = 0.05: P(Z_hat >= Z/delta) = 0.000000 <= 0.05   (cost log(1/delta) = 2.996 nats)
