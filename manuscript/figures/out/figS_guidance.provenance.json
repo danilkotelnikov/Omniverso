@@ -1,0 +1,41 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "figS_guidance",
+  "size_mm": [
+    178.0,
+    146.0
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "figS_guidance.py",
+  "script_sha256": "05f57875bade1feff0cebf315284376c47bf4c1592adbeb1b65d8ac804029812",
+  "seed": null,
+  "inputs": {
+    "documentation/Engine/00 Overview.md": "5e85e0cb83dc163fcf096febdb719a53b4e912333fc2112e2129b1656f735ea2",
+    "documentation/Engine/00 Mathematical Foundations.md": "771308d92b02a8eef8fbff8eb7f6e568aa1af0456e69751e494a4df3d71f9244"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "figS_guidance.svg",
+      "sha256": "adfac8b0b5ab1e1390f3f28211a39e7c8c474a8a87be152bca481ecc47f79421"
+    },
+    "pdf": {
+      "file": "figS_guidance.pdf",
+      "sha256": "8d65ec62944d95a1b2792f42edb596f668c8f543585fe98518efbb4dcfa8f769"
+    },
+    "png": {
+      "file": "figS_guidance.png",
+      "sha256": "69191dd487255a1b51f1ed305d8a7855e0914ea938a86c01c20bbd53343a1472"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Full-system design. Literal arithmetic examples recomputed from the formulas; panels a and c are schematics."
+}

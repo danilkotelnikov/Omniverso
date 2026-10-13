@@ -1,0 +1,40 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "fig_training",
+  "size_mm": [
+    178.0,
+    90.0
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "fig_training.py",
+  "script_sha256": "2578b08534b20ba41e6ae15e3f5309e8997a7b29090e9e54bc9c0d0043ed387f",
+  "seed": 0,
+  "inputs": {
+    "code/training/configs/reference_2gpu.json": "4409006ddaf05cb3c86087038294ac53bea8a345ea4dbb8ea41e1273275660d5"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "fig_training.svg",
+      "sha256": "8c9c5fa51434daa7cf460068ebe7c0d9f1c39df890b39c83005ce6e6e345331d"
+    },
+    "pdf": {
+      "file": "fig_training.pdf",
+      "sha256": "1ecfdce681103350050e7916b0a986a6970899b54b0dba2472fd9d1c4f95f7c8"
+    },
+    "png": {
+      "file": "fig_training.png",
+      "sha256": "ef72cfd0650e27457273ea79aa03b1161ff460803e8bfb0f36a49c29860f83bb"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Panels a to c only. No plotted data; buckets read from the reference configuration."
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "key": "urbina2022dual",
+    "type": "article",
+    "title": "Dual use of artificial-intelligence-powered drug discovery",
+    "authors": [
+      {"family": "Urbina", "given": "Fabio"},
+      {"family": "Lentzos", "given": "Filippa"},
+      {"family": "Invernizzi", "given": "Cédric"},
+      {"family": "Ekins", "given": "Sean"}
+    ],
+    "year": 2022,
+    "container": "Nature Machine Intelligence",
+    "volume": "4",
+    "pages": "189-191",
+    "doi": "10.1038/s42256-022-00465-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s42256-022-00465-9",
+    "resolver": "PubMed PMID 36211133 (abstract read) and Crossref works query",
+    "resolved_title": "Dual Use of Artificial Intelligence-powered Drug Discovery",
+    "resolved_on": "2026-10-11"
+  },
+  {
+    "key": "wittmann2025strengthening",
+    "type": "article",
+    "title": "Strengthening nucleic acid biosecurity screening against generative protein design tools",
+    "authors": [
+      {"family": "Wittmann", "given": "Bruce J."},
+      {"family": "Alexanian", "given": "Tessa"},
+      {"family": "Bartling", "given": "Craig"},
+      {"family": "Beal", "given": "Jacob"},
+      {"family": "Clore", "given": "Adam"},
+      {"family": "Diggans", "given": "James"},
+      {"family": "Flyangolts", "given": "Kevin"},
+      {"family": "Gemler", "given": "Bryan T."},
+      {"family": "Mitchell", "given": "Tom"},
+      {"family": "Murphy", "given": "Steven T."},
+      {"family": "Wheeler", "given": "Nicole E."},
+      {"family": "Horvitz", "given": "Eric"}
+    ],
+    "year": 2025,
+    "container": "Science",
+    "volume": "390",
+    "pages": "82-87",
+    "doi": "10.1126/science.adu8578",
+    "arxiv": null,
+    "url": "https://doi.org/10.1126/science.adu8578",
+    "resolver": "PubMed PMID 41037625 (abstract read) and Crossref works query",
+    "resolved_title": "Strengthening nucleic acid biosecurity screening against generative protein design tools",
+    "resolved_on": "2026-10-11"
+  },
+  {
+    "key": "baker2024protein",
+    "type": "article",
+    "title": "Protein design meets biosecurity",
+    "authors": [
+      {"family": "Baker", "given": "David"},
+      {"family": "Church", "given": "George"}
+    ],
+    "year": 2024,
+    "container": "Science",
+    "volume": "383",
+    "pages": "349",
+    "doi": "10.1126/science.ado1671",
+    "arxiv": null,
+    "url": "https://doi.org/10.1126/science.ado1671",
+    "resolver": "PubMed PMID 38271530 (abstract read)",
+    "resolved_title": "Protein design meets biosecurity",
+    "resolved_on": "2026-10-11"
+  }
+]

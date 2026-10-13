@@ -1,0 +1,44 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "figS_uot",
+  "size_mm": [
+    178.0,
+    169.5
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "figS_uot.py",
+  "script_sha256": "6100e72ddd987240da6384b52a1ece1be88b8e2d5e5469823e943c4e5229e4ca",
+  "seed": null,
+  "inputs": {
+    "documentation/figures/prompts/fig-10-contact-uot.md": "01faf71bc6e987a1d6747df64efe4bfdb7576596937f3c6bf4eb762c6d1812dc",
+    "documentation/figures/prompts/fig-09-antigen-interface.md": "37eddc4d419beaac410d50aa5e6c081f077636b736a77e840d357082068301cc",
+    "documentation/Engine/00 Mathematical Foundations.md": "771308d92b02a8eef8fbff8eb7f6e568aa1af0456e69751e494a4df3d71f9244",
+    "documentation/Engine/00 Overview.md": "5e85e0cb83dc163fcf096febdb719a53b4e912333fc2112e2129b1656f735ea2",
+    "manuscript/figures/assets/biorender/interface_contact.png": "afd17f5563b51c14a71e7d62172810034075156e94109d2dff9e301e7dd7be29"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "figS_uot.svg",
+      "sha256": "7d71d9d494c3ac9a0324132eb67af7faaf87d280f4b5c2a2912dafa8d75663dc"
+    },
+    "pdf": {
+      "file": "figS_uot.pdf",
+      "sha256": "fa02f0e846d7838dbf424898d3ee2f3c5209370234023e47ab71a8017f35f1c7"
+    },
+    "png": {
+      "file": "figS_uot.png",
+      "sha256": "8dc34aa1c583497fee6acbe4b931c24137c325397a2a16751aa2dd5bc71b310d"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Full-system design. All values calculated in the script from the worked examples; no data fitted. Panel f art is schematic."
+}

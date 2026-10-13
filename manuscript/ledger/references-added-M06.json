@@ -1,0 +1,81 @@
+[
+  {
+    "key": "loshchilov2017decoupled",
+    "type": "preprint",
+    "title": "Decoupled Weight Decay Regularization",
+    "authors": [
+      {"family": "Loshchilov", "given": "Ilya"},
+      {"family": "Hutter", "given": "Frank"}
+    ],
+    "year": 2017,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "1711.05101",
+    "url": "https://arxiv.org/abs/1711.05101",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=1711.05101)",
+    "resolved_title": "Decoupled Weight Decay Regularization",
+    "resolved_on": "2026-10-11"
+  },
+  {
+    "key": "kalamkar2019bfloat16",
+    "type": "preprint",
+    "title": "A Study of BFLOAT16 for Deep Learning Training",
+    "authors": [
+      {"family": "Kalamkar", "given": "Dhiraj"},
+      {"family": "Mudigere", "given": "Dheevatsa"},
+      {"family": "Mellempudi", "given": "Naveen"},
+      {"family": "Das", "given": "Dipankar"},
+      {"family": "Banerjee", "given": "Kunal"},
+      {"family": "Avancha", "given": "Sasikanth"},
+      {"family": "Vooturi", "given": "Dharma Teja"},
+      {"family": "Jammalamadaka", "given": "Nataraj"},
+      {"family": "Huang", "given": "Jianyu"},
+      {"family": "Yuen", "given": "Hector"},
+      {"family": "Yang", "given": "Jiyan"},
+      {"family": "Park", "given": "Jongsoo"},
+      {"family": "Heinecke", "given": "Alexander"},
+      {"family": "Georganas", "given": "Evangelos"},
+      {"family": "Srinivasan", "given": "Sudarshan"},
+      {"family": "Kundu", "given": "Abhisek"},
+      {"family": "Smelyanskiy", "given": "Misha"},
+      {"family": "Kaul", "given": "Bharat"},
+      {"family": "Dubey", "given": "Pradeep"}
+    ],
+    "year": 2019,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "1905.12322",
+    "url": "https://arxiv.org/abs/1905.12322",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=1905.12322)",
+    "resolved_title": "A Study of BFLOAT16 for Deep Learning Training",
+    "resolved_on": "2026-10-11"
+  },
+  {
+    "key": "korthikanti2022reducing",
+    "type": "preprint",
+    "title": "Reducing Activation Recomputation in Large Transformer Models",
+    "authors": [
+      {"family": "Korthikanti", "given": "Vijay"},
+      {"family": "Casper", "given": "Jared"},
+      {"family": "Lym", "given": "Sangkug"},
+      {"family": "McAfee", "given": "Lawrence"},
+      {"family": "Andersch", "given": "Michael"},
+      {"family": "Shoeybi", "given": "Mohammad"},
+      {"family": "Catanzaro", "given": "Bryan"}
+    ],
+    "year": 2022,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "2205.05198",
+    "url": "https://arxiv.org/abs/2205.05198",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2205.05198)",
+    "resolved_title": "Reducing Activation Recomputation in Large Transformer Models",
+    "resolved_on": "2026-10-11"
+  }
+]

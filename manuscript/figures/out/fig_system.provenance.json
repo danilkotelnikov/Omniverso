@@ -1,0 +1,41 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "fig_system",
+  "size_mm": [
+    178.0,
+    134.0
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "fig_system.py",
+  "script_sha256": "3a2496d4d240eabbaa8db7c174328212c376576c21cf4cf303b623dfce5ab789",
+  "seed": null,
+  "inputs": {
+    "code/training/tests/test_counts.py": "d2baada10d5470dfc3680cea20663f84e88e2ae6fbb233d47c19cee3bf3cfb1a",
+    "manuscript/figures/assets/biorender/PROVENANCE.json": "2093c8a95bf02dd6d36beea7fc48159941537b1b018e0f115cc8e811a05cb885"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "fig_system.svg",
+      "sha256": "14ea3599302068b91f70270a159bb13c3a71911efe88535684e7192d942b040f"
+    },
+    "pdf": {
+      "file": "fig_system.pdf",
+      "sha256": "ec6e69b682b91c679a29bf3e74afa2d5be3c5b83fdeee1c37666b6553bfc9a0e"
+    },
+    "png": {
+      "file": "fig_system.png",
+      "sha256": "ee004d727ec118b2a7fd5bebbc1b45e64d8ac30797b6715745569a5a28588d39"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Schematic panels a and b (third-party art, see assets/biorender/PROVENANCE.json); parameter counts from Lock v2."
+}

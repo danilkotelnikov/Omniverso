@@ -4,18 +4,21 @@
 
 This is the ``make verify-math`` entry point.  It runs
 
-  * .xtalk/verify-p1.py                  (P1: JEPA non-collapse + sufficiency)
-  * .xtalk/verify-p2.py                  (P2: twisted-SMC correctness + bias)
-  * .xtalk/verify-p3.py                  (P3: entropic unbalanced OT contact)
-  * .xtalk/verify-p4.py                  (P4: conformal prospective validity)
-  * .xtalk/regression-p2t3-sol.py        (Sol Ultra's M=12/N_p=4096 P2T3
-                                          counterexample)
-  * .xtalk/regression-p2res-systematic.py (systematic resampler NA failure,
-                                          N=4, w=(1,1,1,5)/8)
-  * .xtalk/regression-p3b-countmeasure.py (P3(b) sign break under
-                                          count-measure entropy)
-  * .xtalk/regression-comp-selection.py  (adaptive-selection composition
-                                          failure: 1/N_p vs 1-e^-1)
+  * code/numerics/verify-p1.py            (P1: JEPA non-collapse + sufficiency)
+  * code/numerics/verify-p2.py            (P2: twisted-SMC correctness + bias)
+  * code/numerics/verify-p3.py            (P3: entropic unbalanced OT contact)
+  * code/numerics/verify-p4.py            (P4: conformal prospective validity)
+  * code/numerics/regression-p2t3-sol.py  (Sol Ultra's M=12/N_p=4096 P2T3
+                                           counterexample)
+  * code/numerics/regression-p2res-systematic.py (systematic resampler NA
+                                           failure, N=4, w=(1,1,1,5)/8)
+  * code/numerics/regression-p3b-countmeasure.py (P3(b) sign break under
+                                           count-measure entropy)
+  * code/numerics/regression-comp-selection.py (adaptive-selection
+                                           composition failure: 1/N_p vs 1-e^-1)
+  * code/numerics/regression-alg01-alg03.py (log of an unbiased estimator;
+                                           normaliser increment when
+                                           resampling is skipped)
   * tooling/verify_numerics/check_numerics.py --quick  (fast invariants
                                           on P1 and the derived Power and
                                           Leakage predicates)
@@ -49,28 +52,28 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-XTALK = ROOT / ".xtalk"
+NUMERICS = ROOT / "code" / "numerics"
 
 # Full scripts (each takes minutes)
 FULL_SCRIPTS = [
-    ("verify-p1", XTALK / "verify-p1.py"),
-    ("verify-p2", XTALK / "verify-p2.py"),
-    ("verify-p3", XTALK / "verify-p3.py"),
-    ("verify-p4", XTALK / "verify-p4.py"),
+    ("verify-p1", NUMERICS / "verify-p1.py"),
+    ("verify-p2", NUMERICS / "verify-p2.py"),
+    ("verify-p3", NUMERICS / "verify-p3.py"),
+    ("verify-p4", NUMERICS / "verify-p4.py"),
 ]
 
 # Round-2 regression scripts (each takes seconds)
 REGRESSION_SCRIPTS = [
-    ("regression-p2t3-sol",         XTALK / "regression-p2t3-sol.py"),
-    ("regression-p2res-systematic", XTALK / "regression-p2res-systematic.py"),
-    ("regression-p3b-countmeasure", XTALK / "regression-p3b-countmeasure.py"),
-    ("regression-comp-selection",   XTALK / "regression-comp-selection.py"),
+    ("regression-p2t3-sol",         NUMERICS / "regression-p2t3-sol.py"),
+    ("regression-p2res-systematic", NUMERICS / "regression-p2res-systematic.py"),
+    ("regression-p3b-countmeasure", NUMERICS / "regression-p3b-countmeasure.py"),
+    ("regression-comp-selection",   NUMERICS / "regression-comp-selection.py"),
     # Astra review 2026-09-04: log(Z_hat) is not unbiased for log(Z) (ALG-01), and
     # the normaliser increment must carry the previous weights when the adaptive
     # schedule skips resampling (ALG-03). Exact enumeration — the ALG-03 bias is
     # 0.125 on the reference construction, small enough to hide in Monte-Carlo
     # noise, which is how it survived the original verification.
-    ("regression-alg01-alg03",      XTALK / "regression-alg01-alg03.py"),
+    ("regression-alg01-alg03",      NUMERICS / "regression-alg01-alg03.py"),
 ]
 
 # Fast invariant check (seconds)

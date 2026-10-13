@@ -1,0 +1,46 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "fig_modules",
+  "size_mm": [
+    178.0,
+    169.4
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "fig_modules.py",
+  "script_sha256": "7d2804dac43dd054d5b2d8ca08d7d55a93f435e2fa4ea3d5aeef7ec9cfb26d56",
+  "seed": null,
+  "inputs": {
+    "manuscript/sections/207-conditioning-and-jepa.md": "03a2b4a97408ca3975476c353be0f010330173349772d1399c3a6bb5f1f9510e",
+    "manuscript/sections/208-guidance-and-smc.md": "63dfa177034822f495d5b3efd3c9dcdad6bb78f76854d3c39ed0fb1856d4a7b3",
+    "manuscript/sections/209-maturation.md": "c7a68e94a88281ce91921df049878891059feabf4508936a534699290ffa1326",
+    "manuscript/sections/210-judging-and-specificity.md": "0cd44f4700b7f1418805d618cf50f925ba9f151dc2022113e2008ecf04071f2c",
+    "manuscript/sections/211-liability-immunogenicity-glycans.md": "52cf17604bc8dae20e1bbaadb290697d835340dc2bac8b7c37de734efadc14d8",
+    "manuscript/sections/212-selection-and-decisions.md": "5d7df8fc253bb815f7fe2b7c6ffd61be9038bf91931420ee2ae3411dbfea43c5",
+    "manuscript/ledger/fig_modules-brief.md": "8475fd1a61c24464ac944ad07c584f49d3eefcbd2c7a37c5e7507b3d184332c1"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "fig_modules.svg",
+      "sha256": "cc93cf475e82a1c6e5140b397b55cbf01f43a4cc45c0c668e9fc36d38c80c2c4"
+    },
+    "pdf": {
+      "file": "fig_modules.pdf",
+      "sha256": "cc70a742e11125c413fbe9a93996702c151026a21a31a2e185db1b665762ea4a"
+    },
+    "png": {
+      "file": "fig_modules.png",
+      "sha256": "a269df8061f96fed2024a64b20b6c5aa551ee5f50e1fb8f3c2b4d940bb3e356c"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Schematic of the six modules of the full system. BioRender (Leo) art in panels a, b, e. No data are plotted and no quantity is calculated."
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "cycle1-reference",
+  "model": {
+    "ae_layers": 12, "denoiser_layers": 14, "width": 768, "heads": 12,
+    "latent_width": 8, "pair_width": 256, "cond_width": 256,
+    "time_width": 256, "index_width": 256, "separation_width": 128,
+    "pair_option": "every_layer", "checkpointing": true,
+    "checkpoint_min_length": 300, "latent_penalty": 0.01
+  },
+  "buckets": [
+    {"length": 300, "microbatch": 8, "accumulation": 3},
+    {"length": 400, "microbatch": 6, "accumulation": 4},
+    {"length": 500, "microbatch": 4, "accumulation": 6}
+  ],
+  "global_batch": 48, "bf16": true, "tf32": false,
+  "learning_rate": 0.0001, "warmup_steps": 500,
+  "clip_norm": 1.0, "ema_decay": 0.999, "ema_start": 1000,
+  "latent_cache": false, "canonical_encoder_input": true,
+  "rotation": false, "crop": false,
+  "synthetic": false, "synthetic_per_bucket": 16,
+  "manifest": null, "ae_checkpoint": null,
+  "updates": null, "checkpoint_every": 1000,
+  "timing_warmup_per_bucket": 5, "cpu_threads": 1,
+  "cache_reserve_bytes": 1073741824,
+  "gpu_limit_bytes": 36507222016, "host_limit_bytes": 103079215104,
+  "max_wall_seconds": 43200,
+  "budget": {"window_seconds": 5256000, "optimizer_share": 0.85,
+             "ae_share": 0.25, "denoiser_share": 0.75, "minimum_headroom": 0.15}
+}

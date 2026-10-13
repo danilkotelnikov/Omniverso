@@ -1,0 +1,43 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "figS_risk",
+  "size_mm": [
+    178.0,
+    167.5
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "figS_risk.py",
+  "script_sha256": "92e829627f7dd27ac52d1ddc4a615c6bd8667d67f8aacc8fd0e4ac59dc2d419e",
+  "seed": null,
+  "inputs": {
+    "documentation/figures/prompts/fig-11-risk-portfolio.md": "9e51a8d757d0bdd0a1416d73a9821e208b751467e818e7a4d25dc8668d21ad6e",
+    "documentation/Engine/00 Mathematical Foundations.md": "771308d92b02a8eef8fbff8eb7f6e568aa1af0456e69751e494a4df3d71f9244",
+    "documentation/Engine/00 Overview.md": "5e85e0cb83dc163fcf096febdb719a53b4e912333fc2112e2129b1656f735ea2",
+    "documentation/Engine/07 Cross-Reactivity Coverage-Gap Instrument.md": "fb40a97f54248195833877e8b5ad709153fafa91f0f4e9fd914fdbad657c3cd4"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "figS_risk.svg",
+      "sha256": "9dbf25539a5a7e63d34cadac5018b33b4301c1b576d7322f867caf8110a76664"
+    },
+    "pdf": {
+      "file": "figS_risk.pdf",
+      "sha256": "0c935d779437514423cf53d411b814e6396406b54b6991962040e557f9f54346"
+    },
+    "png": {
+      "file": "figS_risk.png",
+      "sha256": "c7a96cfaef7d6fbc7cccee7d537ea7535a953bbaf1b30575e614c48bf00dd099"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Values computed in the script from worked examples; no data fitted."
+}

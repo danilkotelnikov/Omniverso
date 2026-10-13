@@ -1,0 +1,259 @@
+[
+ {
+  "key": "eastman2024openmm8",
+  "type": "article",
+  "title": "OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials",
+  "authors": [
+   {
+    "family": "Eastman",
+    "given": "Peter"
+   },
+   {
+    "family": "Galvelis",
+    "given": "Raimondas"
+   },
+   {
+    "family": "Peláez",
+    "given": "Raúl P."
+   },
+   {
+    "family": "Abreu",
+    "given": "Charlles R. A."
+   },
+   {
+    "family": "Farr",
+    "given": "Stephen E."
+   },
+   {
+    "family": "Gallicchio",
+    "given": "Emilio"
+   },
+   {
+    "family": "Gorenko",
+    "given": "Anton"
+   },
+   {
+    "family": "Henry",
+    "given": "Michael M."
+   },
+   {
+    "family": "Hu",
+    "given": "Frank"
+   },
+   {
+    "family": "Huang",
+    "given": "Jing"
+   },
+   {
+    "family": "Krämer",
+    "given": "Andreas"
+   },
+   {
+    "family": "Michel",
+    "given": "Julien"
+   },
+   {
+    "family": "Mitchell",
+    "given": "Joshua A."
+   },
+   {
+    "family": "Pande",
+    "given": "Vijay S."
+   },
+   {
+    "family": "Rodrigues",
+    "given": "João PGLM"
+   },
+   {
+    "family": "Rodriguez-Guerra",
+    "given": "Jaime"
+   },
+   {
+    "family": "Simmonett",
+    "given": "Andrew C."
+   },
+   {
+    "family": "Singh",
+    "given": "Sukrit"
+   },
+   {
+    "family": "Swails",
+    "given": "Jason"
+   },
+   {
+    "family": "Turner",
+    "given": "Philip"
+   },
+   {
+    "family": "Wang",
+    "given": "Yuanqing"
+   },
+   {
+    "family": "Zhang",
+    "given": "Ivy"
+   },
+   {
+    "family": "Chodera",
+    "given": "John D."
+   },
+   {
+    "family": "De Fabritiis",
+    "given": "Gianni"
+   },
+   {
+    "family": "Markland",
+    "given": "Thomas E."
+   }
+  ],
+  "year": 2024,
+  "container": "The Journal of Physical Chemistry B",
+  "volume": "128",
+  "pages": "109-116",
+  "doi": "10.1021/acs.jpcb.3c06662",
+  "arxiv": null,
+  "url": "https://doi.org/10.1021/acs.jpcb.3c06662",
+  "resolver": "Crossref API (api.crossref.org/works/10.1021/acs.jpcb.3c06662)",
+  "resolved_title": "OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials",
+  "resolved_on": "2026-10-12"
+ },
+ {
+  "key": "miller2012mmpbsa",
+  "type": "article",
+  "title": "MMPBSA.py: An Efficient Program for End-State Free Energy Calculations",
+  "authors": [
+   {
+    "family": "Miller",
+    "given": "Bill R."
+   },
+   {
+    "family": "McGee",
+    "given": "T. Dwight"
+   },
+   {
+    "family": "Swails",
+    "given": "Jason M."
+   },
+   {
+    "family": "Homeyer",
+    "given": "Nadine"
+   },
+   {
+    "family": "Gohlke",
+    "given": "Holger"
+   },
+   {
+    "family": "Roitberg",
+    "given": "Adrian E."
+   }
+  ],
+  "year": 2012,
+  "container": "Journal of Chemical Theory and Computation",
+  "volume": "8",
+  "pages": "3314-3321",
+  "doi": "10.1021/ct300418h",
+  "arxiv": null,
+  "url": "https://doi.org/10.1021/ct300418h",
+  "resolver": "Crossref API (api.crossref.org/works/10.1021/ct300418h)",
+  "resolved_title": "MMPBSA.py: An Efficient Program for End-State Free Energy Calculations",
+  "resolved_on": "2026-10-12"
+ },
+ {
+  "key": "barlow2018flex",
+  "type": "article",
+  "title": "Flex ddG: Rosetta Ensemble-Based Estimation of Changes in Protein–Protein Binding Affinity upon Mutation",
+  "authors": [
+   {
+    "family": "Barlow",
+    "given": "Kyle A."
+   },
+   {
+    "family": "Ó Conchúir",
+    "given": "Shane"
+   },
+   {
+    "family": "Thompson",
+    "given": "Samuel"
+   },
+   {
+    "family": "Suresh",
+    "given": "Pooja"
+   },
+   {
+    "family": "Lucas",
+    "given": "James E."
+   },
+   {
+    "family": "Heinonen",
+    "given": "Markus"
+   },
+   {
+    "family": "Kortemme",
+    "given": "Tanja"
+   }
+  ],
+  "year": 2018,
+  "container": "The Journal of Physical Chemistry B",
+  "volume": "122",
+  "pages": "5389-5399",
+  "doi": "10.1021/acs.jpcb.7b11367",
+  "arxiv": null,
+  "url": "https://doi.org/10.1021/acs.jpcb.7b11367",
+  "resolver": "Crossref API (api.crossref.org/works/10.1021/acs.jpcb.7b11367)",
+  "resolved_title": "Flex ddG: Rosetta Ensemble-Based Estimation of Changes in Protein–Protein Binding Affinity upon Mutation",
+  "resolved_on": "2026-10-12"
+ },
+ {
+  "key": "barducci2008welltempered",
+  "type": "article",
+  "title": "Well-Tempered Metadynamics: A Smoothly Converging and Tunable Free-Energy Method",
+  "authors": [
+   {
+    "family": "Barducci",
+    "given": "Alessandro"
+   },
+   {
+    "family": "Bussi",
+    "given": "Giovanni"
+   },
+   {
+    "family": "Parrinello",
+    "given": "Michele"
+   }
+  ],
+  "year": 2008,
+  "container": "Physical Review Letters",
+  "volume": "100",
+  "pages": "020603",
+  "doi": "10.1103/PhysRevLett.100.020603",
+  "arxiv": null,
+  "url": "https://doi.org/10.1103/PhysRevLett.100.020603",
+  "resolver": "Crossref API (api.crossref.org/works/10.1103/PhysRevLett.100.020603)",
+  "resolved_title": "Well-Tempered Metadynamics: A Smoothly Converging and Tunable Free-Energy Method",
+  "resolved_on": "2026-10-12"
+ },
+ {
+  "key": "jin2022selection",
+  "type": "preprint",
+  "title": "Selection by Prediction with Conformal p-values",
+  "authors": [
+   {
+    "family": "Jin",
+    "given": "Ying"
+   },
+   {
+    "family": "Candès",
+    "given": "Emmanuel J."
+   }
+  ],
+  "year": 2022,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2210.01408",
+  "url": "https://arxiv.org/abs/2210.01408",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2210.01408)",
+  "resolved_title": "Selection by Prediction with Conformal p-values",
+  "resolved_on": "2026-10-12"
+ }
+]

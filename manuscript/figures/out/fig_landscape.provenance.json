@@ -1,0 +1,41 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "fig_landscape",
+  "size_mm": [
+    178.0,
+    170.0
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "fig_landscape.py",
+  "script_sha256": "068db3fcc956037cdb6938bd7ed246e4dbb48c3a05d2e617052110e71906a9f2",
+  "seed": null,
+  "inputs": {
+    "manuscript/ledger/landscape.json": "8c3850d38916eb37e53a554e15c8a611519aa96c5abdb298e080040c83e8c3ec",
+    "manuscript/sections/103-generative-protein-models.md": "2c1773fc70a8d314057831923cfc65d3b0a703490d36ac8268f8fc7d21af7be4"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "fig_landscape.svg",
+      "sha256": "3b759d94819409abc17dbefbcf69dc216891e969150f7040eac404bb2e29c7d9"
+    },
+    "pdf": {
+      "file": "fig_landscape.pdf",
+      "sha256": "190f4e7aeafcecd851cf11dc652d0631a80b0117c7bd465793946c221b2dce9b"
+    },
+    "png": {
+      "file": "fig_landscape.png",
+      "sha256": "7b7e3f4c7f3f0300b99e6bb60da0b29d99959b625c9af1731d195cf21ac42819"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Published systems only; no plan rows."
+}

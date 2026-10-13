@@ -1,0 +1,21 @@
+[
+  {
+    "key": "huangfu2018parallelizing",
+    "type": "article",
+    "title": "Parallelizing the dual revised simplex method",
+    "authors": [
+      {"family": "Huangfu", "given": "Q."},
+      {"family": "Hall", "given": "J. A. J."}
+    ],
+    "year": 2018,
+    "container": "Mathematical Programming Computation",
+    "volume": "10",
+    "pages": "119-142",
+    "doi": "10.1007/s12532-017-0130-5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s12532-017-0130-5",
+    "resolver": "Crossref works record",
+    "resolved_title": "Parallelizing the dual revised simplex method",
+    "resolved_on": "2026-10-12"
+  }
+]

@@ -1,0 +1,335 @@
+[
+ {
+  "key": "hamerscasterman1993naturally",
+  "type": "journal-article",
+  "title": "Naturally occurring antibodies devoid of light chains",
+  "authors": [
+   {
+    "family": "Hamers-Casterman",
+    "given": "C."
+   },
+   {
+    "family": "Atarhouch",
+    "given": "T."
+   },
+   {
+    "family": "Muyldermans",
+    "given": "S."
+   },
+   {
+    "family": "Robinson",
+    "given": "G."
+   },
+   {
+    "family": "Hammers",
+    "given": "C."
+   },
+   {
+    "family": "Songa",
+    "given": "E. Bajyana"
+   },
+   {
+    "family": "Bendahman",
+    "given": "N."
+   },
+   {
+    "family": "Hammers",
+    "given": "R."
+   }
+  ],
+  "year": 1993,
+  "container": "Nature",
+  "volume": "363",
+  "pages": "446-448",
+  "doi": "10.1038/363446a0",
+  "arxiv": "",
+  "url": "https://doi.org/10.1038/363446a0",
+  "resolver": "crossref",
+  "resolved_title": "Naturally occurring antibodies devoid of light chains",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "muyldermans2013nanobodies",
+  "type": "journal-article",
+  "title": "Nanobodies: Natural Single-Domain Antibodies",
+  "authors": [
+   {
+    "family": "Muyldermans",
+    "given": "Serge"
+   }
+  ],
+  "year": 2013,
+  "container": "Annual Review of Biochemistry",
+  "volume": "82",
+  "pages": "775-797",
+  "doi": "10.1146/annurev-biochem-063011-092449",
+  "arxiv": "",
+  "url": "https://doi.org/10.1146/annurev-biochem-063011-092449",
+  "resolver": "crossref",
+  "resolved_title": "Nanobodies: Natural Single-Domain Antibodies",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "lefranc2019imgt",
+  "type": "journal-article",
+  "title": "IMGT® and 30 Years of Immunoinformatics Insight in Antibody V and C Domain Structure and Function",
+  "authors": [
+   {
+    "family": "Lefranc",
+    "given": "Marie-Paule"
+   },
+   {
+    "family": "Lefranc",
+    "given": "Gérard"
+   }
+  ],
+  "year": 2019,
+  "container": "Antibodies",
+  "volume": "8",
+  "pages": "29",
+  "doi": "10.3390/antib8020029",
+  "arxiv": "",
+  "url": "https://doi.org/10.3390/antib8020029",
+  "resolver": "crossref",
+  "resolved_title": "IMGT® and 30 Years of Immunoinformatics Insight in Antibody V and C Domain Structure and Function",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "mitchell2018comparative",
+  "type": "journal-article",
+  "title": "Comparative analysis of nanobody sequence and structure data",
+  "authors": [
+   {
+    "family": "Mitchell",
+    "given": "Laura S."
+   },
+   {
+    "family": "Colwell",
+    "given": "Lucy J."
+   }
+  ],
+  "year": 2018,
+  "container": "Proteins: Structure, Function, and Bioinformatics",
+  "volume": "86",
+  "pages": "697-706",
+  "doi": "10.1002/prot.25497",
+  "arxiv": "",
+  "url": "https://doi.org/10.1002/prot.25497",
+  "resolver": "crossref",
+  "resolved_title": "Comparative analysis of nanobody sequence and structure data",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "selaculang2013structural",
+  "type": "journal-article",
+  "title": "The Structural Basis of Antibody-Antigen Recognition",
+  "authors": [
+   {
+    "family": "Sela-Culang",
+    "given": "Inbal"
+   },
+   {
+    "family": "Kunik",
+    "given": "Vered"
+   },
+   {
+    "family": "Ofran",
+    "given": "Yanay"
+   }
+  ],
+  "year": 2013,
+  "container": "Frontiers in Immunology",
+  "volume": "4",
+  "pages": "302",
+  "doi": "10.3389/fimmu.2013.00302",
+  "arxiv": "",
+  "url": "https://doi.org/10.3389/fimmu.2013.00302",
+  "resolver": "crossref",
+  "resolved_title": "The Structural Basis of Antibody-Antigen Recognition",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "ahmad2012scfv",
+  "type": "journal-article",
+  "title": "scFv Antibody: Principles and Clinical Application",
+  "authors": [
+   {
+    "family": "Ahmad",
+    "given": "Zuhaida Asra"
+   },
+   {
+    "family": "Yeap",
+    "given": "Swee Keong"
+   },
+   {
+    "family": "Ali",
+    "given": "Abdul Manaf"
+   },
+   {
+    "family": "Ho",
+    "given": "Wan Yong"
+   },
+   {
+    "family": "Alitheen",
+    "given": "Noorjahan Banu Mohamed"
+   },
+   {
+    "family": "Hamid",
+    "given": "Muhajir"
+   }
+  ],
+  "year": 2012,
+  "container": "Clinical and Developmental Immunology",
+  "volume": "2012",
+  "pages": "980250",
+  "doi": "10.1155/2012/980250",
+  "arxiv": "",
+  "url": "https://doi.org/10.1155/2012/980250",
+  "resolver": "crossref",
+  "resolved_title": "scFv Antibody: Principles and Clinical Application",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "norman2020computational",
+  "type": "journal-article",
+  "title": "Computational approaches to therapeutic antibody design: established methods and emerging trends",
+  "authors": [
+   {
+    "family": "Norman",
+    "given": "Richard A"
+   },
+   {
+    "family": "Ambrosetti",
+    "given": "Francesco"
+   },
+   {
+    "family": "Bonvin",
+    "given": "Alexandre M J J"
+   },
+   {
+    "family": "Colwell",
+    "given": "Lucy J"
+   },
+   {
+    "family": "Kelm",
+    "given": "Sebastian"
+   },
+   {
+    "family": "Kumar",
+    "given": "Sandeep"
+   },
+   {
+    "family": "Krawczyk",
+    "given": "Konrad"
+   }
+  ],
+  "year": 2020,
+  "container": "Briefings in Bioinformatics",
+  "volume": "21",
+  "pages": "1549-1567",
+  "doi": "10.1093/bib/bbz095",
+  "arxiv": "",
+  "url": "https://doi.org/10.1093/bib/bbz095",
+  "resolver": "crossref",
+  "resolved_title": "Computational approaches to therapeutic antibody design: established methods and emerging trends",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "bradbury2011beyond",
+  "type": "journal-article",
+  "title": "Beyond natural antibodies: the power of in vitro display technologies",
+  "authors": [
+   {
+    "family": "Bradbury",
+    "given": "Andrew R M"
+   },
+   {
+    "family": "Sidhu",
+    "given": "Sachdev"
+   },
+   {
+    "family": "Dübel",
+    "given": "Stefan"
+   },
+   {
+    "family": "McCafferty",
+    "given": "John"
+   }
+  ],
+  "year": 2011,
+  "container": "Nature Biotechnology",
+  "volume": "29",
+  "pages": "245-254",
+  "doi": "10.1038/nbt.1791",
+  "arxiv": "",
+  "url": "https://doi.org/10.1038/nbt.1791",
+  "resolver": "crossref",
+  "resolved_title": "Beyond natural antibodies: the power of in vitro display technologies",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "xu2013addressing",
+  "type": "journal-article",
+  "title": "Addressing polyspecificity of antibodies selected from an in vitro yeast presentation system: a FACS-based, high-throughput selection and analytical tool",
+  "authors": [
+   {
+    "family": "Xu",
+    "given": "Y."
+   },
+   {
+    "family": "Roach",
+    "given": "W."
+   },
+   {
+    "family": "Sun",
+    "given": "T."
+   },
+   {
+    "family": "Jain",
+    "given": "T."
+   },
+   {
+    "family": "Prinz",
+    "given": "B."
+   },
+   {
+    "family": "Yu",
+    "given": "T.-Y."
+   },
+   {
+    "family": "Torrey",
+    "given": "J."
+   },
+   {
+    "family": "Thomas",
+    "given": "J."
+   },
+   {
+    "family": "Bobrowicz",
+    "given": "P."
+   },
+   {
+    "family": "Vasquez",
+    "given": "M."
+   },
+   {
+    "family": "Wittrup",
+    "given": "K. D."
+   },
+   {
+    "family": "Krauland",
+    "given": "E."
+   }
+  ],
+  "year": 2013,
+  "container": "Protein Engineering Design and Selection",
+  "volume": "26",
+  "pages": "663-670",
+  "doi": "10.1093/protein/gzt047",
+  "arxiv": "",
+  "url": "https://doi.org/10.1093/protein/gzt047",
+  "resolver": "crossref",
+  "resolved_title": "Addressing polyspecificity of antibodies selected from an in vitro yeast presentation system: a FACS-based, high-throughput selection and analytical tool",
+  "resolved_on": "2026-10-11"
+ }
+]

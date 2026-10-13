@@ -1,0 +1,60 @@
+[
+  {
+    "key": "chen2018neural",
+    "type": "preprint",
+    "title": "Neural Ordinary Differential Equations",
+    "authors": [
+      {"family": "Chen", "given": "Ricky T. Q."},
+      {"family": "Rubanova", "given": "Yulia"},
+      {"family": "Bettencourt", "given": "Jesse"},
+      {"family": "Duvenaud", "given": "David"}
+    ],
+    "year": 2018,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "1806.07366",
+    "url": "https://arxiv.org/abs/1806.07366",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=1806.07366); abstract read: networks that parameterize the derivative of the hidden state, with continuous normalizing flows as one application",
+    "resolved_title": "Neural Ordinary Differential Equations",
+    "resolved_on": "2026-10-11"
+  },
+  {
+    "key": "peebles2022scalable",
+    "type": "preprint",
+    "title": "Scalable Diffusion Models with Transformers",
+    "authors": [
+      {"family": "Peebles", "given": "William"},
+      {"family": "Xie", "given": "Saining"}
+    ],
+    "year": 2022,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "2212.09748",
+    "url": "https://arxiv.org/abs/2212.09748",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2212.09748); Section 3.2 (DiT block design, adaLN-Zero: shift, scale and gate regressed from the conditioning, linear layer of 6 times the hidden size) read in the ar5iv HTML version",
+    "resolved_title": "Scalable Diffusion Models with Transformers",
+    "resolved_on": "2026-10-11"
+  },
+  {
+    "key": "shazeer2020glu",
+    "type": "preprint",
+    "title": "GLU Variants Improve Transformer",
+    "authors": [
+      {"family": "Shazeer", "given": "Noam"}
+    ],
+    "year": 2020,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "2002.05202",
+    "url": "https://arxiv.org/abs/2002.05202",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2002.05202); the gated feed-forward form and the Swish-gated variant read in the ar5iv HTML version",
+    "resolved_title": "GLU Variants Improve Transformer",
+    "resolved_on": "2026-10-11"
+  }
+]

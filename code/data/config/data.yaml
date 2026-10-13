@@ -1,0 +1,36 @@
+# Data-stage configuration, read by stages/01_data.py.
+#
+# Every relative path is placed under --root. On the node, --root lies under
+# /mnt/fox2/omniverso.
+schema_version: data/1
+
+paths:
+  cache_dir:  cache
+  manifest:   manifest.json
+  state_dir:  .partial
+  status_dir: status
+
+# The two RCSB endpoints the stage may contact. Any other URL is never requested.
+network:
+  files_base:  https://files.rcsb.org/download
+  entry_api:   https://data.rcsb.org/rest/v1/core/entry
+  user_agent:  omniverso-data/0.1
+  timeout_s:   30
+  max_retries: 3
+  backoff_s:   2.0
+
+# A record whose resolution is above this ceiling (Angstrom) is rejected.
+# A record without a resolution (for example an NMR entry) passes.
+qc:
+  resolution_max_A: 4.0
+
+# A record is a duplicate when the positional identity of its antibody-chain
+# sequences (chains of 30 to 250 residues, joined in chain-id order) to an
+# already kept record is at or above this value. The first record wins.
+dedup:
+  identity_threshold: 0.95
+
+# Offline distribution example: no live target roster is supplied.
+# tests/synthetic.py supplies artificial fixtures without network access.
+web:
+  entries: []

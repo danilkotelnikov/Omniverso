@@ -1,0 +1,95 @@
+{
+ "schema": "omniverso.biorender_assets.v1",
+ "retrieval_date": "2026-10-12",
+ "licence_note": "Generated with Leo in the author's BioRender account; raster art; no publication licence has been applied in BioRender; the author decides licence and attribution before submission.",
+ "processing_script": "manuscript/figures/src/biorender_cutout.py",
+ "loader": "manuscript/figures/src/omni_assets.py",
+ "assets": {
+  "antigen_epitope": {
+   "figure_id": "d03c7aaf1aa822324efa2457",
+   "editor_url": "https://app.biorender.com/illustrations/d03c7aaf1aa822324efa2457",
+   "leo_session_id": null,
+   "prompt": "A single globular protein antigen drawn as a smooth, lobed blue-grey surface with one amber patch on its right side marking an epitope, flat BioRender style, no text",
+   "retrieval_date": "2026-10-12",
+   "raw_file": "antigen_epitope_raw.png",
+   "raw_sha256": "a61b1b82e8499beb4967ba2435bda8566d49f10983c9a07078983a1165b7c062",
+   "raw_size_px": [
+    2752,
+    1536
+   ],
+   "processed_file": "antigen_epitope.png",
+   "processed_sha256": "780a6990bc262e1e8d3262ffab4b1d5d6b132712c9088ee1e5d5733e14cb14e2",
+   "processed_size_px": [
+    1312,
+    1266
+   ],
+   "processed_mode": "RGBA",
+   "note": "Generated with Leo in the author's BioRender account; raster art; no publication licence has been applied in BioRender; the author decides licence and attribution before submission."
+  },
+  "vhh_domain": {
+   "figure_id": "a324f55f53b58384be561e82",
+   "editor_url": "https://app.biorender.com/illustrations/a324f55f53b58384be561e82",
+   "leo_session_id": "81420df0-c3bf-4520-9934-5c000600a439",
+   "prompt": "A single nanobody (VHH) variable domain, compact beta-sandwich body in blue-grey with exactly three short loops in darker blue emerging from the top, flat BioRender style, no text",
+   "retrieval_date": "2026-10-12",
+   "raw_file": "vhh_domain_raw.png",
+   "raw_sha256": "38902d25af3c5c4de1c6af1b22e11c509387d05e6d155e92467e1e7a3af3117b",
+   "raw_size_px": [
+    2752,
+    1536
+   ],
+   "processed_file": "vhh_domain.png",
+   "processed_sha256": "0127757e3a8f3eb0912c3912831b70ce86607936d31248b702186e748dce91ce",
+   "processed_size_px": [
+    756,
+    1326
+   ],
+   "processed_mode": "RGBA",
+   "note": "Generated with Leo in the author's BioRender account; raster art; no publication licence has been applied in BioRender; the author decides licence and attribution before submission.",
+   "processing_note": "Enclosed near-white gaps between beta strands were made transparent."
+  },
+  "fv_domains": {
+   "figure_id": "3ad2e5f0f8e06373021d2a94",
+   "editor_url": "https://app.biorender.com/illustrations/3ad2e5f0f8e06373021d2a94",
+   "leo_session_id": "ea722f7a-d22b-4e4b-9b6e-73c7dd497834",
+   "prompt": "Two antibody variable domains side by side and touching, heavy-chain domain left and light-chain domain right, each with exactly three short loops in darker blue on top, flat BioRender style, no text",
+   "retrieval_date": "2026-10-12",
+   "raw_file": "fv_domains_raw.png",
+   "raw_sha256": "f8fd9d1fbcd75e74f1adba256d2be9d507b07e61b7260f8c9c8843800e14571c",
+   "raw_size_px": [
+    2752,
+    1536
+   ],
+   "processed_file": "fv_domains.png",
+   "processed_sha256": "9a0e399e7b2f0f84c8d09744b120ec63eddc49470fc7b7fc1d93f97497a934aa",
+   "processed_size_px": [
+    1677,
+    1170
+   ],
+   "processed_mode": "RGBA",
+   "note": "Generated with Leo in the author's BioRender account; raster art; no publication licence has been applied in BioRender; the author decides licence and attribution before submission.",
+   "processing_note": "Printed letters VH and VL on the raw preview were painted over with the local fill colour; set labels as vector text."
+  },
+  "interface_contact": {
+   "figure_id": "82bae631e1efc10d0fe2fb7a",
+   "editor_url": "https://app.biorender.com/illustrations/82bae631e1efc10d0fe2fb7a",
+   "leo_session_id": "5a4a4a63-9d16-4fb9-9101-2911213996af",
+   "prompt": "Two small protein surfaces facing each other across a narrow gap with shaded facing residues, one atom dot on each side joined by a thin dashed line, flat BioRender style, no text",
+   "retrieval_date": "2026-10-12",
+   "raw_file": "interface_contact_raw.png",
+   "raw_sha256": "1fe8474f3692a1f448b25bfe93dbeade7207dc7a4ea6ce3f67535c5cfdf1449e",
+   "raw_size_px": [
+    2752,
+    1536
+   ],
+   "processed_file": "interface_contact.png",
+   "processed_sha256": "afd17f5563b51c14a71e7d62172810034075156e94109d2dff9e301e7dd7be29",
+   "processed_size_px": [
+    2196,
+    1382
+   ],
+   "processed_mode": "RGBA",
+   "note": "Generated with Leo in the author's BioRender account; raster art; no publication licence has been applied in BioRender; the author decides licence and attribution before submission."
+  }
+ }
+}

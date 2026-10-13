@@ -1,0 +1,42 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "figS_density",
+  "size_mm": [
+    178.0,
+    116.0
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "figS_density.py",
+  "script_sha256": "b2a86bd6aa8cce12fdaf78611a762db85911f1ecd47990f18b4b42e4233193dd",
+  "seed": 20261011,
+  "inputs": {
+    "documentation/figures/prompts/fig-07-stochastic-density.md": "884aa6253ada415545cbcdb4a403b07c8d1eb61371a62931bed14362dacf8433",
+    "documentation/Engine/00 Mathematical Foundations.md": "771308d92b02a8eef8fbff8eb7f6e568aa1af0456e69751e494a4df3d71f9244",
+    "documentation/Engine/00 Overview.md": "5e85e0cb83dc163fcf096febdb719a53b4e912333fc2112e2129b1656f735ea2"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "figS_density.svg",
+      "sha256": "404bb68b10bf30932b54ff8dbd0472df7370286bdfa1496167c25181bfdb996e"
+    },
+    "pdf": {
+      "file": "figS_density.pdf",
+      "sha256": "6777f13b362c823d533f42fd70ceae6742cdbbe25f0b85cdcc95d20ce246327f"
+    },
+    "png": {
+      "file": "figS_density.png",
+      "sha256": "c3bc1fc586f5bea3824d918dda072181a82f621e8954e38d21ffc8d841067956"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Bridge draws in a and probe draws in d use a recorded seed. Curves computed from the equations."
+}

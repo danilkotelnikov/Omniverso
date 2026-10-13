@@ -1,0 +1,59 @@
+[
+  {
+    "key": "geffner2025laproteina",
+    "type": "preprint",
+    "title": "La-Proteina: Atomistic Protein Generation via Partially Latent Flow Matching",
+    "authors": [
+      {"family": "Geffner", "given": "Tomas"},
+      {"family": "Didi", "given": "Kieran"},
+      {"family": "Cao", "given": "Zhonglin"},
+      {"family": "Reidenbach", "given": "Danny"},
+      {"family": "Zhang", "given": "Zuobai"},
+      {"family": "Dallago", "given": "Christian"},
+      {"family": "Kucukbenli", "given": "Emine"},
+      {"family": "Kreis", "given": "Karsten"},
+      {"family": "Vahdat", "given": "Arash"}
+    ],
+    "year": 2025,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "2507.09466",
+    "url": "https://arxiv.org/abs/2507.09466",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2507.09466)",
+    "resolved_title": "La-Proteina: Atomistic Protein Generation via Partially Latent Flow Matching",
+    "resolved_on": "2026-10-11"
+  },
+  {
+    "key": "didi2026proteinacomplexa",
+    "type": "preprint",
+    "title": "Scaling Atomistic Protein Binder Design with Generative Pretraining and Test-Time Compute",
+    "authors": [
+      {"family": "Didi", "given": "Kieran"},
+      {"family": "Zhang", "given": "Zuobai"},
+      {"family": "Zhou", "given": "Guoqing"},
+      {"family": "Reidenbach", "given": "Danny"},
+      {"family": "Cao", "given": "Zhonglin"},
+      {"family": "Cha", "given": "Sooyoung"},
+      {"family": "Geffner", "given": "Tomas"},
+      {"family": "Dallago", "given": "Christian"},
+      {"family": "Tang", "given": "Jian"},
+      {"family": "Bronstein", "given": "Michael M."},
+      {"family": "Steinegger", "given": "Martin"},
+      {"family": "Kucukbenli", "given": "Emine"},
+      {"family": "Vahdat", "given": "Arash"},
+      {"family": "Kreis", "given": "Karsten"}
+    ],
+    "year": 2026,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "2603.27950",
+    "url": "https://arxiv.org/abs/2603.27950",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2603.27950); the 159 M denoiser count was read in Table 14 of the arXiv HTML version",
+    "resolved_title": "Scaling Atomistic Protein Binder Design with Generative Pretraining and Test-Time Compute",
+    "resolved_on": "2026-10-11"
+  }
+]

@@ -1,0 +1,570 @@
+[
+ {
+  "key": "ho2020denoising",
+  "type": "preprint",
+  "title": "Denoising Diffusion Probabilistic Models",
+  "authors": [
+   {
+    "family": "Ho",
+    "given": "Jonathan"
+   },
+   {
+    "family": "Jain",
+    "given": "Ajay"
+   },
+   {
+    "family": "Abbeel",
+    "given": "Pieter"
+   }
+  ],
+  "year": 2020,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2006.11239",
+  "url": "https://arxiv.org/abs/2006.11239",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2006.11239)",
+  "resolved_title": "Denoising Diffusion Probabilistic Models",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "song2020scorebased",
+  "type": "preprint",
+  "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+  "authors": [
+   {
+    "family": "Song",
+    "given": "Yang"
+   },
+   {
+    "family": "Sohl-Dickstein",
+    "given": "Jascha"
+   },
+   {
+    "family": "Kingma",
+    "given": "Diederik P."
+   },
+   {
+    "family": "Kumar",
+    "given": "Abhishek"
+   },
+   {
+    "family": "Ermon",
+    "given": "Stefano"
+   },
+   {
+    "family": "Poole",
+    "given": "Ben"
+   }
+  ],
+  "year": 2020,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2011.13456",
+  "url": "https://arxiv.org/abs/2011.13456",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2011.13456)",
+  "resolved_title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "liu2022flow",
+  "type": "preprint",
+  "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+  "authors": [
+   {
+    "family": "Liu",
+    "given": "Xingchao"
+   },
+   {
+    "family": "Gong",
+    "given": "Chengyue"
+   },
+   {
+    "family": "Liu",
+    "given": "Qiang"
+   }
+  ],
+  "year": 2022,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2209.03003",
+  "url": "https://arxiv.org/abs/2209.03003",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2209.03003)",
+  "resolved_title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "albergo2022building",
+  "type": "preprint",
+  "title": "Building Normalizing Flows with Stochastic Interpolants",
+  "authors": [
+   {
+    "family": "Albergo",
+    "given": "Michael S."
+   },
+   {
+    "family": "Vanden-Eijnden",
+    "given": "Eric"
+   }
+  ],
+  "year": 2022,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2209.15571",
+  "url": "https://arxiv.org/abs/2209.15571",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2209.15571)",
+  "resolved_title": "Building Normalizing Flows with Stochastic Interpolants",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "yim2023se3",
+  "type": "preprint",
+  "title": "SE(3) diffusion model with application to protein backbone generation",
+  "authors": [
+   {
+    "family": "Yim",
+    "given": "Jason"
+   },
+   {
+    "family": "Trippe",
+    "given": "Brian L."
+   },
+   {
+    "family": "De Bortoli",
+    "given": "Valentin"
+   },
+   {
+    "family": "Mathieu",
+    "given": "Emile"
+   },
+   {
+    "family": "Doucet",
+    "given": "Arnaud"
+   },
+   {
+    "family": "Barzilay",
+    "given": "Regina"
+   },
+   {
+    "family": "Jaakkola",
+    "given": "Tommi"
+   }
+  ],
+  "year": 2023,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2302.02277",
+  "url": "https://arxiv.org/abs/2302.02277",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2302.02277)",
+  "resolved_title": "SE(3) diffusion model with application to protein backbone generation",
+  "resolved_on": "2026-10-11",
+  "note": "ICML 2023 per the arXiv record"
+ },
+ {
+  "key": "bose2023se3stochastic",
+  "type": "preprint",
+  "title": "SE(3)-Stochastic Flow Matching for Protein Backbone Generation",
+  "authors": [
+   {
+    "family": "Bose",
+    "given": "Avishek Joey"
+   },
+   {
+    "family": "Akhound-Sadegh",
+    "given": "Tara"
+   },
+   {
+    "family": "Huguet",
+    "given": "Guillaume"
+   },
+   {
+    "family": "Fatras",
+    "given": "Kilian"
+   },
+   {
+    "family": "Rector-Brooks",
+    "given": "Jarrid"
+   },
+   {
+    "family": "Liu",
+    "given": "Cheng-Hao"
+   },
+   {
+    "family": "Nica",
+    "given": "Andrei Cristian"
+   },
+   {
+    "family": "Korablyov",
+    "given": "Maksym"
+   },
+   {
+    "family": "Bronstein",
+    "given": "Michael"
+   },
+   {
+    "family": "Tong",
+    "given": "Alexander"
+   }
+  ],
+  "year": 2023,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2310.02391",
+  "url": "https://arxiv.org/abs/2310.02391",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2310.02391)",
+  "resolved_title": "SE(3)-Stochastic Flow Matching for Protein Backbone Generation",
+  "resolved_on": "2026-10-11",
+  "note": "ICLR 2024 per the PDF header"
+ },
+ {
+  "key": "geffner2025proteina",
+  "type": "preprint",
+  "title": "Proteina: Scaling Flow-based Protein Structure Generative Models",
+  "authors": [
+   {
+    "family": "Geffner",
+    "given": "Tomas"
+   },
+   {
+    "family": "Didi",
+    "given": "Kieran"
+   },
+   {
+    "family": "Zhang",
+    "given": "Zuobai"
+   },
+   {
+    "family": "Reidenbach",
+    "given": "Danny"
+   },
+   {
+    "family": "Cao",
+    "given": "Zhonglin"
+   },
+   {
+    "family": "Yim",
+    "given": "Jason"
+   },
+   {
+    "family": "Geiger",
+    "given": "Mario"
+   },
+   {
+    "family": "Dallago",
+    "given": "Christian"
+   },
+   {
+    "family": "Kucukbenli",
+    "given": "Emine"
+   },
+   {
+    "family": "Vahdat",
+    "given": "Arash"
+   },
+   {
+    "family": "Kreis",
+    "given": "Karsten"
+   }
+  ],
+  "year": 2025,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2503.00710",
+  "url": "https://arxiv.org/abs/2503.00710",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2503.00710)",
+  "resolved_title": "Proteina: Scaling Flow-based Protein Structure Generative Models",
+  "resolved_on": "2026-10-11",
+  "note": "ICLR 2025 per the PDF header"
+ },
+ {
+  "key": "rombach2021highresolution",
+  "type": "preprint",
+  "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+  "authors": [
+   {
+    "family": "Rombach",
+    "given": "Robin"
+   },
+   {
+    "family": "Blattmann",
+    "given": "Andreas"
+   },
+   {
+    "family": "Lorenz",
+    "given": "Dominik"
+   },
+   {
+    "family": "Esser",
+    "given": "Patrick"
+   },
+   {
+    "family": "Ommer",
+    "given": "Björn"
+   }
+  ],
+  "year": 2021,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2112.10752",
+  "url": "https://arxiv.org/abs/2112.10752",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2112.10752)",
+  "resolved_title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "yim2025hierarchical",
+  "type": "preprint",
+  "title": "Hierarchical protein backbone generation with latent and structure diffusion",
+  "authors": [
+   {
+    "family": "Yim",
+    "given": "Jason"
+   },
+   {
+    "family": "Jaakik",
+    "given": "Marouane"
+   },
+   {
+    "family": "Liu",
+    "given": "Ge"
+   },
+   {
+    "family": "Gershon",
+    "given": "Jacob"
+   },
+   {
+    "family": "Kreis",
+    "given": "Karsten"
+   },
+   {
+    "family": "Baker",
+    "given": "David"
+   },
+   {
+    "family": "Barzilay",
+    "given": "Regina"
+   },
+   {
+    "family": "Jaakkola",
+    "given": "Tommi"
+   }
+  ],
+  "year": 2025,
+  "container": "arXiv",
+  "volume": null,
+  "pages": null,
+  "doi": null,
+  "arxiv": "2504.09374",
+  "url": "https://arxiv.org/abs/2504.09374",
+  "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2504.09374)",
+  "resolved_title": "Hierarchical protein backbone generation with latent and structure diffusion",
+  "resolved_on": "2026-10-11",
+  "note": "GEM workshop at ICLR 2025 per the PDF header"
+ },
+ {
+  "key": "ingraham2023illuminating",
+  "type": "article-journal",
+  "title": "Illuminating protein space with a programmable generative model",
+  "authors": [
+   {
+    "family": "Ingraham",
+    "given": "John B."
+   },
+   {
+    "family": "Baranov",
+    "given": "Max"
+   },
+   {
+    "family": "Costello",
+    "given": "Zak"
+   },
+   {
+    "family": "Barber",
+    "given": "Karl W."
+   },
+   {
+    "family": "Wang",
+    "given": "Wujie"
+   },
+   {
+    "family": "Ismail",
+    "given": "Ahmed"
+   },
+   {
+    "family": "Frappier",
+    "given": "Vincent"
+   },
+   {
+    "family": "Lord",
+    "given": "Dana M."
+   },
+   {
+    "family": "Ng-Thow-Hing",
+    "given": "Christopher"
+   },
+   {
+    "family": "Van Vlack",
+    "given": "Erik R."
+   },
+   {
+    "family": "Tie",
+    "given": "Shan"
+   },
+   {
+    "family": "Xue",
+    "given": "Vincent"
+   },
+   {
+    "family": "Cowles",
+    "given": "Sarah C."
+   },
+   {
+    "family": "Leung",
+    "given": "Alan"
+   },
+   {
+    "family": "Rodrigues",
+    "given": "João V."
+   },
+   {
+    "family": "Morales-Perez",
+    "given": "Claudio L."
+   },
+   {
+    "family": "Ayoub",
+    "given": "Alex M."
+   },
+   {
+    "family": "Green",
+    "given": "Robin"
+   },
+   {
+    "family": "Puentes",
+    "given": "Katherine"
+   },
+   {
+    "family": "Oplinger",
+    "given": "Frank"
+   },
+   {
+    "family": "Panwar",
+    "given": "Nishant V."
+   },
+   {
+    "family": "Obermeyer",
+    "given": "Fritz"
+   },
+   {
+    "family": "Root",
+    "given": "Adam R."
+   },
+   {
+    "family": "Beam",
+    "given": "Andrew L."
+   },
+   {
+    "family": "Poelwijk",
+    "given": "Frank J."
+   },
+   {
+    "family": "Grigoryan",
+    "given": "Gevorg"
+   }
+  ],
+  "year": 2023,
+  "container": "Nature",
+  "volume": "623",
+  "pages": "1070-1078",
+  "doi": "10.1038/s41586-023-06728-8",
+  "arxiv": null,
+  "url": "https://doi.org/10.1038/s41586-023-06728-8",
+  "resolver": "PubMed E-utilities, PMID 37968394",
+  "resolved_title": "Illuminating protein space with a programmable generative model",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "lu2024controllable",
+  "type": "preprint",
+  "title": "Controllable All-Atom Protein Generation with Latent Diffusion",
+  "authors": [
+   {
+    "family": "Lu",
+    "given": "Amy X."
+   },
+   {
+    "family": "Yang",
+    "given": "Jason"
+   },
+   {
+    "family": "Long",
+    "given": "Yueming"
+   },
+   {
+    "family": "Lambert",
+    "given": "Theophile"
+   },
+   {
+    "family": "Yan",
+    "given": "Wilson"
+   },
+   {
+    "family": "Robinson",
+    "given": "Sarah A."
+   },
+   {
+    "family": "Yang",
+    "given": "Kevin K."
+   },
+   {
+    "family": "Gligorijevic",
+    "given": "Vladimir"
+   },
+   {
+    "family": "Cho",
+    "given": "Kyunghyun"
+   },
+   {
+    "family": "Bonneau",
+    "given": "Richard"
+   },
+   {
+    "family": "Frey",
+    "given": "Nathan C."
+   },
+   {
+    "family": "Arnold",
+    "given": "Frances"
+   },
+   {
+    "family": "Abbeel",
+    "given": "Pieter"
+   }
+  ],
+  "year": 2024,
+  "container": "bioRxiv",
+  "volume": null,
+  "pages": null,
+  "doi": "10.1101/2024.12.02.626353",
+  "arxiv": null,
+  "url": "https://doi.org/10.1101/2024.12.02.626353",
+  "resolver": "Crossref REST API (api.crossref.org/works/10.1101/2024.12.02.626353)",
+  "resolved_title": "Controllable All-Atom Protein Generation with Latent Diffusion",
+  "resolved_on": "2026-10-11",
+  "note": "Posted 5 December 2024 as named PLAID in the abstract returned by Crossref; an earlier version may carry a different title (not re-checked)"
+ }
+]

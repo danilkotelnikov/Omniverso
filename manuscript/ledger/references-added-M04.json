@@ -1,0 +1,51 @@
+[
+ {
+  "key": "lau2024ted",
+  "type": "article",
+  "title": "Exploring structural diversity across the protein universe with The Encyclopedia of Domains",
+  "authors": [
+   {
+    "family": "Lau",
+    "given": "Andy M."
+   },
+   {
+    "family": "Bordin",
+    "given": "Nicola"
+   },
+   {
+    "family": "Kandathil",
+    "given": "Shaun M."
+   },
+   {
+    "family": "Sillitoe",
+    "given": "Ian"
+   },
+   {
+    "family": "Waman",
+    "given": "Vaishali P."
+   },
+   {
+    "family": "Wells",
+    "given": "Jude"
+   },
+   {
+    "family": "Orengo",
+    "given": "Christine A."
+   },
+   {
+    "family": "Jones",
+    "given": "David T."
+   }
+  ],
+  "year": 2024,
+  "container": "Science",
+  "volume": "386",
+  "pages": "eadq4946",
+  "doi": "10.1126/science.adq4946",
+  "arxiv": null,
+  "url": "https://doi.org/10.1126/science.adq4946",
+  "resolver": "Crossref API (api.crossref.org/works/10.1126/science.adq4946)",
+  "resolved_title": "Exploring structural diversity across the protein universe with The Encyclopedia of Domains",
+  "resolved_on": "2026-10-11"
+ }
+]

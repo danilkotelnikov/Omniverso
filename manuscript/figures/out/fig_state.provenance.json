@@ -1,0 +1,47 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "fig_state",
+  "size_mm": [
+    178.0,
+    131.28
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "fig_state.py",
+  "script_sha256": "c55bac94295de0e829f81f79aacac85fa17bc60a7ae833e1d388625241363dba",
+  "seed": 0,
+  "inputs": {
+    "code/training/models.py": "d16cac38a5f1cdc8f8ac3d59bc14b3103dcca1a0d89b5323820c9dab83399f9c",
+    "documentation/Engine/11 Parameter Lock v2.md": "a6aea35e08901bddcb22f03d353d0d7ed784c8c1c862016170d3b827df7d4863",
+    "documentation/Engine/00 Overview.md": "5e85e0cb83dc163fcf096febdb719a53b4e912333fc2112e2129b1656f735ea2",
+    "documentation/Engine/08 Immunoglobulin Contract and Nanobody Constraints.md": "eda6ab52313ea1db79a985386e6305438e782702bec7843deee123e2eb24e058",
+    "documentation/Data pre- and postprocessing/00 Preprocessing contract.md": "6deaf62f4c8d4ea850a2cc7c201a0b8da75aaa88799b8e9dacc5a2d8d788fafb",
+    "documentation/Data curation & availability/00 Dataset Registry.md": "7e3ecd925709b5527f357add048e6a3df21869346a7bbe18e34b9afed14a4662",
+    "documentation/figures/prompts/fig-04-state-coordinates.md": "999a7c29fb0e53b121abca590d259a7dbf20f21dfd5380a3312a06583e56ba49",
+    "documentation/figures/prompts/fig-15-data-execution.md": "f35a97ea309d18fa71b5444b4e5f4ec91090aa83b4be15b904b49b27e3d1b592"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "fig_state.svg",
+      "sha256": "13b4b6e18611930bae4a52e2d7319f04037e7094e4053f4dfeb867fdca38e4d2"
+    },
+    "pdf": {
+      "file": "fig_state.pdf",
+      "sha256": "24a4e63e96a8869394f134dd2ef8dcde708d24ea97d3c1ffb284d15021965ead"
+    },
+    "png": {
+      "file": "fig_state.png",
+      "sha256": "411827b5937986f06bdf41c6f72f6e47469453fe8057da035f77339db74bc57c"
+    }
+  },
+  "layout_problems": [],
+  "notes": ""
+}

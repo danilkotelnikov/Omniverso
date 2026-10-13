@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """Numerical falsifiability gate for the four proved propositions.
 
-The four cross-talk proofs in `.xtalk/proof-p{1,2,3,4}.md` compile every
+The four proofs in `code/numerics/proof-p{1,2,3,4}.md` compile every
 quantitative claim in the mathematical documentation. The proofs also ship
-their executable verification (`.xtalk/verify-p*.py`); running each of those
+their executable verification (`code/numerics/verify-p*.py`); running each of those
 scripts end-to-end takes minutes because they average over hundreds of
 Monte-Carlo replicates. This gate is the fast invariant check: it runs
 short deterministic re-derivations for every load-bearing inequality, plus
@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-XTALK = ROOT / ".xtalk"
+NUMERICS = ROOT / "code" / "numerics"
 
 try:
     import numpy as np
@@ -155,7 +155,7 @@ def check_p1b() -> dict:
 
 def check_p2() -> dict:
     findings = []
-    p = XTALK / "verify-p2.json"
+    p = NUMERICS / "verify-p2.json"
     if not p.is_file():
         return {"prop": "P2", "ok": False, "findings": [
             {"check": "P2.fixture-present", "ok": False, "note": str(p)}
@@ -196,7 +196,7 @@ def check_p2() -> dict:
 
 def check_p3() -> dict:
     findings = []
-    p = XTALK / "verify-p3.json"
+    p = NUMERICS / "verify-p3.json"
     if not p.is_file():
         return {"prop": "P3", "ok": False, "findings": [
             {"check": "P3.fixture-present", "ok": False, "note": str(p)}
@@ -236,7 +236,7 @@ def check_p3() -> dict:
 
 def check_p4() -> dict:
     findings = []
-    p = XTALK / "verify-p4.json"
+    p = NUMERICS / "verify-p4.json"
     if not p.is_file():
         return {"prop": "P4", "ok": False, "findings": [
             {"check": "P4.fixture-present", "ok": False, "note": str(p)}

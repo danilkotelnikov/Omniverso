@@ -1,0 +1,38 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "figS_ladder",
+  "size_mm": [
+    178.0,
+    115.0
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "figS_ladder.py",
+  "script_sha256": "4f7edd5b8e39e2d7f1b5ef0f5df328db74099f9bcd2895fd78a4861201cb2fb4",
+  "seed": null,
+  "inputs": {},
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "figS_ladder.svg",
+      "sha256": "90e7c6d052e0850b3b81f3c9e4aeae9f77f5b33885d196f9681c9dc7533d4caa"
+    },
+    "pdf": {
+      "file": "figS_ladder.pdf",
+      "sha256": "d21c23aa10799bd6d455cfa7d162ec5430d6004421b0cad18b4831a8309cf260"
+    },
+    "png": {
+      "file": "figS_ladder.png",
+      "sha256": "f3926d75ab8bf52bcbe37f24e7db1c9320c246faf18fb7ff49ef2b98c743e631"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Worked examples computed in the script: beta-quantile endpoint and capital path."
+}

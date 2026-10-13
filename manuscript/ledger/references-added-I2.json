@@ -1,0 +1,946 @@
+[
+ {
+  "key": "brenke2012application",
+  "type": "journal-article",
+  "title": "Application of asymmetric statistical potentials to antibody–protein docking",
+  "authors": [
+   {
+    "family": "Brenke",
+    "given": "Ryan"
+   },
+   {
+    "family": "Hall",
+    "given": "David R."
+   },
+   {
+    "family": "Chuang",
+    "given": "Gwo-Yu"
+   },
+   {
+    "family": "Comeau",
+    "given": "Stephen R."
+   },
+   {
+    "family": "Bohnuud",
+    "given": "Tanggis"
+   },
+   {
+    "family": "Beglov",
+    "given": "Dmitri"
+   },
+   {
+    "family": "Schueler-Furman",
+    "given": "Ora"
+   },
+   {
+    "family": "Vajda",
+    "given": "Sandor"
+   },
+   {
+    "family": "Kozakov",
+    "given": "Dima"
+   }
+  ],
+  "year": 2012,
+  "container": "Bioinformatics",
+  "volume": "28",
+  "pages": "2608-2614",
+  "doi": "10.1093/bioinformatics/bts493",
+  "arxiv": "",
+  "url": "https://doi.org/10.1093/bioinformatics/bts493",
+  "resolver": "crossref",
+  "resolved_title": "Application of asymmetric statistical potentials to antibody–protein docking",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "ambrosetti2020modeling",
+  "type": "journal-article",
+  "title": "Modeling Antibody-Antigen Complexes by Information-Driven Docking",
+  "authors": [
+   {
+    "family": "Ambrosetti",
+    "given": "Francesco"
+   },
+   {
+    "family": "Jiménez-García",
+    "given": "Brian"
+   },
+   {
+    "family": "Roel-Touris",
+    "given": "Jorge"
+   },
+   {
+    "family": "Bonvin",
+    "given": "Alexandre M.J.J."
+   }
+  ],
+  "year": 2020,
+  "container": "Structure",
+  "volume": "28",
+  "pages": "119-129.e2",
+  "doi": "10.1016/j.str.2019.10.011",
+  "arxiv": "",
+  "url": "https://doi.org/10.1016/j.str.2019.10.011",
+  "resolver": "crossref",
+  "resolved_title": "Modeling Antibody-Antigen Complexes by Information-Driven Docking",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "sircar2010snugdock",
+  "type": "journal-article",
+  "title": "SnugDock: Paratope Structural Optimization during Antibody-Antigen Docking Compensates for Errors in Antibody Homology Models",
+  "authors": [
+   {
+    "family": "Sircar",
+    "given": "Aroop"
+   },
+   {
+    "family": "Gray",
+    "given": "Jeffrey J."
+   }
+  ],
+  "year": 2010,
+  "container": "PLoS Computational Biology",
+  "volume": "6",
+  "pages": "e1000644",
+  "doi": "10.1371/journal.pcbi.1000644",
+  "arxiv": "",
+  "url": "https://doi.org/10.1371/journal.pcbi.1000644",
+  "resolver": "crossref",
+  "resolved_title": "SnugDock: Paratope Structural Optimization during Antibody-Antigen Docking Compensates for Errors in Antibody Homology Models",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "lippow2007computational",
+  "type": "journal-article",
+  "title": "Computational design of antibody-affinity improvement beyond in vivo maturation",
+  "authors": [
+   {
+    "family": "Lippow",
+    "given": "Shaun M"
+   },
+   {
+    "family": "Wittrup",
+    "given": "K Dane"
+   },
+   {
+    "family": "Tidor",
+    "given": "Bruce"
+   }
+  ],
+  "year": 2007,
+  "container": "Nature Biotechnology",
+  "volume": "25",
+  "pages": "1171-1176",
+  "doi": "10.1038/nbt1336",
+  "arxiv": "",
+  "url": "https://doi.org/10.1038/nbt1336",
+  "resolver": "crossref",
+  "resolved_title": "Computational design of antibody-affinity improvement beyond in vivo maturation",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "adolfbryfogle2018rosettaantibodydesign",
+  "type": "journal-article",
+  "title": "RosettaAntibodyDesign (RAbD): A general framework for computational antibody design",
+  "authors": [
+   {
+    "family": "Adolf-Bryfogle",
+    "given": "Jared"
+   },
+   {
+    "family": "Kalyuzhniy",
+    "given": "Oleks"
+   },
+   {
+    "family": "Kubitz",
+    "given": "Michael"
+   },
+   {
+    "family": "Weitzner",
+    "given": "Brian D."
+   },
+   {
+    "family": "Hu",
+    "given": "Xiaozhen"
+   },
+   {
+    "family": "Adachi",
+    "given": "Yumiko"
+   },
+   {
+    "family": "Schief",
+    "given": "William R."
+   },
+   {
+    "family": "Dunbrack",
+    "given": "Roland L."
+   }
+  ],
+  "year": 2018,
+  "container": "PLOS Computational Biology",
+  "volume": "14",
+  "pages": "e1006112",
+  "doi": "10.1371/journal.pcbi.1006112",
+  "arxiv": "",
+  "url": "https://doi.org/10.1371/journal.pcbi.1006112",
+  "resolver": "crossref",
+  "resolved_title": "RosettaAntibodyDesign (RAbD): A general framework for computational antibody design",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "ruffolo2021deciphering",
+  "type": "preprint",
+  "title": "Deciphering antibody affinity maturation with language models and weakly supervised learning",
+  "authors": [
+   {
+    "family": "Ruffolo",
+    "given": "Jeffrey A."
+   },
+   {
+    "family": "Gray",
+    "given": "Jeffrey J."
+   },
+   {
+    "family": "Sulam",
+    "given": "Jeremias"
+   }
+  ],
+  "year": 2021,
+  "container": "arXiv",
+  "volume": "",
+  "pages": "",
+  "doi": "",
+  "arxiv": "2112.07782",
+  "url": "https://arxiv.org/abs/2112.07782",
+  "resolver": "arxiv-api",
+  "resolved_title": "Deciphering antibody affinity maturation with language models and weakly supervised learning",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "shuai2023iglm",
+  "type": "journal-article",
+  "title": "IgLM: Infilling language modeling for antibody sequence design",
+  "authors": [
+   {
+    "family": "Shuai",
+    "given": "Richard W."
+   },
+   {
+    "family": "Ruffolo",
+    "given": "Jeffrey A."
+   },
+   {
+    "family": "Gray",
+    "given": "Jeffrey J."
+   }
+  ],
+  "year": 2023,
+  "container": "Cell Systems",
+  "volume": "14",
+  "pages": "979-989.e4",
+  "doi": "10.1016/j.cels.2023.10.001",
+  "arxiv": "",
+  "url": "https://doi.org/10.1016/j.cels.2023.10.001",
+  "resolver": "crossref",
+  "resolved_title": "IgLM: Infilling language modeling for antibody sequence design",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "olsen2024addressing",
+  "type": "journal-article",
+  "title": "Addressing the antibody germline bias and its effect on language models for improved antibody design",
+  "authors": [
+   {
+    "family": "Olsen",
+    "given": "Tobias H"
+   },
+   {
+    "family": "Moal",
+    "given": "Iain H"
+   },
+   {
+    "family": "Deane",
+    "given": "Charlotte M"
+   }
+  ],
+  "year": 2024,
+  "container": "Bioinformatics",
+  "volume": "40",
+  "pages": "btae618",
+  "doi": "10.1093/bioinformatics/btae618",
+  "arxiv": "",
+  "url": "https://doi.org/10.1093/bioinformatics/btae618",
+  "resolver": "crossref",
+  "resolved_title": "Addressing the antibody germline bias and its effect on language models for improved antibody design",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "hie2024efficient",
+  "type": "journal-article",
+  "title": "Efficient evolution of human antibodies from general protein language models",
+  "authors": [
+   {
+    "family": "Hie",
+    "given": "Brian L."
+   },
+   {
+    "family": "Shanker",
+    "given": "Varun R."
+   },
+   {
+    "family": "Xu",
+    "given": "Duo"
+   },
+   {
+    "family": "Bruun",
+    "given": "Theodora U. J."
+   },
+   {
+    "family": "Weidenbacher",
+    "given": "Payton A."
+   },
+   {
+    "family": "Tang",
+    "given": "Shaogeng"
+   },
+   {
+    "family": "Wu",
+    "given": "Wesley"
+   },
+   {
+    "family": "Pak",
+    "given": "John E."
+   },
+   {
+    "family": "Kim",
+    "given": "Peter S."
+   }
+  ],
+  "year": 2024,
+  "container": "Nature Biotechnology",
+  "volume": "42",
+  "pages": "275-283",
+  "doi": "10.1038/s41587-023-01763-2",
+  "arxiv": "",
+  "url": "https://doi.org/10.1038/s41587-023-01763-2",
+  "resolver": "crossref",
+  "resolved_title": "Efficient evolution of human antibodies from general protein language models",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "ruffolo2022antibody",
+  "type": "journal-article",
+  "title": "Antibody structure prediction using interpretable deep learning",
+  "authors": [
+   {
+    "family": "Ruffolo",
+    "given": "Jeffrey A."
+   },
+   {
+    "family": "Sulam",
+    "given": "Jeremias"
+   },
+   {
+    "family": "Gray",
+    "given": "Jeffrey J."
+   }
+  ],
+  "year": 2022,
+  "container": "Patterns",
+  "volume": "3",
+  "pages": "100406",
+  "doi": "10.1016/j.patter.2021.100406",
+  "arxiv": "",
+  "url": "https://doi.org/10.1016/j.patter.2021.100406",
+  "resolver": "crossref",
+  "resolved_title": "Antibody structure prediction using interpretable deep learning",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "ruffolo2023fast",
+  "type": "journal-article",
+  "title": "Fast, accurate antibody structure prediction from deep learning on massive set of natural antibodies",
+  "authors": [
+   {
+    "family": "Ruffolo",
+    "given": "Jeffrey A."
+   },
+   {
+    "family": "Chu",
+    "given": "Lee-Shin"
+   },
+   {
+    "family": "Mahajan",
+    "given": "Sai Pooja"
+   },
+   {
+    "family": "Gray",
+    "given": "Jeffrey J."
+   }
+  ],
+  "year": 2023,
+  "container": "Nature Communications",
+  "volume": "14",
+  "pages": "2389",
+  "doi": "10.1038/s41467-023-38063-x",
+  "arxiv": "",
+  "url": "https://doi.org/10.1038/s41467-023-38063-x",
+  "resolver": "crossref",
+  "resolved_title": "Fast, accurate antibody structure prediction from deep learning on massive set of natural antibodies",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "abanades2023immunebuilder",
+  "type": "journal-article",
+  "title": "ImmuneBuilder: Deep-Learning models for predicting the structures of immune proteins",
+  "authors": [
+   {
+    "family": "Abanades",
+    "given": "Brennan"
+   },
+   {
+    "family": "Wong",
+    "given": "Wing Ki"
+   },
+   {
+    "family": "Boyles",
+    "given": "Fergus"
+   },
+   {
+    "family": "Georges",
+    "given": "Guy"
+   },
+   {
+    "family": "Bujotzek",
+    "given": "Alexander"
+   },
+   {
+    "family": "Deane",
+    "given": "Charlotte M."
+   }
+  ],
+  "year": 2023,
+  "container": "Communications Biology",
+  "volume": "6",
+  "pages": "575",
+  "doi": "10.1038/s42003-023-04927-7",
+  "arxiv": "",
+  "url": "https://doi.org/10.1038/s42003-023-04927-7",
+  "resolver": "crossref",
+  "resolved_title": "ImmuneBuilder: Deep-Learning models for predicting the structures of immune proteins",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "jumper2021highly",
+  "type": "journal-article",
+  "title": "Highly accurate protein structure prediction with AlphaFold",
+  "authors": [
+   {
+    "family": "Jumper",
+    "given": "John"
+   },
+   {
+    "family": "Evans",
+    "given": "Richard"
+   },
+   {
+    "family": "Pritzel",
+    "given": "Alexander"
+   },
+   {
+    "family": "Green",
+    "given": "Tim"
+   },
+   {
+    "family": "Figurnov",
+    "given": "Michael"
+   },
+   {
+    "family": "Ronneberger",
+    "given": "Olaf"
+   },
+   {
+    "family": "Tunyasuvunakool",
+    "given": "Kathryn"
+   },
+   {
+    "family": "Bates",
+    "given": "Russ"
+   },
+   {
+    "family": "Žídek",
+    "given": "Augustin"
+   },
+   {
+    "family": "Potapenko",
+    "given": "Anna"
+   },
+   {
+    "family": "Bridgland",
+    "given": "Alex"
+   },
+   {
+    "family": "Meyer",
+    "given": "Clemens"
+   },
+   {
+    "family": "Kohl",
+    "given": "Simon A. A."
+   },
+   {
+    "family": "Ballard",
+    "given": "Andrew J."
+   },
+   {
+    "family": "Cowie",
+    "given": "Andrew"
+   },
+   {
+    "family": "Romera-Paredes",
+    "given": "Bernardino"
+   },
+   {
+    "family": "Nikolov",
+    "given": "Stanislav"
+   },
+   {
+    "family": "Jain",
+    "given": "Rishub"
+   },
+   {
+    "family": "Adler",
+    "given": "Jonas"
+   },
+   {
+    "family": "Back",
+    "given": "Trevor"
+   },
+   {
+    "family": "Petersen",
+    "given": "Stig"
+   },
+   {
+    "family": "Reiman",
+    "given": "David"
+   },
+   {
+    "family": "Clancy",
+    "given": "Ellen"
+   },
+   {
+    "family": "Zielinski",
+    "given": "Michal"
+   },
+   {
+    "family": "Steinegger",
+    "given": "Martin"
+   },
+   {
+    "family": "Pacholska",
+    "given": "Michalina"
+   },
+   {
+    "family": "Berghammer",
+    "given": "Tamas"
+   },
+   {
+    "family": "Bodenstein",
+    "given": "Sebastian"
+   },
+   {
+    "family": "Silver",
+    "given": "David"
+   },
+   {
+    "family": "Vinyals",
+    "given": "Oriol"
+   },
+   {
+    "family": "Senior",
+    "given": "Andrew W."
+   },
+   {
+    "family": "Kavukcuoglu",
+    "given": "Koray"
+   },
+   {
+    "family": "Kohli",
+    "given": "Pushmeet"
+   },
+   {
+    "family": "Hassabis",
+    "given": "Demis"
+   }
+  ],
+  "year": 2021,
+  "container": "Nature",
+  "volume": "596",
+  "pages": "583-589",
+  "doi": "10.1038/s41586-021-03819-2",
+  "arxiv": "",
+  "url": "https://doi.org/10.1038/s41586-021-03819-2",
+  "resolver": "crossref",
+  "resolved_title": "Highly accurate protein structure prediction with AlphaFold",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "wohlwend2024boltz1",
+  "type": "preprint",
+  "title": "Boltz-1 Democratizing Biomolecular Interaction Modeling",
+  "authors": [
+   {
+    "family": "Wohlwend",
+    "given": "Jeremy"
+   },
+   {
+    "family": "Corso",
+    "given": "Gabriele"
+   },
+   {
+    "family": "Passaro",
+    "given": "Saro"
+   },
+   {
+    "family": "Getz",
+    "given": "Noah"
+   },
+   {
+    "family": "Reveiz",
+    "given": "Mateo"
+   },
+   {
+    "family": "Leidal",
+    "given": "Ken"
+   },
+   {
+    "family": "Swiderski",
+    "given": "Wojtek"
+   },
+   {
+    "family": "Atkinson",
+    "given": "Liam"
+   },
+   {
+    "family": "Portnoi",
+    "given": "Tally"
+   },
+   {
+    "family": "Chinn",
+    "given": "Itamar"
+   },
+   {
+    "family": "Silterra",
+    "given": "Jacob"
+   },
+   {
+    "family": "Jaakkola",
+    "given": "Tommi"
+   },
+   {
+    "family": "Barzilay",
+    "given": "Regina"
+   }
+  ],
+  "year": 2024,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2024.11.19.624167",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2024.11.19.624167",
+  "resolver": "crossref",
+  "resolved_title": "Boltz-1 Democratizing Biomolecular Interaction Modeling",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "yin2022benchmarking",
+  "type": "journal-article",
+  "title": "Benchmarking AlphaFold for protein complex modeling reveals accuracy determinants",
+  "authors": [
+   {
+    "family": "Yin",
+    "given": "Rui"
+   },
+   {
+    "family": "Feng",
+    "given": "Brandon Y."
+   },
+   {
+    "family": "Varshney",
+    "given": "Amitabh"
+   },
+   {
+    "family": "Pierce",
+    "given": "Brian G."
+   }
+  ],
+  "year": 2022,
+  "container": "Protein Science",
+  "volume": "31",
+  "pages": "e4379",
+  "doi": "10.1002/pro.4379",
+  "arxiv": "",
+  "url": "https://doi.org/10.1002/pro.4379",
+  "resolver": "crossref",
+  "resolved_title": "Benchmarking AlphaFold for protein complex modeling reveals accuracy determinants",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "hitawala2025what",
+  "type": "journal-article",
+  "title": "What does AlphaFold3 learn about antibody and nanobody docking, and what remains unsolved?",
+  "authors": [
+   {
+    "family": "Hitawala",
+    "given": "Fatima N."
+   },
+   {
+    "family": "Gray",
+    "given": "Jeffrey J."
+   }
+  ],
+  "year": 2025,
+  "container": "mAbs",
+  "volume": "17",
+  "pages": "2545601",
+  "doi": "10.1080/19420862.2025.2545601",
+  "arxiv": "",
+  "url": "https://doi.org/10.1080/19420862.2025.2545601",
+  "resolver": "crossref",
+  "resolved_title": "What does AlphaFold3 learn about antibody and nanobody docking, and what remains unsolved?",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "dauparas2022robust",
+  "type": "journal-article",
+  "title": "Robust deep learning–based protein sequence design using ProteinMPNN",
+  "authors": [
+   {
+    "family": "Dauparas",
+    "given": "J."
+   },
+   {
+    "family": "Anishchenko",
+    "given": "I."
+   },
+   {
+    "family": "Bennett",
+    "given": "N."
+   },
+   {
+    "family": "Bai",
+    "given": "H."
+   },
+   {
+    "family": "Ragotte",
+    "given": "R. J."
+   },
+   {
+    "family": "Milles",
+    "given": "L. F."
+   },
+   {
+    "family": "Wicky",
+    "given": "B. I. M."
+   },
+   {
+    "family": "Courbet",
+    "given": "A."
+   },
+   {
+    "family": "de Haas",
+    "given": "R. J."
+   },
+   {
+    "family": "Bethel",
+    "given": "N."
+   },
+   {
+    "family": "Leung",
+    "given": "P. J. Y."
+   },
+   {
+    "family": "Huddy",
+    "given": "T. F."
+   },
+   {
+    "family": "Pellock",
+    "given": "S."
+   },
+   {
+    "family": "Tischer",
+    "given": "D."
+   },
+   {
+    "family": "Chan",
+    "given": "F."
+   },
+   {
+    "family": "Koepnick",
+    "given": "B."
+   },
+   {
+    "family": "Nguyen",
+    "given": "H."
+   },
+   {
+    "family": "Kang",
+    "given": "A."
+   },
+   {
+    "family": "Sankaran",
+    "given": "B."
+   },
+   {
+    "family": "Bera",
+    "given": "A. K."
+   },
+   {
+    "family": "King",
+    "given": "N. P."
+   },
+   {
+    "family": "Baker",
+    "given": "D."
+   }
+  ],
+  "year": 2022,
+  "container": "Science",
+  "volume": "378",
+  "pages": "49-56",
+  "doi": "10.1126/science.add2187",
+  "arxiv": "",
+  "url": "https://doi.org/10.1126/science.add2187",
+  "resolver": "crossref",
+  "resolved_title": "Robust deep learning–based protein sequence design using ProteinMPNN",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "hsu2022learning",
+  "type": "preprint",
+  "title": "Learning inverse folding from millions of predicted structures",
+  "authors": [
+   {
+    "family": "Hsu",
+    "given": "Chloe"
+   },
+   {
+    "family": "Verkuil",
+    "given": "Robert"
+   },
+   {
+    "family": "Liu",
+    "given": "Jason"
+   },
+   {
+    "family": "Lin",
+    "given": "Zeming"
+   },
+   {
+    "family": "Hie",
+    "given": "Brian"
+   },
+   {
+    "family": "Sercu",
+    "given": "Tom"
+   },
+   {
+    "family": "Lerer",
+    "given": "Adam"
+   },
+   {
+    "family": "Rives",
+    "given": "Alexander"
+   }
+  ],
+  "year": 2022,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2022.04.10.487779",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2022.04.10.487779",
+  "resolver": "crossref",
+  "resolved_title": "Learning inverse folding from millions of predicted structures",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "hoie2025antifold",
+  "type": "journal-article",
+  "title": "AntiFold: improved structure-based antibody design using inverse folding",
+  "authors": [
+   {
+    "family": "Høie",
+    "given": "Magnus Haraldson"
+   },
+   {
+    "family": "Hummer",
+    "given": "Alissa M"
+   },
+   {
+    "family": "Olsen",
+    "given": "Tobias H"
+   },
+   {
+    "family": "Aguilar-Sanjuan",
+    "given": "Broncio"
+   },
+   {
+    "family": "Nielsen",
+    "given": "Morten"
+   },
+   {
+    "family": "Deane",
+    "given": "Charlotte M"
+   }
+  ],
+  "year": 2025,
+  "container": "Bioinformatics Advances",
+  "volume": "5",
+  "pages": "vbae202",
+  "doi": "10.1093/bioadv/vbae202",
+  "arxiv": "",
+  "url": "https://doi.org/10.1093/bioadv/vbae202",
+  "resolver": "crossref",
+  "resolved_title": "AntiFold: improved structure-based antibody design using inverse folding",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "capel2026sabdab2",
+  "type": "preprint",
+  "title": "SAbDab2: The structural antibody database in the age of machine learning",
+  "authors": [
+   {
+    "family": "Capel",
+    "given": "Henriette L."
+   },
+   {
+    "family": "Vavourakis",
+    "given": "Odysseas"
+   },
+   {
+    "family": "Williams",
+    "given": "Benjamin H."
+   },
+   {
+    "family": "Taylor",
+    "given": "Christopher R."
+   },
+   {
+    "family": "Deane",
+    "given": "Charlotte M."
+   }
+  ],
+  "year": 2026,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.64898/2026.06.16.732554",
+  "arxiv": "",
+  "url": "https://doi.org/10.64898/2026.06.16.732554",
+  "resolver": "crossref",
+  "resolved_title": "SAbDab2: The structural antibody database in the age of machine learning",
+  "resolved_on": "2026-10-11"
+ }
+]

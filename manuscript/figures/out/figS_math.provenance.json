@@ -1,0 +1,40 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "figS_math",
+  "size_mm": [
+    178.0,
+    170.0
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "figS_math.py",
+  "script_sha256": "ebb7bc303af7620036223a64e45a9d01b75ee181583db1e3c95ef789a26d8438",
+  "seed": 3,
+  "inputs": {
+    "documentation/Engine/00 Overview.md": "5e85e0cb83dc163fcf096febdb719a53b4e912333fc2112e2129b1656f735ea2"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "figS_math.svg",
+      "sha256": "858cf5051ed56fda92e33db81b2bfe4aece5742e2d4a5e71b4bdb241bfdd36af"
+    },
+    "pdf": {
+      "file": "figS_math.pdf",
+      "sha256": "422c841ba68b876b80f1d1b54cc3b583103adb9b1a05e0bf04b64168a94479d7"
+    },
+    "png": {
+      "file": "figS_math.png",
+      "sha256": "628e4f1ca996d47c1592d5f0a36f58ecd2d0110d6e6174e9316319eb52b78aec"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Worked examples; all values recomputed from the formulas and asserted. Contact marks use seed 3 and are schematic."
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "fig_evidence",
+  "size_mm": [
+    178.0,
+    167.8
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "fig_evidence.py",
+  "script_sha256": "e8d2c1f9232fd657d5094d5bf28b63689f852f4f271f89b8d430a7b223002541",
+  "seed": null,
+  "inputs": {
+    "manuscript/ledger/landscape.json": "8c3850d38916eb37e53a554e15c8a611519aa96c5abdb298e080040c83e8c3ec"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "fig_evidence.svg",
+      "sha256": "8ee4af5e868c55c3312a8a73f0a1c41658831ceb973b0d8690784b25b300067a"
+    },
+    "pdf": {
+      "file": "fig_evidence.pdf",
+      "sha256": "57b5930504709f3daa8a3b5b9090ce76890555d91d64f22360f18647c9c85a7f"
+    },
+    "png": {
+      "file": "fig_evidence.png",
+      "sha256": "aaf7c01341728c1303e56edf82d9a500c46ef0368dcc320cb9430d0fad6f43c4"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Schematic of the evaluation design; panel e is a calculated worked example; panel b plots dates reported by the sources."
+}

@@ -1,0 +1,1202 @@
+[
+ {
+  "key": "luo2022antigenspecific",
+  "type": "preprint",
+  "title": "Antigen-Specific Antibody Design and Optimization with Diffusion-Based Generative Models for Protein Structures",
+  "authors": [
+   {
+    "family": "Luo",
+    "given": "Shitong"
+   },
+   {
+    "family": "Su",
+    "given": "Yufeng"
+   },
+   {
+    "family": "Peng",
+    "given": "Xingang"
+   },
+   {
+    "family": "Wang",
+    "given": "Sheng"
+   },
+   {
+    "family": "Peng",
+    "given": "Jian"
+   },
+   {
+    "family": "Ma",
+    "given": "Jianzhu"
+   }
+  ],
+  "year": 2022,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2022.07.10.499510",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2022.07.10.499510",
+  "resolver": "crossref",
+  "resolved_title": "Antigen-Specific Antibody Design and Optimization with Diffusion-Based Generative Models for Protein Structures",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "shanehsazzadeh2023unlocking",
+  "type": "preprint",
+  "title": "Unlocking de novo antibody design with generative artificial intelligence",
+  "authors": [
+   {
+    "family": "Shanehsazzadeh",
+    "given": "Amir"
+   },
+   {
+    "family": "Bachas",
+    "given": "Sharrol"
+   },
+   {
+    "family": "McPartlon",
+    "given": "Matt"
+   },
+   {
+    "family": "Kasun",
+    "given": "George"
+   },
+   {
+    "family": "Sutton",
+    "given": "John M."
+   },
+   {
+    "family": "Steiger",
+    "given": "Andrea K."
+   },
+   {
+    "family": "Shuai",
+    "given": "Richard"
+   },
+   {
+    "family": "Kohnert",
+    "given": "Christa"
+   },
+   {
+    "family": "Rakocevic",
+    "given": "Goran"
+   },
+   {
+    "family": "Gutierrez",
+    "given": "Jahir M."
+   },
+   {
+    "family": "Chung",
+    "given": "Chelsea"
+   },
+   {
+    "family": "Luton",
+    "given": "Breanna K."
+   },
+   {
+    "family": "Diaz",
+    "given": "Nicolas"
+   },
+   {
+    "family": "Levine",
+    "given": "Simon"
+   },
+   {
+    "family": "Alverio",
+    "given": "Julian"
+   },
+   {
+    "family": "Knight",
+    "given": "Bailey"
+   },
+   {
+    "family": "Radach",
+    "given": "Macey"
+   },
+   {
+    "family": "Morehead",
+    "given": "Alex"
+   },
+   {
+    "family": "Bateman",
+    "given": "Katherine"
+   },
+   {
+    "family": "Spencer",
+    "given": "David A."
+   },
+   {
+    "family": "McDargh",
+    "given": "Zachary"
+   },
+   {
+    "family": "Cejovic",
+    "given": "Jovan"
+   },
+   {
+    "family": "Kopec-Belliveau",
+    "given": "Gaelin"
+   },
+   {
+    "family": "Haile",
+    "given": "Robel"
+   },
+   {
+    "family": "Yassine",
+    "given": "Edriss"
+   },
+   {
+    "family": "McCloskey",
+    "given": "Cailen"
+   },
+   {
+    "family": "Natividad",
+    "given": "Monica"
+   },
+   {
+    "family": "Chapman",
+    "given": "Dalton"
+   },
+   {
+    "family": "Bennett",
+    "given": "Joshua"
+   },
+   {
+    "family": "Hossain",
+    "given": "Jubair"
+   },
+   {
+    "family": "Ventura",
+    "given": "Abigail B."
+   },
+   {
+    "family": "Canales",
+    "given": "Gustavo M."
+   },
+   {
+    "family": "Gowda",
+    "given": "Muttappa"
+   },
+   {
+    "family": "Jackson",
+    "given": "Kerianne A."
+   },
+   {
+    "family": "Stanton",
+    "given": "Jennifer T."
+   },
+   {
+    "family": "Ura",
+    "given": "Marcin"
+   },
+   {
+    "family": "Stojanovic",
+    "given": "Luka"
+   },
+   {
+    "family": "Yapici",
+    "given": "Engin"
+   },
+   {
+    "family": "Moran",
+    "given": "Katherine"
+   },
+   {
+    "family": "Caguiat",
+    "given": "Rodante"
+   },
+   {
+    "family": "Brown",
+    "given": "Amber"
+   },
+   {
+    "family": "Abdulhaqq",
+    "given": "Shaheed"
+   },
+   {
+    "family": "Guo",
+    "given": "Zheyuan"
+   },
+   {
+    "family": "Klug",
+    "given": "Lillian R."
+   },
+   {
+    "family": "Gander",
+    "given": "Miles"
+   },
+   {
+    "family": "Meier",
+    "given": "Joshua"
+   }
+  ],
+  "year": 2023,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2023.01.08.523187",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2023.01.08.523187",
+  "resolver": "crossref",
+  "resolved_title": "Unlocking de novo antibody design with generative artificial intelligence",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "martinkus2023abdiffuser",
+  "type": "preprint",
+  "title": "AbDiffuser: Full-Atom Generation of in vitro Functioning Antibodies",
+  "authors": [
+   {
+    "family": "Martinkus",
+    "given": "Karolis"
+   },
+   {
+    "family": "Ludwiczak",
+    "given": "Jan"
+   },
+   {
+    "family": "Cho",
+    "given": "Kyunghyun"
+   },
+   {
+    "family": "Liang",
+    "given": "Wei-Ching"
+   },
+   {
+    "family": "Lafrance-Vanasse",
+    "given": "Julien"
+   },
+   {
+    "family": "Hotzel",
+    "given": "Isidro"
+   },
+   {
+    "family": "Rajpal",
+    "given": "Arvind"
+   },
+   {
+    "family": "Wu",
+    "given": "Yan"
+   },
+   {
+    "family": "Bonneau",
+    "given": "Richard"
+   },
+   {
+    "family": "Gligorijevic",
+    "given": "Vladimir"
+   },
+   {
+    "family": "Loukas",
+    "given": "Andreas"
+   }
+  ],
+  "year": 2023,
+  "container": "arXiv",
+  "volume": "",
+  "pages": "",
+  "doi": "",
+  "arxiv": "2308.05027",
+  "url": "https://arxiv.org/abs/2308.05027",
+  "resolver": "arxiv-api",
+  "resolved_title": "AbDiffuser: Full-Atom Generation of in vitro Functioning Antibodies",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "cutting2024denovo",
+  "type": "preprint",
+  "title": "De novo antibody design with SE(3) diffusion",
+  "authors": [
+   {
+    "family": "Cutting",
+    "given": "Daniel"
+   },
+   {
+    "family": "Dreyer",
+    "given": "Frédéric A."
+   },
+   {
+    "family": "Errington",
+    "given": "David"
+   },
+   {
+    "family": "Schneider",
+    "given": "Constantin"
+   },
+   {
+    "family": "Deane",
+    "given": "Charlotte M."
+   }
+  ],
+  "year": 2024,
+  "container": "arXiv",
+  "volume": "",
+  "pages": "",
+  "doi": "",
+  "arxiv": "2405.07622",
+  "url": "https://arxiv.org/abs/2405.07622",
+  "resolver": "arxiv-api",
+  "resolved_title": "De novo antibody design with SE(3) diffusion",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "wang2024iggm",
+  "type": "preprint",
+  "title": "IgGM: A Generative Model for Functional Antibody and Nanobody Design",
+  "authors": [
+   {
+    "family": "Wang",
+    "given": "Rubo"
+   },
+   {
+    "family": "Wu",
+    "given": "Fandi"
+   },
+   {
+    "family": "Gao",
+    "given": "Xingyu"
+   },
+   {
+    "family": "Wu",
+    "given": "Jiaxiang"
+   },
+   {
+    "family": "Zhao",
+    "given": "Peilin"
+   },
+   {
+    "family": "Yao",
+    "given": "Jianhua"
+   }
+  ],
+  "year": 2024,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2024.09.19.613838",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2024.09.19.613838",
+  "resolver": "crossref",
+  "resolved_title": "IgGM: A Generative Model for Functional Antibody and Nanobody Design",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "wang2025generative",
+  "type": "preprint",
+  "title": "A Generative Foundation Model for Antibody Design",
+  "authors": [
+   {
+    "family": "Wang",
+    "given": "Rubo"
+   },
+   {
+    "family": "Wu",
+    "given": "Fandi"
+   },
+   {
+    "family": "Shi",
+    "given": "Jiale"
+   },
+   {
+    "family": "Song",
+    "given": "Yidong"
+   },
+   {
+    "family": "Kong",
+    "given": "Yu"
+   },
+   {
+    "family": "Ma",
+    "given": "Jian"
+   },
+   {
+    "family": "He",
+    "given": "Bing"
+   },
+   {
+    "family": "Yan",
+    "given": "Qihong"
+   },
+   {
+    "family": "Ying",
+    "given": "Tianlei"
+   },
+   {
+    "family": "Zhao",
+    "given": "Peilin"
+   },
+   {
+    "family": "Gao",
+    "given": "Xingyu"
+   },
+   {
+    "family": "Yao",
+    "given": "Jianhua"
+   }
+  ],
+  "year": 2025,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2025.09.12.675771",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2025.09.12.675771",
+  "resolver": "crossref",
+  "resolved_title": "A Generative Foundation Model for Antibody Design",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "chaidiscovery2025zeroshot",
+  "type": "preprint",
+  "title": "Zero-shot antibody design in a 24-well plate",
+  "authors": [
+   {
+    "family": "Chai Discovery Team",
+    "given": ""
+   },
+   {
+    "family": "Boitreaud",
+    "given": "Jacques"
+   },
+   {
+    "family": "Dent",
+    "given": "Jack"
+   },
+   {
+    "family": "Geisz",
+    "given": "Danny"
+   },
+   {
+    "family": "McPartlon",
+    "given": "Matthew"
+   },
+   {
+    "family": "Meier",
+    "given": "Joshua"
+   },
+   {
+    "family": "Qiao",
+    "given": "Zhuoran"
+   },
+   {
+    "family": "Rogozhnikov",
+    "given": "Alex"
+   },
+   {
+    "family": "Rollins",
+    "given": "Nathan"
+   },
+   {
+    "family": "Wollenhaupt",
+    "given": "Paul"
+   },
+   {
+    "family": "Wu",
+    "given": "Kevin"
+   }
+  ],
+  "year": 2025,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2025.07.05.663018",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2025.07.05.663018",
+  "resolver": "crossref",
+  "resolved_title": "Zero-shot antibody design in a 24-well plate",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "chaidiscovery2025druglike",
+  "type": "preprint",
+  "title": "Drug-like antibody design against challenging targets with atomic precision",
+  "authors": [
+   {
+    "family": "Chai Discovery Team",
+    "given": ""
+   },
+   {
+    "family": "Boitreaud",
+    "given": "Jacques"
+   },
+   {
+    "family": "Chen",
+    "given": "Robert"
+   },
+   {
+    "family": "Dent",
+    "given": "Jack"
+   },
+   {
+    "family": "Fairweather",
+    "given": "Lucy"
+   },
+   {
+    "family": "Geisz",
+    "given": "Danny"
+   },
+   {
+    "family": "Greenig",
+    "given": "Matthew"
+   },
+   {
+    "family": "Boyd",
+    "given": "Nate"
+   },
+   {
+    "family": "Jain",
+    "given": "Jinay"
+   },
+   {
+    "family": "Johnston",
+    "given": "Brady"
+   },
+   {
+    "family": "McPartlon",
+    "given": "Matthew"
+   },
+   {
+    "family": "Meier",
+    "given": "Joshua"
+   },
+   {
+    "family": "Patil",
+    "given": "Neil"
+   },
+   {
+    "family": "Qiao",
+    "given": "Zhuoran"
+   },
+   {
+    "family": "Rogozhnikov",
+    "given": "Alex"
+   },
+   {
+    "family": "Rollins",
+    "given": "Nathan"
+   },
+   {
+    "family": "Vicas",
+    "given": "Nikitha"
+   },
+   {
+    "family": "Wollenhaupt",
+    "given": "Paul"
+   },
+   {
+    "family": "Wu",
+    "given": "Kevin"
+   },
+   {
+    "family": "Yeung",
+    "given": "Andy"
+   }
+  ],
+  "year": 2025,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2025.11.29.691346",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2025.11.29.691346",
+  "resolver": "crossref",
+  "resolved_title": "Drug-like antibody design against challenging targets with atomic precision",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "nablabio2025jam",
+  "type": "preprint",
+  "title": "De novo design of epitope-specific antibodies against soluble and multipass membrane proteins with high specificity, developability, and function",
+  "authors": [
+   {
+    "family": "Nabla Bio",
+    "given": ""
+   },
+   {
+    "family": "Biswas",
+    "given": "Surojit"
+   }
+  ],
+  "year": 2025,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2025.01.21.633066",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2025.01.21.633066",
+  "resolver": "crossref",
+  "resolved_title": "De novo design of epitope-specific antibodies against soluble and multipass membrane proteins with high specificity, developability, and function",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "biogeometry2025rapid",
+  "type": "preprint",
+  "title": "Rapid De Novo Antibody Design with GeoFlow-V3",
+  "authors": [
+   {
+    "family": "BioGeometry Team",
+    "given": ""
+   },
+   {
+    "family": "Tang",
+    "given": "Jian"
+   }
+  ],
+  "year": 2025,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2025.10.20.682964",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2025.10.20.682964",
+  "resolver": "crossref",
+  "resolved_title": "Rapid De Novo Antibody Design with GeoFlow-V3",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "cha2025precision",
+  "type": "preprint",
+  "title": "Precision at Every Scale: Efficiency in AI-Driven De Novo Antibody Design",
+  "authors": [
+   {
+    "family": "Cha",
+    "given": "Hyeonjin"
+   },
+   {
+    "family": "Cho",
+    "given": "Kyesoo"
+   },
+   {
+    "family": "Gu",
+    "given": "Jeonghyeon"
+   },
+   {
+    "family": "Gwak",
+    "given": "Daehyeon"
+   },
+   {
+    "family": "Ham",
+    "given": "Seung Woo"
+   },
+   {
+    "family": "Hong",
+    "given": "Mirim"
+   },
+   {
+    "family": "Kim",
+    "given": "Sehan"
+   },
+   {
+    "family": "Kim",
+    "given": "Suyeon"
+   },
+   {
+    "family": "Kwon",
+    "given": "Sohee"
+   },
+   {
+    "family": "Lee",
+    "given": "Changsoo"
+   },
+   {
+    "family": "Lee",
+    "given": "Da Kyoung"
+   },
+   {
+    "family": "Lee",
+    "given": "Danyeong"
+   },
+   {
+    "family": "Lee",
+    "given": "Dohoon"
+   },
+   {
+    "family": "Lim",
+    "given": "Jungsub"
+   },
+   {
+    "family": "Noh",
+    "given": "Jinsung"
+   },
+   {
+    "family": "Oh",
+    "given": "Soyeon"
+   },
+   {
+    "family": "Park",
+    "given": "Eunhwi"
+   },
+   {
+    "family": "Park",
+    "given": "Seongchan"
+   },
+   {
+    "family": "Park",
+    "given": "Taeyong"
+   },
+   {
+    "family": "Ryu",
+    "given": "Eunwoo"
+   },
+   {
+    "family": "Ryu",
+    "given": "Seongok"
+   },
+   {
+    "family": "Sa",
+    "given": "Deok Hyang"
+   },
+   {
+    "family": "Seok",
+    "given": "Chaok"
+   },
+   {
+    "family": "Sim",
+    "given": "Jiho"
+   },
+   {
+    "family": "Song",
+    "given": "Moo Young"
+   },
+   {
+    "family": "Won",
+    "given": "Jonghun"
+   },
+   {
+    "family": "Woo",
+    "given": "Hyeonuk"
+   },
+   {
+    "family": "Yang",
+    "given": "Jinsol"
+   }
+  ],
+  "year": 2025,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2025.11.21.689414",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2025.11.21.689414",
+  "resolver": "crossref",
+  "resolved_title": "Precision at Every Scale: Efficiency in AI-Driven De Novo Antibody Design",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "latentlabs2025latentx2",
+  "type": "preprint",
+  "title": "Drug-like antibodies with low immunogenicity in human panels designed with Latent-X2",
+  "authors": [
+   {
+    "family": "Latent Labs Team",
+    "given": ""
+   },
+   {
+    "family": "Kenlay",
+    "given": "Henry"
+   },
+   {
+    "family": "Pretorius",
+    "given": "Daniella"
+   },
+   {
+    "family": "Crabbé",
+    "given": "Jonathan"
+   },
+   {
+    "family": "Bridgland",
+    "given": "Alex"
+   },
+   {
+    "family": "Schmon",
+    "given": "Sebastian M."
+   },
+   {
+    "family": "Hilmkil",
+    "given": "Agrin"
+   },
+   {
+    "family": "Vuckovic",
+    "given": "James"
+   },
+   {
+    "family": "Mathis",
+    "given": "Simon"
+   },
+   {
+    "family": "Matteson",
+    "given": "Tomas"
+   },
+   {
+    "family": "Bartke-Croughan",
+    "given": "Rebecca"
+   },
+   {
+    "family": "Motmaen",
+    "given": "Amir"
+   },
+   {
+    "family": "Rombach",
+    "given": "Robin"
+   },
+   {
+    "family": "Vlachynská",
+    "given": "Mária"
+   },
+   {
+    "family": "Nelson",
+    "given": "Alexander W. R."
+   },
+   {
+    "family": "Yuan",
+    "given": "David"
+   },
+   {
+    "family": "Obika",
+    "given": "Annette"
+   },
+   {
+    "family": "Kohl",
+    "given": "Simon A. A."
+   }
+  ],
+  "year": 2025,
+  "container": "arXiv",
+  "volume": "",
+  "pages": "",
+  "doi": "",
+  "arxiv": "2512.20263",
+  "url": "https://arxiv.org/abs/2512.20263",
+  "resolver": "arxiv-api",
+  "resolved_title": "Drug-like antibodies with low immunogenicity in human panels designed with Latent-X2",
+  "resolved_on": "2026-10-11"
+ },
+ {
+  "key": "bennett2024atomically",
+  "type": "preprint",
+  "title": "Atomically accurate de novo design of antibodies with RFdiffusion",
+  "authors": [
+   {
+    "family": "Bennett",
+    "given": "Nathaniel R."
+   },
+   {
+    "family": "Watson",
+    "given": "Joseph L."
+   },
+   {
+    "family": "Ragotte",
+    "given": "Robert J."
+   },
+   {
+    "family": "Borst",
+    "given": "Andrew J."
+   },
+   {
+    "family": "See",
+    "given": "DéJenaé L."
+   },
+   {
+    "family": "Weidle",
+    "given": "Connor"
+   },
+   {
+    "family": "Biswas",
+    "given": "Riti"
+   },
+   {
+    "family": "Yu",
+    "given": "Yutong"
+   },
+   {
+    "family": "Shrock",
+    "given": "Ellen L."
+   },
+   {
+    "family": "Ault",
+    "given": "Russell"
+   },
+   {
+    "family": "Leung",
+    "given": "Philip J. Y."
+   },
+   {
+    "family": "Huang",
+    "given": "Buwei"
+   },
+   {
+    "family": "Goreshnik",
+    "given": "Inna"
+   },
+   {
+    "family": "Tam",
+    "given": "John"
+   },
+   {
+    "family": "Carr",
+    "given": "Kenneth D."
+   },
+   {
+    "family": "Singer",
+    "given": "Benedikt"
+   },
+   {
+    "family": "Criswell",
+    "given": "Cameron"
+   },
+   {
+    "family": "Wicky",
+    "given": "Basile I. M."
+   },
+   {
+    "family": "Vafeados",
+    "given": "Dionne"
+   },
+   {
+    "family": "Sanchez",
+    "given": "Mariana Garcia"
+   },
+   {
+    "family": "Kim",
+    "given": "Ho Min"
+   },
+   {
+    "family": "Vázquez Torres",
+    "given": "Susana"
+   },
+   {
+    "family": "Chan",
+    "given": "Sidney"
+   },
+   {
+    "family": "Sun",
+    "given": "Shirley M."
+   },
+   {
+    "family": "Spear",
+    "given": "Timothy"
+   },
+   {
+    "family": "Sun",
+    "given": "Yi"
+   },
+   {
+    "family": "O’Reilly",
+    "given": "Keelan"
+   },
+   {
+    "family": "Maris",
+    "given": "John M."
+   },
+   {
+    "family": "Sgourakis",
+    "given": "Nikolaos G."
+   },
+   {
+    "family": "Melnyk",
+    "given": "Roman A."
+   },
+   {
+    "family": "Liu",
+    "given": "Chang C."
+   },
+   {
+    "family": "Baker",
+    "given": "David"
+   }
+  ],
+  "year": 2024,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2024.03.14.585103",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2024.03.14.585103",
+  "resolver": "crossref",
+  "resolved_title": "Atomically accurate de novo design of antibodies with RFdiffusion",
+  "resolved_on": "2026-10-12"
+ },
+ {
+  "key": "millefragoso2025efficient",
+  "type": "preprint",
+  "title": "Efficient generation of epitope-targeted de novo antibodies with Germinal",
+  "authors": [
+   {
+    "family": "Mille-Fragoso",
+    "given": "Luis S."
+   },
+   {
+    "family": "Driscoll",
+    "given": "Claudia L."
+   },
+   {
+    "family": "Wang",
+    "given": "John N."
+   },
+   {
+    "family": "Dai",
+    "given": "Haoyu"
+   },
+   {
+    "family": "Widatalla",
+    "given": "Talal"
+   },
+   {
+    "family": "Zhang",
+    "given": "Jim L."
+   },
+   {
+    "family": "Zhang",
+    "given": "Xiaowei"
+   },
+   {
+    "family": "Rao",
+    "given": "Bing"
+   },
+   {
+    "family": "Feng",
+    "given": "Liang"
+   },
+   {
+    "family": "Hie",
+    "given": "Brian L."
+   },
+   {
+    "family": "Gao",
+    "given": "Xiaojing J."
+   }
+  ],
+  "year": 2025,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2025.09.19.677421",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2025.09.19.677421",
+  "resolver": "crossref",
+  "resolved_title": "Efficient generation of epitope-targeted de novo antibodies with Germinal",
+  "resolved_on": "2026-10-12"
+ },
+ {
+  "key": "nablabio2025gpcr",
+  "type": "preprint",
+  "title": "De novo design of hundreds of functional GPCR-targeting antibodies enabled by scaling test-time compute",
+  "authors": [
+   {
+    "family": "Nabla Bio",
+    "given": ""
+   },
+   {
+    "family": "Biswas",
+    "given": "Surojit"
+   }
+  ],
+  "year": 2025,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.1101/2025.05.28.656709",
+  "arxiv": "",
+  "url": "https://doi.org/10.1101/2025.05.28.656709",
+  "resolver": "crossref",
+  "resolved_title": "De novo design of hundreds of functional GPCR-targeting antibodies enabled by scaling test-time compute",
+  "resolved_on": "2026-10-12"
+ },
+ {
+  "key": "latentlabs2026latenty",
+  "type": "preprint",
+  "title": "Latent-Y: A Lab-Validated Autonomous Agent for De Novo Drug Design",
+  "authors": [
+   {
+    "family": "Latent Labs Team",
+    "given": ""
+   },
+   {
+    "family": "Schmon",
+    "given": "Sebastian M."
+   },
+   {
+    "family": "Pretorius",
+    "given": "Daniella"
+   },
+   {
+    "family": "Mathis",
+    "given": "Simon"
+   },
+   {
+    "family": "Bartke-Croughan",
+    "given": "Rebecca"
+   },
+   {
+    "family": "Puvanendran",
+    "given": "Aishaini"
+   },
+   {
+    "family": "Vuckovic",
+    "given": "James"
+   },
+   {
+    "family": "Kenlay",
+    "given": "Henry"
+   },
+   {
+    "family": "Vlachynská",
+    "given": "Mária"
+   },
+   {
+    "family": "Bridgland",
+    "given": "Alex"
+   },
+   {
+    "family": "Grishin",
+    "given": "Ivan"
+   },
+   {
+    "family": "Over",
+    "given": "Sven"
+   },
+   {
+    "family": "Li",
+    "given": "David"
+   },
+   {
+    "family": "Li",
+    "given": "Bridget"
+   },
+   {
+    "family": "Crabbé",
+    "given": "Jonathan"
+   },
+   {
+    "family": "Hilmkil",
+    "given": "Agrin"
+   },
+   {
+    "family": "Nelson",
+    "given": "Alexander W. R."
+   },
+   {
+    "family": "Yuan",
+    "given": "David"
+   },
+   {
+    "family": "Obika",
+    "given": "Annette"
+   },
+   {
+    "family": "Kohl",
+    "given": "Simon A. A."
+   }
+  ],
+  "year": 2026,
+  "container": "arXiv",
+  "volume": "",
+  "pages": "",
+  "doi": "",
+  "arxiv": "2603.29727",
+  "url": "https://arxiv.org/abs/2603.29727",
+  "resolver": "arxiv-api",
+  "resolved_title": "Latent-Y: A Lab-Validated Autonomous Agent for De Novo Drug Design",
+  "resolved_on": "2026-10-12"
+ }
+]

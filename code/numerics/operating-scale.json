@@ -1,0 +1,8 @@
+{
+  "_comment": "Operating scale read by verify-p3.py. n_R and n_E are the teaching-campaign example of Engine/00 Overview, and v_R and v_E are illustrative valences. They are campaign inputs and not a deployment scale (Engine/00 Mathematical Foundations section 11.1). contact_cutoff_angstrom is the project cutoff of the Preprocessing contract.",
+  "n_R": 20,
+  "n_E": 10,
+  "v_R": 3,
+  "v_E": 5,
+  "contact_cutoff_angstrom": 4.5
+}

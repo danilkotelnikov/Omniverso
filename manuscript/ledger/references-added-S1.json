@@ -1,0 +1,20 @@
+[
+  {
+    "key": "anderson1982reverse",
+    "type": "journal-article",
+    "title": "Reverse-time diffusion equation models",
+    "authors": [
+      {"family": "Anderson", "given": "Brian D.O."}
+    ],
+    "year": 1982,
+    "container": "Stochastic Processes and their Applications",
+    "volume": "12(3)",
+    "pages": "313-326",
+    "doi": "10.1016/0304-4149(82)90051-5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/0304-4149(82)90051-5",
+    "resolver": "Crossref API (api.crossref.org/works/10.1016/0304-4149(82)90051-5)",
+    "resolved_title": "Reverse-time diffusion equation models",
+    "resolved_on": "2026-10-12"
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "key": "ramon2025prediction",
+    "type": "journal-article",
+    "title": "Prediction of protein biophysical traits from limited data: a case study on nanobody thermostability through NanoMelt",
+    "authors": [
+      {"family": "Ramon", "given": "Aubin"},
+      {"family": "Ni", "given": "Mingyang"},
+      {"family": "Predeina", "given": "Olga"},
+      {"family": "Gaffey", "given": "Rebecca"},
+      {"family": "Kunz", "given": "Patrick"},
+      {"family": "Onuoha", "given": "Shimobi"},
+      {"family": "Sormanni", "given": "Pietro"}
+    ],
+    "year": 2025,
+    "container": "mAbs",
+    "volume": "17",
+    "pages": "2442750",
+    "doi": "10.1080/19420862.2024.2442750",
+    "arxiv": "",
+    "url": "https://doi.org/10.1080/19420862.2024.2442750",
+    "resolver": "pubmed (PMID 39772905)",
+    "resolved_title": "Prediction of protein biophysical traits from limited data: a case study on nanobody thermostability through NanoMelt.",
+    "resolved_on": "2026-10-12"
+  },
+  {
+    "key": "alvarez2024tempro",
+    "type": "journal-article",
+    "title": "TEMPRO: nanobody melting temperature estimation model using protein embeddings",
+    "authors": [
+      {"family": "Alvarez", "given": "Jerome Anthony E."},
+      {"family": "Dean", "given": "Scott N."}
+    ],
+    "year": 2024,
+    "container": "Scientific Reports",
+    "volume": "14",
+    "pages": "19074",
+    "doi": "10.1038/s41598-024-70101-6",
+    "arxiv": "",
+    "url": "https://doi.org/10.1038/s41598-024-70101-6",
+    "resolver": "pubmed (PMID 39154093)",
+    "resolved_title": "TEMPRO: nanobody melting temperature estimation model using protein embeddings.",
+    "resolved_on": "2026-10-12"
+  }
+]

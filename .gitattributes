@@ -1,16 +1,2 @@
-# Line endings: text files are LF in the repository and in the working tree on every
-# platform, so recorded digests (computed over LF bytes) hold on Windows checkouts too.
-* text=auto eol=lf
-# Binary and byte-exact files: no end-of-line conversion, no textual diff or merge.
-*.docx binary
-*.xlsx binary
-*.pdf binary
-*.png binary
-*.jpg binary
-*.zip binary
-*.gz binary
-*.olean binary
-*.ilean binary
-# Text-like but digest-bound: never convert, still diffable.
-*.hash -text
-*.trace -text
+# Preserve exact snapshot bytes so Git and archive checksums agree.
+* -text

@@ -1,0 +1,26 @@
+[
+  {
+    "key": "meng2021sdedit",
+    "type": "preprint",
+    "title": "SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations",
+    "authors": [
+      {"family": "Meng", "given": "Chenlin"},
+      {"family": "He", "given": "Yutong"},
+      {"family": "Song", "given": "Yang"},
+      {"family": "Song", "given": "Jiaming"},
+      {"family": "Wu", "given": "Jiajun"},
+      {"family": "Zhu", "given": "Jun-Yan"},
+      {"family": "Ermon", "given": "Stefano"}
+    ],
+    "year": 2021,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "2108.01073",
+    "url": "https://arxiv.org/abs/2108.01073",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=2108.01073); abstract read: SDEdit first adds noise to the input, then denoises the result through the SDE prior",
+    "resolved_title": "SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations",
+    "resolved_on": "2026-10-12"
+  }
+]

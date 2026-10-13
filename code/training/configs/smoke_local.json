@@ -1,0 +1,27 @@
+{
+  "run_id": "cycle1-smoke-local",
+  "model": {
+    "ae_layers": 2, "denoiser_layers": 2, "width": 128, "heads": 4,
+    "latent_width": 8, "pair_width": 32, "cond_width": 32,
+    "time_width": 32, "index_width": 32, "separation_width": 16,
+    "pair_option": "every_layer", "checkpointing": true,
+    "checkpoint_min_length": 12, "latent_penalty": 0.01
+  },
+  "buckets": [
+    {"length": 12, "microbatch": 8, "accumulation": 3},
+    {"length": 16, "microbatch": 6, "accumulation": 4},
+    {"length": 24, "microbatch": 4, "accumulation": 6}
+  ],
+  "global_batch": 48, "bf16": true, "tf32": false,
+  "learning_rate": 0.0001, "warmup_steps": 10,
+  "clip_norm": 1.0, "ema_decay": 0.999, "ema_start": 10,
+  "latent_cache": false, "canonical_encoder_input": true,
+  "rotation": false, "crop": false,
+  "synthetic": true, "synthetic_per_bucket": 16,
+  "manifest": null, "ae_checkpoint": null,
+  "updates": 20, "bucket_schedule": "round_robin", "checkpoint_every": 10,
+  "timing_warmup_per_bucket": 5, "cpu_threads": 1,
+  "cache_reserve_bytes": 268435456,
+  "gpu_limit_bytes": 8589934592, "host_limit_bytes": 103079215104,
+  "max_wall_seconds": 1500
+}

@@ -1,0 +1,286 @@
+[
+  {
+    "key": "paszke2019pytorch",
+    "type": "preprint",
+    "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+    "authors": [
+      {
+        "family": "Paszke",
+        "given": "Adam"
+      },
+      {
+        "family": "Gross",
+        "given": "Sam"
+      },
+      {
+        "family": "Massa",
+        "given": "Francisco"
+      },
+      {
+        "family": "Lerer",
+        "given": "Adam"
+      },
+      {
+        "family": "Bradbury",
+        "given": "James"
+      },
+      {
+        "family": "Chanan",
+        "given": "Gregory"
+      },
+      {
+        "family": "Killeen",
+        "given": "Trevor"
+      },
+      {
+        "family": "Lin",
+        "given": "Zeming"
+      },
+      {
+        "family": "Gimelshein",
+        "given": "Natalia"
+      },
+      {
+        "family": "Antiga",
+        "given": "Luca"
+      },
+      {
+        "family": "Desmaison",
+        "given": "Alban"
+      },
+      {
+        "family": "Köpf",
+        "given": "Andreas"
+      },
+      {
+        "family": "Yang",
+        "given": "Edward"
+      },
+      {
+        "family": "DeVito",
+        "given": "Zach"
+      },
+      {
+        "family": "Raison",
+        "given": "Martin"
+      },
+      {
+        "family": "Tejani",
+        "given": "Alykhan"
+      },
+      {
+        "family": "Chilamkurthy",
+        "given": "Sasank"
+      },
+      {
+        "family": "Steiner",
+        "given": "Benoit"
+      },
+      {
+        "family": "Fang",
+        "given": "Lu"
+      },
+      {
+        "family": "Bai",
+        "given": "Junjie"
+      },
+      {
+        "family": "Chintala",
+        "given": "Soumith"
+      }
+    ],
+    "year": 2019,
+    "container": "arXiv",
+    "volume": null,
+    "pages": null,
+    "doi": null,
+    "arxiv": "1912.01703",
+    "url": "https://arxiv.org/abs/1912.01703",
+    "resolver": "arXiv API (export.arxiv.org/api/query?id_list=1912.01703)",
+    "resolved_title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+    "resolved_on": "2026-10-11"
+  },
+  {
+    "key": "kurtzer2017singularity",
+    "type": "article",
+    "title": "Singularity: Scientific containers for mobility of compute",
+    "authors": [
+      {
+        "family": "Kurtzer",
+        "given": "Gregory M."
+      },
+      {
+        "family": "Sochat",
+        "given": "Vanessa"
+      },
+      {
+        "family": "Bauer",
+        "given": "Michael W."
+      }
+    ],
+    "year": 2017,
+    "container": "PLOS ONE",
+    "volume": "12(5)",
+    "pages": "e0177459",
+    "doi": "10.1371/journal.pone.0177459",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0177459",
+    "resolver": "Crossref (api.crossref.org/works/10.1371/journal.pone.0177459)",
+    "resolved_title": "Singularity: Scientific containers for mobility of compute",
+    "resolved_on": "2026-10-11"
+  },
+  {
+    "key": "harris2020array",
+    "type": "article",
+    "title": "Array programming with NumPy",
+    "authors": [
+      {
+        "family": "Harris",
+        "given": "Charles R."
+      },
+      {
+        "family": "Millman",
+        "given": "K. Jarrod"
+      },
+      {
+        "family": "van der Walt",
+        "given": "Stéfan J."
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Virtanen",
+        "given": "Pauli"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Wieser",
+        "given": "Eric"
+      },
+      {
+        "family": "Taylor",
+        "given": "Julian"
+      },
+      {
+        "family": "Berg",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Kern",
+        "given": "Robert"
+      },
+      {
+        "family": "Picus",
+        "given": "Matti"
+      },
+      {
+        "family": "Hoyer",
+        "given": "Stephan"
+      },
+      {
+        "family": "van Kerkwijk",
+        "given": "Marten H."
+      },
+      {
+        "family": "Brett",
+        "given": "Matthew"
+      },
+      {
+        "family": "Haldane",
+        "given": "Allan"
+      },
+      {
+        "family": "del Río",
+        "given": "Jaime Fernández"
+      },
+      {
+        "family": "Wiebe",
+        "given": "Mark"
+      },
+      {
+        "family": "Peterson",
+        "given": "Pearu"
+      },
+      {
+        "family": "Gérard-Marchant",
+        "given": "Pierre"
+      },
+      {
+        "family": "Sheppard",
+        "given": "Kevin"
+      },
+      {
+        "family": "Reddy",
+        "given": "Tyler"
+      },
+      {
+        "family": "Weckesser",
+        "given": "Warren"
+      },
+      {
+        "family": "Abbasi",
+        "given": "Hameer"
+      },
+      {
+        "family": "Gohlke",
+        "given": "Christoph"
+      },
+      {
+        "family": "Oliphant",
+        "given": "Travis E."
+      }
+    ],
+    "year": 2020,
+    "container": "Nature",
+    "volume": "585",
+    "pages": "357-362",
+    "doi": "10.1038/s41586-020-2649-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41586-020-2649-2",
+    "resolver": "Crossref (api.crossref.org/works/10.1038/s41586-020-2649-2)",
+    "resolved_title": "Array programming with NumPy",
+    "resolved_on": "2026-10-12"
+  },
+  {
+    "key": "sandve2013ten",
+    "type": "article",
+    "title": "Ten Simple Rules for Reproducible Computational Research",
+    "authors": [
+      {
+        "family": "Sandve",
+        "given": "Geir Kjetil"
+      },
+      {
+        "family": "Nekrutenko",
+        "given": "Anton"
+      },
+      {
+        "family": "Taylor",
+        "given": "James"
+      },
+      {
+        "family": "Hovig",
+        "given": "Eivind"
+      }
+    ],
+    "year": 2013,
+    "container": "PLoS Computational Biology",
+    "volume": "9(10)",
+    "pages": "e1003285",
+    "doi": "10.1371/journal.pcbi.1003285",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1003285",
+    "resolver": "Crossref (api.crossref.org/works/10.1371/journal.pcbi.1003285); PubMed PMID 24204232; rule headings read in PMC3812051",
+    "resolved_title": "Ten Simple Rules for Reproducible Computational Research",
+    "resolved_on": "2026-10-12"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "key": "moelder2021sustainable",
+    "type": "article",
+    "title": "Sustainable data analysis with Snakemake",
+    "authors": [
+      {"family": "Mölder", "given": "Felix"},
+      {"family": "Jablonski", "given": "Kim Philipp"},
+      {"family": "Letcher", "given": "Brice"},
+      {"family": "Hall", "given": "Michael B."},
+      {"family": "Tomkins-Tinch", "given": "Christopher H."},
+      {"family": "Sochat", "given": "Vanessa"},
+      {"family": "Forster", "given": "Jan"},
+      {"family": "Lee", "given": "Soohyun"},
+      {"family": "Twardziok", "given": "Sven O."},
+      {"family": "Kanitz", "given": "Alexander"},
+      {"family": "Wilm", "given": "Andreas"},
+      {"family": "Holtgrewe", "given": "Manuel"},
+      {"family": "Rahmann", "given": "Sven"},
+      {"family": "Nahnsen", "given": "Sven"},
+      {"family": "Köster", "given": "Johannes"}
+    ],
+    "year": 2021,
+    "container": "F1000Research",
+    "volume": "10",
+    "pages": "33",
+    "doi": "10.12688/f1000research.29032.2",
+    "arxiv": null,
+    "url": "https://doi.org/10.12688/f1000research.29032.2",
+    "resolver": "Crossref (api.crossref.org/works/10.12688/f1000research.29032.2)",
+    "resolved_title": "Sustainable data analysis with Snakemake",
+    "resolved_on": "2026-10-12"
+  }
+]

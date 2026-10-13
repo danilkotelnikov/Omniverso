@@ -1,0 +1,27 @@
+[
+ {
+  "key": "clopper1934use",
+  "type": "article",
+  "title": "The use of confidence or fiducial limits illustrated in the case of the binomial",
+  "authors": [
+   {"family": "Clopper", "given": "C. J."},
+   {"family": "Pearson", "given": "E. S."}
+  ],
+  "year": 1934,
+  "container": "Biometrika",
+  "volume": "26",
+  "issue": "4",
+  "pages": "404-413",
+  "doi": "10.1093/biomet/26.4.404",
+  "arxiv": null,
+  "pmid": null,
+  "url": "https://doi.org/10.1093/biomet/26.4.404",
+  "resolver": "crossref",
+  "resolved_title": "THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL",
+  "resolved_on": "2026-10-12",
+  "status": "ok",
+  "sources": ["documentation/Benchmarking/03 Falsifier registry.md"],
+  "publisher": null,
+  "note": null
+ }
+]

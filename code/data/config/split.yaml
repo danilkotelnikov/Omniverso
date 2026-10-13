@@ -1,0 +1,62 @@
+# Split configuration, read by stages/01b_split.py and lib/split.py.
+#
+# The temporal cutoff and the four leakage axes restate section 5 of the
+# dataset registry (Data curation and availability, 00 Dataset Registry). The
+# values below are the registered ones.
+schema_version: split/2
+
+# Relative paths are placed under --root (the same root as for 01_data.py).
+paths:
+  manifest_in: manifest.json
+  cache_dir:   cache
+  splits_out:  splits.json
+  status_dir:  status
+
+# T*: the corpus-wide temporal cutoff, by PDB initial deposition date.
+# A record deposited on or after T* is in the temporal holdout (test set);
+# an earlier record is a training record.
+temporal:
+  cutoff: "2025-01-01"
+
+# The four registered leakage axes (registry section 5.1). Each curated record
+# carries one grouping per axis, and the split works on connected components of
+# the union of the four groupings. This package does not run MMseqs2 or
+# Foldseek, so it evaluates none of them exactly. The node run does.
+# local_check names the check of this package that stands in for the axis
+# ("none" when there is none).
+axes:
+  A1:
+    object: antigen sequence
+    rule: MMseqs2 clustering, single-linkage
+    identity_min: 0.40
+    coverage_min: 0.80
+    local_check: none
+  A2:
+    object: antigen structure
+    rule: Foldseek clustering
+    tm_score_min: 0.50
+    coverage_min: 0.80
+    local_check: fold_proxy
+  A3:
+    object: epitope residue set
+    rule: Jaccard over the 4.5 Angstrom contacting-residue set on the antigen, single-linkage
+    jaccard_min: 0.30
+    local_check: none
+  A4:
+    object: CDR-H3, IMGT positions 105 to 117
+    rule: MMseqs2 clustering, single-linkage
+    identity_min: 0.80
+    coverage_min: 0.80
+    local_check: none
+
+# Local checks. The thresholds are planning values of this package, not registry
+# values, and were not re-measured when the package was assembled.
+local_checks:
+  # Positional identity of the concatenated antibody chains. A duplicate guard:
+  # the registry does not use whole-antibody identity as an axis.
+  antibody_identity:
+    threshold: 0.90
+  # Cosine similarity of C-alpha distance histograms (1 Angstrom bins, 0 to 40).
+  # Stands in for axis A2.
+  fold_proxy:
+    threshold: 0.98

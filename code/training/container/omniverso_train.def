@@ -1,0 +1,32 @@
+Bootstrap: docker
+From: {{ BASE_IMAGE }}
+
+%arguments
+    BASE_IMAGE=OWNER_SET_BASE_IMAGE
+
+%post
+    # The person who builds the image supplies a base containing Python 3.11, pip, and NumPy.
+    python3.11 -c 'import sys, numpy; assert sys.version_info[:2] == (3, 11)'
+    python3.11 -m pip install --no-cache-dir torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+    # Full CUDA 12.8 runtime/PTX support requires Linux NVIDIA driver >= 570.26.
+    # The node user verifies the host driver before using --nv. No compatibility override.
+
+%environment
+    # Host must set APPTAINER_CACHEDIR and APPTAINER_TMPDIR before build or exec.
+    export OMNIVERSO_ROOT="${OMNIVERSO_ROOT:?Set storage root before execution}"
+    export OMNIVERSO_ALLOWED_ROOT="$OMNIVERSO_ROOT"
+    export XDG_CACHE_HOME="$OMNIVERSO_ROOT/cache/xdg"
+    export TORCH_HOME="$OMNIVERSO_ROOT/cache/torch"
+    export HF_HOME="$OMNIVERSO_ROOT/cache/hf"
+    export TRITON_CACHE_DIR="$OMNIVERSO_ROOT/cache/triton"
+    export TORCHINDUCTOR_CACHE_DIR="$OMNIVERSO_ROOT/cache/inductor"
+    export CUDA_CACHE_PATH="$OMNIVERSO_ROOT/cache/cuda"
+    export PIP_CACHE_DIR="$OMNIVERSO_ROOT/cache/pip"
+    export TMPDIR="$OMNIVERSO_ROOT/tmp"
+    export APPTAINER_CACHEDIR="${APPTAINER_CACHEDIR:?Required on host}"
+    export APPTAINER_TMPDIR="${APPTAINER_TMPDIR:?Required on host}"
+    export SINGULARITY_CACHEDIR="$OMNIVERSO_ROOT/cache/singularity"
+    export PYTHONPYCACHEPREFIX="$OMNIVERSO_ROOT/cache/pycache"
+
+%runscript
+    exec python3.11 "$@"

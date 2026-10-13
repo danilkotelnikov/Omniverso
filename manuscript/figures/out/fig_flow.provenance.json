@@ -1,0 +1,45 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "fig_flow",
+  "size_mm": [
+    178.0,
+    164.5
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "fig_flow.py",
+  "script_sha256": "44178e3b95534a7308b2dfaa6365c3b22430175ba224613b0b4b42be37b89e5d",
+  "seed": 20261011,
+  "inputs": {
+    "documentation/figures/prompts/fig-05-flow-training.md": "831599a4a0039697000cf7a632ca771111e4bf70563d9303b166506059e1b613",
+    "documentation/figures/prompts/fig-06-decoder.md": "9fa0e54579e3a68bed6e31eec2a128659cf7ec7a29498d52e70b06172bccd7e9",
+    "documentation/Engine/01 Generative Substrate.md": "8a5b44c68b08042659f745c19bd32d074d532de9415f1989c7b90db9ae4eada1",
+    "documentation/Engine/00 Overview.md": "5e85e0cb83dc163fcf096febdb719a53b4e912333fc2112e2129b1656f735ea2",
+    "documentation/Engine/00 Mathematical Foundations.md": "771308d92b02a8eef8fbff8eb7f6e568aa1af0456e69751e494a4df3d71f9244",
+    "documentation/Engine/11 Parameter Lock v2.md": "a6aea35e08901bddcb22f03d353d0d7ed784c8c1c862016170d3b827df7d4863"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "fig_flow.svg",
+      "sha256": "250e86fa4f4f6a96b8e8cf572a83444ebd1cf37009ac6a82ca766a2f423979a5"
+    },
+    "pdf": {
+      "file": "fig_flow.pdf",
+      "sha256": "90b52c29557dddf0ef686b5eeda1d5de5eb5f93dbea5b53e3c2cceb1406517dd"
+    },
+    "png": {
+      "file": "fig_flow.png",
+      "sha256": "af18e3f399d6347a25ca1d107303a363e4cb2e4311cd55a1c72e3cceab0ef82d"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Panel d points are an illustrative uniform random draw (seed recorded). All curves computed from the equations."
+}

@@ -1,0 +1,45 @@
+[
+ {
+  "key": "yao2024proud",
+  "type": "journal-article",
+  "title": "PROUD: PaRetO-gUided diffusion model for multi-objective generation",
+  "authors": [
+   {"family": "Yao", "given": "Yinghua"},
+   {"family": "Pan", "given": "Yuangang"},
+   {"family": "Li", "given": "Jing"},
+   {"family": "Tsang", "given": "Ivor"},
+   {"family": "Yao", "given": "Xin"}
+  ],
+  "year": 2024,
+  "container": "Machine Learning",
+  "volume": "113",
+  "pages": "6511-6538",
+  "doi": "10.1007/s10994-024-06575-2",
+  "arxiv": "2407.04493",
+  "url": "https://doi.org/10.1007/s10994-024-06575-2",
+  "resolver": "crossref (DOI); arXiv abstract page checked for title",
+  "resolved_title": "PROUD: PaRetO-gUided diffusion model for multi-objective generation",
+  "resolved_on": "2026-10-12"
+ },
+ {
+  "key": "rabinowitz2026kukulu",
+  "type": "preprint",
+  "title": "Kukulu: Diffusion-Based Reconstruction of Antibody CDR Loops using a Structure-Aware Joint Embedding Predictive Architecture",
+  "authors": [
+   {"family": "Rabinowitz", "given": "S."},
+   {"family": "Nigam", "given": "P."},
+   {"family": "Santolla", "given": "N."},
+   {"family": "Ford", "given": "C. T."}
+  ],
+  "year": 2026,
+  "container": "bioRxiv",
+  "volume": "",
+  "pages": "",
+  "doi": "10.64898/2026.08.03.742168",
+  "arxiv": "",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.08.03.742168v1",
+  "resolver": "bioRxiv API (get_preprint by DOI)",
+  "resolved_title": "Kukulu: Diffusion-Based Reconstruction of Antibody CDR Loops using a Structure-Aware Joint Embedding Predictive Architecture",
+  "resolved_on": "2026-10-12"
+ }
+]

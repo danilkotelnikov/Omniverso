@@ -1,0 +1,43 @@
+{
+  "schema": "omniverso.figure_provenance.v1",
+  "key": "fig_arch",
+  "size_mm": [
+    178.0,
+    154.0
+  ],
+  "png_dpi": 600,
+  "standard": "Nature and JACS figure guides; manuscript/ledger/FIGURE-STANDARDS.md",
+  "script": "fig_arch.py",
+  "script_sha256": "b39c6fd132fb3364017963f8362729a585ea39056b5302e7738a9dc8ba813ffa",
+  "seed": null,
+  "inputs": {
+    "code/training/models.py": "d16cac38a5f1cdc8f8ac3d59bc14b3103dcca1a0d89b5323820c9dab83399f9c",
+    "code/training/configs/reference_2gpu.json": "4409006ddaf05cb3c86087038294ac53bea8a345ea4dbb8ea41e1273275660d5",
+    "code/training/tests/test_counts.py": "d2baada10d5470dfc3680cea20663f84e88e2ae6fbb233d47c19cee3bf3cfb1a",
+    "documentation/Engine/11 Parameter Lock v2.md": "a6aea35e08901bddcb22f03d353d0d7ed784c8c1c862016170d3b827df7d4863"
+  },
+  "renderer": {
+    "matplotlib": "3.10.8",
+    "python": "3.11.9",
+    "fonts": [
+      "Arial",
+      "DejaVu Sans"
+    ]
+  },
+  "outputs": {
+    "svg": {
+      "file": "fig_arch.svg",
+      "sha256": "69cc37214a4c6aa6c8955c1467d3fc792849402659aca87feff9ecbe898ccc0e"
+    },
+    "pdf": {
+      "file": "fig_arch.pdf",
+      "sha256": "323a4a896f560e58b48258865c3bf3806ce4b005ecd2e5ebf3225b9895f10a34"
+    },
+    "png": {
+      "file": "fig_arch.png",
+      "sha256": "5150656fe7a945511c1b57e3f381c6ab5acd2a71ace8561de2209e53a8826ab2"
+    }
+  },
+  "layout_problems": [],
+  "notes": "Panels d and e: parameter counts computed on the meta device from code/training/models.py; totals asserted equal to Parameter Lock v2. Panels a-c are schematics."
+}
