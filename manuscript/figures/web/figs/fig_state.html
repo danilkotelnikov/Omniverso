@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_state, design E</title></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"></div></div>
+<script>
+// fig_state, design E. Top-down millimetres in this page (t), converted to the kit's bottom-origin y by Y().
+const W = 178, H = 133.4;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Y = (t) => H - t;
+const M = 2.6, X1 = W - M;                       // content margins
+const INK = 'var(--ink)', SUB = 'var(--sub)', ROSE_EDGE = '#C24E6E', MARK = '#444444';
+
+// local helper: centre-aligned label with html (italics for symbols)
+function lab(x, t, html, { fs = 6.2, color = INK, ha = 'left', bold = false } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label'); d.innerHTML = html;
+  const tr = ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
+  d.style.cssText = `left:${x}mm;top:${t}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};transform:${tr}`;
+  f.el.appendChild(d);
+}
+const mod = (x, t, w, h, o) => f.module({ x, y: Y(t + h), w, h, ...o });
+const route = (pts, o) => f.route(pts.map(([x, t]) => [x, Y(t)]), o);
+
+// ------------------------------------------------------------------ a  masks
+f.letter('a', 0.4, Y(0.4));
+const REGIONS = [['FR1', 26], ['CDR1', 12], ['FR2', 17], ['CDR2', 10], ['FR3', 39], ['CDR3', 15], ['FR4', 11]];
+const N_M = 130;
+const START = {}; let acc = 0;
+REGIONS.forEach(([n, k]) => { START[n] = acc; acc += k; });
+const E_RUNS = [[START.CDR1 + 3, 5], [START.CDR2 + 2, 5], [START.CDR3 - 2, 10]];
+const D_RUNS = [[START.CDR1 + 4, 2], [START.CDR2 + 4, 2], [START.CDR3, 8]];
+const cells = (runs) => new Set(runs.flatMap(([s, n]) => Array.from({ length: n }, (_, i) => s + i)));
+console.assert(acc === N_M && cells(E_RUNS).size === 20 && cells(D_RUNS).size === 12);
+const X0 = 46.0, u = (X1 - X0) / N_M;
+const t_s = 9.4, h_s = 6.0;
+REGIONS.forEach(([n, k]) => {
+  const x = X0 + START[n] * u, w = k * u - 0.3;
+  const cdr = n.startsWith('CDR');
+  mod(x, t_s, w, h_s, { title: '', sub: [], fam: cdr ? 'rose' : 'grey' });
+  if (cdr) lab(x + k * u / 2, t_s - 2.5, n, { color: ROSE_EDGE, ha: 'center' });
+});
+lab(X0 + (START.FR3 + 39 / 2) * u, t_s + h_s / 2, 'framework', { color: SUB, ha: 'center' });
+
+const rows = [
+  ['<i>m</i> assembled residues: 130', [[0, N_M]], 'indigo'],
+  ['<i>e</i> transported residues: 20', E_RUNS, 'full'],
+  ['<i>d</i> sequence-design residues: 12', D_RUNS, 'full'],
+];
+const t_r = 19.6, h_r = 4.6, pitch = 7.2;
+rows.forEach(([txt, runs, fam], i) => {
+  const t0 = t_r + i * pitch;
+  lab(M, t0 + h_r / 2, txt);
+  mod(X0, t0, X1 - X0, h_r, { title: '', sub: [], fam });
+  if (fam === 'full') runs.forEach(([s, n]) => f.tensor({ x: X0 + s * u, y: Y(t0 + h_r), w: n * u, h: h_r, stripes: [MARK] }));
+});
+const t_rel = t_r + 2 * pitch + h_r + 4.6;
+f.tex(M, Y(t_rel), 'd \\preceq e \\preceq m', { fs: 7.5 });
+f.legend(66, Y(t_rel), [['indigo', 'base model'], ['full', 'full system', true]], 30);
+lab(X1, t_rel, 'padding lies outside <i>m</i>', { ha: 'right' });
+
+// ------------------------------------------------------------------ b  pipeline
+const tb = 52.0;
+f.letter('b', 0.4, Y(tb));
+const g = 11.0, w = (X1 - M - 3 * g) / 4, hb = 6.2;
+const cx = [0, 1, 2, 3].map((k) => M + k * (w + g));
+const t_b1 = tb + 3.2, t_c1 = t_b1 + hb + 2.6, h_c = 26.5;           // row 1: band, tiles
+const t_b2 = t_c1 + h_c + 6.8, t_c2 = t_b2 + hb + 2.6;              // row 2
+f.band({ x: cx[1], y: Y(t_b1 + hb), w: X1 - cx[1], h: hb, text: 'Full system', fam: 'full', dashed: true });
+f.band({ x: cx[0], y: Y(t_b2 + hb), w: cx[2] + w - cx[0], h: hb, text: 'Full system', fam: 'full', dashed: true });
+f.band({ x: cx[3], y: Y(t_b2 + hb), w: w, h: hb, text: 'Base model', fam: 'indigo' });
+
+const row1 = [
+  { title: 'Number + QC', sub: ['IMGT numbering, structure QC'], icon: 'list-numbers' },
+  { title: 'Contacts', sub: ['4.5 Å antibody–antigen rule'], icon: 'circles-relation' },
+  { title: 'Leakage groups', sub: ['A1 antigen sequence', 'A2 antigen structure', 'A3 contact-set overlap', 'A4 CDR-H3 sequence'], icon: 'layers-intersect' },
+];
+const row2 = [
+  { title: 'Temporal holdout', sub: ['deposited on or after', 'T* = 2025-01-01'], icon: 'calendar-event', fam: 'full' },
+  { title: 'Freeze splits', sub: ['split list, hashed'], icon: 'snowflake', fam: 'full' },
+  { title: 'Pack shards', sub: ['packed shards + manifest'], icon: 'package', fam: 'full' },
+  { title: 'Shard reader', sub: ['checks hashes, shapes, types'], icon: 'file-check', fam: 'indigo' },
+];
+row1.forEach((o, i) => mod(cx[i + 1], t_c1, w, h_c, { ...o, fam: 'full', layout: 'tile' }));
+row2.forEach((o, i) => mod(cx[i], t_c2, w, h_c, { ...o, layout: 'tile' }));
+// source bytes: no box, no status (plain text in the original); same layout as the tiles, border and fill removed
+const sc = cx[0] + w / 2, sm = t_c1 + h_c / 2;
+mod(cx[0], t_c1, w, h_c, { title: 'Source bytes', sub: ['admitted at D0:', 'checksum, licence'], icon: 'database-import', fam: 'grey', layout: 'tile', gid: 'stub' });
+Object.assign(document.getElementById('stub').style, { background: 'transparent', borderColor: 'transparent' });
+route([[sc + 11.5, sm], [cx[1], sm]]);
+// arrows inside each row (dashed: full system)
+[[1, 2], [2, 3]].forEach(([a, b]) => route([[cx[a] + w, t_c1 + h_c / 2], [cx[b], t_c1 + h_c / 2]], { dashed: true }));
+[[0, 1], [1, 2]].forEach(([a, b]) => route([[cx[a] + w, t_c2 + h_c / 2], [cx[b], t_c2 + h_c / 2]], { dashed: true }));
+route([[cx[2] + w, t_c2 + h_c / 2], [cx[3], t_c2 + h_c / 2]], { dashed: true });
+// return route: Leakage groups (row 1, last) to Temporal holdout (row 2, first), around the left margin
+const yr = (t_c1 + h_c + t_b2) / 2;
+route([[cx[3] + w / 2, t_c1 + h_c], [cx[3] + w / 2, yr], [1.1, yr], [1.1, t_c2 + h_c / 2], [cx[0], t_c2 + h_c / 2]], { dashed: true });
+</script></body></html>

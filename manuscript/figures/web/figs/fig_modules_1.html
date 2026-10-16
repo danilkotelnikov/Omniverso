@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Conditioning, Interface-JEPA and guided steps, design E</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_modules_1.svg--></div></div>
+<script>
+// Millimetres, t is measured downwards from the top edge (the kit itself is bottom-up).
+const W = 178, H = 160.737;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Y = t => H - t;
+const mod = (x, t, w, h, o) => f.module({ x, y: Y(t + h), w, h, ...o, dashed: o.dashed ?? (o.fam === 'full') });  // full-system boxes are dashed
+const rt = (pts, o) => f.route(pts.map(([x, t]) => [x, Y(t)]), o);
+const lab = (x, t, s, o) => f.label(x, Y(t), s, o);
+const band = (x, t, w, text, fam, dashed) => f.band({ x, y: Y(t + 5.2), w, h: 5.2, text, fam, dashed });
+const grp = (x, t, w, h) => f.group({ x, y: Y(t + h), w, h });
+const IND = 'var(--ink)';
+const gate = (cx, t, r = 3.2) => {
+  const d = document.createElement('div');
+  d.className = 'fam-full'; d.id = f.id('gate');
+  d.style.cssText = `position:absolute;left:${cx - r}mm;top:${t - r}mm;width:${2 * r}mm;height:${2 * r}mm;border-radius:50%;border-width:.6pt;border-style:dashed;display:flex;align-items:center;justify-content:center`;
+  d.innerHTML = '<i style="display:block;width:1.9mm;height:1.9mm;border-radius:50%;background:#555"></i>';
+  f.el.appendChild(d);
+};
+const dotAt = (cx, t, r) => {
+  const d = document.createElement('div');
+  d.id = f.id('weight');
+  d.style.cssText = `position:absolute;left:${cx - r}mm;top:${t - r}mm;width:${2 * r}mm;height:${2 * r}mm;border-radius:50%;background:#555`;
+  f.el.appendChild(d);
+};
+const full = { fam: 'full', layout: 'plain' };
+
+// ============================================================ a: contact-plan antigen conditioning
+const oa = 0, tmA = oa + 27.65;
+f.letter('a', 2.5, Y(oa + 0.3));
+band(39.5, oa + 4.2, 92.5, 'Full system', 'full', true);
+band(141.5, oa + 4.2, 34, 'Base model', 'indigo');
+lab(16.5, oa + 39.9, 'Antigen structure', { bold: true, ha: 'center', fs: 6.8, color: IND });
+lab(16.5, oa + 42.9, '+ requested epitope', { ha: 'center', fs: 6.2 });
+mod(39.5, tmA - 7.5, 26, 15, { title: ['Residue', 'encoder'], icon: 'transform', ...full });
+grp(75, oa + 12.4, 41, 30.5);
+mod(77.5, oa + 14.9, 36, 11.5, { title: 'Predicted contact plan', sub: ['soft, antibody to epitope'], fam: 'full' });
+mod(77.5, oa + 28.9, 36, 11.5, { title: 'Epitope chemistry', sub: ['charge, polarity, geometry'], fam: 'full' });
+gate(128.8, tmA);
+lab(128.8, tmA - 6.0, 'gate', { ha: 'center', color: IND });
+mod(141.5, tmA - 7.5, 34, 15, { title: ['Base-model', 'generator'], icon: 'wave-sine', fam: 'base', layout: 'plain' });
+lab(158.5, tmA + 12.0, 'No global antigen\nembedding route.', { ha: 'center', fs: 6.2 });
+rt([[30.8, tmA], [39.5, tmA]]);
+rt([[65.5, tmA], [70.25, tmA]], { dashed: true, head: false });
+rt([[70.25, oa + 20.65], [70.25, oa + 34.65]], { dashed: true, head: false });
+rt([[70.25, oa + 20.65], [77.5, oa + 20.65]], { dashed: true });
+rt([[70.25, oa + 34.65], [77.5, oa + 34.65]], { dashed: true });
+rt([[113.5, oa + 20.65], [120.5, oa + 20.65]], { dashed: true, head: false });
+rt([[113.5, oa + 34.65], [120.5, oa + 34.65]], { dashed: true, head: false });
+rt([[120.5, oa + 20.65], [120.5, oa + 34.65]], { dashed: true, head: false });
+rt([[120.5, tmA], [125.6, tmA]], { dashed: true });
+rt([[132.0, tmA], [141.5, tmA]]);
+f.dot(70.25, Y(tmA)); f.dot(120.5, Y(tmA));
+
+// ============================================================ b: Interface-JEPA predicts masked latents
+const ob = 51.5, tmB = ob + 19.9;     // centre line of row 1
+f.letter('b', 2.5, Y(ob + 0.3));
+band(3, ob + 4.2, 172.5, 'Full system', 'full', true);
+lab(16.5, tmB + 8.6, 'Visible interface', { bold: true, ha: 'center', fs: 6.8, color: IND });
+lab(16.5, tmB + 11.6, 'context', { bold: true, ha: 'center', fs: 6.8, color: IND });
+const xE = 46.7, xP = 88.4, xC = 132;
+mod(xE, tmB - 7.5, 25, 15, { title: ['Online', 'encoder'], icon: 'transform', ...full });
+mod(xP, tmB - 7.5, 27, 15, { title: 'Predictor', sub: ['masked units'], icon: 'crystal-ball', ...full });
+mod(xC, tmB - 7.5, 43.5, 15, { title: 'Compare in latent space', sub: ['predicted vs target latent'], icon: 'arrows-diff', ...full });
+rt([[27.5, tmB], [xE, tmB]]);
+rt([[xE + 25, tmB], [xP, tmB]], { dashed: true });
+rt([[xP + 27, tmB], [xC, tmB]], { dashed: true });
+// four heads under the online encoder
+const gT = ob + 38, busT = gT - 3, hT = gT + 2.5, hH = 11.5;
+grp(3, gT, 85, hH + 5);
+const heads = [['Contact', 14], ['Complex', 14], ['Comparative', 'maturation', 19.5], ['Generic', 'polyspecificity', 25]];
+let hx = 5.5; const hc = [];
+heads.forEach(h => {
+  const w = h[h.length - 1], tt = h.slice(0, -1);
+  mod(hx, hT, w, hH, { title: tt, fam: 'full' });
+  hc.push(hx + w / 2); hx += w + 2.5;
+});
+const xe = xE + 12.5;
+rt([[xe, tmB + 7.5], [xe, busT]], { dashed: true, head: false });
+rt([[hc[0], busT], [hc[3], busT]], { dashed: true, head: false });
+hc.forEach(c => rt([[c, busT], [c, hT]], { dashed: true }));
+f.dot(xe, Y(busT));
+lab(3, gT + hH + 5 + 3.2, 'Pair binding and affinity: separate assay heads', { fs: 6.2 });
+// masked native target
+const tmT = hT + hH / 2;
+lab(122, tmT + 7.6, 'masked native', { bold: true, ha: 'center', fs: 6.8, color: IND });
+lab(122, tmT + 10.6, 'target', { bold: true, ha: 'center', fs: 6.8, color: IND });
+mod(145.5, tmT - 7.5, 30, 15, { title: 'Target encoder', sub: ['moving average,', 'no gradient'], icon: 'transform', ...full });
+rt([[132.0, tmT], [145.5, tmT]]);
+rt([[160.5, tmT - 7.5], [160.5, tmB + 7.5]], { dashed: true });
+lab(143.8, tmT + 13, 'masked units', { fs: 5.8, color: IND });
+
+// ============================================================ c: guided steps and particle resampling
+const oc = 118.0, rtC = oc + 12.4, hC = 20, tmC = rtC + hC / 2;
+f.letter('c', 2.5, Y(oc + 0.3));
+const cw = [22, 24, 26, 23, 26], cg = (172.5 - 121 - 4.5) / 4;
+const cx = []; { let x = 3; cw.forEach(w => { cx.push(x); x += w + cg; }); }
+band(cx[0], oc + 4.2, cw[0], 'Base model', 'indigo');
+band(cx[1], oc + 4.2, 175.5 - cx[1], 'Full system', 'full', true);
+const tile = (i, o) => mod(cx[i], rtC, cw[i], hC, { layout: 'tile', ...o });
+tile(0, { title: ['Base-model', 'generator'], sub: ['state at time <i>u</i>'], icon: 'wave-sine', fam: 'base' });
+tile(1, { title: ['Clean-endpoint', 'estimate'], icon: 'flag-check', fam: 'full' });
+tile(2, { title: 'Utility gradient', sub: ['on the estimate'], icon: 'trending-up', fam: 'full' });
+tile(3, { title: 'Metric + MGDA', sub: ['common direction,', 'trust-radius cap'], icon: 'arrows-join-2', fam: 'full' });
+tile(4, { title: ['Weighted', 'particles'], fam: 'full' });
+for (let i = 0; i < 4; i++) rt([[cx[i] + cw[i], tmC], [cx[i + 1], tmC]], { dashed: i >= 1 });
+[1.4, 0.45, 0.95, 0.4, 1.15, 0.55].forEach((r, k) => dotAt(cx[4] + 4.3 + k * (cw[4] - 8.6) / 5, rtC + hC - 2.6, r));
+const xr = cx[4] + cw[4];
+rt([[xr, tmC + 3.4], [xr + 4.2, tmC + 3.4], [xr + 4.2, tmC - 3.4], [xr, tmC - 3.4]], { dashed: true });
+lab(cx[4] + cw[4] / 2, rtC + hC + 5.0, 'resample when a few\nweights dominate', { ha: 'center', fs: 6.2 });
+</script></body></html>

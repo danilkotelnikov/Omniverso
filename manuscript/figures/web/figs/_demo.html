@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kit demo: plot layer, equations, letters</title></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/_demo.svg--></div></div>
+<script>
+const f = new Fig(document.getElementById('fig'), 120, 60);
+f.letter('a', 1, 59, 'computer');
+f.letter('b', 62, 59, 'flask');
+f.module({ x: 3, y: 30, w: 52, h: 20, title: 'Block-normalised loss', sub: ['each term is a mean squared error'], fam: 'base', layout: 'plain', icon: 'wave-sine' });
+f.tex(5, 22, 'L_{\\mathrm{block}}=\\lambda_x\\|r_x\\|^2/d_x+\\lambda_z\\|r_z\\|^2/(8n_e)', { fs: 7 });
+f.chip({ x: 5, y: 10, w: 14, h: 5, text: '30/60', fam: 'indigo' });
+f.pictogram('database', 24, 9.5, 6);
+</script>
+</body></html>

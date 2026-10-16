@@ -1,0 +1,183 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_arch, block pipeline in palette G</title></head><body>
+<style>
+/* local type ladder (kit still on the old ladder): letters 9, titles 7.5, labels 7, floor 6.5 */
+.fig .letter b{font-size:9pt}
+.fig .group .gt{font-size:7.5pt;font-weight:700;color:var(--ink);top:-1.9mm}
+.fig .stage i{font-style:normal;font-weight:400;font-size:6.55pt}
+.fig .pill{line-height:1.22}
+.fig .pill em{font-size:6.55pt}
+</style>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_arch_h.svg--></div></div>
+<script>
+// fig_arch_h: the base model as a block pipeline in the grammar of Fig. 8 of NanoDeNovo (stage strips, indigo tool blocks with white names,
+// pale data pills with real sizes, labelled arrows, numbered steps). Two stage rows (autoencoder, denoiser) and one enlarged Sequence block.
+// Real data: PDB 1MEL chain A (VHH). Pictures: struct/out_G anat__vhh (deposited reference) and series__t1 (toy interpolation, t_x = 0.4375);
+// tile: plots/fig_arch_h.py (C-alpha distances of the same toy frame). The base model is unconditional: no antigen anywhere. No Omniverso output is shown.
+const W = 178, H = 163;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#0A0A0A', HAIR = '#777777';
+const art = (name) => window.ART[name];
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o });
+const rt = (pts, o = {}) => f.route(pts.map(([x, t]) => [x, Tp(t)]), o);
+const tool = (x, t, w, h, title, sub, o = {}) => f.tool({ x, y: Tp(t + h), w, h, title, sub, fam: 'indigo', ...o });
+const pill = (x, t, w, h, text, sub, fam) => f.pill({ x, y: Tp(t + h), w, h, text, sub, fam });
+const badge = (x, t, n) => f.badge({ x, y: Tp(t), n, fam: 'grey' });
+function strip(x, t, w, h, name, sub) {                    // stage strip, two lines: name bold, parameter count plain
+  f.stage({ x, y: Tp(t + h), w, h, text: '', fam: 'indigo' });
+  const s = f.el.lastElementChild.querySelector('span');
+  s.style.textAlign = 'center';
+  s.innerHTML = `${name}<br><i>${sub}</i>`;
+}
+const GL = 1.5, GR = 176.5, SX = 1.5, SW = 6.4;             // margins, stage strip column
+const COORD = 'palepink', LAT = 'palemint', PAIR = 'palelilac', NEU = 'grey';   // data pills: coordinates, latent, pair, neutral
+
+// ================================================================ a: the autoencoder
+f.letter('a', GL, Tp(2.0));
+strip(SX, 5.4, SW, 36.6, 'Autoencoder', '255,873,676 parameters');
+const YM = 22.5;                                           // main flow line of the row
+const JL = 35.3;                                           // left join: the numbers of the reference go to all three pills
+// deposited reference (not model output, no arrow leaves the model towards it)
+{ const w = 20.5, h = w / art('anat__vhh').ar, t = 10;
+  f.image({ x: 10.2, y: Tp(t + h), w, name: 'anat__vhh' });
+  f.note({ x: 9.0, y: Tp(t + h + 1.6), w: 23, text: 'Deposited reference: 1MEL', fs: 7, ha: 'center' });
+  rt([[31.3, YM], [JL, YM]], { head: false }); }
+// input packet: three pills, 169 numbers per residue
+const PX = 38, PW = 23.5, PH = 6.4, PG = 1.4;
+const pt1 = YM - PH * 1.5 - PG, pt2 = YM - PH / 2, pt3 = YM + PH / 2 + PG;
+pill(PX, pt1, PW, PH, 'Atom positions', '111', COORD);
+pill(PX, pt2, PW, PH, 'Atom mask', '37', NEU);
+pill(PX, pt3, PW, PH, 'Residue type', '21', NEU);
+R(PX + PW / 2, pt3 + PH + 3.2, '169 per residue', { ha: 'center' });
+badge(PX + 0.5, pt1 + 0.4, 1);
+rt([[JL, pt1 + PH / 2], [JL, pt3 + PH / 2]], { head: false });
+[pt1, pt2, pt3].forEach((t) => rt([[JL, t + PH / 2], [PX - 0.3, t + PH / 2]]));
+// join, encoder, latent, decoder
+const JX = 63.3;
+[pt1, pt2, pt3].forEach((t) => rt([[PX + PW, t + PH / 2], [JX, t + PH / 2]], { head: false }));
+rt([[JX, pt1 + PH / 2], [JX, pt3 + PH / 2]], { head: false });
+const EX = 69.3, TW = 24, TH = 14, TT = YM - TH / 2;
+rt([[JX, YM], [EX - 0.3, YM]]);
+tool(EX, TT, TW, TH, 'Encoder', 'compresses<br>all residues', { repeat: 12 });
+badge(EX + 0.3, TT + 0.3, 2);
+const LX = 101.3, LW = 16;
+rt([[EX + TW + 2.6, YM], [LX - 0.3, YM]]);
+pill(LX, YM - 4, LW, 8, 'Latent', '8 / residue', LAT);
+const DX = 123.3;
+rt([[LX + LW, YM], [DX - 0.3, YM]]);
+tool(DX, TT, TW, TH, 'Decoder', 'rebuilds<br>all residues', { repeat: 12 });
+badge(DX + 0.3, TT + 0.3, 3);
+// bypass: the three C-alpha numbers skip the encoder
+rt([[PX + PW / 2, pt1], [PX + PW / 2, 7.2], [DX + TW / 2, 7.2], [DX + TW / 2, TT - 0.3]]);
+R((PX + PW / 2 + DX + TW / 2) / 2, 4.2, '3 coordinates kept', { ha: 'center' });
+// outputs
+const JX2 = 152.2, OX = 154.5, OW = GR - OX, OPH = 7.2;
+const o1 = YM - OPH / 2 - 1.2, o2 = YM + OPH / 2 + 1.2;
+rt([[DX + TW + 2.6, YM], [JX2, YM]], { head: false });
+rt([[JX2, o1], [JX2, o2]], { head: false });
+rt([[JX2, o1], [OX - 0.3, o1]]);
+rt([[JX2, o2], [OX - 0.3, o2]]);
+pill(OX, o1 - OPH / 2, OW, OPH, 'Atom positions', '111', COORD);
+pill(OX, o2 - OPH / 2, OW, OPH, 'Residue scores', '21', NEU);
+
+// ================================================================ b: the denoiser
+const B0 = 44.5;
+f.letter('b', GL, Tp(B0 + 0.6));
+strip(SX, B0 + 4.4, SW, 56.3, 'Denoiser', '153,102,091 parameters');
+const CAX = 9.5, CAW = 21, CBX = 36, CBW = 23.5;            // source column, tool column
+// lane 1: toy frame -> noisy state (a split pill: 3 coordinate numbers, 8 latent numbers)
+const rw = 20.5, rh = rw / art('series__t1').ar, rT = B0 + 1.5;
+f.image({ x: CAX + 0.25, y: Tp(rT + rh), w: rw, name: 'series__t1' });
+const L1 = rT + rh / 2;                                    // lane 1 centre
+f.note({ x: CAX - 1, y: Tp(rT + rh + 0.8), w: CAW + 2, text: 'Noised 1MEL', fs: 7, ha: 'center' });
+rt([[CAX + CAW + 0.3, L1], [CBX - 0.3, L1]]);
+{ const h = 7.6, wa = CBW * 3 / 11, t = L1 - h / 2;
+  pill(CBX, t, wa, h, '', '', COORD); f.el.lastElementChild.style.borderRadius = '3mm 0 0 3mm';
+  pill(CBX + wa, t, CBW - wa, h, '', '', LAT); f.el.lastElementChild.style.borderRadius = '0 3mm 3mm 0';
+  R(CBX + wa / 2, L1, '3', { ha: 'center' });
+  R(CBX + wa + (CBW - wa) / 2, L1, '8', { ha: 'center' });
+  R(CBX, t - 4.0, `Noisy state,
+11 per residue`, { ha: 'left' });
+  badge(CBX + 0.5, t + 0.4, 4); }
+// lane 2: distance tile (plots/fig_arch_h.py) -> pair builder
+const TL = { x: 13.5, t: 75.5, s: 13 };
+const L2 = TL.t + TL.s / 2;
+rt([[CAX + CAW / 2, rT + rh + 4.2], [CAX + CAW / 2, TL.t - 0.4]]);
+R(CAX + CAW / 2, TL.t + TL.s + 2.6, 'C-alpha distances', { ha: 'center' });
+rt([[TL.x + TL.s + 0.3, L2], [CBX - 0.3, L2]]);
+tool(CBX, L2 - 6, CBW, 12, 'Pair builder', 'distances, offsets,<br>chain');
+badge(CBX + 0.3, L2 - 6 + 0.3, 5);
+// lane 3: block times -> time condition
+const L3 = 97.6;
+pill(CAX, L3 - 3.8, CAW, 7.6, 'Block times', `${MS('t_x', 8.4)}, ${MS('t_z', 8.4)}`, NEU);
+rt([[CAX + CAW + 0.3, L3], [CBX - 0.3, L3]]);
+tool(CBX, L3 - 4.5, CBW, 9, 'Time condition', '');
+badge(CBX + 0.3, L3 - 4.5 + 0.3, 6);
+// the tall repeated block, three lanes enter it
+const QX = 86, QT = 48.5, QH = 54.5, QW = 24;
+const QM = QT + QH / 2;
+[[L1, 'projected to 768'], [L2, 'pair features, 256'], [L3, 'condition, 256']].forEach(([y, s]) => {
+  rt([[CBX + CBW, y], [QX - 0.3, y]]);
+  R((CBX + CBW + QX) / 2, y - 2.4, s, { ha: 'center' });
+});
+tool(QX, QT, QW, QH, 'Sequence block', '', { repeat: 14 });
+badge(QX + 0.3, QT + 0.3, 7);
+// heads and outputs, fanned out to the first and last lane
+const HX = 119, HW = 23, HH = 14;
+rt([[QX + QW + 2.6, QM], [HX - 0.3, QM]]);
+tool(HX, QM - HH / 2, HW, HH, 'Velocity heads', 'predict how<br>to move');
+badge(HX + 0.3, QM - HH / 2 + 0.3, 8);
+const JX3 = 145.2, VX = 147.7, VW = GR - VX, VH = 8, v1 = L1, v2 = L3 - 4;
+rt([[HX + HW, QM], [JX3, QM]], { head: false });
+rt([[JX3, v1], [JX3, v2]], { head: false });
+rt([[JX3, v1], [VX - 0.3, v1]]);
+rt([[JX3, v2], [VX - 0.3, v2]]);
+pill(VX, v1 - VH / 2, VW, VH, 'Coordinate velocity', '3', COORD);
+pill(VX, v2 - VH / 2, VW, VH, 'Latent velocity', '8', LAT);
+
+// ================================================================ c: one Sequence block, enlarged
+const F0 = 110.5, FH = 47;
+f.letter('c', GL, Tp(F0 - 3.9));
+rt([[QX + 0.2, QT + QH + 0.4], [76, F0 - 0.2]], { head: false, color: HAIR, dashed: true });
+rt([[QX + QW + 2.2, QT + QH + 0.4], [124, F0 - 0.2]], { head: false, color: HAIR, dashed: true });
+f.group({ x: GL, y: Tp(F0 + FH), w: GR - GL, h: FH, title: 'One Sequence block, enlarged (pair update not drawn)' });
+const S1 = F0 + 8.5, S2 = F0 + 24, S3 = F0 + 39;            // stream lane, tool lane, modulation lane
+const IX = 8, IW = 21, OXZ = 151, OWZ = GR - 3.5 - OXZ;
+pill(IX, S1 - 3.8, IW, 7.6, 'Hidden stream', '768', NEU);
+pill(OXZ, S1 - 3.8, OWZ, 7.6, 'Updated stream', '', NEU);
+pill(IX, S2 - 3.8, IW, 7.6, 'Pair features', '256', PAIR);
+pill(IX, S3 - 3.8, IW, 7.6, 'Condition', '256', NEU);
+const AX = 44, AW = 48, FX = 100, FW = 46, DA = 50, UA = 88, DF = 106, UF = 140;
+tool(AX, S2 - 5.5, AW, 11, 'Attention', 'residues read each other');
+tool(FX, S2 - 5.5, FW, 11, 'Gated feed-forward', '');
+tool(56, S3 - 4.5, 76, 9, 'Modulation', 'shift, scale, gate');
+// stream line with the two residual additions
+rt([[IX + IW + 0.3, S1], [UA - 1.9, S1]], { head: false });
+f.dot(DA, Tp(S1));
+f.plus(UA, Tp(S1), 1.9);
+rt([[UA + 1.9, S1], [UF - 1.9, S1]], { head: false });
+f.dot(DF, Tp(S1));
+f.plus(UF, Tp(S1), 1.9);
+rt([[UF + 1.9, S1], [OXZ - 0.3, S1]]);
+rt([[DA, S1], [DA, S2 - 5.5 - 0.3]]);
+rt([[UA, S2 - 5.5], [UA, S1 + 1.9 + 0.3]]);
+rt([[DF, S1], [DF, S2 - 5.5 - 0.3]]);
+rt([[UF, S2 - 5.5], [UF, S1 + 1.9 + 0.3]]);
+// side inputs: pair bias into attention, condition into modulation, modulation into both halves
+rt([[IX + IW + 0.3, S2], [AX - 0.3, S2]]);
+R((IX + IW + AX) / 2, S2 - 2.4, 'pair bias', { ha: 'center' });
+rt([[IX + IW + 0.3, S3], [55.7, S3]]);
+rt([[64, S3 - 4.5], [64, S2 + 5.5 + 0.3]]);
+rt([[120, S3 - 4.5], [120, S2 + 5.5 + 0.3]]);
+
+
+// link from a to b and the sampling note (blind-reader fixes): the 8 latent numbers of a structure, with noise, form the latent part of the noisy state
+rt([[LX + LW / 2, YM + 4], [LX + LW / 2, 43.4], [57.6, 43.4], [57.6, L1 - 3.8 - 0.3]], { color: HAIR, dashed: true });
+f.note({ x: LX + LW / 2 + 2.2, y: Tp(33.4), w: 40, text: 'training: frozen encoder latent<br>of a structure, mixed with noise', fs: 7, color: INK });
+// colour key of the pills
+f.legend(84, Tp(160.4), [['palepink', 'atom positions'], ['palemint', 'latent'], ['palelilac', 'pair'], ['grey', 'other data']], 22);
+
+// ================================================================ note
+R(GL, 160.4, 'Unconditional base model.', { fs: 6.55 });
+</script></body></html>

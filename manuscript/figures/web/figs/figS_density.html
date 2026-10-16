@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>figS_density, design E</title>
+<style>
+/* local fixes: KaTeX main size = the font size given to the label (kit default is 1.21 em), indices at 87.5 percent (kit.css targets .sizing, KaTeX 0.16 writes .katex-sizing) */
+.fig .card{padding:.9mm 2.2mm}
+.fig .katex{font-size:1em}
+.fig .katex .katex-sizing.reset-size6.size3{font-size:.875em}
+</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_density.svg--></div></div>
+<script>
+// Page of figS_density (design E). Plots: plots/figS_density.svg (py -3 -B manuscript/figures/web/plots/figS_density.py). Strings and numbers from alt/src/figS_density.py.
+const R = String.raw;
+const W = 178, H = 116.2, R2 = 61.5;
+const T = (t) => H - t;                       // y from the top edge
+const f = new Fig(document.getElementById('fig'), W, H);
+const LM = 1.5, RM = 176.5, INK = '#111111', SUB = '#444444';
+const EQ = 7.5;
+
+// local helper: one line of text with $...$ segments set by KaTeX; optional rotation (kit f.tex has no mixed text and no rotation)
+function mix(x, y, s, { fs = 6.2, color = INK, bold = false, ha = 'center', rot = false } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = (ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)') + (rot ? ' rotate(-90deg)' : '');
+  d.style.cssText = `left:${x}mm;top:${T(y)}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};transform:${tr};line-height:1.15`;
+  d.innerHTML = s.split('$').map((p, i) => i % 2 ? window.katex.renderToString(p, { throwOnError: false, output: 'html' }) : p).join('');
+  f.el.appendChild(d);
+  return d;
+}
+const eq = (x, t, latex, o = {}) => f.tex(x, T(t), latex, Object.assign({ fs: EQ }, o));
+const XLAB = 11.0;                            // x of the rotated y labels of the left column
+
+// ============================================================ a  bridge noise and the score
+f.letter('a', LM - 0.5, T(0.2));
+eq(4.0, 5.5, R`s(q)=-\mathrm{E}[\zeta\mid q]/\gamma=1.25`);
+eq(4.0, 10.0, R`u=0.5{:}\ \gamma=0.4,\ \mathrm{E}[\zeta\mid q]=-0.5`);
+[['interpolant $I$', 5.5], ['bridge draws', 10.0], ['kernel', 14.5]].forEach(([s, t]) => mix(63.5, T(t), s, { ha: 'left' }));
+mix(XLAB, T(17.5 + 9.5), 'state coordinate', { fs: 6.2, rot: true });
+mix(XLAB, T(39.5 + 3.5), '$\\gamma$', { fs: 6.5, rot: true });
+mix(17 + 29, T(53.8), 'master time $u$', { fs: 6.5 });
+
+// ============================================================ b  Fokker-Planck cancellation
+const BX = 92.5, BW = 23, BG = (RM - BX - 3 * BW) / 2, BH = 9;
+f.letter('b', BX - 1.0, T(0.2));
+const bx = (i) => BX + i * (BW + BG);
+const m1 = f.module({ x: bx(0), y: T(5.5 + BH), w: BW, h: BH, title: ['Velocity', 'field'], fam: 'base' });
+const m2 = f.module({ x: bx(1), y: T(5.5 + BH), w: BW, h: BH, title: ['Transport', 'PDE'], fam: 'base' });
+const m3 = f.module({ x: bx(2), y: T(5.5 + BH), w: BW, h: BH, title: 'Marginal', fam: 'base' });
+f.route([[m1.r, m1.cy], [m2.l, m2.cy]]);
+f.route([[m2.r, m2.cy], [m3.l, m3.cy]]);
+eq(m1.cx, 18.4, R`b(u,q)`, { ha: 'center' });
+eq(m2.cx, 18.4, R`\partial_u p=-\nabla\cdot(bp)`, { ha: 'center' });
+eq(m3.cx, 18.4, R`p_u`, { ha: 'center' });
+const n1 = f.module({ x: bx(0), y: T(24.5 + BH), w: BW, h: BH, title: ['Matched', 'SDE'], fam: 'full' });
+const n2 = f.module({ x: bx(2), y: T(24.5 + BH), w: BW, h: BH, title: ['Same', 'marginal'], fam: 'full' });
+f.route([[n1.r, n1.cy], [n2.l, n2.cy]], { dashed: true });
+f.route([[m3.cx, T(20.9)], [m3.cx, n2.t]], { head: false });
+eq(bx(0), 38.0, R`\mathrm{d}Q=(b+\epsilon\nabla\log p)\,\mathrm{d}u+\sqrt{2\epsilon}\,\mathrm{d}W`);
+eq(bx(0), 43.0, R`-\nabla\cdot(\epsilon\nabla p)+\epsilon\Delta p=0`);
+mix(bx(0), T(47.8), R`because $(\nabla\log p)\,p=\nabla p$`, { fs: EQ, color: SUB, ha: 'left' });
+f.legend(bx(0), T(53.0), [['indigo', 'base model'], ['full', 'full system']], 30);
+
+// ============================================================ c  divergence and log density
+f.letter('c', LM - 0.5, T(R2));
+eq(4.0, R2 + 5.5, R`\mathrm{d}\log p/\mathrm{d}u=-\mathrm{div}\,f`);
+eq(4.0, R2 + 10.0, R`\mathrm{div}\,f=\dot t_x\,\mathrm{tr}\,J_x+\dot t_z\,\mathrm{tr}\,J_z`);
+mix(XLAB, T(R2 + 17.5 + 13), '$\\log p_u-\\log p_0$', { fs: 6.5, rot: true });
+mix(17 + 0.04 * 58, T(R2 + 17.5 + (1.35 - 0.93) / 2.7 * 26), 'contraction, $\\beta=-1$', { fs: 6.5, ha: 'left' });
+mix(17 + 0.04 * 58, T(R2 + 17.5 + (1.35 + 0.93) / 2.7 * 26), 'expansion, $\\beta=1$', { fs: 6.5, ha: 'left' });
+mix(17 + 29, T(R2 + 51.0), 'master time $u$', { fs: 6.5 });
+
+// ============================================================ d  two-probe Hutchinson trace
+const DX = 92.5;
+f.letter('d', DX - 1.0, T(R2));
+mix(DX, T(R2 + 7.0), 'Jacobian $J$', { bold: true, ha: 'left' });
+eq(DX + 24.0, R2 + 7.0, R`\begin{bmatrix}2&7\\0&-1\end{bmatrix}`, { ha: 'center' });
+f.label(DX, T(R2 + 19.0), 'Probe (1,1)', { color: INK, fs: 6.2 });
+eq(DX, R2 + 23.3, R`\xi^{\mathrm{T}}J\xi=8`);
+f.label(DX + 21.0, T(R2 + 19.0), 'Probe (1,−1)', { color: INK, fs: 6.2 });
+eq(DX + 21.0, R2 + 23.3, R`\xi^{\mathrm{T}}J\xi=-6`);
+f.label(DX, T(R2 + 30.0), 'Paired mean', { bold: true, color: INK, fs: 6.2 });
+eq(DX, R2 + 34.3, R`(8-6)/2=1`);
+eq(DX, R2 + 39.3, R`\mathrm{E}[\xi^{\mathrm{T}}J\xi]=\mathrm{tr}(J)=1`);
+f.label(DX, T(R2 + 52.4), 'Finite independent probe averages usually retain sampling variation.', { color: SUB, fs: 6.2 });
+mix(146 - 9.5, T(R2 + 28.0), 'mean of $\\xi^{\\mathrm{T}}J\\xi$', { fs: 6.5, rot: true });
+mix(146 + 11, T(R2 + 47.3), 'probes $N$', { fs: 6.5 });
+mix(146 + 22 + 1.2, T(R2 + 15 + (8.5 - 1) / 15 * 26), '$\\mathrm{tr}\\,J$', { fs: 6.5, ha: 'left' });
+</script></body></html>

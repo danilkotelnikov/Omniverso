@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_system, grammar prototype</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"></div></div>
+<script>
+// fig_system, grammar prototype 4 (2026-10-16 evening, after the overclaim read): type ladder 9 / 7.5 / 7 / 6.5 pt, Arial only, flat renders.
+// Campaign (designed) + base model (implemented) -> sampling, evaluation and selection (designed). The base model is unconditional, so there is no arrow
+// from the campaign into it; the noise-to-structure frames are the straight TRAINING path (noise N(0, I) in nm to a deposited structure), not sampling.
+// Pictures: PDB 1MEL (VHH cAb-Lys3 chain A with hen egg-white lysozyme chain L) and PDB 1VFB (Fv), rendered by struct/render_assets.py.
+// Poses B and C are rigid-body decoys of the deposited pose A. No Omniverso output is shown. Nothing is scored: no marks.
+const W = 178, H = 119;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#111111', SUB = '#444444', HAIR = '#777777';
+const MINT_E = '#2F8F78', ROSE_E = '#C24E6E', APR_E = '#C9772A';
+const GL = 1.5, GR = 176.5, CG = 5.2;                       // grid: left margin, right margin, gap between cards (room for the + and the arrow)
+const w1 = 36, w2 = 50, X2 = GL + w1 + CG, X3 = X2 + w2 + CG, W3 = GR - X3;   // three columns of the pipeline
+const XB = GL + w1 + CG + w2 + CG;                           // panel b starts at the third column
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, ...o });
+const art = (name) => window.ART[name];
+const placeImg = (name, x, tTop, w) => f.image({ x, y: Tp(tTop + w / art(name).ar), w, name });
+const line = (a, b, color = HAIR, width = 0.14) => f.route([a, b], { head: false, color, width });
+const ghostOf = (name, box) => art(name).outline.map(([fx, fy]) => [box.x + fx * box.w, box.y + (1 - fy) * box.h]);
+
+// ================================================================ a: the design problem on one real complex
+f.letter('a', GL, Tp(0.6));
+const A = { x: GL, t: 11, w: 84 };
+const im = placeImg('c1__full', A.x, A.t, A.w);
+const aBot = A.t + A.w / art('c1__full').ar;
+const P = (n) => im.pt(n);
+const aA = P('antigen'), aE = P('epitope'), aV = P('vhh');
+R(aA[0] - 12, 6.8, 'Antigen', { bold: true, fs: 7.5, ha: 'center', color: MINT_E });
+R(aV[0] + 14, 6.8, 'VHH', { bold: true, fs: 7.5, ha: 'center', color: ROSE_E });
+[['cdr_h2', 'CDR-H2', -10], ['cdr_h1', 'CDR-H1', 8]].forEach(([k, name, dx]) => {
+  const p = P(k), lx = p[0] + dx;
+  R(lx, 6.8, name, { ha: 'center' });
+  line([lx, Tp(8.6)], [p[0], p[1]]);
+});
+{ const p = P('cdr_h3'), lx = p[0] + 5;
+  R(lx, aBot + 4, 'CDR-H3', { ha: 'center' });
+  line([lx, Tp(aBot + 2.4)], [p[0], p[1]]); }
+R(aE[0] - 16, aBot + 4, 'contact patch', { ha: 'left', color: APR_E });
+line([aE[0] - 6, Tp(aBot + 2.4)], [aE[0], aE[1]], APR_E);
+
+// ================================================================ b: two binder formats
+f.letter('b', XB, Tp(0.6));
+const bw = (GR - XB - 5) / 2;
+const imV = placeImg('anat__vhh', XB, 14, bw);
+const imF = placeImg('anat__fv', XB + bw + 5, 14, bw);
+[['VHH', 'PDB 1MEL', imV], ['Fv', 'PDB 1VFB', imF]].forEach(([t1, t2, b]) => {
+  R(b.x, 6.8, t1, { bold: true, fs: 7.5 });
+  R(b.x, 10.2, t2, { color: SUB, fs: 6.5 });
+});
+{ const t = 14 + bw / art('anat__fv').ar + 4.2;
+  f.legend(XB, Tp(t), [['rose', 'heavy chain'], ['peri', 'light chain']], 31); }
+
+// ================================================================ c: campaign + base model -> sampling, evaluation, selection
+const CT = 66, CH = 36;
+f.letter('c', GL, Tp(CT - 3.6));
+f.state({ x: GL, y: Tp(CT + CH), w: w1, h: CH, title: 'Campaign' });
+f.state({ x: X2, y: Tp(CT + CH), w: w2, h: CH, title: 'Base model' });
+f.state({ x: X3, y: Tp(CT + CH), w: W3, h: CH, title: 'Sample, evaluate, select' });
+f.plus(GL + w1 + CG / 2, Tp(CT + 19), 2.1);                          // campaign + base model go into the design run
+f.route([[X2 + w2 + 0.4, Tp(CT + 19)], [X3 - 0.4, Tp(CT + 19)]]);
+const note = (x, s, t) => R(x + 2, t, s, { color: SUB, fs: 7 });
+// 1 Campaign: the target and its contact patch; the binder to be designed is a dashed ghost
+{ const g = placeImg('c1__ag', GL + 2, CT + 9, w1 - 4);
+  f.ghost(ghostOf('c1__ab', g));
+  const gc = g.pt('vhh');
+  f.label(gc[0] + 1.5, gc[1] - 0.6, '?', { ha: 'center', fs: 12, color: HAIR, bold: true });
+  note(GL, 'antigen and epitope', CT + 31.6); }
+// 2 Base model: the straight training path from noise to a deposited structure (no antigen, no conditioning)
+{ const w = 20.5, t = CT + 9;
+  placeImg('series__t0', X2 + 2, t, w); placeImg('series__t3', X2 + w2 - 2 - w, t, w);
+  f.route([[X2 + 2 + w + 0.8, Tp(t + 9)], [X2 + w2 - 2 - w - 0.8, Tp(t + 9)]]);
+  note(X2, 'training path, unconditional', CT + 31.6); }
+// 3 Sample, evaluate, select: three poses, the deposited pose and two rigid-body decoys; nothing is scored
+{ const poses = ['poses__native', 'poses__decoy1', 'poses__decoy2'], gap = 2.6, w = (W3 - 4 - 2 * gap) / 3;
+  const names = ['deposited pose', 'decoy', 'decoy'];
+  poses.forEach((p, k) => {
+    const x = X3 + 2 + k * (w + gap);
+    R(x, CT + 7.4, names[k], { color: SUB, fs: 7 });
+    placeImg(p, x, CT + 9.8, w);
+  });
+  note(X3, 'proposed: typed channels, then $N$ or none', CT + 31.6); }
+
+// status bands: what is implemented and what is designed
+const BT = CT + CH + 2;
+f.band({ x: GL, y: Tp(BT + 6), w: w1, h: 6, text: 'Full system', sub: 'designed', fam: 'full', dashed: true });
+f.band({ x: X2, y: Tp(BT + 6), w: w2, h: 6, text: 'Base model', sub: 'implemented', fam: 'indigo' });
+f.band({ x: X3, y: Tp(BT + 6), w: W3, h: 6, text: 'Full system', sub: 'designed', fam: 'full', dashed: true });
+R(GL, BT + 9.6, 'Structures: PDB 1MEL, 1VFB.', { color: SUB, fs: 6.5 });
+</script></body></html>

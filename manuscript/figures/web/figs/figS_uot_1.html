@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contact objects, candidate plan, objective terms (design E)</title>
+<style>.katex .katex-sizing.reset-size3.size1{font-size:.88em !important}</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_uot_1.svg--></div></div>
+<script>
+const W = 178, H = 100.5, T = (t) => H - t;           // t = distance from the top edge, mm
+const f = new Fig(document.getElementById('fig'), W, H);
+const K = (s) => katex.renderToString(s, { throwOnError: false, output: 'html' });
+const M = (s, k = 1.08) => `<span style="font-size:${k}em">${K(s)}</span>`;   // inline maths inside a text line
+function fm(x, t, html, { fs = 6.2, ha = 'left', color = 'var(--ink)', bold = false } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
+  d.style.cssText = `left:${x}mm;top:${f.Y(T(t))}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};text-align:${ha};transform:${tr}`;
+  d.innerHTML = html; f.el.appendChild(d);
+}
+const mod = (x, t, w, h, fam, title, sub, top = true) => {                // full-system component, titles of one row on one line
+  f.module({ x, y: T(t + h), w, h, title, sub, fam, dashed: true });
+  if (top) f.el.lastElementChild.style.alignItems = 'flex-start';
+};
+const MINT = '#2F8F78', INDIGO = '#3C34D6', VIOLET = '#7B4FC4';
+const EQ = 7.5;
+
+// ---- a: three contact objects ---------------------------------------------------------------------
+f.letter('a', 2, T(0));
+const XS = [2, 38.5, 75, 111.5, 148], BW = 28, BT = 5, BH = 12.2, ym = T(BT + BH / 2);
+mod(XS[0], BT, BW, BH, 'mint', ['Antigen A,', 'epitope E,', 'fixed context F'], [], false);
+mod(XS[1], BT, BW, BH, 'indigo', 'Learned contact', [M('C_{\\mathrm{pred}}')]);
+mod(XS[2], BT, BW, BH, 'full', 'Initialisation', [M('\\Gamma^{(0)}\\geq0')]);
+mod(XS[3], BT, BW, BH, 'full', 'UOT solver', ['(log domain)']);
+mod(XS[4], BT, BW, BH, 'violet', 'Accepted plan', [M('\\Gamma^{\\star}_{\\mathrm{UOT}}')]);
+f.route([[XS[0] + BW, ym], [XS[1], ym]], { color: MINT });
+f.route([[XS[1] + BW, ym], [XS[2], ym]], { color: INDIGO, dashed: true });
+f.route([[XS[2] + BW, ym], [XS[3], ym]]);
+f.route([[XS[3] + BW, ym], [XS[4], ym]], { color: VIOLET });
+const LT = 21.5, LH = 10.5;
+mod(XS[1], LT, BW, LH, 'full', 'Attention bias', ['reads ' + M('C_{\\mathrm{pred}}')], false);
+mod(XS[4], LT, BW, LH, 'full', ['Condition, guide,', 'evaluate'], [], false);
+f.route([[XS[1] + BW / 2, T(BT + BH)], [XS[1] + BW / 2, T(LT)]], { color: INDIGO });
+f.route([[XS[4] + BW / 2, T(BT + BH)], [XS[4] + BW / 2, T(LT)]], { color: VIOLET });
+fm(XS[4] - 3, LT + LH / 2, 'Accepted plan stores residual,\ntolerance and cost digest', { ha: 'right' });
+f.group({ x: 2, y: T(37.2 + 10), w: 174, h: 10, title: 'Contact-first factorisation' });
+f.tex(6, T(37.2 + 5.8), 'p_\\theta(X\\mid A,E,F)=\\int p_\\theta(X\\mid\\Gamma,F)\\,p_\\theta(\\Gamma\\mid A,E,F)\\,\\mathrm{d}\\Gamma', { fs: EQ });
+fm(112, 37.2 + 5.6, 'Prediction, initialisation and optimiser\nresult retain separate identifiers.');
+
+// ---- b: candidate plan and marginals ----------------------------------------------------------------
+const BL = 53, cell = 9, gx = 20, gt = 62.9, rx = gx + 2 * cell + 5, ctop = gt + 2 * cell + 2;
+f.letter('b', 2, T(BL));
+fm(8, BL + 1.4, 'outline: reference ' + M('\\mu') + ' = (0.5, 0.5); fill: plan marginal');
+[1, 2].forEach((j) => fm(gx + (j - 1) * cell + cell / 2, gt - 2.4, M('E_' + j), { ha: 'center' }));
+[1, 2].forEach((i) => fm(gx - 2, gt + (i - 1) * cell + cell / 2, M('R_' + i), { ha: 'right' }));
+fm(rx, gt - 2.4, 'rows = (0.4, 0.3)');
+['columns = (0.4, 0.3)', 'each marginal KL = 0.05749', 'matched mass 0.7', 'unmatched 0.3 per side']
+  .forEach((s, k) => fm(40, ctop + 1.8 + 3.7 * k, s));
+
+// ---- c: objective terms -----------------------------------------------------------------------------
+f.letter('c', 94, T(BL));
+fm(100, BL + 1.4, M('\\rho') + ' = 1,  ' + M('\\varepsilon') + ' = 0.1');
+f.tex(94.5, T(97.4), '\\langle\\Gamma,C\\rangle+\\rho\\,\\mathrm{KL}(\\Gamma_1|\\mu_R)+\\rho\\,\\mathrm{KL}(\\Gamma_2|\\mu_E)+\\varepsilon\\,\\mathrm{KL}(\\Gamma|\\mu_R\\otimes\\mu_E)', { fs: 6.8 });
+</script></body></html>

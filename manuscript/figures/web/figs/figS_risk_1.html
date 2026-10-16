@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ambiguity families, entropic reweighting, penalty and ball (design E)</title>
+<style>.katex .katex-sizing.reset-size3.size1{font-size:.88em !important}</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_risk_1.svg--></div></div>
+<script>
+const W = 178, H = 90, T = (t) => H - t;           // t = distance from the top edge, mm
+const f = new Fig(document.getElementById('fig'), W, H);
+const K = (s) => katex.renderToString(s, { throwOnError: false, output: 'html' });
+const M = (s, k = 1.08) => `<span style="font-size:${k}em">${K(s)}</span>`;   // inline maths inside a text line
+function fm(x, t, html, { fs = 6.2, ha = 'left', color = 'var(--ink)', bold = false } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
+  d.style.cssText = `left:${x}mm;top:${f.Y(T(t))}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};transform:${tr}`;
+  d.innerHTML = html; f.el.appendChild(d);
+}
+function fbox(gid, x, t, w, h, fam, title, sub) {      // module with the text at the top, formulas below it
+  f.module({ x, y: T(t + h), w, h, title, sub, fam, gid });
+  const el = document.getElementById(gid); el.style.alignItems = 'flex-start'; el.style.paddingTop = '2.2mm';
+}
+const EQ = 7.5;
+
+// ---- a: three ambiguity families ---------------------------------------------------------------------
+f.letter('a', 2, T(0));
+const FW = 54, FG = 6, FX = [2, 2 + FW + FG, 2 + 2 * (FW + FG)], FT = 5, FH = 26;
+fbox('fam-ent', FX[0], FT, FW, FH, 'indigo', 'Entropic penalty', ['finite worlds, fixed ' + M('\\eta'), 'differentiable']);
+fbox('fam-kl', FX[1], FT, FW, FH, 'grey', 'Hard KL ball', ['radius ' + M('\\delta') + ', dual chooses ' + M('\\lambda'), 'finite worlds']);
+fbox('fam-w', FX[2], FT, FW, FH, 'apricot', 'Wasserstein ball', ['ground cost ' + M('c_W') + ', radius ' + M('\\rho_W'), 'offline stress']);
+const cx = FX.map((x) => x + FW / 2);
+f.tex(cx[0], T(FT + 19.6), 'U_{\\mathrm{ent}}=-\\frac{1}{\\eta}\\log\\sum_j\\pi_j\\exp(-\\eta U_j)', { fs: EQ, ha: 'center' });
+f.tex(cx[1], T(FT + 16.6), '\\min_{\\nu}\\ \\sum_j\\nu_jU_j', { fs: EQ, ha: 'center' });
+fm(cx[1], FT + 21.8, 'subject to ' + M('\\mathrm{KL}(\\nu|\\pi)\\leq\\delta', 1.21), { ha: 'center' });
+f.tex(cx[2], T(FT + 16.6), '\\inf_{Q}\\ \\mathrm{E}_Q[U]', { fs: EQ, ha: 'center' });
+fm(cx[2], FT + 21.8, 'subject to ' + M('W_{c_W}(Q,\\widehat{P})\\leq\\rho_W', 1.21), { ha: 'center' });
+
+// ---- b: two worlds ----------------------------------------------------------------------------------
+f.letter('b', 2, T(38));
+const BX = 11, BW = 42, BTOP = 44, BH = 34;
+[0, 1].forEach((j) => {
+  const xm = BX + (j + 0.55) / 2.1 * BW;
+  fm(xm, BTOP + BH + 4.2, 'world ' + (j + 1), { ha: 'center', fs: 6.0 });
+  fm(xm, BTOP + BH + 7.6, M('U') + ' = ' + ['0.9', '0.3'][j], { ha: 'center', fs: 6.0 });
+});
+f.group({ x: 57, y: T(BTOP + 34), w: 27, h: 34 });
+fm(63.8, 49.0, 'Reference ' + M('\\pi'));
+fm(63.8, 53.4, 'Adversarial ' + M('\\nu^{\\star}'));
+fm(59, 59.6, M('\\eta') + ' = 2');
+fm(59, 64.0, M('U_{\\mathrm{ent}}') + ' ≈ 0.515');
+fm(59, 68.4, '= mean 0.439');
+fm(59, 72.8, '+ KL penalty 0.076');
+
+// ---- c: penalty and ball ---------------------------------------------------------------------------
+f.letter('c', 94, T(38));
+const LX0 = 100, LT0 = 43.5, DX = 34, DY = 3.9;
+fm(LX0 + 7, LT0, 'mean utility');
+fm(LX0 + 7, LT0 + DY, 'mean + KL/' + M('\\eta'));
+fm(LX0 + 7, LT0 + 2 * DY, 'entropic 0.515');
+fm(LX0 + DX + 7, LT0, 'mean at ' + M('\\nu^{\\star}') + ' 0.439');
+fm(LX0 + DX + 7, LT0 + DY, 'KL ball 0.468');
+fm(LX0 + DX + 7, LT0 + 2 * DY, M('\\delta') + ' ≈ 0.100');
+fm(104 + 69 / 2, 78 + 8.6, 'weight on world 2, ' + M('\\nu_2'), { ha: 'center' });
+</script></body></html>

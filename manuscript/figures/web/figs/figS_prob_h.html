@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>figS_prob_h, probability in three pictures</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_prob_h.svg--></div></div>
+<script>
+// figS_prob_h (palette G, grammar H, 2026-10-16 night): chance as area (a), a crowd of dots moving with the density (b), noise on the path (c).
+// Plot layer plots/figS_prob_h.py writes its geometry into the SVG (<script id="geom">); this page reads it, so both use the same millimetres.
+// Words and equations from alt/src/figS_math_1.py (c), figS_math_3.py (a), figS_density.py (a); the score example (1.25) moved to tables/figS_prob.md.
+const G = JSON.parse(document.getElementById('geom').textContent);
+const W = G.W, H = G.H;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#0A0A0A', ROSE_D = '#AC3F3F';
+const GL = 1.5, XB = 57.2, XC = 134;                         // panel letters: left edges of the columns a, b, c
+const tq = (q) => G.PT + (G.QMAX - q) / (G.QMAX - G.QMIN) * G.PH;      // state q -> top-down mm
+// text with $maths$ pieces: labels 7 pt, maths 8.4 pt; Greek letters the kit does not map (gamma) are set italic here (local helper, see notes)
+const R = (x, t, s, o = {}) => {
+  const d = f.rich(x, Tp(t), s, { fs: 7, mfs: 8.4, color: INK, ...o });
+  d.innerHTML = d.innerHTML.replace(/[γζξ]/g, (c) => '<i>' + c + '</i>');
+  return d;
+};
+const NS = 'http://www.w3.org/2000/svg';
+function seg(x0, t0, x1, t1, { color = '#222222', w = 0.3, dash = null, head = false } = {}) {
+  f.route([[x0, Tp(t0)], [x1, Tp(t1)]], { head, color });
+  const p = f.svg.lastElementChild; p.style.strokeWidth = w; if (dash) p.style.strokeDasharray = dash;
+}
+function circ(x, t, r, fill, stroke, sw) {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('cx', x); c.setAttribute('cy', t); c.setAttribute('r', r); c.setAttribute('fill', fill);
+  c.setAttribute('stroke', stroke); c.setAttribute('stroke-width', sw);
+  f.svg.appendChild(c);
+}
+const look = (x, w, s) => f.note({ x, y: Tp(6.6), w, text: '<b>Look for:</b> ' + s, fs: 7 });
+
+// ---------------------------------------------------------------- a: chance as area
+f.letter('a', GL, Tp(0.6));
+R(GL + 4.4, 2.6, 'Chance as area', { fs: 7.5, bold: true });
+look(GL, 54, 'bar length or<br>shaded area = chance.');
+R(GL, 19.0, 'amino acid at', {});
+R(GL, 22.2, 'one position', {});
+R(G.A1.x + G.A1.w / 2, G.A1.t + G.A1.h + 5.6, 'chance', { ha: 'center' });
+R(G.A2.x, G.PT - 2.4, '$q$', { ha: 'center' });
+R(G.A2.x + G.env_a + 1.6, tq(2.12), 'area = 0.954', { ha: 'left' });
+R(G.A2.x + G.env_a + 1.6, tq(1.88), '38 of 40 dots', { ha: 'left' });
+// the pointer: the 1MEL VHH with one residue (C-alpha of sequence position 111, middle of CDR-H3) marked by a dot; the dot carries no q value
+const rw = G.RENDER.w, ar = window.ART['anat__vhh'].ar, rh = rw / ar;
+const img = f.image({ x: G.RENDER.x, y: Tp(G.RENDER.t + rh), w: rw, name: 'anat__vhh' });
+const [px, py] = img.pt('cdr_h3');
+circ(px, H - py, 0.85, ROSE_D, INK, 0.25);
+const CAP = G.RENDER.t + rh + 3.6;                          // caption under the render: the same dot, then the plain sentence
+circ(GL + 1.0, CAP, 0.85, ROSE_D, INK, 0.25);
+R(GL + 2.8, CAP, '$q$: one coordinate', {});
+R(GL, CAP + 3.2, 'of one residue', {});
+
+// ---------------------------------------------------------------- b: a crowd moves, the density follows
+f.letter('b', XB, Tp(0.6));
+R(XB + 4.4, 2.6, 'Crowd moves, density follows', { fs: 7.5, bold: true });
+look(XB, 72, 'dots crowd closer as colour darkens.');
+R(G.B.x - 4.2, G.PT - 3.7, 'coordinate $q$', { ha: 'left' });
+R(G.B.x + G.B.w / 2, G.PT + G.PH + 6.6, 'time $u$', { ha: 'center' });
+R(G.B.x + G.B.w - 0.8, tq(2.8), 'each dot slides toward 0:', { ha: 'right' });
+R(G.B.x + G.B.w - 0.8, tq(2.46), '$\\mathrm{d}q/\\mathrm{d}u=-q$', { ha: 'right' });
+R(G.KX + G.BW + 1.8, G.KEY.t1, 'darker = more crowded');
+R(G.KX + 4.6, G.KEY.t2, 'one dot = 2.5 % of the chance');
+R(G.KX + 9.4, G.KEY.t3, 'path of one dot');
+R(G.KX, G.KEY.t4, '$u$: time, 0 to 1');
+
+// ---------------------------------------------------------------- c: noise on the path
+f.letter('c', XC, Tp(0.6));
+R(XC + 4.4, 2.6, 'Noisy paths', { fs: 7.5, bold: true });
+look(XC, 42.5, 'paths meet at ends,<br>spread between.');
+R(G.C.x - 4.2, G.PT - 3.7, 'coordinate $q$', { ha: 'left' });
+R(G.C.x + G.C.w / 2, G.PT + G.PH + 6.6, 'time $u$', { ha: 'center' });
+R(G.KC + G.BW + 1.8, G.KEY.tc, 'haze: more likely path');
+const cx = (u) => G.C.x + (u - G.CU[0]) / (G.CU[1] - G.CU[0]) * G.C.w;
+const bx = 0.5 + G.BELL_W * Math.exp(-0.5 * 1.5 * 1.5);       // the bell at 1.5 widths above its centre (q = 1.6): the leader of "noise width" ends there
+R(G.C.x + G.C.w - 0.8, tq(2.72), 'noise width γ(0.5) = 0.4', { ha: 'right' });
+seg(cx(bx), tq(2.72) + 1.5, cx(bx), tq(1.6) - 0.3, { color: INK, w: 0.25 });
+R(G.C.x + G.C.w - 0.8, tq(2.4), 'mean path', { ha: 'right' });
+seg(cx(0.93), tq(2.4) + 1.6, cx(0.985), tq(2.06) - 0.2, { color: INK, w: 0.25 });
+R(G.C.x + 1.6, tq(1.78), 'sample path', { ha: 'left', color: ROSE_D });
+seg(cx(0.2), tq(1.78) + 1.7, cx(G.c_sample[0]), tq(G.c_sample[1]) - 0.5, { color: ROSE_D, w: 0.25 });
+
+// ---------------------------------------------------------------- claim boundary
+R(GL, H - 2.4, 'Structure: PDB 1MEL. Values are provisional.', { fs: 7 });
+</script></body></html>

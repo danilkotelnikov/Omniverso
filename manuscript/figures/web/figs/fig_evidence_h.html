@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_evidence_h, palette G</title>
+<style>
+/* local helpers (kit unchanged): type ladder letters 9 / names 7.5 / labels 7 / floor 6.5; link chips above the line layer; maroon outlines for the held-out side */
+.fig .card .s{font-size:7pt;color:var(--ink)}
+.chiplink{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;background:#fff;border:.5pt solid #0A0A0A;border-radius:.9mm;
+  font-size:6.55pt;font-weight:700;line-height:1;color:#0A0A0A;white-space:pre;transform:translate(-50%,-50%)}
+.keychip{position:absolute;display:flex;align-items:center;white-space:nowrap;background:#fff;border:.5pt solid #0A0A0A;border-radius:.9mm;
+  font-size:7pt;line-height:1;color:#0A0A0A;padding:0 1.8mm}
+.keychip b{font-weight:700}
+.fig .pill{line-height:1.32}
+.fig .pill span,.fig .pill em{white-space:nowrap}
+.fig .pill em{font-size:6.55pt}
+#bin-test{border-color:#9B2D61!important}
+#bin-test .t{color:#9B2D61!important}
+</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_evidence_h.svg--></div></div>
+<script>
+// fig_evidence_h (brief H 4.4, palette G): how the evaluation is kept fair. Arial only. Plot layer: plots/fig_evidence_h.py (panel b marks, panel c curve);
+// the constants of that layer are copied below (TB, AXT, PITCH, X0, X1, PX, PW, PT, YMAX). Panel a: eight real PDB entries, verified and linked by
+// plots/fig_evidence_h_verify.py (plots/fig_evidence_h_verify.json): identifier, chains, deposit date and the four axes A1 to A4 of section 204.
+// The assignment of the three groups to Training, Calibration and Test is hypothetical. No Omniverso output is shown.
+const W = 178, H = 151.5;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#0A0A0A', SUB = '#2B2B2B', MAROON = '#9B2D61', INDIGO = '#1D397B', AMBER = '#9A5600';
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o });
+const NAME = { bold: true, fs: 7.5 };
+const GL = 1.5, GR = 176.5;
+// head(x, t, html, w): wrapped plain text, top edge at t (top-down mm)
+const head = (x, t, html, o = {}) => f.note({ x, y: Tp(t), w: 120, text: html, fs: 7.5, color: INK, ...o });
+
+// ================================================================ a: eight real entries in three groups; a group goes wholly to one bin
+// step headings: letter, number of the step (cream badge), plain title, status
+const step = (x0, t0, letter, n, title, status, w) => {
+  f.letter(letter, x0, Tp(t0 + 0.6));
+  f.badge({ x: x0 + 5.8, y: Tp(t0 + 2.3), n, fam: 'grey' });
+  head(x0 + 9.0, t0 + 0.9, title + (status ? ' <span style="font-weight:400;font-size:7pt">(' + status + ')</span>' : ''), { bold: true, w });
+};
+step(GL, 0, 'a', '1', 'Group linked entries', 'deposit dates', 118);
+head(GR - 50, 0.9, 'Cut-off date <span style="color:' + MAROON + '">T* = 2025-01-01</span>', { bold: true, w: 50, ha: 'right' });
+// key: four ways two entries can be tied
+R(GL, 10.2, 'Tied if any one is similar:', { fs: 7 });
+[['A1', 'antigen sequence'], ['A2', 'antigen structure'], ['A3', 'epitope residues'], ['A4', 'CDR-H3 sequence']].reduce((x, [id, words]) => {
+  const d = document.createElement('div'); d.className = 'keychip'; d.id = f.id('chip');
+  d.style.cssText = `left:${x}mm;top:7.7mm;height:4.9mm`; d.innerHTML = '<b>' + id + '</b>&nbsp; ' + words; f.el.appendChild(d);
+  return x + d.getBoundingClientRect().width / (96 / 25.4) + 1.4;
+}, 33.0);
+R(GR, 10.2, 'see Methods', { ha: 'right', fs: 6.55, color: SUB });
+
+const GX = GL + 5.2, GW = 105.3, GT = [15.4, 34.0, 52.6], GH = 16.4;     // group boxes (x, width, tops, height)
+const PWD = 16.0, PHT = 8.4, POFF = 6.0;                                     // record pill width, height, offset from the group top
+const CHIP_H = 3.5;
+// the eight real entries (deposit dates from data.rcsb.org, checked against files.rcsb.org mmCIF; see the verification record)
+const REC = [
+  { id: '1MEL', date: '1996-06-06', g: 0, pos: 0 }, { id: '1OP9', date: '2003-03-05', g: 0, pos: 1 }, { id: '1XFP', date: '2004-09-15', g: 0, pos: 2 },
+  { id: '3G9A', date: '2009-02-13', g: 1, pos: 0 }, { id: '3K1K', date: '2009-09-28', g: 1, pos: 1 },
+  { id: '6YZ5', date: '2020-05-06', g: 2, pos: 0 }, { id: '7JVB', date: '2020-08-20', g: 2, pos: 1 }, { id: '9LH2', date: '2025-01-11', g: 2, pos: 2 },
+];
+// links: the pairs inside a group with the axes that hold (computed in the verification record)
+const LINK = [['1MEL', '1OP9', 'A1, A2'], ['1OP9', '1XFP', 'A1, A2'], ['1MEL', '1XFP', 'A1 to A4'],
+              ['3G9A', '3K1K', 'A1, A2'],
+              ['6YZ5', '7JVB', 'A1, A2, A3'], ['7JVB', '9LH2', 'A1, A2'], ['6YZ5', '9LH2', 'A1, A2']];
+const GROUPS = [['lysozyme', 'Training', 'fits the model'], ['GFP', 'Calibration', 'sets thresholds'], ['spike RBD', 'Held out', 'whole group leaves training']];
+const px = (r) => {                                                          // left edge of a record pill
+  const n = REC.filter((q) => q.g === r.g).length;
+  const step = (GW - 2 * 4.3 - PWD) / 2;                                    // centres 40.15 mm apart for three records
+  const x0 = n === 3 ? GX + 4.3 : GX + (GW - (PWD + step)) / 2;
+  return x0 + r.pos * step;
+};
+const place = {};
+GROUPS.forEach(([antigen, bin, sub], g) => {
+  const t = GT[g];
+  f.stage({ x: GL, y: Tp(t + GH), w: 4.4, h: GH, text: antigen, fam: 'mint', fs: 7 });
+  f.state({ x: GX, y: Tp(t + GH), w: GW, h: GH });
+  if (g === 2) f.el.lastElementChild.style.borderColor = MAROON;
+  f.route([[GX + GW + 0.4, Tp(t + GH / 2)], [127.6, Tp(t + GH / 2)]], g === 2 ? { color: MAROON } : {});
+  f.module({ x: 133.6, y: Tp(t + GH), w: GR - 133.6, h: GH, title: bin, sub: [sub], fam: 'full', dashed: true, gid: g === 2 ? 'bin-test' : 'bin-' + g });
+});
+// the strip of the bins: the assignment is hypothetical (white and dashed, as every designed step)
+f.stage({ x: 128.2, y: Tp(GT[2] + GH), w: 4.4, h: GT[2] + GH - GT[0], text: 'Assignment', fam: 'full', fs: 7 });
+f.el.lastElementChild.style.background = '#fff'; f.el.lastElementChild.style.borderStyle = 'dashed';
+// records: pale pills (data), drawn after the group boxes so that the white boxes do not cover them
+REC.forEach((r) => {
+  const x = px(r), t = GT[r.g] + POFF, after = r.date >= '2025-01-01';
+  place[r.id] = { x, t, cx: x + PWD / 2 };
+  f.pill({ x, y: Tp(t + PHT), w: PWD, h: PHT, text: '<b style="font-size:7.5pt">' + r.id + '</b>',
+           sub: after ? '<b style="color:' + MAROON + '">' + r.date + '</b>' : r.date, fam: after ? 'violet' : 'grey', fs: 7.5 });
+  if (after) f.el.lastElementChild.style.borderColor = MAROON;
+});
+// links: a line between the pills (an arc over the middle pill for the first and last record of a group) with a chip that names the axes that hold
+LINK.forEach(([a, b, axes]) => {
+  const A = place[a], B = place[b], span = Math.abs(A.cx - B.cx), arc = span > 60;
+  const w = 1.3 * axes.length + 2.8;
+  let cx, ct;
+  if (!arc) {
+    const [L, Rr] = A.x < B.x ? [A, B] : [B, A], tm = L.t + PHT / 2;
+    f.route([[L.x + PWD + 0.3, Tp(tm)], [Rr.x - 0.3, Tp(tm)]], { head: false });
+    cx = (L.x + PWD + Rr.x) / 2; ct = tm;
+  } else {
+    const ta = A.t - 3.4;
+    f.route([[A.cx, Tp(A.t - 0.3)], [A.cx, Tp(ta)], [B.cx, Tp(ta)], [B.cx, Tp(B.t - 0.3)]], { head: false });
+    cx = (A.cx + B.cx) / 2; ct = ta;
+  }
+  const c = document.createElement('div'); c.className = 'chiplink'; c.id = f.id('chip');
+  c.style.cssText = `left:${cx}mm;top:${ct}mm;width:${w}mm;height:${CHIP_H}mm`; c.textContent = axes; f.el.appendChild(c);
+});
+f.note({ x: GL, y: Tp(70.4), w: 170, text: 'Look for: linked entries share a bin; older partners follow a 2025 entry.', fs: 7, color: INK });
+
+// ================================================================ b: the dates of four published sources against T*
+const TB = 75.0, AXT = TB + 10.5, PITCH = 8.6, BOT = AXT + 5 * PITCH, X0 = 38.0, X1 = 106.0;
+const days = (y, m, d) => (Date.UTC(y, m - 1, d) - Date.UTC(2021, 0, 1)) / 86400000;
+const XT = X0 + days(2025, 1, 1) / days(2027, 1, 1) * (X1 - X0);
+const mid = (r) => AXT + r * PITCH + 4.9;                  // caption line of row r (marks are drawn by the plot layer)
+step(GL, TB, 'b', '2', 'Cut at a date', '', 100);
+R(XT, AXT - 3.4, 'T* = 2025-01-01', { ha: 'center', bold: true, fs: 7.5, color: MAROON });
+R(GL, mid(0) - 1.6, 'Proposed split', NAME);
+R(GL, mid(0) + 1.8, 'PDB entries by deposit date', { fs: 6.55, color: SUB });
+[['Fromm et al.', 'training cut-off'], ['FoldBench', 'test entries deposited'], ['Origin-1', 'training released before'], ['SNAC-DB', 'benchmark deposited up to']].forEach(([n, rule], i) => {
+  R(GL, mid(i + 1) - 1.6, n, NAME);
+  R(GL, mid(i + 1) + 1.8, rule, { fs: 6.55, color: SUB });
+});
+R(X0 + 3.6, mid(0), 'Eligible before exclusions', { bold: true, fs: 7, color: '#FFFFFF' });
+R(XT + 1.6, mid(0), 'Held out', { bold: true, fs: 7, color: '#FFFFFF' });
+R(GL, BOT + 7.6, 'arrow: limit, start not stated', { fs: 6.55, color: SUB });
+R((X0 + X1) / 2, BOT + 7.6, 'date', { ha: 'center' });
+
+// ================================================================ c: a pass-or-fail rule on a failure rate
+const CX = 111.5, PX = 123.0, PW = 52.5, PT = 89.0, PB = BOT, YMAX = 0.21;
+const xk = (k) => PX + k / 30 * PW, yr = (v) => PT + (PB - PT) * (1 - v / YMAX);
+step(CX, TB, 'c', '3', 'Decide by the upper bound', 'provisional', 56);
+f.note({ x: CX + 9.0, y: Tp(TB + 5.2), w: 56, text: 'Example: 18 failures (provisional value).', fs: 7, color: INK });
+R(CX + 2.4, (PT + PB) / 2, 'failure rate (lower is better)', { ha: 'center', rot: true });
+R(PX + 26.25, PB + 7.6, 'failures $k$ out of $n$ = 200', { ha: 'center' });
+R(xk(0) + 1.5, PT + 3.0, 'pass', { bold: true, fs: 7.5 });
+R(xk(0) + 1.5, PT + 6.2, '12 or fewer', { fs: 6.55, color: SUB });
+R(xk(13) + 1.3, PT + 3.0, 'fail', { bold: true, fs: 7.5 });
+R(xk(13) + 1.3, PT + 6.2, '13 or more', { fs: 6.55, color: SUB });
+R(PX + 1.5, yr(0.10) - 2.4, 'ceiling 0.10');
+R(PX + PW - 0.2, yr(0.09) + 6.0, '$k$ = 18: above the ceiling', { ha: 'right', bold: true });
+R(PX + PW - 0.2, yr(0.09) + 9.3, '95% upper bound 0.131', { ha: 'right', bold: true });
+R(PX + PW - 0.2, yr(0.09) + 12.6, 'point estimate 0.09', { ha: 'right', bold: true, color: AMBER });
+f.note({ x: CX, y: Tp(PB + 10.5), w: 65, text: 'failure: a domain that misses the criterion;<br>$n$ = 200 independent domains;<br>the bound is one-sided', fs: 7, color: INK });
+
+// ================================================================ claim boundary
+R(GL, 149.2, 'Entries: RCSB PDB records. Link checks and bins are provisional.', { fs: 6.55 });
+</script></body></html>

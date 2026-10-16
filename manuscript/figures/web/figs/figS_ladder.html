@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>figS_ladder, design E</title>
+<style>
+/* local fixes: KaTeX main size = the font size given to the label (kit default is 1.21 em), indices at 87.5 percent (kit.css targets .sizing, KaTeX 0.16 writes .katex-sizing) */
+.fig .card{padding:.9mm 2.2mm}
+.fig .katex{font-size:1em}
+.fig .katex .katex-sizing.reset-size6.size3{font-size:.875em}
+</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_ladder.svg--></div></div>
+<script>
+// Page of figS_ladder (design E). Plots: plots/figS_ladder.svg (py -3 -B manuscript/figures/web/plots/figS_ladder.py). Strings from alt/src/figS_ladder.py.
+const W = 178, H = 55;
+const T = (t) => H - t;
+const f = new Fig(document.getElementById('fig'), W, H);
+const LM = 1.5, RM = 176.5, INK = '#111111', SUB = '#444444', VERM = '#D55E00', BLUE = '#0072B2';
+const A = { x: 14.5, w: 66, t0: 7, h: 34 }, B = { x: 103.0, w: 40, t0: 11, h: 20 };      // axes of the plot layer (t = from the top)
+
+// local helper: one line of text with $...$ segments set by KaTeX (kit f.tex has no mixed text and no rotation)
+function mix(x, y, s, { fs = 6.2, color = INK, bold = false, ha = 'center', rot = false } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = (ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)') + (rot ? ' rotate(-90deg)' : '');
+  d.style.cssText = `left:${x}mm;top:${T(y)}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};transform:${tr};line-height:1.15`;
+  d.innerHTML = s.split('$').map((p, i) => i % 2 ? window.katex.renderToString(p, { throwOnError: false, output: 'html' }) : p).join('');
+  f.el.appendChild(d);
+  return d;
+}
+const MM = 96 / 25.4;
+const wmm = (d) => d.getBoundingClientRect().width / MM;
+
+// ============================================================ a  worked decision
+f.letter('a', LM - 0.5, T(0.2));
+f.module({ x: 37.0, y: T(7.2 + 6.2), w: 24, h: 6.2, title: 'ceiling missed', fam: 'fail' });
+mix(A.x + A.w / 2, T(48.0), 'failing domains $k$ of $n=200$', { fs: 6.5 });
+mix(A.x + 29.6 / 30 * A.w, T(A.t0 + A.h * (1 - 0.047 / 0.2)), '<b>estimate </b>$k/n$', { fs: 6.5, color: BLUE, ha: 'right' });
+
+// ============================================================ b  sequential trace
+const BX = 92.0;
+f.letter('b', BX - 0.5, T(0.2));
+const l1 = (f.label(BX + 0.5, T(6.6), 'Conditional contract:', { color: INK, fs: 6.2 }), f.el.lastChild);
+f.tex(BX + 0.5 + wmm(l1) + 1.4, T(6.6), '\\mathrm{E}_P[e_t\\mid\\mathcal{F}_{t-1}]\\leq1', { fs: 7.5 });
+const xt = (k) => B.x + (k + 0.35) / 3.8 * B.w;
+mix(xt(0), T(B.t0 + B.h + 5.0), '$t=0$', { fs: 6.5 });
+[[1, '1.2'], [2, '0.8'], [3, '1.1']].forEach(([k, v]) => {
+  mix(xt(k), T(B.t0 + B.h + 5.0), `$t=${k}$`, { fs: 6.5 });
+  mix(xt(k), T(B.t0 + B.h + 8.4), `$e_${k}=${v}$`, { fs: 6.5 });
+});
+mix(BX + 2.2, T(B.t0 + B.h / 2), 'capital $E_t$', { fs: 6.5, rot: true });
+const TX = 147.5;
+f.tex(TX, T(9.0), '\\mathcal{F}_{t-1}', { fs: 7.5 });
+f.label(TX, T(13.0), 'chooses stake', { bold: true, color: INK, fs: 6.2 });
+f.tex(TX, T(18.6), 'E_3=1.2\\times0.8\\times1.1', { fs: 7.5 });
+f.tex(TX, T(22.4), '=1.056', { fs: 7.5 });
+['Arithmetic trace;', 'validity comes', 'from the contract'].forEach((s, i) => f.label(TX, T(28.4 + i * 3.1), s, { color: SUB, fs: 6.2 }));
+const BH = 9.5, BY = T(44 + BH);
+const e1 = f.module({ x: BX, y: BY, w: 36, h: BH, title: 'Terminal e-values', sub: ['one per declared null'], fam: 'grey' });
+const e2 = f.module({ x: RM - 36, y: BY, w: 36, h: BH, title: 'e-BH', sub: ['under theorem conditions'], fam: 'grey' });
+f.route([[e1.r, e1.cy], [e2.l, e2.cy]]);
+</script></body></html>

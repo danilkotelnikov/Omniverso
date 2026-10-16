@@ -1,0 +1,115 @@
+{
+ "entry": "1MEL",
+ "entity": "1",
+ "chain": "A",
+ "copy": "first (chain B deleted)",
+ "sequence": "DVQLQASGGGSVQAGGSLRLSCAASGYTIGPYCMGWFRQAPGKEREGVAAINMGGGITYYADSVKGRFTISQDNAKNTVYLLMNSLEPEDTAIYYCAADSTIYASYYECGHGLSTGGYGYDSWGQGTQVTVSSGRYPYDVPDYGSGRA",
+ "counts": {
+  "n_seq": 148,
+  "with_coords": 132,
+  "occupied": 127,
+  "zero_occ": 5,
+  "absent": 16,
+  "m": 130,
+  "e": 20,
+  "d": 12
+ },
+ "regions": {
+  "FR1": [
+   1,
+   25
+  ],
+  "H1": [
+   26,
+   32
+  ],
+  "FR2": [
+   33,
+   51
+  ],
+  "H2": [
+   52,
+   57
+  ],
+  "FR3": [
+   58,
+   98
+  ],
+  "H3": [
+   99,
+   122
+  ],
+  "FR4": [
+   123,
+   133
+  ]
+ },
+ "occupied": [
+  [
+   2,
+   72
+  ],
+  [
+   78,
+   133
+  ]
+ ],
+ "zero_occupancy": [
+  [
+   73,
+   77
+  ]
+ ],
+ "absent": [
+  [
+   1,
+   1
+  ],
+  [
+   134,
+   148
+  ]
+ ],
+ "m": [
+  [
+   2,
+   131
+  ]
+ ],
+ "e": [
+  [
+   27,
+   31
+  ],
+  [
+   52,
+   56
+  ],
+  [
+   97,
+   106
+  ]
+ ],
+ "d": [
+  [
+   28,
+   29
+  ],
+  [
+   54,
+   55
+  ],
+  [
+   99,
+   106
+  ]
+ ],
+ "sticks": true,
+ "colours": {
+  "m": "#FFD9D7",
+  "e": "#E16F6B",
+  "d": "#7C2D2D",
+  "outside": "#FFFFFF"
+ },
+ "note": "m, e and d are chosen for the illustration with the counts of the text; they are not annotation of 1MEL"
+}

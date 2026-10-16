@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_flow, grammar prototype</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_flow_g.svg--></div></div>
+<script>
+// fig_flow, grammar prototype 3 (2026-10-16 evening): type ladder 9 / 7.5 / 7 / 6.5 pt, Arial only. Frames of panel a: CA spheres of 1MEL chain A on the
+// straight path from Gaussian noise (struct/render_assets.py, group series); the last frame adds the transparent cartoon of the real chain.
+const W = 178, H = 128;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const IND = '#3C34D6', BLUE = '#0072B2', VERM = '#D55E00', GRAYPT = '#8A949F', INK = '#111111';
+const ROSE_E = '#C24E6E', PERI_E = '#4256B5';
+const GL = 1.5, GR = 176.5, X3 = 91.1;                     // grid: left margin, right margin, left edge of the third column
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, ...o });
+function seg(x0, t0, x1, t1, { color = '#222', w = 0.353, dash = null } = {}) {
+  f.route([[x0, Tp(t0)], [x1, Tp(t1)]], { head: false, color });
+  const p = f.svg.lastElementChild; p.style.strokeWidth = w; if (dash) p.style.strokeDasharray = dash;
+}
+function circ(x, t, r, color, stroke = null) {
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', x); c.setAttribute('cy', t); c.setAttribute('r', r); c.setAttribute('fill', color);
+  if (stroke) { c.setAttribute('stroke', stroke); c.setAttribute('stroke-width', 0.2); }
+  f.svg.appendChild(c);
+}
+
+// ---------------------------------------------------------------- a: the same backbone along the master clock
+f.letter('a', GL, Tp(0.6));
+R(W / 2, 2.6, 'straight interpolation path, clock $u$', { ha: 'center', fs: 7.5, bold: true });
+f.route([[28, Tp(6)], [150, Tp(6)]], { color: INK });
+const steps = [
+  { u: '0', tx: '0', tz: '0', img: 'series__t0', txv: 0, tzv: 0 },
+  { u: '0.25', tx: '0.4375', tz: '0.0625', img: 'series__t1', txv: 0.4375, tzv: 0.0625 },
+  { u: '0.5', tx: '0.75', tz: '0.25', img: 'series__t2', txv: 0.75, tzv: 0.25 },
+  { u: '1', tx: '1', tz: '1', img: 'series__t3', txv: 1, tzv: 1 },
+];
+const CG = 4.3, CW = (GR - GL - 3 * CG) / 4, CT = 9, CH = 46;
+steps.forEach((s, i) => {
+  const x = GL + i * (CW + CG);
+  f.state({ x, y: Tp(CT + CH), w: CW, h: CH, title: 'u = ' + s.u });
+  const iw = 32, ar = window.ART[s.img].ar, ih = iw / ar;
+  f.image({ x: x + (CW - iw) / 2, y: Tp(CT + 7 + (30 - ih) / 2 + ih), w: iw, name: s.img });
+  const by = CT + CH - 8.6;                                // two clocks: coordinates lead, latent follows
+  R(x + 3, by + 1, '$t_x$', { mfs: 8.4 });
+  f.bar({ x: x + 8.6, y: Tp(by + 2), w: 19, h: 1.9, value: s.txv, color: ROSE_E });
+  R(x + 29.2, by + 1, s.tx);
+  R(x + 3, by + 5.2, '$t_z$', { mfs: 8.4 });
+  f.bar({ x: x + 8.6, y: Tp(by + 6.2), w: 19, h: 1.9, value: s.tzv, color: PERI_E });
+  R(x + 29.2, by + 5.2, s.tz);
+  if (i < 3) f.route([[x + CW + 0.5, Tp(CT + 22)], [x + CW + CG - 0.5, Tp(CT + 22)]]);
+});
+R(GL, 58, 'Structure: PDB 1MEL, chain A.', { color: 'var(--sub)', fs: 6.5 });
+
+// ---------------------------------------------------------------- b: the two clocks on the square of times
+const AX = { x: 13, t: 71, w: 40, h: 38 };                  // same box as plots/fig_flow_g.py
+const PB = 63;
+f.letter('b', GL, Tp(PB));
+R(AX.x + AX.w / 2, AX.t + AX.h + 7.6, 'coordinate time $t_x$', { ha: 'center', mfs: 8.4 });
+R(AX.x - 9, AX.t + AX.h / 2, 'latent time $t_z$', { ha: 'center', rot: true, mfs: 8.4 });
+const P = (tx, tz) => [AX.x + tx * AX.w, AX.t + (1 - tz) * AX.h];            // data -> top-down mm
+[['0.25', 0.4375, 0.0625], ['0.5', 0.75, 0.25]].forEach(([lab, tx, tz]) => {
+  const [x, t] = P(tx, tz);
+  R(x - 2, t - 0.6, '$u$ = ' + lab, { ha: 'right', color: BLUE, fs: 6.5, mfs: 7.4 });
+});
+const KX = 58, KT = 73, KL = KX + 6.4;                      // key: swatch column and text column
+[[0.4, -0.5], [-0.5, 0.6], [1.5, 0.3]].forEach(([dx, dt]) => circ(KX + 2.6 + dx, KT + 0.8 + dt, 0.28, GRAYPT));
+R(KL, KT, 'sampled times');
+seg(KX, KT + 6, KX + 5, KT + 6, { color: BLUE });
+R(KL, KT + 6, 'candidate');
+R(KL, KT + 10.6, '$t_x=2u-u^2$', { mfs: 8.4 });
+R(KL, KT + 14.8, '$t_z=u^2$', { mfs: 8.4 });
+seg(KX, KT + 20.4, KX + 5, KT + 20.4, { color: VERM, dash: '1.41 0.7' });
+R(KL, KT + 20.4, 'reference');
+seg(KX, KT + 25.4, KX + 5, KT + 25.4, { color: '#000', w: 0.28, dash: '0.28 0.45' });
+R(KL, KT + 25.4, 'equal clock');
+circ(KX + 2.5, KT + 30.4, 0.75, BLUE, '#fff');
+R(KL, KT + 30.4, 'frames of a');
+
+// ---------------------------------------------------------------- c: training and sampling use the field differently
+const CWL = GR - X3, PC = 63;
+f.letter('c', X3, Tp(PC));
+function lane(t, name, sub, fam, dashed) { f.band({ x: X3, y: Tp(t + 6), w: CWL, h: 6, text: name, sub, fam, dashed }); }
+const MH = 16, MG = 4, MW = (CWL - 2 * MG) / 3;
+const mx = (i) => X3 + i * (MW + MG);
+const R1 = 70, R2 = 102;
+lane(R1, 'TRAIN', 'base model', 'indigo', false);
+lane(R2, 'SAMPLE', 'full system', 'full', true);
+const mod = (i, t, o) => f.module({ x: mx(i), y: Tp(t + MH), w: MW, h: MH, layout: 'stack', ...o });
+const tr = [
+  mod(0, R1 + 7.5, { title: 'Endpoint + path', sub: [MS('q_0\\to q_1', 8.4)], fam: 'grey' }),
+  mod(1, R1 + 7.5, { title: 'Target velocity', sub: [MS('q_1-q_0', 8.4)], fam: 'grey' }),
+  mod(2, R1 + 7.5, { title: 'Regress', sub: [MS('v_\\theta', 8.4)], fam: 'grey' }),
+];
+const sm = [
+  mod(0, R2 + 7.5, { title: 'Noise', sub: [MS('q_0\\sim p_0', 8.4)], fam: 'full' }),
+  mod(1, R2 + 7.5, { title: 'Integrate', sub: [MS('f_\\theta', 8.4)], fam: 'full' }),
+  mod(2, R2 + 7.5, { title: 'Endpoint', sub: [MS('q_1', 8.4)], fam: 'full' }),
+];
+for (let i = 0; i < 2; i++) f.route([[tr[i].r, tr[i].cy], [tr[i + 1].l, tr[i + 1].cy]], { color: IND });
+for (let i = 0; i < 2; i++) f.route([[sm[i].r, sm[i].cy], [sm[i + 1].l, sm[i + 1].cy]], { dashed: true });
+const ey = Tp(98.4);
+f.route([[tr[2].cx, tr[2].b], [tr[2].cx, ey], [sm[1].cx, ey], [sm[1].cx, sm[1].t]], { dashed: true, color: IND });
+f.label((tr[2].cx + sm[1].cx) / 2, Tp(95.9), 'frozen heads', { color: INK, ha: 'center' });
+</script></body></html>

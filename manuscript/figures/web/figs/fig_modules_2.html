@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Maturation, pose judging and portfolio selection, design E</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_modules_2.svg--></div></div>
+<script>
+// Millimetres, t is measured downwards from the top edge (the kit itself is bottom-up).
+const W = 178, H = 152.269;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Y = t => H - t;
+const mod = (x, t, w, h, o) => f.module({ x, y: Y(t + h), w, h, ...o, dashed: o.dashed ?? (o.fam === 'full') });  // full-system boxes are dashed
+const rt = (pts, o) => f.route(pts.map(([x, t]) => [x, Y(t)]), o);
+const lab = (x, t, s, o) => f.label(x, Y(t), s, o);
+const grp = (x, t, w, h) => f.group({ x, y: Y(t + h), w, h });
+const INK = 'var(--ink)';
+// small tag: fixed-size box with one line of text
+const tag = (x, t, w, h, html, fam, o = {}) => {
+  const d = document.createElement('div');
+  d.className = 'fam-' + fam; d.id = f.id('chip');
+  d.style.cssText = `position:absolute;left:${x}mm;top:${t}mm;width:${w}mm;height:${h}mm;border-width:.6pt;border-style:${o.dashed ? 'dashed' : 'solid'};border-radius:.6mm;display:flex;align-items:center;justify-content:${o.just || 'center'};font-size:${o.fs || 6.2}pt;padding:0 1.2mm;color:${o.color || 'var(--sub)'}`;
+  d.innerHTML = html; f.el.appendChild(d);
+};
+const full = { fam: 'full', layout: 'plain' };
+
+// ============================================================ d: maturation restarts from a corrupted parent
+f.letter('d', 2.5, Y(0.3));
+f.legend(131.8, Y(2.6), [['indigo', 'Base model'], ['full', 'Full system', true]], 27);
+document.querySelectorAll('.sw.dashed').forEach(e => { e.style.borderStyle = 'dashed'; });  // kit.css .sw is solid and wins over .dashed
+const dw = [30, 28, 28, 28, 24], dg = (172.5 - 138) / 4;
+const dx = []; { let x = 3; dw.forEach(w => { dx.push(x); x += w + dg; }); }
+const mT = 24.5, mH = 20, mC = mT + mH / 2;
+const tile = (i, o) => mod(dx[i], mT, dw[i], mH, { layout: 'tile', ...o });
+tile(0, { title: 'Parent', sub: ['sequence + structure', 'encoded with masks'], icon: 'dna-2', fam: 'grey' });
+tile(1, { title: ['Partial', 'corruption'], sub: ['to re-entry <i>u</i>*'], icon: 'blur', fam: 'full' });
+tile(2, { title: ['Guided', 'solving'], sub: ['from <i>u</i>* to data'], icon: 'route', fam: 'full' });
+tile(3, { title: 'Hard decoding', sub: ['context restored'], icon: 'binary', fam: 'full' });
+tile(4, { title: ['Accept', 'or reject'], icon: 'checks', fam: 'full' });
+for (let i = 0; i < 4; i++) rt([[dx[i] + dw[i], mC], [dx[i + 1], mC]], { dashed: i >= 1 });
+const cx1 = dx[1] + dw[1] / 2, cx2 = dx[2] + dw[2] / 2;
+// requested mutations feed the budget controller; the base-model generator feeds guided solving
+const tT = 6.5, tH = 11;
+f.box({ x: 3, y: Y(tT + tH / 2 + 1.5), w: 26, h: 3, html: 'requested mutations <i>k</i>', fs: 6.2 });
+mod(33, tT, 33, tH, { title: 'Budget controller', icon: 'adjustments-horizontal', ...full });
+mod(76, tT, 41, tH, { title: 'Base-model generator', icon: 'wave-sine', fam: 'base', layout: 'plain' });
+rt([[28.5, tT + tH / 2], [33, tT + tH / 2]]);
+rt([[cx1, tT + tH], [cx1, mT]], { dashed: true });
+rt([[cx2, tT + tH], [cx2, mT]]);
+// master clock under the corruption and solving steps; the arrow marks the re-entry point u*
+const bT = 51.5, bH = 4;
+rt([[cx1, mT + mH], [cx1, bT]]);
+tag(dx[1], bT, cx1 - dx[1], bH, 'noise', 'grey', { fs: 5.8, just: 'flex-start' });
+tag(cx1, bT, dx[2] + dw[2] - cx1, bH, '<i>u</i>*<span style="flex:1"></span>data', 'full', { fs: 5.8, just: 'flex-start', dashed: true });
+f.box({ x: dx[2] + dw[2] + 3, y: Y(bT + bH / 2) - 1.5, w: 30, h: 3, html: 'master clock <i>u</i>', fs: 6.2 });
+
+// ============================================================ e: pose judging and the specificity panel
+const oe = 62.0;
+f.letter('e', 2.5, Y(oe + 0.3));
+tag(175.5 - 42, oe, 42, 6, 'Liability, MHC-II and glycan checks', 'grey');
+const cw = [20, 30.6, 52.9, 20.7, 22.6], cg = (172.5 - cw.reduce((a, b) => a + b)) / 4;
+const cxs = []; { let x = 3; cw.forEach(w => { cxs.push(x); x += w + cg; }); }
+const l1T = oe + 9, l1H = 10, l1C = l1T + l1H / 2;
+mod(cxs[0], l1T, cw[0], l1H, { sub: ['Candidate', 'and antigen'], fam: 'grey' });
+mod(cxs[1], l1T, cw[1], l1H, { title: 'Co-folding ensemble', sub: ['fixed seeds'], fam: 'full' });
+mod(cxs[2], l1T, cw[2], l1H, { title: 'Pose clusters', sub: ['largest cluster is selected'], fam: 'full' });
+mod(cxs[3], l1T, cw[3], l1H, { title: 'Reranker', sub: ['in one cluster'], fam: 'full' });
+mod(cxs[4], l1T, cw[4], l1H, { sub: ['Selected pose', 'with pose score'], fam: 'grey' });
+for (let i = 0; i < 4; i++) rt([[cxs[i] + cw[i], l1C], [cxs[i + 1], l1C]], { dashed: i === 1 || i === 2 });
+lab(170.6, l1T + l1H + 1.4 + 4.8, 'schematic\nposes', { ha: 'center', fs: 5.8 });
+// lane 2: signed panel, oracle, two losses, thresholds
+const l2T = oe + 9 + 10 + 1.4 + 9.6 + 5, gH = 22, l2C = l2T + gH / 2, bh = 13;
+const w2 = [28, 33, 33.5, 35], g2 = (172.5 - 129.5) / 3;
+const x2 = []; { let x = 3; w2.forEach(w => { x2.push(x); x += w + g2; }); }
+mod(x2[0], l2C - bh / 2, w2[0], bh, { sub: ['Signed panel', 'required tier', 'forbidden tier'], icon: 'plus-minus', fam: 'grey', layout: 'plain' });
+mod(x2[1], l2C - bh / 2, w2[1], bh, { title: ['Pair-specific', 'oracle'], sub: ['candidate × member'], icon: 'scale', ...full });
+grp(x2[2], l2T, w2[2], gH);
+const lh = 7.5;
+mod(x2[2] + 2.5, l2C - 1 - lh, w2[2] - 5, lh, { sub: ['Required-miss loss <i>ℓ</i><sub style="font-size:5.6pt;line-height:0">r</sub>'], fam: 'grey' });
+mod(x2[2] + 2.5, l2C + 1, w2[2] - 5, lh, { sub: ['Forbidden-hit loss <i>ℓ</i><sub style="font-size:5.6pt;line-height:0">f</sub>'], fam: 'grey' });
+mod(x2[3], l2C - bh / 2, w2[3], bh, { title: 'Thresholds', sub: ['fixed on calibration', 'cohort first'], icon: 'adjustments-horizontal', ...full });
+const yU = l2C - 1 - lh / 2, yL = l2C + 1 + lh / 2;
+const xf = x2[1] + w2[1] + g2 * 0.45, xm = x2[2] + w2[2] - 2.5 + g2 * 0.45 + 0;
+rt([[x2[0] + w2[0], l2C], [x2[1], l2C]]);
+rt([[x2[1] + w2[1], l2C], [xf, l2C]], { head: false });
+rt([[xf, yU], [xf, yL]], { head: false });
+rt([[xf, yU], [x2[2] + 2.5, yU]]);
+rt([[xf, yL], [x2[2] + 2.5, yL]]);
+f.dot(xf, Y(l2C));
+const xr = x2[2] + w2[2] - 2.5;
+rt([[xr, yU], [xm, yU]], { head: false });
+rt([[xr, yL], [xm, yL]], { head: false });
+rt([[xm, yU], [xm, yL]], { head: false });
+rt([[xm, l2C], [x2[3], l2C]]);
+f.dot(xm, Y(l2C));
+
+// ============================================================ f: portfolio selection with typed refusals
+const of = oe + 9 + 10 + 1.4 + 9.6 + 5 + 22 + 6.5;
+f.letter('f', 2.5, Y(of + 0.3));
+const fT = of + 4.5, fH = 20, fW = 34, fG = (172.5 - 4 * fW) / 3, fC = fT + fH / 2;
+const fx = [0, 1, 2, 3].map(i => 3 + i * (fW + fG));
+const ft = (i, o) => mod(fx[i], fT, fW, fH, { layout: 'tile', ...o });
+ft(0, { sub: ['Candidates scored', 'in several worlds'], icon: 'world', fam: 'grey' });
+ft(1, { title: 'Cautious utility', sub: ['entropic, KL ball,', 'Wasserstein'], icon: 'shield-half', fam: 'full' });
+ft(2, { title: ['Per-candidate', 'gates'], icon: 'filter', fam: 'full' });
+ft(3, { title: 'Integer programme', sub: ['exactly <i>N</i>, self-risk,', 'collision, format'], icon: 'list-numbers', fam: 'full' });
+for (let i = 0; i < 3; i++) rt([[fx[i] + fW, fC], [fx[i + 1], fC]], { dashed: i >= 1 });
+console.log('of', of, 'H', of + fT - of + fH + 2.5);
+</script></body></html>

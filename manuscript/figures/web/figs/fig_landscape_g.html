@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_landscape, grammar G</title>
+<style>.letter b{font-size:9pt}  /* local: panel letters 9 pt (ladder of 2026-10-16 evening); the kit still sets 8 pt */</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_landscape_g.svg--></div></div>
+<script>
+// fig_landscape_g (2026-10-16, grammar G, revised after the independent review): selected antibody design and engineering reports. Arial only.
+// Type: letters 9 pt, group names 7.5 pt bold, labels 7 pt, ticks, dates and the footnote 6.5 pt (floor). The plot layer (plots/fig_landscape_g.py) draws all
+// data graphics with their labels; this page adds the panel letters (computer beside c: GPU-hours are computation), the flask beside the heading
+// "Reported tests" (laboratory) and the one footnote line. Positions are the LEG printed by the plot script (mm; x from the left, t from the top edge).
+// Colours: ink only on the page. Claim boundary: published protocols, not a controlled comparison. No Omniverso output is shown.
+const W = 178, H = 166.0, R2 = 55.9, CX = 112.6, FOOT_T = 163.4;
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const INK = '#111111';
+
+f.letter('a', 1.5, Tp(0.3));
+f.letter('b', 1.5, Tp(R2 - 0.4));
+f.letter('c', CX, Tp(R2 - 0.4), 'computer');
+f.rich(CX + 11.5, Tp(R2 + 1.3), 'Reported compute', { fs: 7.5, bold: true, color: INK });
+
+// laboratory marker beside the heading of the two test columns
+const IC = 3.2, FLASK = [72.9, 77.0];
+f.pictogram('flask', FLASK[0], Tp(FLASK[1]) - IC / 2, IC);
+
+// the one footnote line: the dagger of JAM-2 and the claim boundary (12 tokens)
+f.label(1.5, Tp(FOOT_T), '† Technical report without registry identifier. Protocols differ; not a controlled comparison.', { fs: 6.55, color: INK });
+</script></body></html>

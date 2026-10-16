@@ -1,0 +1,65 @@
+{
+  "name": "omniverso-design-D",
+  "version": "1.0.0",
+  "note": "Single source for schematic colour, type, stroke and geometry. Pale and dark colours follow Paul Tol's pale and dark schemes (sronpersonalpages.nl/~pault, read 2026-10-12). Units are millimetres for geometry and points for type and stroke.",
+  "color": {
+    "ink": "#111111",
+    "sub": "#333333",
+    "line": "#222222",
+    "rule": "#999999",
+    "guide": "#777777",
+    "white": "#FFFFFF",
+    "family": {
+      "blue":   {"fill": "#AACCEE", "edge": "#2255AA"},
+      "cyan":   {"fill": "#CCEEFF", "edge": "#117788"},
+      "green":  {"fill": "#BBDDBB", "edge": "#006644"},
+      "yellow": {"fill": "#EEEEBB", "edge": "#775500"},
+      "pink":   {"fill": "#FFBBCC", "edge": "#993366"},
+      "mauve":  {"fill": "#EEBBDD", "edge": "#882288"},
+      "grey":   {"fill": "#DDDDDD", "edge": "#444444"},
+      "full":   {"fill": "#FFFFFF", "edge": "#444444", "dash": true}
+    },
+    "alias": {
+      "base": "blue", "learned": "blue", "attn": "blue",
+      "ffn": "green", "ok": "green", "accepted": "green",
+      "pair": "pink", "fail": "pink", "blocked": "pink",
+      "mod": "yellow", "caution": "yellow", "optional": "yellow",
+      "input": "cyan", "data": "cyan",
+      "stream": "grey", "neutral": "grey",
+      "frozen": "mauve"
+    },
+    "data": ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#56B4E9", "#CC79A7"]
+  },
+  "type": {
+    "family": ["Arial", "Helvetica", "DejaVu Sans"],
+    "title": 6.8,
+    "body": 6.2,
+    "label": 5.8,
+    "head": 7.5,
+    "panel": 8.0,
+    "min": 5.5
+  },
+  "stroke": {
+    "module": 0.6,
+    "connector": 0.6,
+    "hairline": 0.4,
+    "min": 0.25,
+    "max": 1.0
+  },
+  "geometry": {
+    "radius": 0.6,
+    "pad": 1.5,
+    "line_height": 2.95,
+    "head_length": 2.4,
+    "head_width": 1.1,
+    "dash": [3, 2],
+    "plus_radius": 1.7,
+    "w_full": 178,
+    "w_half": 89,
+    "h_max": 170
+  },
+  "status": {
+    "base": "solid outline, family fill",
+    "full": "white fill, dashed outline"
+  }
+}

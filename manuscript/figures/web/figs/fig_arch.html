@@ -1,0 +1,166 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_arch, design E</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"></div></div>
+<script>
+// fig_arch, design E. Top-down millimetres in this page (t); Y() converts to the kit's bottom-origin y.
+// Grammar: grey module boxes, colour on the data (striped tensors), coloured arrows by data type,
+// residual plus nodes, repeat brackets. Stream black, pair rose, condition periwinkle.
+const W = 178, H = 151.2;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Y = (t) => H - t;
+const INK = 'var(--ink)';
+const IND = '#3C34D6', IND2 = '#7C86F2', IND3 = '#B9BEF8', ROSE = '#C24E6E', ROSE2 = '#F6B9C8', PERI = '#4256B5', PERI2 = '#B3BCE8';
+const ST = { ind: [IND, IND2, IND, IND2], rose: [ROSE, ROSE2, ROSE], peri: [PERI, PERI2, PERI] };
+const LINE = { ind: null, rose: ROSE, peri: PERI };
+
+const mod = (x, t, w, h, o) => { f.module({ x, y: Y(t + h), w, h, fam: 'grey', ...o }); return { l: x, r: x + w, t, b: t + h, cx: x + w / 2, cy: t + h / 2 }; };
+const rt = (pts, o) => f.route(pts.map(([x, t]) => [x, Y(t)]), o);
+const lab = (x, t, s, o) => f.label(x, Y(t), s, o);
+const bold = (x, t, s, o = {}) => f.label(x, Y(t), s, { bold: true, fs: 6.8, color: INK, ...o });
+const plus = (x, t) => f.plus(x, Y(t));
+const dot = (x, t) => f.dot(x, Y(t));
+// striped tensor centred on x, top at t
+const tcen = (xc, t, kind, w = 5.4, h = 3) => f.tensor({ x: xc - w / 2, y: Y(t + h), w, h, stripes: ST[kind] });
+// tensor built from weighted segments (proportional widths) with thin separators
+function seg(x, t, w, h, parts) {
+  const d = document.createElement('div');
+  d.className = 'tensor'; d.id = f.id('tensor');
+  d.style.cssText = `left:${x}mm;top:${t}mm;width:${w}mm;height:${h}mm`;
+  d.innerHTML = parts.map(([c, k, sep = false]) => `<i style="flex:${k};background:${c}${sep ? ';border-left:.3pt solid #444' : ''}"></i>`).join('');
+  f.el.appendChild(d);
+}
+// arrow with a tensor on it: line, tensor, arrow
+function flow(xc, t0, t1, kind, text, { tm = (t0 + t1) / 2, side = 'left', w = 5.4, h = 3, head = true } = {}) {
+  const c = LINE[kind];
+  rt([[xc, t0], [xc, tm - h / 2]], { head: false, color: c });
+  tcen(xc, tm - h / 2, kind, w, h);
+  rt([[xc, tm + h / 2], [xc, t1]], { head, color: c });
+  if (text) lab(side === 'left' ? xc - w / 2 - 1.3 : xc + w / 2 + 1.3, tm, text, { ha: side === 'left' ? 'right' : 'left' });
+}
+// right-hand repeat bracket (the kit's bracket opens to the right)
+function bracketR(x, t0, t1, text) {
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', `M${x - 1.6} ${t1}H${x}V${t0}H${x - 1.6}`); p.setAttribute('class', 'route nohead'); p.setAttribute('id', f.id('bracket'));
+  f.svg.appendChild(p);
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label'); d.textContent = text;
+  d.style.cssText = `left:${x + 2.6}mm;top:${(t0 + t1) / 2}mm;font-size:6.2pt;color:${INK};transform:translate(-50%,-50%) rotate(90deg)`;
+  f.el.appendChild(d);
+}
+
+// =================================================================== a  autoencoder
+f.letter('a', 0.4, Y(0.4));
+bold(1.5, 5.6, 'Residue packet');
+const PX = 1.5, PW = 60, PT = 15.4, PH = 4;
+const coordParts = Array.from({ length: 37 }, (_, i) => [i % 2 ? IND2 : IND, 3]);
+const maskParts = Array.from({ length: 8 }, (_, i) => [i % 2 ? IND3 : IND2, 37 / 8, i === 0]);
+const catParts = Array.from({ length: 4 }, (_, i) => [i % 2 ? '#DCDEFC' : IND3, 21 / 4, i === 0]);
+seg(PX, PT, PW, PH, [...coordParts, ...maskParts, ...catParts]);
+const pc = [PX + PW * 111 / 338, PX + PW * (111 + 18.5) / 169, PX + PW * (148 + 10.5) / 169];
+[['atom37 coordinates', '37 × 3 = 111'], ['atom mask', '37'], ['category', '21']].forEach(([a, b], i) => {
+  lab(pc[i], 9.9, a, { ha: 'center' });
+  lab(pc[i], 12.6, b, { ha: 'center' });
+});
+// encoder, latent, decoder
+const enc = mod(9.5, 34, 38, 16, { title: 'Encoder', sub: ['sequence block', 'width 768, 12 heads'] });
+const dec = mod(114, 34, 36, 16, { title: 'Decoder', sub: ['sequence block', 'width 768, 12 heads', 'flow state 3 + 8 = 11'] });
+f.bracket(5.2, Y(enc.b), Y(enc.t), '× 12');
+bracketR(dec.r + 3.6, dec.t, dec.b, '× 12');
+// packet to encoder
+rt([[enc.cx, PT + PH], [enc.cx, enc.t]]);
+lab(enc.cx - 1.3, 26.7, '169', { ha: 'right' });
+lab(enc.cx + 1.4, 26.7, 'shard: angstrom × 0.1 → model: nanometre');
+// latent on the main row
+const LX = 75.2, LT = 40.3;
+rt([[enc.r, enc.cy], [LX, enc.cy]]);
+seg(LX, LT, 11.2, 3.4, Array.from({ length: 8 }, (_, i) => [IND2, 1, i > 0]));
+rt([[LX + 11.2, enc.cy], [dec.l, enc.cy]]);
+bold(LX + 5.6, 47.3, 'Latent', { ha: 'center' });
+lab(LX + 5.6, 50.1, '8 per residue', { ha: 'center' });
+// C-alpha skip with its three numbers
+const SK = 122;
+rt([[PX + PW, PT + PH / 2], [SK, PT + PH / 2], [SK, dec.t]]);
+seg(SK - 2.1, 23.8, 4.2, 3.4, [[IND, 1], [IND, 1, true], [IND, 1, true]]);
+lab(66, 13.6, 'centred C-alpha (atom index 1), 3 numbers');
+// outputs: trunk with two branches
+const TX = 142;
+rt([[TX, dec.t], [TX, 19.2], [148, 19.2]]);
+rt([[TX, 24.8], [148, 24.8]]);
+dot(TX, 24.8);
+bold(148, 13.8, 'Outputs');
+f.tensor({ x: 148, y: Y(17.6 + 3.2), w: 9, h: 3.2, stripes: ST.ind });
+f.tensor({ x: 148, y: Y(23.2 + 3.2), w: 5.4, h: 3.2, stripes: ST.ind });
+lab(158.3, 19.2, 'atom37, 37 × 3');
+lab(154.7, 24.8, '21 logits');
+// parameters
+lab(89, 56.2, 'Parameters: encoder 127,949,832 + decoder 127,923,844 = 255,873,676', { ha: 'center', color: INK });
+
+// =================================================================== b  denoiser
+const TB = 64.0;
+f.letter('b', 0.4, Y(TB));
+const bx = [1.5, 26.5, 58.5], bw = [23, 30, 25];
+const bt = TB + 13.0, bh = 19.5;
+const i1 = mod(bx[0], bt, bw[0], bh, { title: ['Input', 'projection'], sub: ['11 → 768'] });
+const i2 = mod(bx[1], bt, bw[1], bh, { title: 'Pair builder', sub: ['distance bins', 'separation', 'chain flag', '→ 256'] });
+const i3 = mod(bx[2], bt, bw[2], bh, { title: ['Time', 'condition'], sub: ['2 × 256', '→ 256'] });
+[[i1, 'state, index', null], [i2, 'state, index, chain', null], [i3, 'block times', PERI]].forEach(([m, s, c]) => {
+  lab(m.cx, TB + 8.0, s, { ha: 'center' });
+  rt([[m.cx, TB + 9.9], [m.cx, m.t]], { color: c });
+});
+const trT = TB + 48.5, trH = 11;
+const tr = mod(9.5, trT, 74, trH, { title: 'Sequence block', sub: ['width 768, 12 heads of 64, no triangle layers'] });
+f.bracket(5.2, Y(tr.b), Y(tr.t), '× 14');
+flow(i1.cx, i1.b, tr.t, 'ind', '768', { tm: TB + 38.5 });
+flow(i2.cx, i2.b, tr.t, 'rose', 'pair 256', { tm: TB + 38.5 });
+flow(i3.cx, i3.b, tr.t, 'peri', 'cond 256', { tm: TB + 38.5 });
+const hT = TB + 73, hH = 13;
+const h1 = mod(1.5, hT, 40, hH, { title: 'Velocity head', sub: ['768 → 3', 'coordinates'] });
+const h2 = mod(43.5, hT, 40, hH, { title: 'Velocity head', sub: ['768 → 8', 'latent'] });
+[h1, h2].forEach((m) => flow(m.cx, tr.b, m.t, 'ind', ''));
+
+// =================================================================== c  sequence block
+const XC = 91.5;
+f.letter('c', XC - 1.1, Y(TB));
+const xs = XC + 35, xl = XC + 9;
+const pu = mod(XC + 40, TB + 6, 23, 13.5, { title: 'Pair update', sub: ['256 → 512 → 256', 'denoiser only'] });
+const md = mod(XC + 66, TB + 6, 19, 13.5, { title: 'Modulation', sub: ['condition 256', '→ 6 × 768'] });
+const at = mod(XC + 13, TB + 27, 44, 13, { title: 'Attention with pair bias', sub: ['QKV 768 → 2304, 12 heads of 64', 'output 768 → 768, gated residual'] });
+const p1 = at.b + 6.2;
+const ff = mod(XC + 13, p1 + 7.5, 44, 13.5, { title: 'Gated feed-forward', sub: ['768 → 6144 → 3072 → 768', 'SiLU gate, gated residual'] });
+const p2 = ff.b + 6.2;
+const d1 = at.t - 3.4, d2 = (p1 + ff.t) / 2 + 0.6;
+// stream in
+lab(xs - 4.0, TB + 8.2, 'Sequence stream h', { ha: 'right', fs: 6.2, color: INK });
+tcen(xs, TB + 6.6, 'ind', 6, 3.2);
+rt([[xs, TB + 9.8], [xs, at.t]]);
+lab(xs - 1.4, TB + 16.6, '768', { ha: 'right' });
+dot(xs, d1);
+plus(xs, p1); plus(xs, p2);
+rt([[xs, at.b], [xs, p1 - 1.7]]);
+rt([[xs, p1 + 1.7], [xs, ff.t]]);
+dot(xs, d2);
+rt([[xs, ff.b], [xs, p2 - 1.7]]);
+const tEnd = p2 + 6.2;
+rt([[xs, p2 + 1.7], [xs, tEnd]]);
+tcen(xs, tEnd, 'ind', 6, 3.2);
+lab(xs + 4.3, tEnd + 1.6, '768');
+// residual skips
+rt([[xs, d1], [xl, d1], [xl, p1], [xs - 1.7, p1]]);
+rt([[xs, d2], [xl, d2], [xl, p2], [xs - 1.7, p2]]);
+f.bracket(XC + 4.2, Y(p2 + 2.5), Y(d1 - 2.5), '× 12 (encoder, decoder), × 14 (denoiser)');
+// pair bias (rose)
+const pbx = XC + 52;
+rt([[pbx, pu.b], [pbx, pu.b + 2.3]], { head: false, color: ROSE });
+tcen(pbx, pu.b + 2.3, 'rose', 5.4, 2.8);
+rt([[pbx, pu.b + 5.1], [pbx, at.t]], { color: ROSE });
+lab(pbx + 4.2, pu.b + 2.9, 'pair bias');
+lab(pbx + 4.2, pu.b + 5.7, '256 → 12');
+// modulation bus (periwinkle)
+const bus = md.cx;
+rt([[bus, md.b], [bus, md.b + 4.0]], { head: false, color: PERI });
+tcen(bus, md.b + 4.0, 'peri', 5.4, 2.8);
+rt([[bus, md.b + 6.8], [bus, ff.cy], [ff.r, ff.cy]], { color: PERI });
+rt([[bus, at.cy], [at.r, at.cy]], { color: PERI });
+f.dot(bus, Y(at.cy));
+['shift,', 'scale,', 'gate'].forEach((s, k) => lab(bus + 1.8, at.cy + 4.2 + k * 2.9, s));
+</script></body></html>

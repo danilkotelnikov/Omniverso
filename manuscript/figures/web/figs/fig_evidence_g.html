@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_evidence, grammar G</title>
+<style>.letter b{font-size:9pt}  /* local: panel letters 9 pt (ladder of 2026-10-16 evening); the kit still sets 8 pt */</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_evidence_g.svg--></div></div>
+<script>
+// fig_evidence_g (2026-10-16, type ladder of the evening): the evaluation design as three pictures. Arial only.
+// Type: letters 9 pt, names and titles 7.5 pt bold, labels 7 pt, dates, ticks and the footnote 6.5 pt (floor), maths 8.4 pt.
+// The plot layer (plots/fig_evidence_g.py) draws the toy graph, the date matrix and the bound; this page carries letters, names, labels with maths
+// and arrows. The constants below are those of the plot layer. Colours: design-E tokens only. No structure and no Omniverso output is shown.
+// Comparison items, the thresholds A1 to A4 and their names, the date rules of the sources, the validation levels, the claim boundary and the wording
+// of the worked example are in tables/fig_evidence.md and notes/fig_evidence_g.md.
+const W = 178, H = 126.5;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#111111', SUB = '#444444';
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o });
+const NAME = { bold: true, fs: 7.5 };
+const GL = 1.5, RCX = 73.5;                                // left edges of the two columns
+
+// ================================================================ a: ten records join into components; a component goes wholly to one bin
+f.letter('a', GL, Tp(0.6));
+R(GL + 5.4, 2.2, 'Proposed component split', NAME);
+const A_T0 = 5.5, A_H = 18.0, A_G = 4.5, COMP_W = 36.0, BIN_X = 45.5;
+['Training', 'Calibration', 'Test'].forEach((b, i) => {
+  const t0 = A_T0 + i * (A_H + A_G);
+  f.route([[GL + COMP_W + 0.8, Tp(t0 + A_H / 2)], [BIN_X - 0.8, Tp(t0 + A_H / 2)]]);
+  R(BIN_X + 2.2, t0 + 3.6, b, NAME);
+});
+
+// ================================================================ b: the time split of this work and four published panels on one date axis
+f.letter('b', RCX, Tp(0.6));
+const AXT = 9.0, PITCH = 11.5, X0 = 97.0, X1 = 172.3;
+const days = (y, m, d) => (Date.UTC(y, m - 1, d) - Date.UTC(2021, 0, 1)) / 86400000;
+const XT = X0 + days(2025, 1, 1) / days(2027, 1, 1) * (X1 - X0);
+const mid = (r) => AXT + r * PITCH + 6.2;
+R(XT + 1.6, 5.2, 'T* = 2025-01-01', NAME);
+R(RCX, mid(0) - 1.5, 'Proposed', NAME);
+R(RCX, mid(0) + 1.5, 'PDB split', NAME);
+[['Fromm et al.', 'training cut-off'], ['FoldBench', 'deposit window'], ['Origin-1', 'released before'], ['SNAC-DB', 'deposits up to']].forEach(([n, rule], i) => {
+  R(RCX, mid(i + 1) - 1.6, n, NAME);
+  R(RCX, mid(i + 1) + 1.8, rule, { fs: 6.55, color: SUB });
+});
+R(X0 + 3.4, mid(0), 'Eligible before exclusions', NAME);
+R(XT + 1.5, mid(0), 'Temporal holdout', NAME);
+
+// ================================================================ c: the exact upper bound against the number of failures (worked example)
+const PX = 15.5, PW = 157.0, PT = 75.5, PH = 36.0, YMAX = 0.21, PB = PT + PH;
+const xk = (k) => PX + k / 30 * PW, yr = (v) => PT + PH * (1 - v / YMAX);
+f.letter('c', GL, Tp(70.6));
+R(3.8, (PT + PB) / 2, 'failure rate, lower is better', { ha: 'center', rot: true });
+R(PX + PW / 2, PB + 8.6, 'failures $k$ of $n$ = 200', { ha: 'center' });
+R(PX + 2.0, yr(0.10) - 2.7, 'ceiling 0.10');
+R(xk(18) - 2.4, yr(0.1305) - 3.2, '95% exact upper bound 0.131', { ha: 'right' });
+R(xk(18) + 2.2, yr(0.09) + 3.6, 'point estimate 0.09');
+R(PX + 2.2, PT + 3.4, 'Hypothetical example; no observed failures', NAME);
+R(PX + 2.2, PT + 8.0, 'example gate fails', NAME);
+
+// ================================================================ claim boundary of the pictures
+R(GL, PB + 13.0, 'Toy records. No Omniverso output is shown.', { fs: 6.55 });
+</script></body></html>

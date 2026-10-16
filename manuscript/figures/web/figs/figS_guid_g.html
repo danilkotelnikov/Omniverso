@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>figS_guid, grammar plate</title>
+<style>
+.fig .letter b{font-size:9pt}
+.fig .band b{font-size:7.5pt}.fig .band span{font-size:7pt}
+.mth .ll{letter-spacing:-.34em;margin:0 .34em 0 .3em}.mth .dbar{letter-spacing:-.14em;margin-right:.2em}
+</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_guid_g.svg--></div></div>
+<script>
+// figS_guid, grammar plate (2026-10-16, type ladder of the evening update: 9 / 7.5 / 7 / 6.5 pt, maths 8.4 pt). Arial only.
+// Plot layer: plots/figS_guid_g.py (same constants). Worked examples with chosen numbers (G = I, g1 = (1, 0), g2 = (0, 2); four particles).
+const W = 178, H = 87.5;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#111111', SUB = '#444444';
+const BLUE = '#0072B2', VERM = '#D55E00', GREEN = '#009E73', ROSE_E = '#C24E6E';
+const GL = 1.5, GR = 176.5;
+const XB = 57.5, XC = 129.0;                                // left edges of panels b and c
+const EQ1 = 71.0, EQ2 = 77.0;                               // rows of the equations, shared by a and b
+
+// ---- local maths helper (the kit's M() lacks omega, Psi, a double bar and a much-less-than sign); Arial only
+const GK = { omega: 'ω', Psi: 'Ψ' };
+function mx(s) {
+  let out = '', i = 0;
+  const grp = (k) => { if (s[k] === '{') { let d = 1, j = k + 1; while (j < s.length && d) { if (s[j] === '{') d++; else if (s[j] === '}') d--; j++; } return [s.slice(k + 1, j - 1), j]; } return [s[k], k + 1]; };
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '_' || c === '^') { const [g, n] = grp(i + 1); out += c === '_' ? `<sub>${mx(g)}</sub>` : `<sup>${mx(g)}</sup>`; i = n; }
+    else if (c === '\\') {
+      const m = /^\\([a-zA-Z]+|.)/.exec(s.slice(i)); i += m[0].length; const nm = m[1];
+      if (nm === 'mathrm') { const [g, n] = grp(i); out += `<span class="up">${g}</span>`; i = n; }
+      else if (nm === 'll') out += '<span class="ll">&lt;&lt;</span>';
+      else if (nm === 'cdot') out += '·';
+      else if (nm === '|') out += '<span class="dbar">||</span>';
+      else if (nm === ',') out += ' ';
+      else if (GK[nm]) out += /^[A-Z]/.test(nm) ? GK[nm] : `<i>${GK[nm]}</i>`;
+      else out += nm;
+    }
+    else if (/[a-zA-Z]/.test(c)) { out += `<i>${c}</i>`; i++; }
+    else if (c === '-') { out += out && !/[( ]$/.test(out) ? ' − ' : '−'; i++; }
+    else if (c === '=' || c === '+') { out += ` ${c} `; i++; }
+    else if (c === '{' || c === '}') i++;
+    else { out += c; i++; }
+  }
+  return out;
+}
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rich = (s, mfs) => s.split('$').map((p, i) => (i % 2 ? `<span class="mth" style="font-size:${mfs}pt">${mx(p)}</span>` : esc(p))).join('');
+const R = (x, t, s, o = {}) => { const d = f.rich(x, Tp(t), '', { color: INK, fs: 7, ...o }); d.innerHTML = rich(s, o.mfs || 8.4); return d; };
+
+// ================================================================ a: minimum-norm convex combination
+f.letter('a', GL, Tp(0.6));
+const SA = 17.5, OX = 23.4, OT = 44.5;                      // as plots/figS_guid_g.py
+const PA = (x, y) => [OX + x * SA, OT - y * SA];            // data -> top-down mm
+{ const [x1, t1] = PA(1, 0), [x2, t2] = PA(0, 2), [xw, tw] = PA(0.8, 0.4), [xm, tm] = PA(-0.8, -0.4);
+  R(x1, t1 + 5.0, '$g_1=(1, 0)$', { ha: 'center', color: BLUE });
+  R(x2 + 2.6, t2, '$g_2=(0, 2)$', { color: VERM });
+  R(xw + 2.0, tw - 3.0, '$w$', { color: GREEN });
+  R(xm - 1.6, tm + 0.8, '$-w$', { ha: 'right', color: GREEN }); }
+// legend with arrow swatches (drawn in the plot layer)
+R(10.3, 58.3, 'gradients');
+R(40.6, 58.3, 'min-norm');
+R(10.3, 63.8, 'convex combinations');
+R(40.6, 63.8, 'descent');
+// equations under the panel, in rows shared with panel b
+R(3.0, EQ1, '$w=0.8\\,g_1+0.2\\,g_2=(0.8,\\,0.4)$');
+R(3.0, EQ2, '$g_1^{\\mathrm{T}}w=g_2^{\\mathrm{T}}w=\\|w\\|^{2}=0.8$');
+
+// ================================================================ b: support needed for an importance ratio
+f.letter('b', XB, Tp(0.6));
+const BX0 = 76.0, BW = 31.0, BH = 9.0, BG = 3.3;
+[[9.0, 'admitted', 'mint'], [37.0, 'rejected', 'rose']].forEach(([t0, st, fam], k) => {
+  const tk = t0 + BH + BG;
+  if (k === 0) { R(74.2, t0 + BH / 2, 'proposal R', { ha: 'right' }); R(74.2, tk + BH / 2, 'base K', { ha: 'right' }); }
+  const mid = (t0 + tk + BH) / 2;
+  f.chip({ x: 109.6, y: Tp(mid + 4.2), w: 16.0, h: 8.4, text: st, fam, fs: 7 });
+});
+R(BX0 + (0.62 + 0.90) / 2 * BW, 37.0 + 2 * BH + BG + 3.6, 'outside R', { ha: 'center', color: ROSE_E });
+R(BX0 + BW + 1.6, 65.2, 'next state');
+R(XB, EQ1, '$\\mathrm{K}_j(q,\\cdot)\\ll\\mathrm{R}_j(q,\\cdot)$');
+R(XB, EQ2, '$\\omega_j=\\Psi_j\\,\\mathrm{d}\\mathrm{K}_j/\\mathrm{d}\\mathrm{R}_j$');
+
+// ================================================================ c: a particle set as discs
+f.letter('c', XC, Tp(0.6));
+const CX = [142.5, 162.0], RT = [21.5, 34.5, 47.5, 60.5];
+R(CX[0], 9.4, 'equal', { ha: 'center' });
+R(CX[1], 9.4, 'concentrated', { ha: 'center' });
+R(131.0, 14.6, 'particle');
+const vals = [['0.25', '0.25', '0.25', '0.25'], ['0.85', '0.05', '0.05', '0.05']], LX = [147.4, 169.2];
+RT.forEach((t, r) => {
+  R(136.6, t, String(r + 1), { ha: 'right' });
+  vals.forEach((v, c) => R(LX[c], t, v[r]));
+});
+R(131.0, EQ1, 'area = weight');
+
+// ================================================================ panel cards (state cards hold the pictures; equations sit under them)
+const CARD_T = 5.0, CARD_H = 63.0;
+[[GL, 52.5], [XB, 69.5], [XC, GR - XC]].forEach(([x, w]) => { f.state({ x, y: Tp(CARD_T + CARD_H), w, h: CARD_H }); f.el.lastElementChild.style.background = 'transparent'; });
+
+// ================================================================ status band and claim boundary
+f.band({ x: GL, y: Tp(80.4 + 6.0), w: 52.5, h: 6.0, text: 'Full system', sub: 'designed', fam: 'full', dashed: true });
+R(XB, 83.4, 'Worked examples with chosen numbers, not measured. No Omniverso output is shown.', { color: SUB, fs: 6.6 });
+</script></body></html>

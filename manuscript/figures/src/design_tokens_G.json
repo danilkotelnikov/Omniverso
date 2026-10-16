@@ -1,0 +1,244 @@
+{
+ "name": "omniverso-design-G-nanodenovo",
+ "version": "1.0.0",
+ "note": "G: palette sampled from the NanoDeNovo paper (IJMS 2025, 26, 9262, Fig. 8): navy tools, salmon screening, green selection, purple dynamics, maroon evaluation, pale mint, cream, lilac and pink data pills. Fills are the sampled values; dark text tones are derived (see provenance). Remaps design E by hex at build time.",
+ "color": {
+  "ink": "#0A0A0A",
+  "sub": "#2B2B2B",
+  "line": "#0A0A0A",
+  "rule": "#3A3A3A",
+  "guide": "#777777",
+  "white": "#FFFFFF",
+  "family": {
+   "mint": {
+    "fill": "#91D7AB",
+    "edge": "#317F45"
+   },
+   "rose": {
+    "fill": "#E16F6B",
+    "edge": "#AC3F3F"
+   },
+   "peri": {
+    "fill": "#9B51E1",
+    "edge": "#7A29BB"
+   },
+   "apricot": {
+    "fill": "#FBB153",
+    "edge": "#9A5600"
+   },
+   "indigo": {
+    "fill": "#1D397B",
+    "edge": "#1D397B"
+   },
+   "violet": {
+    "fill": "#F1C3DD",
+    "edge": "#9B2D61"
+   },
+   "grey": {
+    "fill": "#FFEDD1",
+    "edge": "#151515"
+   },
+   "full": {
+    "fill": "#FFFFFF",
+    "edge": "#151515",
+    "dash": true
+   },
+   "green": {
+    "fill": "#01B151",
+    "edge": "#317F45"
+   },
+   "purple": {
+    "fill": "#9B51E1",
+    "edge": "#7A29BB"
+   },
+   "maroon": {
+    "fill": "#9B2D61",
+    "edge": "#9B2D61"
+   },
+   "palemint": {
+    "fill": "#D1F1EB",
+    "edge": "#317F45"
+   },
+   "palelilac": {
+    "fill": "#EFCBFF",
+    "edge": "#7A29BB"
+   },
+   "palepink": {
+    "fill": "#FFD9D7",
+    "edge": "#AC3F3F"
+   },
+   "palesky": {
+    "fill": "#E9F3F9",
+    "edge": "#1D397B"
+   }
+  },
+  "alias": {
+   "target": "mint",
+   "antigen": "mint",
+   "binder": "rose",
+   "heavy": "rose",
+   "fail": "rose",
+   "light": "peri",
+   "condition": "peri",
+   "epitope": "apricot",
+   "hotspot": "apricot",
+   "caution": "apricot",
+   "base": "indigo",
+   "learned": "indigo",
+   "model": "indigo",
+   "complex": "violet",
+   "stream": "grey",
+   "neutral": "grey",
+   "module": "grey",
+   "ok": "mint",
+   "cream": "grey"
+  },
+  "data": [
+   "#1D397B",
+   "#AC3F3F",
+   "#317F45",
+   "#7A29BB",
+   "#9A5600",
+   "#9B2D61"
+  ]
+ },
+ "type": {
+  "family": [
+   "Arial",
+   "Helvetica",
+   "DejaVu Sans"
+  ],
+  "title": 6.8,
+  "body": 6.2,
+  "label": 5.8,
+  "head": 7.5,
+  "panel": 8.0,
+  "min": 5.5
+ },
+ "stroke": {
+  "module": 0.5,
+  "connector": 0.75,
+  "hairline": 0.4,
+  "min": 0.25,
+  "max": 1.0
+ },
+ "geometry": {
+  "radius": 1.2,
+  "pad": 1.5,
+  "line_height": 2.95,
+  "head_length": 2.6,
+  "head_width": 1.3,
+  "dash": [
+   3,
+   2
+  ],
+  "plus_radius": 1.7,
+  "w_full": 178,
+  "w_half": 89,
+  "h_max": 170
+ },
+ "grammar": {
+  "panel_letter": "bold lower case, no panel titles inside the figure",
+  "object_label": "bold black label under each pictogram (Chai)",
+  "module": "light grey box with a thin outline; colour marks data, not modules (AlphaFold 3)",
+  "tensor": "small striped rectangle, one colour per data type",
+  "group": "rounded container with a hairline outline and a small corner label (BindCraft)",
+  "pictogram": "black outline icon, no chip (Chai)",
+  "surface": "antigen as translucent mint surface, designed binder in rose and periwinkle, epitope in apricot (Baker)"
+ },
+ "meta": {
+  "remapFrom": "design_tokens_E.json",
+  "tag": "G",
+  "source": "NanoDeNovo, IJMS 2025, 26(19), 9262, Figure 8 (stage colours) and Figures 1, 4, 7 (plot colours)",
+  "oiMap": {
+   "#0072B2": "#1D397B",
+   "#D55E00": "#AC3F3F",
+   "#009E73": "#317F45",
+   "#56B4E9": "#9DB2DA",
+   "#E69F00": "#9A5600",
+   "#CC79A7": "#7A29BB",
+   "#F0E442": "#FBB153"
+  }
+ },
+ "render": {
+  "silhouette_px": 3.4
+ },
+ "css": ".card,.state,.chipbox,.sw,.group,.bar{border-color:#0A0A0A!important}.card{border-width:1pt}.state{border-width:1pt}.group{border-width:.8pt}.sw{border-width:1pt}.chipbox{border-width:.8pt}.bar{border-width:.8pt}.route{stroke-width:.3}.node{stroke-width:.3}.mark{stroke-width:.3}.letter b{font-size:9pt}.card.fam-peri .t,.card.fam-peri .s,.band.fam-peri b,.band.fam-peri span,.bar.fam-peri b,.state.fam-peri .t,.card.fam-indigo .t,.card.fam-indigo .s,.band.fam-indigo b,.band.fam-indigo span,.bar.fam-indigo b,.state.fam-indigo .t,.card.fam-purple .t,.card.fam-purple .s,.band.fam-purple b,.band.fam-purple span,.bar.fam-purple b,.state.fam-purple .t,.card.fam-maroon .t,.card.fam-maroon .s,.band.fam-maroon b,.band.fam-maroon span,.bar.fam-maroon b,.state.fam-maroon .t{color:#fff!important}.stage.fam-peri,.badge.fam-peri,.stage.fam-indigo,.badge.fam-indigo,.stage.fam-purple,.badge.fam-purple,.stage.fam-maroon,.badge.fam-maroon{color:#fff!important}.stage.fam-mint,.badge.fam-mint,.stage.fam-rose,.badge.fam-rose,.stage.fam-apricot,.badge.fam-apricot,.stage.fam-violet,.badge.fam-violet,.stage.fam-grey,.badge.fam-grey,.stage.fam-full,.badge.fam-full,.stage.fam-green,.badge.fam-green,.stage.fam-palemint,.badge.fam-palemint,.stage.fam-palelilac,.badge.fam-palelilac,.stage.fam-palepink,.badge.fam-palepink,.stage.fam-palesky,.badge.fam-palesky{color:#0A0A0A!important}.stage,.badge{border-color:#0A0A0A!important;border-width:.8pt}.card.tool{border-width:1pt}",
+ "provenance": {
+  "mint": {
+   "fill": "#91D7AB",
+   "edge": "#317F45",
+   "note": "antigen; Fig. 8 humanized pills (light green) with the dark green of the cross-validation box"
+  },
+  "rose": {
+   "fill": "#E16F6B",
+   "edge": "#AC3F3F",
+   "note": "binder, heavy chain; Fig. 8 screening tools"
+  },
+  "peri": {
+   "fill": "#9B51E1",
+   "edge": "#7A29BB",
+   "note": "light chain; Fig. 8 molecular dynamics stage"
+  },
+  "apricot": {
+   "fill": "#FBB153",
+   "edge": "#9A5600",
+   "note": "contact patch; Fig. 7 and Fig. 4 amber and orange"
+  },
+  "indigo": {
+   "fill": "#1D397B",
+   "edge": "#1D397B",
+   "note": "implemented base model; Fig. 8 design tools (Ig-VAE, ProteinMPNN, tFold-Ab)"
+  },
+  "violet": {
+   "fill": "#F1C3DD",
+   "edge": "#9B2D61",
+   "note": "complexes; Fig. 8 pale magenta with the maroon of the evaluation stage"
+  },
+  "grey": {
+   "fill": "#FFEDD1",
+   "edge": "#151515",
+   "note": "neutral cards and modules; Fig. 8 cream pills"
+  },
+  "full": {
+   "fill": "#FFFFFF",
+   "edge": "#151515",
+   "note": "designed, not implemented: white and dashed"
+  },
+  "green": {
+   "fill": "#01B151",
+   "edge": "#317F45",
+   "note": "stage: humanization / selection (Fig. 8 bright green)"
+  },
+  "purple": {
+   "fill": "#9B51E1",
+   "edge": "#7A29BB",
+   "note": "stage: molecular dynamics (Fig. 8)"
+  },
+  "maroon": {
+   "fill": "#9B2D61",
+   "edge": "#9B2D61",
+   "note": "stage: physicochemical evaluation (Fig. 8)"
+  },
+  "palemint": {
+   "fill": "#D1F1EB",
+   "edge": "#317F45",
+   "note": "data object: scaffolds and sequences (Fig. 8 pale mint)"
+  },
+  "palelilac": {
+   "fill": "#EFCBFF",
+   "edge": "#7A29BB",
+   "note": "data object: cross-validated complexes (Fig. 8 pale lilac)"
+  },
+  "palepink": {
+   "fill": "#FFD9D7",
+   "edge": "#AC3F3F",
+   "note": "data object: screened sets (Fig. 8 pale pink)"
+  },
+  "palesky": {
+   "fill": "#E9F3F9",
+   "edge": "#1D397B",
+   "note": "pass or good-region shading (Fig. 4 pale blue box)"
+  }
+ }
+}

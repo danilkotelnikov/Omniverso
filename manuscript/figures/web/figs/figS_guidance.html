@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Guidance worked examples, design E</title></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_guidance.svg--></div></div>
+<script>
+// Millimetres, t is measured downwards from the top edge (the kit itself is bottom-up).
+const W = 178, H = 101.468;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Y = t => H - t;
+const mod = (x, t, w, h, o) => f.module({ x, y: Y(t + h), w, h, ...o });
+const rt = (pts, o) => f.route(pts.map(([x, t]) => [x, Y(t)]), o);
+const lab = (x, t, s, o) => f.label(x, Y(t), s, o);
+const tex = (x, t, s, o) => f.tex(x, Y(t), s, { fs: 7.5, ...o });
+const txt = (x, t, w, h, html, o = {}) => f.box({ x, y: Y(t) - h, w, h, html, fs: 6.2, ...o });
+const INK = 'var(--ink)', BLUE = '#0072B2', VERM = '#D55E00', ROSE = '#C24E6E';
+
+// ============================================================ a: metric + MGDA for two objectives
+f.letter('a', 2.5, Y(0.3));
+const RX = 51.5;
+['G=I', '\\lambda^{\\ast}=(0.8,\\,0.2)', 'w=0.8\\,g_1+0.2\\,g_2', 'w=(0.8,\\,0.4)', 'g_1^{\\mathrm{T}}w=g_2^{\\mathrm{T}}w', '{}=\\|w\\|^{2}=0.8']
+  .forEach((s, k) => tex(RX, 8.5 + 5 * k, s));
+txt(RX, 38.5, 36, 6, 'so &minus;<i>w</i> lowers both<br>losses to first order');
+lab(RX + 6.5, 48.5, 'convex combinations', { fs: 6.2 });
+
+// ============================================================ b: support needed for an importance ratio
+f.letter('b', 93, Y(0.3));
+const BX = 110, BW = 42, BH = 4.2;
+const cases = [
+  { o: 0, r: [0.10, 0.90], k: [0.30, 0.70], st: 'admitted', fam: 'ok', head: 'base support inside proposal support' },
+  { o: 17, r: [0.10, 0.62], k: [0.30, 0.62], st: 'rejected', fam: 'fail', head: 'part of base support outside proposal' },
+];
+cases.forEach(c => {
+  const tr = 9.2 + c.o, tk = 15.6 + c.o;
+  lab(94, 6.5 + c.o, c.head, { fs: 6.2 });
+  mod(BX + c.r[0] * BW, tr, (c.r[1] - c.r[0]) * BW, BH, { fam: 'grey' });
+  mod(BX + c.k[0] * BW, tk, (c.k[1] - c.k[0]) * BW, BH, { fam: 'indigo' });
+  lab(108, tr + BH / 2, 'proposal R', { ha: 'right', color: INK });
+  lab(108, tk + BH / 2, 'base K', { ha: 'right', color: INK });
+  mod(BX + BW + 6, (tr + tk + BH) / 2 - 4, 14, 8, { title: c.st, fam: c.fam });
+});
+lab(BX + (0.62 + 0.90) / 2 * BW, 15.6 + 17 + BH + 3.0, 'no proposal support', { ha: 'center', color: ROSE });
+rt([[BX, 44], [BX + BW, 44]]);
+txt(BX + BW + 2, 44 - 1.4, 22, 3, 'next state <i>q</i><sub style="font-size:5.6pt;line-height:0">j</sub>', { color: 'var(--sub)' });
+tex(94, 49.5, '\\mathsf{K}_j(q,\\cdot)\\ll\\mathsf{R}_j(q,\\cdot)');
+tex(134, 49.5, '\\omega_j=\\Psi_j\\,\\mathrm{d}\\mathsf{K}_j/\\mathrm{d}\\mathsf{R}_j');
+
+// ============================================================ c: concentrated weights shrink the effective sample size
+const TC = 57;
+f.letter('c', 2.5, Y(TC + 0.3));
+[['Equal weights', 'ESS = 4.00', BLUE], ['Concentrated weights', 'ESS = 1.37', VERM]].forEach(([a, b, col], i) => {
+  const cx = 14.5 + i * 46 + 16.5;
+  lab(cx, TC + 5, a, { ha: 'center', bold: true, fs: 6.8, color: INK });
+  lab(cx, TC + 9.6, b, { ha: 'center', bold: true, fs: 6.8, color: col });
+  txt(cx - 10, TC + 39.1, 20, 3, 'particle <i>k</i>', { ha: 'center', color: INK });
+});
+const TX = 105.5;
+tex(TX, TC + 5, '\\mathrm{ESS}=1/\\sum_k\\,\\bar{w}_k^{\\,2}');
+tex(TX, TC + 12, '1/(4\\times0.25^2)=4.00');
+tex(TX, TC + 17.5, '1/(0.85^2+3\\times0.05^2)=1/0.73\\approx1.37');
+txt(TX, TC + 22.5, 60, 9, 'Four stored particles carry about 1.37<br>equally weighted trajectories in the<br>second cloud.');
+txt(TX, TC + 34.5, 60, 3.4, 'ESS is a diagnostic, not an error budget.');
+</script></body></html>

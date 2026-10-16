@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_system, design E</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_system.svg--></div></div>
+<script>
+// Page of fig_system (design E). Art of panel a is the plot layer plots/fig_system.svg (py -3 -B manuscript/figures/web/plots/fig_system.py).
+const W = 178, H = 132.5;
+const T = (t) => H - t;                       // y from the top edge
+const f = new Fig(document.getElementById('fig'), W, H);
+const LM = 1.5, RM = 176.5;
+const INK = '#111111', SUB = '#444444', HAIR = '#777777', HW = '0.14';
+// anchors of the art as (x, t), t = distance from the top edge in mm, printed by the plot script
+const RAW = {"ant": {"epitope": [23.43, 28.73], "centre": [17.59, 31.48]}, "vhh": {"cdr_h1": [55.91, 13.6], "cdr_h2": [60.11, 15.34], "cdr_h3": [57.11, 21.68]}, "fv": {"cdr_h1": [57.8, 36.76], "cdr_h2": [57.59, 38.71], "cdr_h3": [58.14, 41.34], "cdr_l1": [57.23, 52.27], "cdr_l2": [58.8, 48.9], "cdr_l3": [58.49, 50.43]}};
+const ANCH = Object.fromEntries(Object.entries(RAW).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([n, p]) => [n, [p[0], T(p[1])]]))]));
+
+// ============================================================ a  design problem
+f.letter('a', LM - 0.5, T(0.2));
+const SX = 53.4;                               // right edge of the CDR label column
+f.label(54.6, T(5.0), 'VHH, one domain', { fs: 6.8, bold: true, color: INK, ha: 'left' });
+f.label(54.6, T(29.0), 'Fv, VH and VL domains', { fs: 6.8, bold: true, color: INK, ha: 'left' });
+f.label(LM, T(12.6), 'Antigen', { fs: 6.8, bold: true, color: INK });
+const [ex, ey] = ANCH.ant.epitope;
+f.label(ex, T(12.6), 'epitope patch', { ha: 'center', color: INK, fs: 6.2 });
+f.route([[ex, T(14.4)], [ex, ey]], { head: false, color: INK, width: HW });
+
+const PITCH = 3.4, mids = [];
+[['vhh', ['cdr_h1', 'cdr_h2', 'cdr_h3']], ['fv', ['cdr_h1', 'cdr_h2', 'cdr_h3']], ['fv', ['cdr_l1', 'cdr_l2', 'cdr_l3']]].forEach(([art, keys]) => {
+  // labels follow the identity of each loop, stacked in the vertical order of the anchors; leaders never cross
+  const pts = keys.map(k => ({ k, p: ANCH[art][k] })).sort((a, b) => b.p[1] - a.p[1]);
+  const ymid = pts[1].p[1];
+  pts.forEach(({ k, p }, n) => {
+    const yl = ymid + (1 - n) * PITCH;
+    const name = 'CDR-' + k.slice(4).toUpperCase();
+    f.label(SX, yl, name, { ha: 'right', color: INK, fs: 6.2 });
+    f.route([[SX + 0.8, yl], [p[0] - 0.2, p[1]]], { head: false, color: HAIR, width: HW });
+  });
+  mids.push(ymid);
+});
+// double arrows (two heads, shared shaft) between the patch and the loops of each binder
+const XS = 34.6, XE = 43.0;
+[3.4, 0, -3.4].forEach((dy, i) => {
+  const p = [XS, ey + dy], q = [XE, mids[i]], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  f.route([m, p]); f.route([m, q]);
+});
+f.label(LM, T(52.0), 'Schematic. Double arrows:', { color: SUB });
+f.label(LM, T(55.4), 'interface of loops and patch', { color: SUB });
+
+// ============================================================ b  six design inputs, typed outputs
+const BX0 = 91.5, BX1 = RM;
+f.letter('b', BX0 - 0.5, T(0.2));
+const wL = 50, gC = 4, wR = BX1 - BX0 - wL - gC, xR = BX0 + wL + gC, hB = 10;
+const row = (t) => T(t + hB);
+const inp = f.module({ x: BX0, y: row(5.0), w: wL, h: hB, title: 'Five inputs to the generator', fam: 'full' });
+const reg = f.module({ x: xR, y: row(5.0), w: wR, h: hB, title: ['Self-proteome', 'regime'], fam: 'full' });
+const gen = f.module({ x: BX0, y: row(18.5), w: wL, h: hB, title: 'Generator, decoder', sub: ['unconditional'], fam: 'indigo' });
+const ste = f.module({ x: xR, y: row(18.5), w: wR, h: hB, title: ['Steering and', 'selection'], fam: 'full' });
+const eva = f.module({ x: BX0, y: row(32.0), w: BX1 - BX0, h: hB, title: 'Independent evaluation', sub: ['of each decoded proposal'], fam: 'full' });
+const out = f.module({ x: BX0, y: row(45.5), w: BX1 - BX0, h: 8, title: 'Eight typed outputs; none converts into another', fam: 'full' });
+f.route([[gen.cx, inp.b], [gen.cx, gen.t]], { dashed: true });
+f.route([[ste.cx, reg.b], [ste.cx, ste.t]], { dashed: true });
+f.route([[ste.l, ste.cy], [gen.r, gen.cy]], { dashed: true });
+f.route([[gen.cx, gen.b], [gen.cx, eva.t]], { dashed: true });
+f.route([[ste.cx, eva.t], [ste.cx, ste.b]], { dashed: true });
+f.route([[eva.cx, eva.b], [eva.cx, out.t]], { dashed: true });
+f.legend(BX0, T(59.0), [['indigo', 'base model'], ['full', 'full system']], 30);
+
+// ============================================================ c  base model and full system
+const C0 = 67;
+f.letter('c', LM - 0.5, T(C0));
+f.band({ x: LM, y: T(C0 + 10.7), w: RM - LM, h: 6.2, text: 'Base model', sub: 'Training from random initialisation; unconditional task', fam: 'indigo' });
+const GA = 6, WA = (RM - LM - 2 * GA) / 3, HA = 14, YA = T(C0 + 13.5 + HA);
+const base = [
+  { t: 'Data', s: 'structure shards', icon: 'database' },
+  { t: 'Autoencoder', s: '255,873,676 parameters', icon: 'arrows-minimize' },
+  { t: 'Denoiser', s: '153,102,091 parameters', icon: 'wave-sine' },
+];
+base.forEach((m, i) => f.module({ x: LM + i * (WA + GA), y: YA, w: WA, h: HA, title: m.t, sub: [m.s], icon: m.icon, fam: 'base', layout: 'plain' }));
+[0, 1].forEach(i => f.route([[LM + i * (WA + GA) + WA, YA + HA / 2], [LM + (i + 1) * (WA + GA), YA + HA / 2]]));
+f.band({ x: LM, y: T(C0 + 37.7), w: RM - LM, h: 6.2, text: 'Full system', sub: 'modules specified in this work', fam: 'full', dashed: true });
+const full = [
+  { a: 'Generation', b: 'conditioning', s: ['five inputs'], icon: 'target' },
+  { a: 'Steering', b: '', s: ['guidance, SMC'], icon: 'route' },
+  { a: 'Maturation', b: '', s: ['edits within a', 'mutation budget'], icon: 'dna-2' },
+  { a: 'Judging', b: '', s: ['co-folding', 'ensemble and', 'off-target panel'], icon: 'scale' },
+  { a: 'Liability', b: 'channels', s: ['chemical, MHC-II,', 'glycan'], icon: 'shield-check' },
+  { a: 'Portfolio', b: 'selection', s: ['fixed-size set', 'of N binders'], icon: 'list-check' },
+];
+const WT = 25.3, GT = (RM - LM - 6 * WT) / 5, HT = 24, YT = T(C0 + 40.5 + HT);
+full.forEach((m, i) => {
+  const x = LM + i * (WT + GT);
+  f.module({ x, y: YT, w: WT, h: HT, title: [m.a, m.b], sub: m.s, icon: m.icon, fam: 'full', layout: 'tile' });
+  if (i < 5) f.route([[x + WT, YT + HT / 2], [x + WT + GT, YT + HT / 2]], { dashed: true });
+});
+</script></body></html>

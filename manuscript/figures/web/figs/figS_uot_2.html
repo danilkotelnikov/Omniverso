@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contact and comparison lanes, mass term, placement metrics (design E)</title>
+<style>.katex .katex-sizing.reset-size3.size1{font-size:.88em !important}</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_uot_2.svg--></div></div>
+<script>
+const W = 178, H = 105, T = (t) => H - t;           // t = distance from the top edge, mm
+const f = new Fig(document.getElementById('fig'), W, H);
+const K = (s) => katex.renderToString(s, { throwOnError: false, output: 'html' });
+const M = (s, k = 1.08) => `<span style="font-size:${k}em">${K(s)}</span>`;   // inline maths inside a text line
+function fm(x, t, html, { fs = 6.2, ha = 'left', color = 'var(--ink)', bold = false } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
+  d.style.cssText = `left:${x}mm;top:${f.Y(T(t))}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};text-align:${ha};transform:${tr}`;
+  d.innerHTML = html; f.el.appendChild(d);
+}
+const mod = (x, t, w, h, fam, title, sub, top = true) => {                // full-system component, titles of one row on one line
+  f.module({ x, y: T(t + h), w, h, title, sub, fam, dashed: true });
+  if (top) f.el.lastElementChild.style.alignItems = 'flex-start';
+};
+const MINT = '#2F8F78', PERI = '#4256B5', VIOLET = '#7B4FC4';
+
+// ---- d: two lanes (full-system components, dashed) -------------------------------------------------
+f.letter('d', 2, T(0));
+const BW = 24.5, BG = 4.5, BH = 13, BX = [3.75, 3.75 + BW + BG, 3.75 + 2 * (BW + BG)];
+const lane = (t, title, rows) => {
+  f.group({ x: 2, y: T(t + 19.2), w: 86, h: 19.2, title });
+  const bt = t + 3.8, ym = T(bt + BH / 2);
+  rows.forEach((r, i) => mod(BX[i], bt, BW, BH, r[0], r[1], r[2]));
+  f.route([[BX[0] + BW, ym], [BX[1], ym]], { color: PERI });
+  f.route([[BX[1] + BW, ym], [BX[2], ym]], { color: VIOLET });
+};
+lane(5.5, 'Contact lane: antibody to epitope', [
+  ['peri', 'RE cost', [M('C_{RE}')]],
+  ['violet', 'Contact plan', [M('\\Gamma^{\\star}_{\\mathrm{UOT}}')]],
+  ['full', 'Consumers', ['condition, guide,', 'evaluate']],
+]);
+lane(28.9, 'Comparison lane: one common space', [
+  ['peri', 'Common space', [M('\\alpha,\\beta') + ' on ' + M('\\mathcal{Z}')]],
+  ['full', 'Cross + self OT', ['one symmetric cost']],
+  ['violet', 'Debiased report', [M('S_{\\varepsilon,\\rho}(\\alpha,\\beta)')]],
+]);
+f.tex(2.5, T(53.8), 'S_{\\varepsilon,\\rho}(\\alpha,\\beta)=\\mathrm{OT}(\\alpha,\\beta)-\\tfrac{1}{2}\\mathrm{OT}(\\alpha,\\alpha)-\\tfrac{1}{2}\\mathrm{OT}(\\beta,\\beta)+\\tfrac{\\varepsilon}{2}\\left(\\mathfrak{m}(\\alpha)-\\mathfrak{m}(\\beta)\\right)^{2}', { fs: 6.6 });
+fm(2.5, 59.6, 'The two lanes use different declared costs.', { fs: 6.8, bold: true });
+
+// ---- e: mass correction (plot layer holds the axes, curve and point) ------------------------------------
+f.letter('e', 98, T(0));
+const EX = 110, EW = 63, ETOP = 8, EH = 36;
+fm(EX + EW / 2, ETOP + EH + 8.8, 'mass ' + M('\\mathfrak{m}(\\beta)') + ' with ' + M('\\mathfrak{m}(\\alpha)') + ' = 1.0, ' + M('\\varepsilon') + ' = 0.1', { ha: 'center' });
+fm(141.5, 19.4, 'mass correction:\n' + M('0.1(1.0-0.8)^2/2=0.002'), { ha: 'center' });
+f.route([[131.0, T(25.4)], [131.0, T(38.6)]]);
+
+// ---- f: literal contact set and placement metrics ----------------------------------------------------
+const F0 = 67.5;
+f.letter('f', 2, T(F0));
+// anchors of the art (printed by plots/figS_uot_2.py): contact (37.49, t 88.26), epitope patch x 26.75 to 35.01, centre t 87.69
+fm(37.5, F0 + 7.5, 'atom distance &lt; ' + M('d_c'), { ha: 'center' });
+f.route([[37.5, T(F0 + 9.3)], [37.5, T(88.1)]], { head: false });
+fm(16.5, 87.7, 'residue\nmembership', { ha: 'right' });
+f.route([[17.5, T(87.7)], [28.2, T(87.7)]]);
+fm(27.5, F0 + 33.4, 'antigen residues', { ha: 'center' });
+fm(51.8, F0 + 33.4, 'antibody residues', { ha: 'center' });
+fm(74, F0 + 7.5, 'requested epitope: 10 residues');
+fm(74, F0 + 18, 'contacted antigen residues: 8');
+['6 overlap', '4 epitope only', '2 contact only'].forEach((s, k) => fm(156.2, F0 + 9.2 + 3.8 * k + 0.0, s));
+fm(74, F0 + 28, 'precision 6/8 = 0.75, coverage 6/10 = 0.60');
+f.tex(74, T(F0 + 33.4), '\\mathrm{EpiF1}=2\\cdot6/(12+4+2)=0.667', { fs: 7.0 });
+</script></body></html>

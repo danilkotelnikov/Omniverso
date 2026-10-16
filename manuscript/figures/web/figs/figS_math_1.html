@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Notation: counts, shapes, probability, design E</title>
+<style>
+/* KaTeX at the stated size (katex.css scales it by 1.21); scripts 87.5 percent, scripts of scripts 75 percent of the base size */
+.fig .katex{font-size:1em}
+.fig .katex .katex-sizing.reset-size6.size3{font-size:.875em}
+.fig .katex .katex-sizing.reset-size6.size1{font-size:.75em}
+.fig .katex .katex-sizing.reset-size3.size1{font-size:.857em}
+.fig .katex .vlist-s{font-size:0}
+</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_math_1.svg--></div></div>
+<script>
+const W = 178, H = 111;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const IND = '#3C34D6', INDF = '#D9DBFB', INDM = '#7C86F2', PADC = '#DEDEDE', GUIDE = '#777777', INK = '#111111';
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const K = (s, pt = 7.5) => `<span style="font-size:${pt}pt">${katex.renderToString(s, { throwOnError: false, output: 'html' })}</span>`;
+// ---- local helpers (page script): text with $math$ pieces, hairlines, cell strips, cell grids, formula with callouts
+function rich(x, t, s, { fs = 6.2, ha = 'left', color = 'var(--sub)', bold = false, rot = false, mfs = 7.5 } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = (ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)') + (rot ? ' rotate(-90deg)' : '');
+  d.style.cssText = `left:${x}mm;top:${t}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};transform:${tr}`;
+  d.innerHTML = s.split('$').map((p, i) => (i % 2 ? K(p, mfs) : esc(p))).join('');
+  f.el.appendChild(d); return d;
+}
+function seg(x0, t0, x1, t1, { color = '#222', w = 0.18 } = {}) {
+  f.route([[x0, Tp(t0)], [x1, Tp(t1)]], { head: false, color });
+  f.svg.lastElementChild.style.strokeWidth = w;
+}
+function circ(x, t, r, color) {
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', x); c.setAttribute('cy', t); c.setAttribute('r', r); c.setAttribute('fill', color);
+  f.svg.appendChild(c);
+}
+function strip(x, t, cw, ch, fills) {                      // row of cells, white hairlines between them
+  f.tensor({ x, y: Tp(t + ch), w: cw * fills.length, h: ch, stripes: fills });
+  f.el.lastElementChild.querySelectorAll('i').forEach((i, k, a) => { if (k < a.length - 1) i.style.borderRight = '.3pt solid #fff'; });
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
+function rect(x, t, w, h, { fill = 'none', stroke = null, sw = 0.176, kind = 'tensor' } = {}) {   // exact vector rectangle (top-down mm)
+  const r = document.createElementNS(SVGNS, 'rect');
+  r.setAttribute('id', f.id(kind)); r.setAttribute('x', x); r.setAttribute('y', t); r.setAttribute('width', w); r.setAttribute('height', h); r.setAttribute('fill', fill);
+  if (stroke) { r.setAttribute('stroke', stroke); r.setAttribute('stroke-width', sw); }
+  f.svg.appendChild(r); return r;
+}
+function grid(x, t, cw, ch, rows, cols, marks, edge) {     // rows x cols cells with white hairlines; marks = Set of 'i,j'
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++)
+    rect(x + j * cw, t + i * ch, cw, ch, { fill: marks.has(i + ',' + j) ? edge : INDF, stroke: '#fff', sw: 0.09 });
+  rect(x, t, cw * cols, ch * rows, { stroke: edge });
+}
+function formula(cx, t, fs, parts, gap) {                  // parts side by side; each may carry a callout (note, side, len)
+  const row = document.createElement('div');
+  row.className = 'lab'; row.id = f.id('equation');
+  row.style.cssText = `left:${cx}mm;top:${t}mm;font-size:${fs}pt;color:var(--ink);transform:translate(-50%,-50%);display:flex;align-items:center;gap:${gap}mm;line-height:1`;
+  parts.forEach((p) => {
+    const d = document.createElement('div'); d.style.cssText = 'position:relative';
+    d.innerHTML = katex.renderToString(p.tex, { throwOnError: false, output: 'html' });
+    if (p.note) {
+      const up = p.side !== 'down', g = p.gap ?? 0.4, L = p.len ?? 3;
+      const off = (v) => (v >= 0 ? `calc(100% + ${v}mm)` : `calc(100% - ${-v}mm)`);
+      const lead = document.createElement('i');
+      lead.style.cssText = `position:absolute;left:50%;width:.18mm;margin-left:-.09mm;height:${L}mm;background:${GUIDE};${up ? 'bottom' : 'top'}:${off(g)}`;
+      const lab = document.createElement('div');
+      lab.style.cssText = `position:absolute;left:50%;transform:translateX(-50%);white-space:pre;text-align:center;font-size:6.2pt;line-height:1.15;color:var(--sub);${up ? 'bottom' : 'top'}:${off(g + L + 0.6)}`;
+      lab.textContent = p.note; d.append(lead, lab);
+    }
+    row.appendChild(d);
+  });
+  f.el.appendChild(row);
+}
+
+// ---------------------------------------------------------------- a: counting formula
+f.letter('a', 2, Tp(0.5));
+formula(45, 25, 10, [
+  { tex: 'n_e', note: 'transported-\nresidue count', side: 'up', len: 3, gap: -0.8 },
+  { tex: '=' },
+  { tex: '{\\displaystyle\\sum_{i=1}^{L_{\\max}}}', note: 'sum over\npadded record', side: 'down', len: 3, gap: -0.2 },
+  { tex: 'e_{\\mathrm{res},i}', note: 'binary residue\nswitch', side: 'up', len: 5, gap: -0.8 },
+  { tex: '=' },
+  { tex: '20', note: 'example\ncount', side: 'down', len: 3, gap: -0.6 },
+], 2.6);
+const SX = 2, ST = 49, CW = 2.7, CH = 3.4, NE = 20, NP = 5;
+rich(SX, 44.6, 'the padded record, one switch per position');
+strip(SX, ST, CW, CH, Array(NE).fill(INDM).concat(Array(NP).fill(PADC)));
+[0, 1, 2].forEach((j) => circ(SX + (NE + NP) * CW + 1.8 + j * 1.6, ST + CH / 2, 0.2, '#222'));
+seg(SX, ST + CH + 1.4, SX + NE * CW, ST + CH + 1.4, { color: '#222', w: 0.18 });
+rich(SX + NE * CW / 2, ST + CH + 3.4, '20 switches set to 1: add them', { ha: 'center', color: INK });
+seg(SX + NE * CW + 0.5, ST + CH + 1.4, SX + (NE + NP) * CW, ST + CH + 1.4, { color: '#8A8A8A', w: 0.18 });
+rich(SX + (NE + 2.5) * CW, ST + CH + 3.4, 'padding', { ha: 'center' });
+
+// ---------------------------------------------------------------- b: shape tells how values are organised
+f.letter('b', 92, Tp(0.5));
+const OX = 101, NX = 114, EX = 141;
+const rows = [
+  { name: 'Scalar', desc: 'one value', eq: 'u\\in\\mathbb{R}', c: 5 },
+  { name: 'Vector', desc: 'one C$\\alpha$ position', eq: 'x_i\\in\\mathbb{R}^3', c: 17 },
+  { name: 'Matrix', desc: 'contact table', eq: 'C\\in\\mathbb{R}^{20\\times10}', c: 33 },
+  { name: 'Tensor', desc: 'padded batch', eq: 'X\\in\\mathbb{R}^{B\\times L_{\\max}\\times3}', c: 51 },
+];
+rows.forEach((r) => {
+  rich(NX, r.c - 2.1, r.name, { fs: 6.8, bold: true, color: INK });
+  rich(NX, r.c + 2.1, r.desc);
+  f.tex(EX, Tp(r.c), r.eq, { fs: 7.5 });
+});
+rect(OX - 2, rows[0].c - 2, 4, 4, { fill: INDF, stroke: IND });                                  // scalar: one cell
+for (let k = 0; k < 3; k++) rect(OX - 1.7, rows[1].c - 4.65 + 3.1 * k, 3.4, 3.1, { fill: INDF, stroke: IND });   // vector: three cells
+const marks = new Set(['0,8', '1,0', '1,6', '3,5', '5,3', '6,6', '7,5', '7,6', '10,6', '11,4', '11,9', '12,8', '12,9', '13,0', '13,9', '16,7', '17,5', '18,6', '18,7', '19,5', '19,7']);
+grid(OX - 3.25, rows[2].c - 6.5, 0.65, 0.65, 20, 10, marks, IND);                                 // matrix 20 x 10
+[2, 1, 0].forEach((k) => rect(OX - 3.2 + 1.3 * k, rows[3].c - 6.3 + 1.2 * k, 5.4, 10.5, { fill: INDF, stroke: IND }));   // tensor: three sheets
+[1, 2].forEach((c) => seg(OX - 3.2 + 5.4 * c / 3, rows[3].c - 6.3, OX - 3.2 + 5.4 * c / 3, rows[3].c + 4.2, { color: IND, w: 0.176 }));
+
+// ---------------------------------------------------------------- c: probability mass and density
+const PC = 66;
+f.letter('c', 2, Tp(PC));
+const P1 = { x: 26, t: 75, w: 36, h: 19, xl: [-0.6, 2.6], yl: [0, 0.9] }, P2 = { x: 112, t: 75, w: 50, h: 19, xl: [-3.5, 3.5], yl: [0, 0.45] };
+const mx = (p, v) => p.x + (v - p.xl[0]) / (p.xl[1] - p.xl[0]) * p.w;
+const mt = (p, y) => p.t + p.h - (y - p.yl[0]) / (p.yl[1] - p.yl[0]) * p.h;
+rich(P1.x + P1.w / 2, PC + 5, 'Discrete', { fs: 6.8, bold: true, color: INK, ha: 'center' });
+rich(P2.x + P2.w / 2, PC + 5, 'Continuous', { fs: 6.8, bold: true, color: INK, ha: 'center' });
+rich(P1.x + P1.w / 2, P1.t + P1.h + 7.6, 'amino-acid identity', { ha: 'center', color: INK });
+rich(P1.x - 3.6, P1.t + P1.h / 2, 'probability mass', { ha: 'center', color: INK, rot: true });
+rich(P2.x + P2.w / 2, P2.t + P2.h + 7.6, 'dimensionless coordinate $q$', { ha: 'center', color: INK });
+rich(P2.x - 3.6, P2.t + P2.h / 2, 'density per unit $q$', { ha: 'center', color: INK, rot: true });
+rich(mx(P2, -1.0), P2.t + P2.h + 3.6, '$a$', { ha: 'center', color: INK });
+rich(mx(P2, 1.25), P2.t + P2.h + 3.6, '$b$', { ha: 'center', color: INK });
+rich(mx(P2, 0.1), mt(P2, 0.15), 'area', { ha: 'center', color: '#000' });
+f.tex(P1.x + P1.w / 2, Tp(P1.t + P1.h + 13.6), '\\sum_s P(s\\mid c_{\\mathrm{gen}})=1', { fs: 7.5, ha: 'center' });
+f.tex(P2.x + P2.w / 2, Tp(P2.t + P2.h + 13.6), 'P(a\\leq q\\leq b\\mid c_{\\mathrm{gen}})=\\int_a^b p(q\\mid c_{\\mathrm{gen}})\\,\\mathrm{d}q', { fs: 7.5, ha: 'center' });
+</script></body></html>

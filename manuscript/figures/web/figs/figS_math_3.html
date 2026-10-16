@@ -1,0 +1,139 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Notation: ODE state, paths, loss, dimension count, design E</title>
+<style>
+/* KaTeX at the stated size (katex.css scales it by 1.21); scripts 87.5 percent, scripts of scripts 75 percent of the base size */
+.fig .katex{font-size:1em}
+.fig .katex .katex-sizing.reset-size6.size3{font-size:.875em}
+.fig .katex .katex-sizing.reset-size6.size1{font-size:.75em}
+.fig .katex .katex-sizing.reset-size3.size1{font-size:.857em}
+.fig .katex .vlist-s{font-size:0}
+</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_math_3.svg--></div></div>
+<script>
+const W = 178, H = 113;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // TOP-down mm -> kit y
+const IND = '#3C34D6', BLUE = '#0072B2', INK = '#111111';
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const K = (s, pt = 7.5) => `<span style="font-size:${pt}pt">${katex.renderToString(s, { throwOnError: false, output: 'html' })}</span>`;
+// ---- local helpers (page script): text with $math$ pieces, hairlines, dots
+function rich(x, t, s, { fs = 6.2, ha = 'left', color = 'var(--sub)', bold = false, rot = false, mfs = 7.5 } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = (ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)') + (rot ? ' rotate(-90deg)' : '');
+  d.style.cssText = `left:${x}mm;top:${t}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};text-align:${ha};transform:${tr}`;
+  d.innerHTML = s.split('$').map((p, i) => (i % 2 ? K(p, mfs) : esc(p))).join('');
+  f.el.appendChild(d); return d;
+}
+function seg(x0, t0, x1, t1, { color = '#222', w = 0.21, head = false } = {}) {
+  f.route([[x0, Tp(t0)], [x1, Tp(t1)]], { head, color });
+  f.svg.lastElementChild.style.strokeWidth = w;
+}
+function circ(x, t, r, color) {
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', x); c.setAttribute('cy', t); c.setAttribute('r', r); c.setAttribute('fill', color);
+  f.svg.appendChild(c);
+}
+const eq = (x, t, s, o = {}) => f.tex(x, Tp(t), s, { fs: 7.5, ...o });
+// data axes by millimetres: same boxes as plots/figS_math_3.py
+const PA = { x: 15, t: 3, w: 70, h: 29, xl: [-0.32, 1.55], yl: [-0.95, 3.85] };
+const PB1 = { x: 104, t: 18, w: 23.5, h: 19, xl: [-1.6, 3.6], yl: [-1, 3.2] };
+const PB2 = { x: 148, t: 18, w: 27, h: 19, xl: [0, 1], yl: [-1.3, 2.2] };
+const PC1 = { x: 13, t: 69.5, w: 25, h: 22, xl: [-0.6, 1.6], yl: [0, 100] };
+const PC2 = { x: 50, t: 69.5, w: 35, h: 22, xl: [-0.6, 3.25], yl: [0, 1 / 0.55] };
+const X = (p, v) => p.x + (v - p.xl[0]) / (p.xl[1] - p.xl[0]) * p.w;
+const T = (p, y) => p.t + p.h - (y - p.yl[0]) / (p.yl[1] - p.yl[0]) * p.h;
+const at = (p, vx, vy, s, o = {}) => rich(X(p, vx), T(p, vy), s, { color: INK, ...o });
+
+// ---------------------------------------------------------------- a: ODE state and density transport
+f.letter('a', 2, Tp(0.5));
+rich(PA.x + PA.w / 2, PA.t + PA.h + 6.4, 'master time $u$', { ha: 'center', color: INK });
+rich(PA.x - 7.4, PA.t + PA.h / 2, 'state $q$', { ha: 'center', color: INK, rot: true });
+at(PA, -0.27, 3.45, 'initial crowd $p_0$');
+at(PA, 1.53, 3.45, '$p_1$ contracted by $e^{-1}$', { ha: 'right' });
+at(PA, -0.17, 2.0, '$q_0$', { ha: 'right' });
+at(PA, 1.40, 0.73, '$q_1$');
+at(PA, 0.5, -0.5, '$\\mathrm{d}q/\\mathrm{d}u=-q,\\ q_0=2,\\ q_1=2/e\\approx0.736$', { ha: 'center' });
+
+// ---------------------------------------------------------------- b: conditional training paths
+f.letter('b', 92, Tp(0.5));
+rich(93, 6, 'paired linear path', { fs: 6.8, bold: true, color: INK });
+eq(93, 10.6, 'q_u=(1-u)q_0+uq_1');
+eq(93, 15.1, 'q_0=(-1,2),\\ q_1=(3,0)');
+rich(136, 6, 'Gaussian conditional path', { fs: 6.8, bold: true, color: INK });
+eq(136, 10.6, 'q_u=\\alpha(u)q_1+\\sigma(u)\\zeta');
+eq(136, 15.1, '\\alpha=u,\\ \\sigma=1-u');
+rich(PB1.x + PB1.w / 2, PB1.t + PB1.h + 6.4, 'coordinate 1', { ha: 'center', color: INK });
+rich(PB1.x - 7.6, PB1.t + PB1.h / 2, 'coordinate 2', { ha: 'center', color: INK, rot: true });
+at(PB1, -1.0, 2.55, '$q_0$', { ha: 'center' });
+at(PB1, 3.0, -0.55, '$q_1$', { ha: 'center' });
+at(PB1, -0.35, 0.95, '$q_u$', { ha: 'center' });
+at(PB1, 3.55, 2.55, '$v_{\\mathrm{target}}$', { ha: 'right' });
+at(PB1, 3.55, 1.85, '$=(4,-2)$', { ha: 'right' });
+rich(PB2.x + PB2.w / 2, PB2.t + PB2.h + 6.4, 'master time $u$', { ha: 'center', color: INK });
+rich(PB2.x - 7.2, PB2.t + PB2.h / 2, '$q_u$', { ha: 'center', color: INK, rot: true });
+at(PB2, 0.07, 1.85, '$q_1=2,\\ \\zeta=-1$');
+at(PB2, 0.99, -0.95, '$\\mathrm{d}q_u/\\mathrm{d}u=3$', { ha: 'right' });
+
+// ---------------------------------------------------------------- c: block-normalised residual loss
+const PL = 52;                                             // TOP of the lower row
+f.letter('c', 2, Tp(PL));
+eq(2, PL + 6.2, 'L_{\\mathrm{block}}=\\lambda_x\\Vert r_x\\Vert^2/d_x+\\lambda_z\\Vert r_z\\Vert^2/(8n_e)');
+rich(2, PL + 11, 'Each term is a mean squared error over its own block.');
+rich(PC1.x, PC1.t - 2.8, 'sum of squares');
+rich(PC2.x, PC2.t - 2.8, 'divided by block size');
+rich(PC1.x - 8.6, PC1.t + PC1.h / 2, '$\\Vert r\\Vert^2$', { ha: 'center', color: INK, rot: true });
+[[PC1, 0, '$r_x$'], [PC1, 1, '$r_z$'], [PC2, 0, '$r_x$'], [PC2, 1.25, '$r_z$']].forEach(([p, v, s]) => rich(X(p, v), p.t + p.h + 3.6, s, { ha: 'center', color: INK }));
+rich(X(PC2, 2.6), PC2.t + PC2.h + 3.6, 'total', { ha: 'center', color: INK });
+const capt = (p, v, y, s) => rich(X(p, v), T(p, y) - 3.2, s, { ha: 'center', color: INK });   // two-line caption standing on y
+capt(PC2, 0, 0.54, '$30/60$\n$=0.5$');
+capt(PC2, 1.25, 0.54, '$80/160$\n$=0.5$');
+capt(PC2, 2.6, 1.04, '$0.5+0.5$\n$=1$');
+rich(2, PC1.t + PC1.h + 10.6, '$r_x$ coordinate block, $d_x=60$.  $r_z$ latent block, $8n_e=160$.', { color: INK });
+
+// ---------------------------------------------------------------- d: coordinate profiles and dimension count
+const KS = 178 / 160, X0 = 92, PD = PL;                    // the layout was drawn on a 160 mm design width
+const dX = (dx) => X0 + KS * dx, dT = (dy) => PD + KS * dy;
+f.letter('d', X0, Tp(PD));
+const CWD = 75, bw = 36, bh = 42, TOP = 3.6, bl = 0, br = CWD - bw;
+const dbox = (x, y, w, h) => { f.group({ x, y, w, h }); Object.assign(f.el.lastElementChild.style, { borderStyle: 'dashed', borderColor: '#555555', borderWidth: '.6pt', borderRadius: '.6mm' }); };   // full system: dashed outline, no fill (the kit's dashed class paints white)
+[bl, br].forEach((bx) => dbox(dX(bx), Tp(dT(TOP + bh)), KS * bw, KS * bh));
+// unanchored: three positions on one axis, centroid subtracted
+rich(dX(bl + 1.6), dT(TOP + 2.4), 'Unanchored', { fs: 6.8, bold: true, color: INK });
+rich(dX(bl + 1.6), dT(TOP + 5.7), 'centroid removed');
+const XP = (p) => bl + 4.5 + (p + 4) / 12 * 24;
+const y1 = TOP + 13.4, y2 = TOP + 25;
+[[y1, [1, 4, 7]], [y2, [-3, 0, 3]]].forEach(([yy, pts]) => {
+  seg(dX(XP(-4)), dT(yy), dX(XP(8)), dT(yy));
+  pts.forEach((p) => { circ(dX(XP(p)), dT(yy), 0.56, BLUE); rich(dX(XP(p)), dT(yy + 2.8), String(p).replace('-', '−'), { ha: 'center', color: INK }); });
+  rich(dX(XP(8)) + 1, dT(yy), 'Å', { color: INK });
+});
+rich(dX(XP(4)), dT(y1 - 3), 'centroid 4', { ha: 'center' });
+seg(dX(XP(4)), dT(y1 + 4.8), dX(XP(4)), dT(y2 - 1.8), { head: true });
+rich(dX(XP(4)) + 1.4, dT((y1 + y2) / 2 + 0.4), '−4', { color: INK });
+eq(dX(bl + 1.6), dT(TOP + 32.4), 'D=11\\,n_e-3');
+eq(dX(bl + 1.6), dT(TOP + 35.9), 'n_e=130\\colon\\;1{,}427');
+rich(dX(bl + 1.6), dT(TOP + 39.4), 'only if $e=m$');
+// anchored: a registered frame keeps the relative pose
+rich(dX(br + 1.6), dT(TOP + 2.4), 'Anchored', { fs: 6.8, bold: true, color: INK });
+rich(dX(br + 1.6), dT(TOP + 5.7), 'context frame kept');
+const ox = br + 9.5, oy = TOP + 20.5, th = 22 * Math.PI / 180, ex = Math.cos(th), ey = Math.sin(th), L1 = 12.5, L2 = 9.5;
+seg(dX(ox), dT(oy), dX(ox + L1 * ex), dT(oy - L1 * ey), { head: true });
+seg(dX(ox), dT(oy), dX(ox - L2 * ey), dT(oy - L2 * ex), { head: true });
+circ(dX(ox), dT(oy), 0.6, '#111');
+rich(dX(ox + 1), dT(oy + 2.4), '$a_c$', { color: INK });
+rich(dX(ox + L1 * ex + 0.6), dT(oy - L1 * ey - 0.3), '$R_c$', { color: INK });
+[[br + 29, TOP + 12], [br + 32, TOP + 17.2], [br + 26.5, TOP + 21.2]].forEach(([px, py], k) => {
+  circ(dX(px), dT(py), 0.56, BLUE);
+  if (k === 2) rich(dX(px + 1.1), dT(py + 1.8), '$x_i$', { color: INK });
+});
+eq(dX(br + 1.6), dT(TOP + 27.3), 'y_i=R_c^{T}(x_i-a_c)');
+eq(dX(br + 1.6), dT(TOP + 32.4), 'D=11\\,n_e');
+eq(dX(br + 1.6), dT(TOP + 35.9), 'n_e=130\\colon\\;1{,}430');
+eq(dX(br + 1.6), dT(TOP + 39.4), 'n_e=20\\colon\\;220');
+// nondimensionalisation strip
+const ys = TOP + bh + 2.2;
+dbox(dX(0), Tp(dT(ys + 5)), KS * CWD, KS * 5);
+rich(dX(CWD / 2), dT(ys + 2.5), 'dimensionless: 6 Å ÷ 3 Å = 2 and (5 − 3) ÷ 1 = 2', { ha: 'center', color: INK });
+</script></body></html>

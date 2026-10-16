@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.page{padding:0;display:inline-block}
+.card{position:absolute;border-width:.6pt;border-style:solid;border-radius:.6mm;padding:1.8mm 2.2mm;display:flex;gap:2mm;align-items:center;overflow:hidden}
+.card .tx{min-width:0}
+.card .tx.center{width:100%;text-align:center}
+.card .t{font-size:7.5pt;font-weight:700;line-height:1.2;margin:0;color:var(--ink)}
+.card .s{font-size:6.5pt;line-height:1.25;margin:.4mm 0 0;color:var(--sub)}
+.chip{flex:none;width:6.4mm;height:6.4mm;border-radius:50%;background:#fff;border:.6pt solid var(--edge);display:flex;align-items:center;justify-content:center;font-size:11pt;color:var(--edge)}
+.ic{display:inline-flex}.ic svg{display:block}
+.dashed{border-style:dashed}
+.card.stack{flex-direction:column;align-items:flex-start;justify-content:center;gap:.9mm}
+.card .head{display:flex;gap:1.8mm;align-items:center}
+.card.stack .chip{width:5mm;height:5mm;font-size:9pt}
+.route{fill:none;stroke:var(--line);stroke-width:.21;stroke-linecap:butt;stroke-linejoin:miter}
+.route.dashed{stroke-dasharray:1.0 .7}
+.route.nohead{marker-end:none}
+.dot{fill:var(--line)}
+.node{fill:#fff;stroke:var(--line);stroke-width:.21}
+.mark{fill:none;stroke:var(--line);stroke-width:.21}
+.lab{position:absolute;white-space:pre;line-height:1.15}
+.sw{position:absolute;width:3.8mm;height:3mm;border-width:.6pt;border-style:solid;border-radius:.6mm}
+.card.tile{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.8mm;padding:1.2mm 1mm}
+.card.tile .t{font-size:7.5pt}.card.tile .s{font-size:6.5pt;margin:0}
+.ic.big{font-size:15pt;color:var(--ink)}
+.group{position:absolute;border:.5pt solid var(--rule);border-radius:2mm}
+.group .gt{position:absolute;left:2mm;top:-1.7mm;background:#fff;padding:0 1mm;font-size:6.5pt;color:var(--sub)}
+.tensor{position:absolute;display:flex;border:.4pt solid #444;overflow:hidden}
+.tensor i{flex:1;display:block}
+.card.plain{align-items:center;gap:2.2mm;padding:1.6mm 2.4mm}
+.band{position:absolute;display:flex;align-items:center;gap:2.2mm;padding:0 5mm 0 2.4mm;border:0;clip-path:polygon(0 0,calc(100% - 2.6mm) 0,100% 50%,calc(100% - 2.6mm) 100%,0 100%)}
+.band b{font-size:7.5pt;font-weight:700;color:var(--ink)}.band span{font-size:6.5pt;font-style:italic;color:var(--sub)}
+.band.dashed{background:#F2F2F2!important}
+.letter{position:absolute;display:flex;align-items:center;gap:1.2mm;line-height:1}
+.letter b{font-size:9pt;font-weight:700;color:var(--ink)}
+.letter .mk{font-size:8.5pt;color:var(--sub)}
+.chipbox{position:absolute;display:flex;align-items:center;justify-content:center;border:.4pt solid var(--edge);border-radius:.8mm;color:var(--ink)}
+.picto{position:absolute;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.tbox{position:absolute;line-height:1.25}
+.tex{line-height:1}
+.plots svg{display:block}
+.katex .sizing.reset-size6.size3,.katex .katex-sizing.reset-size6.size3,.katex .fontsize-ensurer.reset-size6.size3{font-size:.875em}
+.group.dashed{border-style:dashed;background:transparent!important}
+/* KaTeX: katex.css scales math to 1.21em; pages that need the stated size add  .fig .katex{font-size:1em}  and the script sizes (see figs/figS_math_1.html). */
+.card.fam-full,.card.dashed{border-style:dashed}
+.sw.dashed,.sw.fam-full{border-style:dashed}
+.katex .vlist-s{font-size:0}
+.art{position:absolute;display:block}
+.mth{font-family:Arial,Helvetica,sans-serif;white-space:pre}
+.mth i{font-style:italic}.mth .up{font-style:normal}
+.mth sub,.mth sup{font-size:.78em;line-height:0;position:relative;vertical-align:baseline}
+.mth sub{top:.28em}.mth sup{top:-.42em}
+.state{position:absolute;border:.5pt solid var(--rule);border-radius:1.2mm;background:#fff}
+.state.dashed{border-style:dashed}
+.state .st{position:absolute;left:1.8mm;top:1.3mm;font-size:7.5pt;font-weight:700;line-height:1.15;color:var(--ink);white-space:pre}
+.card.tool{padding:1mm 1.6mm;border-radius:1mm}
+.card.tool .t{font-size:7.5pt}.card.tool .s{font-size:7pt;margin:.3mm 0 0}.card.tool .rep{font-weight:400}
+.pill{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-width:.6pt;border-style:solid;line-height:1.12;color:var(--ink);overflow:hidden;padding:0 1.4mm}
+.pill em{font-style:normal;font-size:6.5pt;color:var(--sub)}
+.stage{position:absolute;display:flex;align-items:center;justify-content:center;border-width:.6pt;border-style:solid;border-radius:1mm;overflow:hidden}
+.stage span{display:block;transform:rotate(-90deg);white-space:nowrap;font-weight:700;line-height:1;color:inherit}
+.badge{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;border-width:.6pt;border-style:solid;font-weight:700;line-height:1}
+.bar{position:absolute;border:.4pt solid #444;border-radius:.4mm;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%}

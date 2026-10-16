@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_state_h, what the model sees, moves and designs</title>
+<!-- local CSS: lane cells of the sequence viewer; hatch and dotted line for the observed track (no kit equivalent) -->
+<style>
+.cell{position:absolute;box-sizing:border-box}
+.cell.hatch{background:#ffffff;border:.4pt solid #777777;overflow:hidden}.cell.hatch svg{position:absolute;left:0;top:0}
+.cell.dots{height:0;border-top:.8pt dotted #555555}
+.cell.loop{background:#ffffff;border:.5pt solid #0A0A0A;display:flex;align-items:center;justify-content:center;font-size:6.5pt;line-height:1;color:#0A0A0A}
+.cell.set{border:.5pt solid #0A0A0A}
+.nest{position:absolute;box-sizing:border-box;border:.8pt solid #0A0A0A;border-radius:1.6mm}
+</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"></div></div>
+<script>
+// fig_state_h (brief H, palette G). What the model sees, moves and designs, on one real VHH (PDB 1MEL chain A).
+// a: one flat render of the VHH (struct/render_fig_state_h.py, group stateh) coloured only by the three nested chosen sets m, e, d.
+// b: residue-letter sequence viewer (Jalview / ESPript style) of the entity sequence, 148 positions in three rows, a letter per cell, tracks under each row:
+//    loops (chosen spans), observed (data: occupancy), m, e, d (chosen sets, permission). c: nested sets, plain definitions, counts, status bands.
+// Observation (grey, hatched, dotted) and permission (rose shades) are drawn with different marks and colours. No ghost for residues without coordinates.
+// Sequence: RCSB data API polymer_entity/1MEL/1, entity_poly.pdbx_seq_one_letter_code_can, read 2026-10-16. Sets and counts: struct/out_G/stateh.data.json (asserted below).
+const W = 178, H = 148.0;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#0A0A0A', SUB = '#2B2B2B', HAIR = '#777777';
+const PALE = '#FFD9D7', ROSE = '#E16F6B', DARK = '#7E2F2F';   // m, e, d: palepink fill, rose fill, rose edge tone of palette G
+const GL = 1.5, GR = 176.5;
+const WORD = { m: 'in the model', e: 'may move', d: 'may mutate' };   // plain names (blind-reader test); manuscript terms: assembled, transported, design-mutable residues (sections 202, 209)
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o });
+const line = (a, b, color = HAIR, width = 0.14) => f.route([a, b], { head: false, color, width });
+const hatchDiv = (x, t, w, h) => {                       // occupancy 0: white cell, grey diagonal lines (vector), grey outline
+  const d = div('cell hatch', x, t, w, h);
+  let ln = ''; for (let u = -h; u < w; u += 0.85) ln += `<line x1="${u}" y1="${h}" x2="${u + h}" y2="0"/>`;
+  d.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm" style="overflow:hidden" stroke="#777777" stroke-width="0.2">${ln}</svg>`; return d; };
+const div = (cls, x, t, w, h, css = '') => { const d = document.createElement('div'); d.className = cls; d.style.cssText = `left:${x}mm;top:${t}mm;width:${w}mm;height:${h}mm;${css}`; f.el.appendChild(d); return d; };
+
+// ---------------------------------------------------------------- data (entity record and the chosen sets), with checks
+const SEQ = 'DVQLQASGGGSVQAGGSLRLSCAASGYTIGPYCMGWFRQAPGKEREGVAAINMGGGITYYADSVKGRFTISQDNAKNTVYLLMNSLEPEDTAIYYCAADSTIYASYYECGHGLSTGGYGYDSWGQGTQVTVSSGRYPYDVPDYGSGRA';
+const RUNS = { occ: [[2, 72], [78, 133]], zero: [[73, 77]], abs: [[1, 1], [134, 148]], m: [[2, 131]], e: [[27, 31], [52, 56], [97, 106]], d: [[28, 29], [54, 55], [99, 106]] };
+const LOOPS = [['H1', 26, 32], ['H2', 52, 57], ['H3', 99, 122]];
+const ROWS = [[1, 50], [51, 98], [99, 148]];
+const setOf = (runs) => new Set(runs.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i)));
+{ const S = Object.fromEntries(Object.entries(RUNS).map(([k, v]) => [k, setOf(v)]));
+  const n = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, v.size]));
+  const ok = SEQ.length === 148 && SEQ.slice(72, 77) === 'DNAKN' && n.occ === 127 && n.zero === 5 && n.abs === 16 && n.m === 130 && n.e === 20 && n.d === 12
+    && [...S.d].every((k) => S.e.has(k)) && [...S.e].every((k) => S.m.has(k)) && n.occ + n.zero + n.abs === 148;
+  if (!ok) throw new Error('data check failed ' + JSON.stringify(n)); }
+
+// ================================================================ a: one VHH coloured by the nested sets
+const AW = 74, AT = 8.2;                                      // render width, top (mm)
+f.letter('a', GL, Tp(0.6));
+R(GL + 4.6, 2.2, 'Nanobody (VHH) 1MEL, coloured by set', { bold: true, fs: 7.5 });
+R(GL + 4.6, 5.6, 'PDB 1MEL, chain A', { fs: 7, color: SUB });
+const art = window.ART['stateh__set'];
+const im = f.image({ x: GL, y: Tp(AT + AW / art.ar), w: AW, name: 'stateh__set' });
+const aBot = AT + AW / art.ar;
+// loop names in the empty corners; leaders end at the middle residue of each loop (anchors of struct/out_G/index.stateh.json)
+{ const P = (n) => im.pt(n);
+  const lab = (n, name, lx, lt) => { const p = P(n); R(lx, lt, name, { ha: 'center' }); line([lx + 2.2, Tp(lt)], [p[0], p[1]]); };
+  lab('cdr_h2', 'H2', GL + 11, AT + 3.2);
+  lab('cdr_h1', 'H1', GL + 5, AT + 11.5);
+  lab('cdr_h3', 'H3', GL + 5, AT + 40.5); }
+
+// ================================================================ c: key, three nested sets with plain definitions and counts
+const CX0 = 88.5, CW = GR - CX0;
+f.letter('c', CX0, Tp(0.6));
+R(CX0 + 4.6, 2.2, 'Key: three nested sets', { bold: true, fs: 7.5 });
+R(CX0 + 4.6, 5.6, 'not to scale; white: in no set', { fs: 7, color: SUB });
+const NT = 9.0;                                               // top of the nested boxes
+const NWID = 34;
+const nest = [[0, PALE, 36], [4, ROSE, 28], [8, DARK, 20]];  // inset (mm) on every side, fill, height
+nest.forEach(([ins, fill, h], i) => { div('nest', CX0 + ins, NT + ins, NWID - 2 * ins, h, `background:${fill}`); });
+// leaders: dot inside the ring (or box), horizontal line to the text column
+const TX = CX0 + 39;
+const entries = [
+  { t: NT + 2.0, dotX: CX0 + 32.0, L: 'm', word: WORD.m, count: '130', def: 'assembled residues (provisional count)', def2: 'outside $e$: fixed context' },
+  { t: NT + 14.0, dotX: CX0 + 28.0, L: 'e', word: WORD.e, count: '20', def: 'transported: coordinates and latent change', def2: '' },
+  { t: NT + 26.0, dotX: CX0 + 22.0, L: 'd', word: WORD.d, count: '12', def: 'design-mutable: the amino acid may change', def2: 'sticks in a: side chains' },
+];
+entries.forEach((e) => {
+  div('cell', e.dotX - 0.55, e.t - 0.55, 1.1, 1.1, `background:${INK};border-radius:50%`);
+  line([e.dotX, Tp(e.t)], [TX - 1.2, Tp(e.t)], INK, 0.15);
+  R(TX, e.t, e.word + ' ($' + e.L + '$): ' + e.count, { bold: true, fs: 7.5 });
+  R(TX, e.t + 3.6, e.def, { fs: 7 });
+  if (e.def2) R(TX, e.t + 6.8, e.def2, { fs: 6.5, mfs: 7.5, color: SUB });
+});
+// status bands: what the base model implements and what the full system adds
+const BT = NT + 39.5;
+f.band({ x: CX0, y: Tp(BT + 5.8), w: 42.5, h: 5.8, text: 'Base model', sub: MS('e = d = m', 8.4), fam: 'indigo' });
+f.band({ x: CX0 + 45.5, y: Tp(BT + 5.8), w: CW - 45.5, h: 5.8, text: 'Full system', sub: 'nested sets', fam: 'full', dashed: true });
+
+// ================================================================ b: sequence viewer
+const BTOP = 61.2;
+f.letter('b', GL, Tp(BTOP));
+R(GL + 4.6, BTOP + 1.6, 'The same chain as letters', { bold: true, fs: 7.5 });
+R(GL + 38, BTOP + 1.6, 'chain A sequence of PDB 1MEL; loop spans not IMGT', { fs: 7, color: SUB });
+const X0 = 18.5, PITCH = (GR - X0) / 50, LX = 17.4;
+const BLK = 24.8, B0 = BTOP + 5.8, RULER = 2.6, LETT = 3.6, LANE_H = 2.5;
+const LANE = { loops: [6.4, 3.0], obs: [10.0, 2.5], m: [13.3, 2.5], e: [16.2, 2.5], d: [19.1, 2.5] };    // lane top and height inside a block (mm)
+const NAMES = { loops: 'loops', obs: 'observed', m: WORD.m + ' ($m$)', e: WORD.e + ' ($e$)', d: WORD.d + ' ($d$)' };   // first row: plain words with the symbol
+const NAMES_SHORT = { loops: 'loops', obs: 'observed', m: '$m$', e: '$e$', d: '$d$' };   // later rows: the symbol only (fewer words)
+ROWS.forEach(([r0, r1], ri) => {
+  const t0 = B0 + ri * BLK, cx = (k) => X0 + (k - r0 + 0.5) * PITCH, lx = (k) => X0 + (k - r0) * PITCH;
+  R(LX, t0 + RULER + LETT / 2, String(r0), { ha: 'right', fs: 6.5, color: SUB });
+  const S = Object.fromEntries(['m', 'e', 'd'].map((n) => [n, setOf(RUNS[n])]));
+  [['m', PALE], ['e', ROSE], ['d', DARK]].forEach(([n, fill]) => RUNS[n].forEach(([a, b]) => {   // letter ribbon: deepest set colours the cell (same colours as a and the lanes)
+    const c = Math.max(a, r0), d = Math.min(b, r1); if (c <= d) div('cell', lx(c), t0 + RULER, (d - c + 1) * PITCH, LETT, `background:${fill}`); }));
+  for (let k = r0; k <= r1; k++) {
+    if (k % 10 === 0) R(cx(k), t0 + RULER / 2 - 0.2, String(k), { ha: 'center', fs: 6.5, color: SUB });
+    R(cx(k), t0 + RULER + LETT / 2, SEQ[k - 1], { ha: 'center', fs: 7, color: S.d.has(k) ? '#FFFFFF' : INK });
+  }
+  const clip = (a, b) => [Math.max(a, r0), Math.min(b, r1)];
+  const each = (runs, fn) => runs.forEach(([a, b]) => { const [c, d] = clip(a, b); if (c <= d) fn(c, d); });
+  Object.entries(ri === 0 ? NAMES : NAMES_SHORT).forEach(([k, name]) => R(LX, t0 + LANE[k][0] + LANE[k][1] / 2, name, { ha: 'right', fs: 6.5, color: k === 'obs' ? SUB : INK }));
+  LOOPS.forEach(([n, a, b]) => { const [c, d] = clip(a, b); if (c <= d) { const el = div('cell loop', lx(c), t0 + LANE.loops[0], (d - c + 1) * PITCH, LANE.loops[1]); el.textContent = n; } });
+  each(RUNS.occ, (c, d) => div('cell', lx(c), t0 + LANE.obs[0], (d - c + 1) * PITCH, LANE_H, `background:${HAIR}`));
+  each(RUNS.zero, (c, d) => hatchDiv(lx(c), t0 + LANE.obs[0], (d - c + 1) * PITCH, LANE_H));
+  each(RUNS.abs, (c, d) => div('cell dots', lx(c) + 0.2, t0 + LANE.obs[0] + LANE_H / 2, (d - c + 1) * PITCH - 0.4, 0));
+  [['m', PALE], ['e', ROSE], ['d', DARK]].forEach(([k, fill]) => each(RUNS[k], (c, d) => div('cell set', lx(c), t0 + LANE[k][0], (d - c + 1) * PITCH, LANE_H, `background:${fill}`)));
+});
+// key of the observed track
+{ const kt = B0 + 3 * BLK - 1.2, ky = kt + 1.4;
+  const item = (x, cls, css, w, text) => { div(cls, x, kt, w, LANE_H, css); R(x + w + 1.6, ky, text, { fs: 7 }); };
+  item(X0, 'cell', `background:${HAIR}`, 6, 'coordinates, occupancy above 0: 127');
+  hatchDiv(X0 + 66, kt, 6, LANE_H); R(X0 + 66 + 7.6, ky, 'occupancy 0: 5', { fs: 7 });
+  div('cell dots', X0 + 100, kt + LANE_H / 2, 6, 0);
+  R(X0 + 100 + 6 + 1.6, ky, 'no coordinates: 16', { fs: 7 });
+}
+R(GL, H - 1.6, 'Structure: PDB 1MEL. Masks and loop spans are provisional.', { fs: 6.5, color: SUB });
+</script></body></html>

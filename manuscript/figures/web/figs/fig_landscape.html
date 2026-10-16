@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_landscape, design E</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_landscape.svg--></div></div>
+<script>
+// Page of fig_landscape (design E). The three data graphics are the plot layer plots/fig_landscape.svg
+// (py -3 -B manuscript/figures/web/plots/fig_landscape.py). The page adds the panel letters (flask: panel a reads laboratory tests;
+// computer: panel c reads computation), the legend texts, the notes and two annotations. Strings from alt/src/fig_landscape.py.
+const W = 178, H = 167.9, R2 = 66.5, CX = 90.0;
+const T = (t) => H - t;                       // y from the top edge
+const f = new Fig(document.getElementById('fig'), W, H);
+const INK = '#111111', SUB = '#444444', BAND = '#F3F3F3';
+// positions printed by the plot script: [x, t], t = distance from the top edge in mm
+const LEG = {"a_undated": [128.26, 52.6], "a_numbers": [28.5, 31.0], "a_labtest": [28.5, 34.1], "a_key": [[31.9, 37.6, "yes"], [31.9, 40.3, "partial"], [31.9, 43.0, "no"]], "b_legend": [[5.9, 154.7, "yes"], [15.83, 154.7, "partial"], [28.33, 154.7, "no"], [33.97, 154.7, "n/r"], [37.75, 154.7, "not reported"]], "b_notes": [[2.6, 158.6, "Half, by column: partly generated; optional; narrower"], [2.6, 161.7, "counter-screen; expression only; partial release."], [2.6, 164.8, "† Technical report without registry identifier."]], "c_gpu": [174.0, 74.44]};
+
+// local helper: kit label with a background patch (the plot layer cuts gridlines behind its own labels, the page labels do the same)
+function ann(x, t, s, o = {}) {
+  f.label(x, T(t), s, o);
+  if (o.bg) { const e = f.el.lastChild; e.style.background = o.bg; e.style.padding = '0 .25mm'; }
+}
+
+f.letter('a', 1.6, T(0.2), 'flask');
+f.letter('b', 1.6, T(R2));
+f.letter('c', CX - 0.5, T(R2), 'computer');
+
+// a: annotations and the key of the marks
+ann(...LEG.a_undated.slice(0, 2), 'undated, 2025', { ha: 'right', color: INK, fs: 6.2, bg: BAND });
+ann(...LEG.a_numbers, 'Numbers: rows of b', { color: SUB, fs: 6.2 });
+ann(...LEG.a_labtest, 'Laboratory test:', { color: SUB, fs: 6.2 });
+LEG.a_key.forEach(([x, t, s]) => ann(x, t, s, { color: INK, fs: 6.2 }));
+
+// b: legend of the marks and the notes
+LEG.b_legend.forEach(([x, t, s]) => ann(x, t, s, { color: s === 'n/r' ? SUB : INK, fs: 6.2 }));
+LEG.b_notes.forEach(([x, t, s]) => ann(x, t, s, { color: SUB, fs: 5.8 }));
+
+// c: unit of the axis
+ann(...LEG.c_gpu, 'GPU-hours, log scale', { ha: 'right', color: SUB, fs: 5.8, bg: '#FFFFFF' });
+</script></body></html>

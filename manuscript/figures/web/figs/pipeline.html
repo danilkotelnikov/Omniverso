@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Base model and full system</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"></div></div>
+<script>
+const f = new Fig(document.getElementById('fig'), 178, 78);
+const X = [4, 63, 122], W = 52;
+f.label(4, 75.5, 'Base model', { fs: 7.5, bold: true, color: 'var(--ink)' });
+f.label(27, 75.5, 'trained from random initialisation', { fs: 6.2 });
+[['Data', ['structure shards'], 'database'], ['Autoencoder', ['255,873,676 parameters'], 'arrows-minimize'], ['Denoiser', ['153,102,091 parameters'], 'wave-sine']]
+  .forEach(([t, s, ic], i) => f.module({ x: X[i], y: 53, w: W, h: 17, title: t, sub: s, icon: ic, fam: 'base' }));
+f.route([[X[0] + W, 61.5], [X[1], 61.5]]);
+f.route([[X[1] + W, 61.5], [X[2], 61.5]]);
+f.label(4, 48.5, 'Full system', { fs: 7.5, bold: true, color: 'var(--ink)' });
+f.label(26, 48.5, 'modules specified in this work', { fs: 6.2 });
+const rows = [
+  [['Generation conditioning', ['five inputs'], 'target'], ['Steering', ['guidance, SMC'], 'route'], ['Maturation', ['edits within a mutation budget'], 'dna-2']],
+  [['Judging', ['co-folding ensemble, off-target panel'], 'scale'], ['Liability channels', ['chemical, MHC-II, glycan'], 'shield-check'], ['Portfolio selection', ['fixed-size set of N binders'], 'list-check']],
+];
+rows.forEach((row, r) => {
+  const y = 27.5 - r * 19;
+  row.forEach(([t, s, ic], i) => f.module({ x: X[i], y, w: W, h: 17, title: t, sub: s, icon: ic, fam: 'full' }));
+  f.route([[X[0] + W, y + 8.5], [X[1], y + 8.5]], { dashed: true });
+  f.route([[X[1] + W, y + 8.5], [X[2], y + 8.5]], { dashed: true });
+});
+f.legend(4, 3.2, [['base', 'base model', false], ['full', 'full system', true]], 30);
+</script></body></html>

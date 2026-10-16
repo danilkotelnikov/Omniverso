@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>figS_geom, grammar plate</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_geom_g.svg--></div></div>
+<script>
+// figS_geom_g (grammar plate, 2026-10-16, type ladder of the evening): geometry and estimators. Plot layer plots/figS_geom_g.py (same boxes as below). Arial only.
+// a: what the metric does to a step (figS_math_2 c); b: running means of the two-probe Hutchinson estimate (figS_density d, plot only).
+// Strings and numbers from alt/src/figS_math_2.py and alt/src/figS_density.py. Colours: design-E values and Okabe-Ito data colours only.
+const W = 178, H = 70;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const NS = 'http://www.w3.org/2000/svg';
+const INK = '#111111', BLUE = '#0072B2', VERM = '#D55E00', RULE = '#8A8A8A';
+const GL = 1.5;
+// plot boxes = plots/figS_geom_g.py
+const PA = { x: 12.5, t: 5, w: 52, h: 52, lim: 0.32 }, PB = { x: 110.5, t: 5, w: 37.5, h: 52 };
+const XB = 98.0;                                          // left edge of column b
+const pa = (vx, vy) => [PA.x + (vx + PA.lim) / (2 * PA.lim) * PA.w, PA.t + (PA.lim - vy) / (2 * PA.lim) * PA.h];   // step plane -> mm
+// labels 7 pt, maths 8.4 pt; Greek letters the kit does not map (gamma, xi) are set italic here (local helper, see notes)
+const R = (x, t, s, o = {}) => {
+  const d = f.rich(x, Tp(t), s, { fs: 7, mfs: 8.4, color: INK, ...o });
+  d.innerHTML = d.innerHTML.replace(/[γζξ]/g, (c) => '<i>' + c + '</i>');
+  return d;
+};
+function seg(x0, t0, x1, t1, { color = '#222222', w = 0.353 } = {}) {
+  f.route([[x0, Tp(t0)], [x1, Tp(t1)]], { head: false, color });
+  f.svg.lastElementChild.style.strokeWidth = w;
+}
+const YMID = PA.t + PA.h / 2, XLT = 63.0;
+
+// ---------------------------------------------------------------- a: what the metric does to a step
+f.letter('a', GL, Tp(0.6));
+R(2.9, YMID, '$Δq_2$', { ha: 'center', rot: true });
+R(PA.x + PA.w / 2, XLT, '$Δq_1$', { ha: 'center' });
+{ const [x, t] = pa(0.068, 0.07); R(x, t, '$Δq$', { ha: 'left' }); }
+const KA = 68.5;
+seg(KA, 27.9, KA + 4, 27.9, { color: BLUE, w: 0.32 });
+R(KA + 5.2, 26.0, 'equal Euclidean', { ha: 'left' });
+R(KA + 5.2, 29.7, 'steps', { ha: 'left' });
+seg(KA, 37.3, KA + 4, 37.3, { color: VERM, w: 0.46 });
+R(KA + 5.2, 35.4, 'equal regularised', { ha: 'left' });
+R(KA + 5.2, 39.1, 'metric length', { ha: 'left' });
+R(KA, 48.5, '$‖Δq‖_G ≈ 0.292$', { ha: 'left' });
+
+// ---------------------------------------------------------------- b: running means of the Hutchinson estimate
+f.letter('b', XB, Tp(0.6));
+R(PB.x - 8.2, PB.t + PB.h / 2, 'mean of $ξ^{\\mathrm{T}}Jξ$', { ha: 'center', rot: true });
+R(PB.x + PB.w / 2, XLT, 'probes $N$', { ha: 'center' });
+R(PB.x + PB.w + 1.4, PB.t + (8.5 - 1.0) / 15 * PB.h, '$\\mathrm{tr}\\,J$', { ha: 'left' });
+const KB = PB.x + PB.w + 6.6;
+seg(KB, 22.85, KB + 3.6, 22.85, { color: RULE, w: 0.21 });
+R(KB + 4.8, 17.3, 'five', { ha: 'left' });
+R(KB + 4.8, 21.0, 'independent', { ha: 'left' });
+R(KB + 4.8, 24.7, 'probe', { ha: 'left' });
+R(KB + 4.8, 28.4, 'sequences', { ha: 'left' });
+{ // orthogonal pair: star as in the plot (vector path)
+  const cx = KB + 1.8, ct = 40.5, Ro = 1.7, Ri = 0.7;
+  const pts = [...Array(10).keys()].map((k) => { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? Ri : Ro; return (cx + r * Math.cos(a)).toFixed(3) + ',' + (ct + r * Math.sin(a)).toFixed(3); });
+  const s = document.createElementNS(NS, 'polygon');
+  s.setAttribute('points', pts.join(' ')); s.setAttribute('fill', VERM); s.setAttribute('stroke', '#FFFFFF'); s.setAttribute('stroke-width', 0.1);
+  f.svg.appendChild(s);
+  R(KB + 4.8, 38.7, 'orthogonal', { ha: 'left' });
+  R(KB + 4.8, 42.4, 'pair, 2D toy', { ha: 'left' });
+}
+
+// ---------------------------------------------------------------- claim boundary
+R(GL, 67.8, 'Computed toy example; no Omniverso output is shown.', { fs: 6.5, color: 'var(--sub)' });
+</script></body></html>

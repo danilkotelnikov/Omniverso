@@ -1,0 +1,56 @@
+vhh_res,vhh_num,cdr,lys_res,lys_num,min_dist,display_types,hbond_atoms,hbond_backbone,ring_kind,arpeggio_all
+ILE29,29,H1,LEU75,75,3.83,hydrophobic,,,,hydrophobic:2;proximal:5
+ILE29,29,H1,ASP101,101,3.83,contact only,,,,proximal:3
+GLY30,30,H1,TRP62,62,4.48,contact only,,,,proximal:3
+PRO31,31,H1,TRP62,62,3.95,contact only,,,,proximal:4
+TYR32,32,H1,TRP62,62,3.21,hydrophobic;ring,,,stacking,OF:2;aromatic:7;hydrophobic:6;proximal:28;vdw_clash:1
+MET53,53,H2,ARG61,61,4.15,contact only,,,,proximal:2
+MET53,53,H2,TRP62,62,3.87,contact only,,,,proximal:7
+MET53,53,H2,ARG73,73,4.4,contact only,,,,proximal:2
+GLY54,54,H2,ARG61,61,4.16,contact only,,,,proximal:11
+GLY54,54,H2,ARG73,73,3.4,contact only,,,,proximal:5
+GLY55,55,H2,ASP48,48,3.52,contact only,,,,proximal:11
+GLY55,55,H2,ARG61,61,3.22,contact only,,,,proximal:14;vdw:1;vdw_clash:1
+ILE57,57,H2,THR47,47,3.29,polar,,,,proximal:10;vdw:1;weak_polar:2
+ILE57,57,H2,ASP48,48,4.01,hydrophobic,,,,hydrophobic:1;proximal:6
+THR101,101,H3,ASN103,103,3.57,hydrophobic,,,,hydrophobic:1;proximal:13
+THR101,101,H3,ALA107,107,4.34,contact only,,,,proximal:3
+ILE102,102,H3,TRP62,62,3.87,hydrophobic,,,,hydrophobic:6;proximal:10
+ILE102,102,H3,TRP63,63,3.33,weakhb;hydrophobic,,,,hydrophobic:4;proximal:16;vdw:1;weak_hbond:1;weak_polar:1
+ILE102,102,H3,LEU75,75,4.09,hydrophobic,,,,hydrophobic:1;proximal:1
+ILE102,102,H3,ASN103,103,2.81,hbond,N-OD1 2.81,yes,,hbond:1;polar:2;proximal:20;vdw_clash:1;weak_polar:1
+ILE102,102,H3,ALA107,107,4.06,contact only,,,,proximal:3
+TYR103,103,H3,TRP63,63,2.89,hbond,O-NE1 2.89,yes,,hbond:1;polar:1;proximal:10;vdw_clash:1
+TYR103,103,H3,ASN106,106,3.61,contact only,,,,proximal:5
+TYR103,103,H3,ALA107,107,3.48,polar;carbonyl,,,,carbonyl:1;proximal:25;weak_polar:1
+TYR103,103,H3,VAL109,109,4.3,hydrophobic,,,,hydrophobic:1;proximal:4
+TYR103,103,H3,ARG112,112,3.81,contact only,,,,proximal:11
+ALA104,104,H3,GLN57,57,3.29,contact only,,,,proximal:4
+ALA104,104,H3,ILE58,58,3.36,weakhb;carbonyl,,,,carbonyl:1;proximal:9;weak_hbond:1;weak_polar:1
+ALA104,104,H3,ASN59,59,2.67,hbond,O-N 2.67,yes,,hbond:1;polar:1;proximal:8;vdw_clash:2;weak_polar:1
+ALA104,104,H3,TRP63,63,3.6,contact only,,,,proximal:14
+ALA104,104,H3,ILE98,98,3.79,hydrophobic,,,,hydrophobic:3;proximal:8
+ALA104,104,H3,ALA107,107,2.71,hbond;hydrophobic,N-O 2.71,yes,,hbond:1;hydrophobic:1;polar:1;proximal:12;vdw_clash:1;weak_polar:1
+ALA104,104,H3,TRP108,108,3.6,hydrophobic;ring,,,carbon-pi or amide-ring,AMIDERING:1;CARBONPI:1;hydrophobic:3;proximal:13
+SER105,105,H3,GLU35,35,3.12,hbond,OG-OE2 3.12,no,,hbond:1;polar:1;proximal:5;vdw:1
+SER105,105,H3,ASP52,52,3.83,contact only,,,,proximal:9
+SER105,105,H3,GLN57,57,3.35,polar,,,,proximal:9;weak_polar:2
+SER105,105,H3,ASN59,59,4.36,contact only,,,,proximal:8
+SER105,105,H3,ALA107,107,3.45,hbond,N-O 3.45,yes,,hbond:1;polar:1;proximal:8
+SER105,105,H3,TRP108,108,3.83,contact only,,,,proximal:11
+SER105,105,H3,VAL109,109,3.23,hbond,OG-N 3.23,yes,,hbond:1;polar:1;proximal:10
+TYR106,106,H3,ASN46,46,3.21,weakhb;hydrophobic;ring,,,carbon-pi or amide-ring,AMIDERING:1;CARBONPI:1;hydrophobic:5;proximal:25;vdw:3;vdw_clash:3;weak_hbond:1;weak_polar:3
+TYR106,106,H3,THR47,47,3.26,polar,,,,polar:1;proximal:8
+TYR106,106,H3,ASP48,48,3.12,polar,,,,proximal:20;vdw_clash:1;weak_polar:1
+TYR106,106,H3,SER50,50,4.1,contact only,,,,proximal:3
+TYR106,106,H3,ASP52,52,3.11,hbond,N-OD1 3.53;N-OD2 3.11,yes,,hbond:2;polar:1;proximal:9;vdw:1
+TYR106,106,H3,ASN59,59,4.11,contact only,,,,proximal:8
+TYR106,106,H3,VAL109,109,3.58,weakhb,,,,proximal:4;weak_hbond:1
+TYR107,107,H3,VAL109,109,3.88,hydrophobic,,,,hydrophobic:1;proximal:6
+TYR107,107,H3,ARG112,112,3.23,contact only,,,,proximal:13;vdw_clash:1
+GLU108,108,H3,THR47,47,4.18,contact only,,,,proximal:1
+HIS111,111,H3,ARG112,112,4.4,contact only,,,,proximal:2
+HIS111,111,H3,ASN113,113,4.14,contact only,,,,proximal:4
+TYR118,118,H3,ASN106,106,4.01,contact only,,,,proximal:3
+TYR118,118,H3,ARG112,112,3.26,contact only,,,,proximal:13;vdw:2
+TYR118,118,H3,LYS116,116,3.28,hbond,OH-NZ 3.28,no,,hbond:1;polar:1;proximal:4

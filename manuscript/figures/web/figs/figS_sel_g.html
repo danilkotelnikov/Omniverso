@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>figS_sel, grammar plate</title>
+<style>
+.fig .letter b{font-size:9pt}
+.fig .band b{font-size:7.5pt}.fig .band span{font-size:7pt}
+</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_sel_g.svg--></div></div>
+<script>
+// figS_sel, grammar plate (2026-10-16, type ladder of the evening update: 9 / 7.5 / 7 / 6.5 pt, maths 8.4 pt). Arial only.
+// Plot layer: plots/figS_sel_g.py (same constants). Worked examples with chosen numbers; the plan of panel c is written by hand,
+// not solver output. No Omniverso output is shown.
+const W = 178, H = 121.5;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#111111', SUB = '#444444', HAIR = '#777777';
+const BLUE = '#0072B2', VERM = '#D55E00', GREEN = '#009E73';
+const GL = 1.5, GR = 176.5, XR = 91;                        // grid: left margin, right margin, left edge of the right column
+
+// ---- local maths helper (the kit's M() lacks nu, eta, mu, delta and the star); Arial only
+const GK = { nu: 'ν', mu: 'μ', eta: 'η' };
+function mx(s) {
+  let out = '', i = 0;
+  const grp = (k) => { if (s[k] === '{') { let d = 1, j = k + 1; while (j < s.length && d) { if (s[j] === '{') d++; else if (s[j] === '}') d--; j++; } return [s.slice(k + 1, j - 1), j]; } return [s[k], k + 1]; };
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '_' || c === '^') { const [g, n] = grp(i + 1); out += c === '_' ? `<sub>${mx(g)}</sub>` : `<sup>${mx(g)}</sup>`; i = n; }
+    else if (c === '\\') {
+      const m = /^\\([a-zA-Z]+|.)/.exec(s.slice(i)); i += m[0].length; const nm = m[1];
+      if (nm === 'mathrm') { const [g, n] = grp(i); out += `<span class="up">${g}</span>`; i = n; }
+      else if (nm === ',') out += ' ';
+      else if (GK[nm]) out += `<i>${GK[nm]}</i>`;
+      else out += nm;
+    }
+    else if (/[a-zA-Z]/.test(c)) { out += `<i>${c}</i>`; i++; }
+    else if (c === '-') { out += out && !/[( ]$/.test(out) ? ' − ' : '−'; i++; }
+    else if (c === '=' || c === '+') { out += ` ${c} `; i++; }
+    else if (c === '{' || c === '}') i++;
+    else { out += c; i++; }
+  }
+  return out;
+}
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rich = (s, mfs) => s.split('$').map((p, i) => (i % 2 ? `<span class="mth" style="font-size:${mfs}pt">${mx(p)}</span>` : esc(p))).join('');
+const R = (x, t, s, o = {}) => { const d = f.rich(x, Tp(t), '', { color: INK, fs: 7, ...o }); d.innerHTML = rich(s, o.mfs || 8.4); return d; };
+const line = (a, b, color = HAIR, width = 0.14) => f.route([[a[0], Tp(a[1])], [b[0], Tp(b[1])]], { head: false, color, width });
+
+// ================================================================ a: utility against the weight on world 2
+f.letter('a', GL, Tp(0.6));
+f.rich(GL + 4.6, Tp(2.7), 'Penalty and ball both limit the shift', { fs: 7.5, bold: true, color: '#111111' });
+const A = { x: 16.5, t: 9, w: 67, h: 34 };                  // as plots/figS_sel_g.py
+const PA = (v, y) => [A.x + (v - 0.5) / 0.5 * A.w, A.t + (0.72 - y) / 0.47 * A.h];
+R(A.x + A.w / 2, A.t + A.h + 8.0, '$\\nu_2$ (world 2)', { ha: 'center' });
+R(A.x - 10.8, A.t + A.h / 2, 'utility', { ha: 'center', rot: true });
+{ const p = PA;
+  R(...p(0.512, 0.675), 'mean + KL/$\\eta$', { color: BLUE });
+  R(...p(0.862, 0.425), 'mean');
+  // marks: entropic value (filled), mean at nu* (open), KL ball (square)
+  line(p(0.775, 0.527), p(0.797, 0.585));
+  R(...p(0.80, 0.612), 'entropic 0.515');
+  line(p(0.772, 0.425), p(0.786, 0.368));
+  R(...p(0.80, 0.337), 'at $\\nu^{*}$ 0.439', { ha: 'center' });
+  line(p(0.713, 0.455), p(0.694, 0.425));
+  R(...p(0.69, 0.395), 'KL ball 0.468', { ha: 'right' }); }
+
+// ================================================================ b: marginal gain against coverage
+f.letter('b', XR, Tp(0.6));
+f.rich(XR + 4.6, Tp(2.7), 'Marginal gain falls with coverage', { fs: 7.5, bold: true, color: '#111111' });
+const B = { x: 106.5, t: 9, w: 66, h: 34 };
+const PB = (s, y) => [B.x + s / 1.4 * B.w, B.t + (0.6 - y) / 0.6 * B.h];
+R(B.x + B.w / 2, B.t + B.h + 8.0, 'coverage $S$', { ha: 'center' });
+R(B.x - 10.8, B.t + B.h / 2, 'gain', { ha: 'center', rot: true });
+{ const g = (p, s) => Math.log(1 + p / (1 + s));
+  const l1 = PB(1.4, g(0.2, 1.4) + 0.055), l2 = PB(1.4, g(0.7, 1.4) + 0.055);
+  R(l1[0], l1[1], 'target 1', { ha: 'right', color: BLUE });
+  R(l2[0], l2[1], 'target 2', { ha: 'right', color: VERM });
+  const kx = B.x + 0.56 / 1.4 * B.w + 3.8;
+  R(kx, B.t + (0.6 - 0.565) / 0.6 * B.h, 'open: B alone, 0.713');
+  R(kx, B.t + (0.6 - 0.495) / 0.6 * B.h, 'filled: B after A, 0.598'); }
+
+// ================================================================ c: the 2 x 2 plan with its marginals on the edges
+const RT2 = 57.8;
+f.letter('c', GL, Tp(RT2));
+f.rich(GL + 4.6, Tp(RT2 + 2.1), 'Candidate plan and its marginals', { fs: 7.5, bold: true, color: '#111111' });
+const CELL = 14, XM = 25, TM = 82, SC = 28;
+[1, 2].forEach((j) => R(XM + (j - 0.5) * CELL, TM - SC * 0.5 - 3.0, '$E_' + j + '$', { ha: 'center' }));
+[1, 2].forEach((i) => R(XM - SC * 0.5 - 1.8, TM + (i - 0.5) * CELL, '$R_' + i + '$', { ha: 'right' }));
+R(64.8, 87.0, 'reference $\\mu$');
+R(64.8, 93.0, 'plan marginal');
+
+// ================================================================ d: epitope bars
+f.letter('d', XR, Tp(RT2));
+f.rich(XR + 4.6, Tp(RT2 + 2.1), 'Placement uses a literal contact set', { fs: 7.5, bold: true, color: '#111111' });
+const DX0 = 94, DU = 6.5, D1T = 70, D2T = 92;
+R(DX0, D1T - 3.6, 'epitope: 10');
+R(DX0 + 4 * DU, D2T - 3.6, 'contacted: 8');
+[[94, 'overlap'], [118, 'epitope only'], [148, 'contact only']].forEach(([x, s]) => R(x + 5.6, 107.5, s));
+
+// ================================================================ panel cards (state cards hold the pictures)
+[[GL, 5.0, 86.5], [XR, 5.0, GR - XR], [GL, 62.0, 86.5], [XR, 62.0, GR - XR]].forEach(([x, t, w]) => {
+  f.state({ x, y: Tp(t + 50.5), w, h: 50.5 }); f.el.lastElementChild.style.background = 'transparent'; });
+
+// ================================================================ status band and claim boundary
+f.band({ x: GL, y: Tp(114.8 + 6.0), w: 52.5, h: 6.0, text: 'Full system', sub: 'designed', fam: 'full', dashed: true });
+R(58.5, 117.8, 'Provisional values; the plan is hand-written.', { color: SUB, fs: 6.6 });
+</script></body></html>

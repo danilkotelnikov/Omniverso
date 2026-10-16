@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Base model and full system, design E</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"></div></div>
+<script>
+const f = new Fig(document.getElementById('fig'), 178, 68);
+f.band({ x: 2.5, y: 60, w: 173, h: 6.2, text: 'Base model', sub: 'trained from random initialisation', fam: 'indigo' });
+const XA = [2.5, 60.5, 118.5], WA = 52;
+const base = [
+  { t: 'Data', s: 'structure shards', icon: 'database' },
+  { t: 'Autoencoder', s: '255,873,676 parameters', icon: 'arrows-minimize' },
+  { t: 'Denoiser', s: '153,102,091 parameters', icon: 'wave-sine' },
+];
+base.forEach((m, i) => f.module({ x: XA[i], y: 40, w: WA, h: 17, title: m.t, sub: [m.s], icon: m.icon, fam: 'base', layout: 'plain' }));
+f.route([[XA[0] + WA, 48.5], [XA[1], 48.5]]);
+f.route([[XA[1] + WA, 48.5], [XA[2], 48.5]]);
+f.band({ x: 2.5, y: 31, w: 173, h: 6.2, text: 'Full system', sub: 'modules specified in this work', fam: 'full', dashed: true });
+const full = [
+  { a: 'Generation', b: 'conditioning', s: 'five inputs', icon: 'target' },
+  { a: 'Steering', b: '', s: 'guidance, SMC', icon: 'route' },
+  { a: 'Maturation', b: '', s: 'mutation budget', icon: 'dna-2' },
+  { a: 'Judging', b: '', s: 'co-folding, off-target', icon: 'scale' },
+  { a: 'Liability', b: 'channels', s: 'chemical, MHC-II, glycan', icon: 'shield-check' },
+  { a: 'Portfolio', b: 'selection', s: 'N binders', icon: 'list-check' },
+];
+const W = 25, G = 4.6, X0 = 2.5 + (173 - (6 * W + 5 * G)) / 2;
+full.forEach((m, i) => {
+  f.module({ x: X0 + i * (W + G), y: 3, w: W, h: 25, title: [m.a, m.b], sub: [m.s], icon: m.icon, fam: 'full', layout: 'tile' });
+  if (i < 5) f.route([[X0 + i * (W + G) + W, 15.5], [X0 + (i + 1) * (W + G), 15.5]], { dashed: true });
+});
+</script></body></html>

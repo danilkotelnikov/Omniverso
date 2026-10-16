@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_modules_1, grammar rebuild</title>
+<style>
+/* page-local type ladder of 2026-10-16 evening (the kit still has the old sizes): letters 9 pt, object names 7.5 pt bold, labels 7 pt, floor 6.5 pt; specificity beats kit.css, which is injected after this block */
+.fig .letter b{font-size:9pt}
+.fig .card .t{font-size:7.5pt}
+.fig .band b{font-size:7.5pt}.fig .band span{font-size:6.5pt}
+.plots image{image-rendering:pixelated}
+</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_modules_1_g.svg--></div></div>
+<script>
+// fig_modules_1_g (2026-10-16). Arial only. Plot layer (plots/fig_modules_1_g.py): residue-distance map of PDB 1MEL computed from the deposited
+// coordinates, mask strips, latent glyphs, two toy sketches of one guided step and a particle sketch. Render (struct/render_fig_modules_1.py, group fm1):
+// 1MEL interface close-up. Nothing here is model output. Layout constants repeat the printout of the plot script. Colours: design-E values and Okabe-Ito sky blue and blue only.
+// Panel a is a deposited-structure measurement; the status band "Full system designed" sits under it and covers panels b to d.
+const DY = 9.0;                                            // shift of panels b to d (same constant in the plot script)
+const W = 178, H = 149;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#111111', SUB = '#444444', HAIR = '#777777';
+const MINT_E = '#2F8F78', ROSE_E = '#C24E6E', APR_E = '#C9772A';
+const BLOCK = { H1: '#56B4E9', H2: '#7B4FC4', H3: '#0072B2' };
+const GL = 1.5, GR = 176.5, LAB = 7, SEC = 6.5;
+const MAP = { x: 24.0, t: 7.0, w: 66.0, h: 47.0 }, R0 = 1.5, R1 = 133.5;
+const X = (r) => MAP.x + (r - R0) / (R1 - R0) * MAP.w;
+const CDRX = { H1: [26, 32], H2: [52, 57], H3: [99, 122] };
+const ROW1 = 58.4 + DY, ROW2 = 69.4 + DY, RH = 6.0, C1 = ROW1 + RH / 2, C2 = ROW2 + RH / 2;
+const FR = { t: 88.0 + DY, h: 31.0, w: 56.0, x: [1.5, 60.75, 120.0] };
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: LAB, ...o });
+const art = (name) => window.ART[name];
+const line = (a, b, color = HAIR, width = 0.14) => f.route([[a[0], Tp(a[1])], [b[0], Tp(b[1])]], { head: false, color, width });
+const arrow = (x0, t0, x1, t1, o = {}) => f.route([[x0, Tp(t0)], [x1, Tp(t1)]], o);
+const mod = (x, t, w, h, o) => f.module({ x, y: Tp(t + h), w, h, layout: 'plain', fam: 'grey', ...o });
+
+// ================================================================ a: native distances of the real complex (deposited structure)
+f.letter('a', GL, Tp(0.6));
+R(23.4, 17.4, 'epitope', { color: APR_E, ha: 'right' });
+Object.entries(CDRX).forEach(([k, [a, b]]) => R(X((a + b) / 2), 3.8, k, { ha: 'center' }));
+R(2.9, MAP.t + MAP.h / 2, 'antigen residues', { ha: 'center', rot: true });
+R(53.6 + 4.5 / 20 * 16, 15.4, '4.5', { ha: 'center', fs: SEC });
+R(53.6 + 16, 15.4, '20', { ha: 'center', fs: SEC });
+R(52.9, 9.0, 'Native distance, Å');
+{ const w = 80, ar = art('fm1__ins').ar, t0 = 3.6;
+  f.state({ x: 96, y: Tp(t0 + w / ar), w, h: w / ar });
+  const im = f.image({ x: 96, y: Tp(t0 + w / ar), w, name: 'fm1__ins' });
+  const P = (n) => im.pt(n);
+  R(P('antigen')[0] - 14, 6.0, 'antigen', { bold: true, fs: 7.5, color: MINT_E, ha: 'center' });
+  R(P('vhh')[0] + 12, 6.0, 'VHH', { bold: true, fs: 7.5, color: ROSE_E, ha: 'center' });
+  // loop tags: a white box with the block colour as outline, the loop name in black, a straight leader to the loop (anchors of the render)
+  const tag = (k, cx, ct) => {
+    const p = P('cdr_' + k.toLowerCase()), ta = H - p[1];
+    line([cx, ct], [p[0], ta], INK, 0.16);
+    f.dot(p[0], p[1]);
+    const d = document.createElement('div');
+    d.className = 'tbox'; d.id = f.id('tag');
+    d.style.cssText = `left:${cx - 3.2}mm;top:${ct - 2.0}mm;width:6.4mm;height:4mm;background:#fff;border:.8pt solid ${BLOCK[k]};border-radius:.5mm;display:flex;align-items:center;justify-content:center;font-size:${LAB}pt;font-weight:700;color:${INK};line-height:1`;
+    d.textContent = k; f.el.appendChild(d);
+  };
+  tag('H2', 141.0, 8.0); tag('H1', 152.0, 12.4); tag('H3', 141.5, 48.4);
+}
+
+// ================================================================ status band: the modules of panels b to d are specified as a design
+const BT = 55.8;
+f.band({ x: GL, y: Tp(BT + 5.4), w: GR - GL, h: 5.4, text: 'Full system', sub: 'designed', fam: 'full', dashed: true });
+
+// ================================================================ b: Interface-JEPA on the same residue axis (illustration)
+f.letter('b', GL, Tp(55.4 + DY));
+R(GL, C1 - 1.4, 'visible');
+R(GL, C1 + 1.4, 'context');
+R(GL, C2 - 1.4, 'illustrative');
+R(GL, C2 + 1.4, 'CDR mask');
+R(X(60), 82.2 + DY, 'antibody residues', { ha: 'center' });
+const BX = 96, BW = 15, BH = 7.6, PX = 115, PW = 16.5, TX = 138;
+const box = (x, c, w, o) => { mod(x, c - BH / 2, w, BH, o); f.el.lastElementChild.style.padding = '0.4mm 1.3mm'; };
+box(BX, C1, BW, { title: ['online', 'encoder'] });
+box(PX, C1, PW, { title: 'predictor' });
+box(BX, C2, BW, { title: ['target', 'encoder'] });
+arrow(90.4, C1, BX, C1);
+arrow(BX + BW, C1, PX, C1);
+arrow(PX + PW, C1, TX, C1);
+arrow(90.4, C2, BX, C2);
+arrow(BX + BW, C2, TX, C2);
+R(125, C2 + 3.4, 'no gradient', { ha: 'center' });
+const T1 = 56.6 + DY, T2 = 77.2 + DY;
+R(TX, T1 - 2.4, 'prediction placeholder');
+R(TX, T2 + 2.4, 'target latent');
+f.route([[TX + 14 + 1.4, Tp(T1)], [TX + 14 + 3.0, Tp(T1)], [TX + 14 + 3.0, Tp(T2)], [TX + 14 + 1.4, Tp(T2)]], { head: false });
+R(TX + 14 + 5.2, (T1 + T2) / 2, 'compare');
+
+// ================================================================ c: one guided step on a toy, drawn twice; d: weights before and after resampling (toy)
+f.letter('c', FR.x[0], Tp(FR.t - 3.6));
+R(FR.x[0] + 4.6, FR.t - 2.0, 'Toy');
+f.letter('d', FR.x[2], Tp(FR.t - 3.6));
+R(FR.x[2] + 4.6, FR.t - 2.0, 'Toy');
+const LT = 122.0 + DY, LD = 3.4, LX = 10.0;
+const leg = (fx, rows) => rows.forEach((s, i) => R(fx + LX, LT + i * LD, s));
+leg(FR.x[0], ['illustrative base drift', 'guidance increment', 'increment trust region']);
+leg(FR.x[1], ['illustrative base drift', 'guidance increment', 'uncapped', 'increment trust region']);
+leg(FR.x[2], ['area = weight', 'resample']);
+
+// ================================================================ claim boundary (one footnote line)
+R(GL, 145.4, 'PDB 1MEL native contacts, not predicted. Masks and sketches are illustrations. No Omniverso output.', { color: SUB, fs: SEC });
+</script></body></html>

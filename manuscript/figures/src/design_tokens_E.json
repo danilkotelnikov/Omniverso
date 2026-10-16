@@ -1,0 +1,54 @@
+{
+  "name": "omniverso-design-E-lab-reference",
+  "version": "1.0.0",
+  "note": "Palette and grammar read from the figures of Baker Lab (Bennett et al., Nature 2025, Fig. 1), Chai Discovery (Chai-2 preprints, Figs 1 and 3), DeepMind AlphaFold 3 (Nature 2024, Fig. 1d), Correia lab BindCraft (Nature 2025, Fig. 1), Generate Biomedicines Chroma (Nature 2023, Fig. 1) and Arc Institute Evo 2 (bioRxiv 2025, Fig. 1). Colours are sampled from screenshots of those figures and rounded; they are a style study, not copies. Units: mm for geometry, pt for type and stroke.",
+  "color": {
+    "ink": "#111111",
+    "sub": "#444444",
+    "line": "#222222",
+    "rule": "#8A8A8A",
+    "guide": "#777777",
+    "white": "#FFFFFF",
+    "family": {
+      "mint":    {"fill": "#A9DCCD", "edge": "#2F8F78"},
+      "rose":    {"fill": "#F6B9C8", "edge": "#C24E6E"},
+      "peri":    {"fill": "#B3BCE8", "edge": "#4256B5"},
+      "apricot": {"fill": "#F8CC98", "edge": "#C9772A"},
+      "indigo":  {"fill": "#D9DBFB", "edge": "#3C34D6"},
+      "violet":  {"fill": "#D8C4F2", "edge": "#7B4FC4"},
+      "grey":    {"fill": "#EEEEEE", "edge": "#6B6B6B"},
+      "full":    {"fill": "#FFFFFF", "edge": "#555555", "dash": true}
+    },
+    "alias": {
+      "target": "mint", "antigen": "mint",
+      "binder": "rose", "heavy": "rose", "fail": "rose",
+      "light": "peri", "condition": "peri",
+      "epitope": "apricot", "hotspot": "apricot", "caution": "apricot",
+      "base": "indigo", "learned": "indigo", "model": "indigo",
+      "complex": "violet",
+      "stream": "grey", "neutral": "grey", "module": "grey",
+      "ok": "mint"
+    },
+    "data": ["#3C34D6", "#C24E6E", "#2F8F78", "#C9772A", "#4256B5", "#7B4FC4"]
+  },
+  "type": {
+    "family": ["Arial", "Helvetica", "DejaVu Sans"],
+    "title": 6.8,
+    "body": 6.2,
+    "label": 5.8,
+    "head": 7.5,
+    "panel": 8.0,
+    "min": 5.5
+  },
+  "stroke": {"module": 0.5, "connector": 0.75, "hairline": 0.4, "min": 0.25, "max": 1.0},
+  "geometry": {"radius": 1.2, "pad": 1.5, "line_height": 2.95, "head_length": 2.6, "head_width": 1.3, "dash": [3, 2], "plus_radius": 1.7, "w_full": 178, "w_half": 89, "h_max": 170},
+  "grammar": {
+    "panel_letter": "bold lower case, no panel titles inside the figure",
+    "object_label": "bold black label under each pictogram (Chai)",
+    "module": "light grey box with a thin outline; colour marks data, not modules (AlphaFold 3)",
+    "tensor": "small striped rectangle, one colour per data type",
+    "group": "rounded container with a hairline outline and a small corner label (BindCraft)",
+    "pictogram": "black outline icon, no chip (Chai)",
+    "surface": "antigen as translucent mint surface, designed binder in rose and periwinkle, epitope in apricot (Baker)"
+  }
+}

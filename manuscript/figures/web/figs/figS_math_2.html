@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Notation: derivative, decoder sensitivity, step cost, design E</title>
+<style>
+/* KaTeX at the stated size (katex.css scales it by 1.21); scripts 87.5 percent, scripts of scripts 75 percent of the base size */
+.fig .katex{font-size:1em}
+.fig .katex .katex-sizing.reset-size6.size3{font-size:.875em}
+.fig .katex .katex-sizing.reset-size6.size1{font-size:.75em}
+.fig .katex .katex-sizing.reset-size3.size1{font-size:.857em}
+.fig .katex .vlist-s{font-size:0}
+</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_math_2.svg--></div></div>
+<script>
+const W = 178, H = 114;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const IND = '#3C34D6', INDF = '#D9DBFB', GREYF = '#EEEEEE', GREYE = '#6B6B6B', BLUE = '#0072B2', VERM = '#D55E00', INK = '#111111';
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const K = (s, pt = 7.5) => `<span style="font-size:${pt}pt">${katex.renderToString(s, { throwOnError: false, output: 'html' })}</span>`;
+// ---- local helpers (page script): text with $math$ pieces, hairlines, exact rectangles
+function rich(x, t, s, { fs = 6.2, ha = 'left', color = 'var(--sub)', bold = false, rot = false, mfs = 7.5 } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = (ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)') + (rot ? ' rotate(-90deg)' : '');
+  d.style.cssText = `left:${x}mm;top:${t}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};transform:${tr}`;
+  d.innerHTML = s.split('$').map((p, i) => (i % 2 ? K(p, mfs) : esc(p))).join('');
+  f.el.appendChild(d); return d;
+}
+function seg(x0, t0, x1, t1, { color = '#222', w = 0.353, dash = null } = {}) {
+  f.route([[x0, Tp(t0)], [x1, Tp(t1)]], { head: false, color });
+  const p = f.svg.lastElementChild; p.style.strokeWidth = w; if (dash) p.style.strokeDasharray = dash;
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
+function rect(x, t, w, h, { fill = 'none', stroke = null, sw = 0.176 } = {}) {
+  const r = document.createElementNS(SVGNS, 'rect');
+  r.setAttribute('id', f.id('tensor')); r.setAttribute('x', x); r.setAttribute('y', t); r.setAttribute('width', w); r.setAttribute('height', h); r.setAttribute('fill', fill);
+  if (stroke) { r.setAttribute('stroke', stroke); r.setAttribute('stroke-width', sw); }
+  f.svg.appendChild(r); return r;
+}
+const mix = (a, b, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.substr(i, 2), 16) * (1 - k) + parseInt(b.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const eq = (x, t, s, o = {}) => f.tex(x, Tp(t), s, { fs: 7.5, ...o });
+
+// ---------------------------------------------------------------- a: derivative and chain rule
+f.letter('a', 2, Tp(0.5));
+const PA = { x: 9, t: 4, w: 27, h: 17 };                    // same box as plots/figS_math_2.py
+rich(PA.x + PA.w / 2, PA.t + PA.h + 6.6, 'state coordinate $q$', { ha: 'center', color: INK });
+rich(PA.x - 4.2, PA.t + PA.h / 2, '$f(q)$', { ha: 'center', color: INK, rot: true });
+const KX = 42;
+seg(KX, 5, KX + 5, 5, { color: BLUE });
+rich(KX + 6.5, 5, 'toy penalty $f(q)=q^2$', { color: INK });
+seg(KX, 10, KX + 5, 10, { color: VERM, dash: '1.31 0.56' });
+rich(KX + 6.5, 10, 'tangent at $q=3$', { color: INK });
+eq(KX, 15.5, '\\mathrm{d}f/\\mathrm{d}q=6');
+eq(KX, 20.5, '\\Delta q=0.01');
+eq(KX, 25.5, '\\Rightarrow\\Delta f\\approx0.06');
+const CT = 35, CH = 10, CWD = 22, CX = [2, 33, 64];
+const ms = [
+  f.module({ x: CX[0], y: Tp(CT + CH), w: CWD, h: CH, title: ['State ' + K('q')], fam: 'grey' }),
+  f.module({ x: CX[1], y: Tp(CT + CH), w: CWD, h: CH, title: ['Decoded', 'features'], fam: 'grey' }),
+  f.module({ x: CX[2], y: Tp(CT + CH), w: CWD, h: CH, title: ['Loss ' + K('L(h)')], fam: 'grey' }),
+];
+for (let i = 0; i < 2; i++) {
+  f.route([[ms[i].r, ms[i].b + CH * 0.7], [ms[i + 1].l, ms[i].b + CH * 0.7]]);
+  f.route([[ms[i + 1].l, ms[i].b + CH * 0.3], [ms[i].r, ms[i].b + CH * 0.3]], { dashed: true, color: IND });
+}
+rich(2, 49.6, 'solid: values forward; dashed: gradients back');
+eq(2, 55.5, '\\nabla_q[L\\circ h](q)=J_h(q)^{\\mathsf{T}}\\nabla_hL(h(q))');
+eq(2, 62, 'h=2q,\\ L=h^2\\ \\Rightarrow\\ \\mathrm{d}(L\\circ h)/\\mathrm{d}q=8q');
+
+// ---------------------------------------------------------------- b: decoder Jacobian as a sensitivity table
+f.letter('b', 92, Tp(0.5));
+eq(93, 6.5, 'h(\\bar q+\\Delta q)-h(\\bar q)\\approx J_h\\Delta q');
+const CEL = 6, TY = 22, TX = 108, VX = 126, OX = 138;
+const Jm = [[2, 0], [0, 1]];
+Jm.forEach((row, i) => row.forEach((v, j) => {
+  rect(TX + j * CEL, TY + i * CEL, CEL, CEL, { fill: mix(INDF, IND, 0.35 * v / 2), stroke: IND });
+  rich(TX + (j + 0.5) * CEL, TY + (i + 0.5) * CEL, String(v), { ha: 'center', color: INK });
+}));
+[0.1, 0.1].forEach((v, i) => { rect(VX, TY + i * CEL, CEL, CEL, { fill: INDF, stroke: IND }); rich(VX + CEL / 2, TY + (i + 0.5) * CEL, String(v), { ha: 'center', color: INK }); });
+[0.2, 0.1].forEach((v, i) => { rect(OX, TY + i * CEL, CEL, CEL, { fill: GREYF, stroke: GREYE }); rich(OX + CEL / 2, TY + (i + 0.5) * CEL, String(v), { ha: 'center', color: INK }); });
+rich(TX + CEL, TY - 8, 'state input', { ha: 'center' });
+rich(TX + CEL / 2, TY - 3.2, '$q_1$', { ha: 'center', color: INK });
+rich(TX + 1.5 * CEL, TY - 3.2, '$q_2$', { ha: 'center', color: INK });
+rich(TX - 1.2, TY + CEL / 2, '$h_1$', { ha: 'right', color: INK });
+rich(TX - 1.2, TY + 1.5 * CEL, '$h_2$', { ha: 'right', color: INK });
+rich(93, TY + CEL, 'decoded\nfeature');
+rich(TX + CEL, TY + 2 * CEL + 3.6, '$J_h$', { ha: 'center', color: INK });
+rich(VX + CEL / 2, TY + 2 * CEL + 3.6, '$\\Delta q$', { ha: 'center', color: INK });
+rich(OX + CEL / 2, TY + 2 * CEL + 3.6, '$J_h\\Delta q$', { ha: 'center', color: INK });
+rich((TX + 2 * CEL + VX) / 2, TY + CEL, '$\\times$', { ha: 'center', color: INK });
+rich((VX + CEL + OX) / 2, TY + CEL, '$=$', { ha: 'center', color: INK });
+const EX = 151;
+eq(EX, TY + 3.5, 'J_h=\\mathrm{diag}(2,1)');
+eq(EX, TY + 9, '\\Delta q=(0.1,0.1)');
+eq(EX, TY + 14.5, 'J_h\\Delta q=(0.2,0.1)');
+rich(93, TY + 2 * CEL + 11.5, 'The first state direction moves its decoded\nfeature twice as strongly.');
+
+// ---------------------------------------------------------------- c: decoder metric and local step cost
+const PC = { x: 11, t: 73, w: 34, h: 34, lim: 0.32 };       // same box as plots/figS_math_2.py
+f.letter('c', 2, Tp(69.5));
+rich(PC.x + PC.w / 2, PC.t + PC.h + 3.6, '$\\Delta q_1$', { ha: 'center', color: INK });
+rich(PC.x - 3.6, PC.t + PC.h / 2, '$\\Delta q_2$', { ha: 'center', color: INK, rot: true });
+rich(PC.x + (0.025 + PC.lim) / (2 * PC.lim) * PC.w, PC.t + (PC.lim - 0.125) / (2 * PC.lim) * PC.h, '$\\Delta q$', { ha: 'right', color: INK });
+const LX = 58;
+seg(LX, PC.t + 4, LX + 5, PC.t + 4, { color: BLUE, dash: '1.31 0.56' });
+rich(LX + 6.5, PC.t + 4, 'equal Euclidean\nsteps', { color: INK });
+seg(LX, PC.t + 13, LX + 5, PC.t + 13, { color: VERM });
+rich(LX + 6.5, PC.t + 13, 'equal decoded-\nfeature cost', { color: INK });
+eq(LX, PC.t + 22, 'G=J_h^{\\mathsf{T}}WJ_h+\\tau I');
+eq(LX, PC.t + 28, 'G=\\mathrm{diag}(4.1,1.1)');
+eq(LX, PC.t + 34, '\\|\\Delta q\\|_G\\approx0.292');
+const BX = 108;
+eq(BX, PC.t + 10, 'J_h=\\mathrm{diag}(2,1),\\ W=I,\\ \\tau=0.1,\\ \\Delta q=(0.1,0.2)');
+eq(BX, PC.t + 19, '\\|\\Delta q\\|_G=\\sqrt{4.1(0.1)^2+1.1(0.2)^2}=\\sqrt{0.085}');
+</script></body></html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Conditional flow matching, design E</title>
+<style>
+/* KaTeX at the stated size (katex.css scales it by 1.21); scripts 87.5 percent, scripts of scripts 75 percent of the base size */
+.fig .katex{font-size:1em}
+.fig .katex .katex-sizing.reset-size6.size3{font-size:.875em}
+.fig .katex .katex-sizing.reset-size6.size1{font-size:.75em}
+.fig .katex .katex-sizing.reset-size3.size1{font-size:.857em}
+.fig .katex .vlist-s{font-size:0}
+</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_flow.svg--></div></div>
+<script>
+const W = 178, H = 111.5;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const IND = '#3C34D6', BLUE = '#0072B2', VERM = '#D55E00', GRAYPT = '#8A949F', INK = '#111111';
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const K = (s, pt = 7.5) => `<span style="font-size:${pt}pt">${katex.renderToString(s, { throwOnError: false, output: 'html' })}</span>`;
+// local helpers: text with $math$ pieces, anchored at (x, t top-down)
+function rich(x, t, s, { fs = 6.2, ha = 'left', color = 'var(--sub)', bold = false, rot = false, mfs = 7.5 } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = (ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)') + (rot ? ' rotate(-90deg)' : '');
+  d.style.cssText = `left:${x}mm;top:${t}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};transform:${tr}`;
+  d.innerHTML = s.split('$').map((p, i) => (i % 2 ? K(p, mfs) : esc(p))).join('');
+  f.el.appendChild(d); return d;
+}
+function seg(x0, t0, x1, t1, { color = '#222', w = 0.353, dash = null } = {}) {
+  f.route([[x0, Tp(t0)], [x1, Tp(t1)]], { head: false, color });
+  const p = f.svg.lastElementChild; p.style.strokeWidth = w; if (dash) p.style.strokeDasharray = dash;
+}
+function circ(x, t, r, color, stroke = null) {
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', x); c.setAttribute('cy', t); c.setAttribute('r', r); c.setAttribute('fill', color);
+  if (stroke) { c.setAttribute('stroke', stroke); c.setAttribute('stroke-width', 0.2); }
+  f.svg.appendChild(c);
+}
+
+// ---------------------------------------------------------------- a: training times and sampling curve
+f.letter('a', 2, Tp(0.5));
+const AX = { x: 14, t: 7, w: 46, h: 46 };                  // same box as plots/fig_flow.py
+rich(AX.x + AX.w / 2, AX.t + AX.h + 6.4, 'coordinate time $t_x$', { ha: 'center', color: INK });
+rich(AX.x - 7.6, AX.t + AX.h / 2, 'latent time $t_z$', { ha: 'center', color: INK, rot: true });
+const KX = 74, KT = 8.5;                                   // key: swatch x, first row (top-down)
+[[0.4, -0.5], [-0.5, 0.6], [1.5, 0.3]].forEach(([dx, dt]) => circ(KX + 2.6 + dx, KT + dt, 0.28, GRAYPT));
+rich(KX + 8, KT, 'training times:', { color: INK });
+rich(KX + 8, KT + 3.6, 'uniform, $n=400$', { color: INK });
+let kt = KT + 12;
+seg(KX, kt, KX + 6, kt, { color: BLUE });
+rich(KX + 8, kt, 'sampling, candidate', { color: INK });
+f.tex(KX + 8, Tp(kt + 4.6), 't_x=2u-u^2,\\ t_z=u^2', { fs: 7.5, color: INK });
+kt += 13.5;
+seg(KX, kt, KX + 6, kt, { color: VERM, dash: '1.41 0.7' });
+rich(KX + 8, kt, 'sampling, reference', { color: INK });
+kt += 6.2;
+seg(KX, kt, KX + 6, kt, { color: '#000', w: 0.28, dash: '0.28 0.45' });
+rich(KX + 8, kt, 'equal clock', { color: INK });
+kt += 8;
+circ(KX + 3, kt, 0.75, BLUE, '#fff');
+rich(KX + 8, kt, '$u=0.25$:', { color: INK });
+f.tex(KX + 8, Tp(kt + 4.6), '\\dot t_x=1.5,\\ \\dot t_z=0.5', { fs: 7.5, color: INK });
+
+// ---------------------------------------------------------------- b: training and sampling, two lanes
+const PB = 67;                                             // panel top
+f.letter('b', 2, Tp(PB));
+const MH = 12, MW = 30, GAP = 7, X0 = 35;
+const col = (i) => X0 + i * (MW + GAP);
+const R1 = PB + 7, R2 = R1 + MH + 11;                      // lane tops
+function lane(t, name, sub, fam, dashed) {
+  f.band({ x: 2, y: Tp(t + MH), w: 27, h: MH, text: name, sub, fam, dashed });
+  const b = f.el.lastElementChild; b.style.flexDirection = 'column'; b.style.alignItems = 'flex-start'; b.style.justifyContent = 'center'; b.style.gap = '0.5mm';
+}
+lane(R1, 'TRAIN', 'base model', 'indigo', false);
+lane(R2, 'SAMPLE', 'full system', 'full', true);
+const mod = (i, t, o) => f.module({ x: col(i), y: Tp(t + MH), w: MW, h: MH, ...o });
+const tr = [
+  mod(0, R1, { title: 'Endpoint + path', fam: 'grey' }),
+  mod(1, R1, { title: 'Target velocity', fam: 'grey' }),
+  mod(2, R1, { title: 'Regress', sub: ['field ' + K('f_\\theta')], fam: 'grey' }),
+];
+const sm = [
+  mod(1, R2, { sub: [K('q_0\\sim p_0')], fam: 'full' }),
+  mod(2, R2, { title: 'Integrate', sub: [K('f_\\theta')], fam: 'full' }),
+  mod(3, R2, { sub: ['Endpoint ' + K('q_1')], fam: 'full' }),
+];
+for (let i = 0; i < 2; i++) f.route([[tr[i].r, tr[i].cy], [tr[i + 1].l, tr[i + 1].cy]], { color: IND });
+for (let i = 0; i < 2; i++) f.route([[sm[i].r, sm[i].cy], [sm[i + 1].l, sm[i + 1].cy]], { dashed: true });
+f.route([[tr[2].cx, tr[2].b], [sm[1].cx, sm[1].t]], { dashed: true, color: IND });
+f.label(tr[2].cx + 2, (tr[2].b + sm[1].t) / 2, 'frozen field', { color: INK });
+</script></body></html>

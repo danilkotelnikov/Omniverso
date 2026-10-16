@@ -1,0 +1,204 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_arch, grammar rebuild</title></head><body>
+<style>
+/* local type ladder of 2026-10-16 evening (kit still on the old ladder): letters 9, titles 7.5, labels 7, floor 6.5 */
+.fig .letter b{font-size:9pt}
+.fig .card .t{font-size:7.5pt}
+.fig .card .s{font-size:7pt;color:var(--ink)}
+</style>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_arch_g.svg--></div></div>
+<script>
+// fig_arch, grammar rebuild (2026-10-16). Arial only. Verdict C: a diagram rebuilt around drawn tensors. Design-E colours only.
+// Real data: PDB 1MEL chain A (VHH). Input strip = atom37 packet of residues 2 to 12 and the distance tile of a noisy C-alpha frame
+// (plots/fig_arch_g.py); the two renders come from struct/render_assets.py (groups anat and series). No Omniverso output is shown.
+// icons used: none
+const W = 178, H = 125.5;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const NS = 'http://www.w3.org/2000/svg';
+const INK = '#111111', HAIR = '#777777', EDGE = '#444444';   // E: ink, guide, sub
+const ROSE = '#F6B9C8', ROSE_E = '#C24E6E', PERI = '#B3BCE8', PERI_E = '#4256B5', VIO = '#D8C4F2', VIO_E = '#7B4FC4';
+const HID = '#8A8A8A';                                     // E rule grey: the hidden stream h
+const GREY = '#EEEEEE', FULL_E = '#555555';                // E grey fill; discrete data (mask, category, logits)
+const GL = 1.5, GR = 176.5;
+const N = 11, PITCH = 1.8, SW = N * PITCH;                  // residues drawn per strip, column pitch, strip width (mm)
+const hs = (c) => 0.75 * Math.sqrt(c);                      // glyph height from channel count (schematic; same rule in plots/fig_arch_g.py)
+const art = (name) => window.ART[name];
+
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o });
+const rt = (pts, o = {}) => f.route(pts.map(([x, t]) => [x, Tp(t)]), o);
+const el = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); f.svg.appendChild(e); return e; };
+const rect = (x, t, w, h, fill, { edge = EDGE, sw = 0.14 } = {}) =>
+  el('rect', { x, y: t, width: w, height: h, fill, stroke: edge, 'stroke-width': sw });
+const hline = (x0, x1, t, color, sw = 0.12) => el('line', { x1: x0, x2: x1, y1: t, y2: t, stroke: color, 'stroke-width': sw });
+const vline = (x, t0, t1, color, sw = 0.12) => el('line', { x1: x, x2: x, y1: t0, y2: t1, stroke: color, 'stroke-width': sw });
+// residue strip: one column per residue (white separators), height from the channel count
+function strip(x, t, h, fill, { n = N, pitch = PITCH, edge = EDGE } = {}) {
+  rect(x, t, n * pitch, h, fill, { edge });
+  for (let i = 1; i < n; i++) vline(x + i * pitch, t, t + h, '#FFFFFF');
+}
+// pair tile: n x n cells
+function tile(x, t, s, fill, { n = 6, edge = EDGE } = {}) {
+  rect(x, t, s, s, fill, { edge });
+  for (let i = 1; i < n; i++) { vline(x + i * s / n, t, t + s, '#FFFFFF'); hline(x, x + s, t + i * s / n, '#FFFFFF'); }
+}
+// state strip: three coordinate rows (rose) over eight latent rows (periwinkle)
+function stateStrip(x, t) { strip(x, t, hs(3), ROSE); strip(x, t + hs(3), hs(8), PERI); return t + hs(3) + hs(8); }
+// grey module card, optional stack of offset cards behind it (a repeat), text on the front card
+function card(x, t, w, h, title, sub, { stack = 0, d = 0.9 } = {}) {
+  for (let k = stack; k >= 1; k--) f.module({ x: x + k * d, y: Tp(t + h + k * d), w, h, title: '', sub: [], fam: 'grey' });
+  const id = 'card-' + title.replace(/[^a-z]/gi, '') + Math.round(x * 10);
+  f.module({ x, y: Tp(t + h), w, h, title, sub: sub ? [sub] : [], fam: 'grey', gid: id });
+  document.getElementById(id).style.padding = '0.5mm 1.0mm';
+  return { l: x, r: x + w, t, b: t + h, cx: x + w / 2, cy: t + h / 2 };
+}
+const bold = (x, t, s, o = {}) => f.label(x, Tp(t), s, { bold: true, fs: 7.5, color: INK, ...o });
+
+// ================================================================ a: the autoencoder, one tensor route
+f.letter('a', GL, Tp(0.6));
+const XO = 26;                                              // the route starts right of the reference render
+const PX = 16.5 + XO, PT = 7.0, GAP = 0.6;
+const pH = [hs(111), hs(37), hs(21)];
+const pT = [PT, PT + pH[0] + GAP, PT + pH[0] + pH[1] + 2 * GAP];
+const pBot = pT[2] + pH[2], BASE = (PT + pBot) / 2;          // BASE: the horizontal route
+// input: the real packet of 1MEL chain A, residues 2 to 12 (cells are in the plot layer); the sequence on top
+const SEQ = 'VQLQASGGGSV';
+SEQ.split('').forEach((c, i) => f.label(PX + (i + 0.5) * PITCH, Tp(5.1), c, { ha: 'center', fs: 6.55, color: INK }));
+R(15.4 + XO, pT[0] + pH[0] / 2, 'coordinates', { ha: 'right' });
+R(15.4 + XO, pT[1] + pH[1] / 2, 'mask', { ha: 'right' });
+R(15.4 + XO, pT[2] + pH[2] / 2, 'category', { ha: 'right' });
+R(PX + SW / 2, pBot + 3.2, '169', { ha: 'center' });
+// route: packet -> encoder -> latent -> decoder -> outputs -> structure
+const EX = 44.5 + XO, LX = 70 + XO, DX = 99 + XO, OX = 125 + XO, CW = 17, CH = 8.8;
+rt([[PX + SW + 0.4, BASE], [EX - 0.4, BASE]]);
+card(EX, BASE - CH / 2, CW, CH, 'Encoder', '×12', { stack: 2 });
+rt([[EX + CW + 1.8 + 0.4, BASE], [LX - 0.4, BASE]]);
+strip(LX, BASE - hs(8) / 2, hs(8), PERI);
+R(LX + SW / 2, BASE + 4.6, 'latent 8', { ha: 'center' });
+rt([[LX + SW + 0.4, BASE], [DX - 0.4, BASE]]);
+card(DX, BASE - CH / 2, CW, CH, 'Decoder', '×12', { stack: 2 });
+// C-alpha skip: slot 1 of the packet (three rows), carried past the encoder to the decoder
+const SK = PT + (4.5 / 111) * pH[0];
+rt([[PX + SW + 0.4, SK], [LX - 0.4, SK]], { head: false });
+strip(LX, SK - hs(3) / 2, hs(3), ROSE);
+rt([[LX + SW + 0.4, SK], [DX + CW / 2, SK], [DX + CW / 2, BASE - CH / 2 - 0.1]]);
+R(LX + SW / 2, SK - 3.3, 'C-alpha 3', { ha: 'center' });
+// outputs: atom37 coordinates (rose) and residue logits (discrete)
+rt([[DX + CW + 1.8 + 0.4, BASE], [OX - 0.4, BASE]]);
+const oTop = BASE - (hs(111) + GAP + hs(21)) / 2;
+strip(OX, oTop, hs(111), ROSE);
+strip(OX, oTop + hs(111) + GAP, hs(21), GREY);
+R(OX + SW / 2, oTop - 2.6, 'atom37', { ha: 'center' });
+R(OX + SW / 2, oTop + hs(111) + GAP + hs(21) + 2.7, 'logits', { ha: 'center' });
+// reference beside the input: the deposited VHH, not model output, no arrow from the model
+const aW = 21, aH = aW / art('anat__vhh').ar, aX = GL, aT = 5.0;
+f.image({ x: aX, y: Tp(aT + aH), w: aW, name: 'anat__vhh' });
+R(6.4, 1.95, 'Deposited reference: 1MEL A');
+
+// ================================================================ b: the denoiser
+const B0 = 32;                                              // top of b and c
+f.letter('b', GL, Tp(B0 + 0.4));
+bold(6.4, B0 + 2.0, 'Denoiser');
+// inputs (real example): the noisy frame, its distance tile, the two block times
+const C1 = 1.5, C2 = 35.0, C3 = 58.5, IT = B0 + 4.2;
+const fw = 22, fh = fw / art('series__t1').ar;
+f.image({ x: C1, y: Tp(IT + fh), w: fw, name: 'series__t1' });
+R(C1, IT + 2.2, 'Toy interpolation');
+const ssB = stateStrip(C1, IT + 19.8);
+R(C1 + SW + 1.6, IT + 19.8 + 1.7, '11');
+R(C2 + 12, IT + 21 + 3.2, 'distances');
+R(C3, IT + 10.6, '$t_x$');
+f.bar({ x: C3 + 5.8, y: Tp(IT + 10.6 + 0.9), w: 13.5, h: 1.8, value: 0.4375, color: ROSE_E });
+R(C3, IT + 15.2, '$t_z$');
+f.bar({ x: C3 + 5.8, y: Tp(IT + 15.2 + 0.9), w: 13.5, h: 1.8, value: 0.0625, color: PERI_E });
+// builders
+const mT = B0 + 31.8, mH = 5.6;
+const m1 = card(C1, mT, SW, mH, 'Input', '');
+const m2 = card(C2 - 0.5, mT, 22, mH, 'Pair builder', '');
+const m3 = card(C3 - 0.5, mT, 24, mH, 'Time condition', '');
+rt([[C1 + SW / 2, ssB], [m1.cx, mT]]);
+rt([[m2.cx, IT + 21], [m2.cx, mT]]);
+rt([[m3.cx, IT + 15.2 + 2.0], [m3.cx, mT]]);
+// tensors between builders and the block: hidden stream h, pair tile, condition
+const gT = mT + mH + 3.0;
+rt([[m1.cx, mT + mH], [m1.cx, gT]]);
+strip(C1, gT, 5.5, HID);
+rt([[m2.cx, mT + mH], [m2.cx, gT]], { color: VIO_E });
+tile(m2.cx - 6, gT, 12, VIO, { n: 6 });
+rt([[m3.cx, mT + mH], [m3.cx, gT]]);
+rect(m3.cx - 6, gT, 6, 2.4, ROSE); rect(m3.cx, gT, 6, 2.4, PERI);
+// the repeated block
+const bkT = B0 + 60.5, bkW = 25, bkX = 58, bkH = 8;
+card(bkX, bkT, bkW, bkH, 'Sequence block', '×14', { stack: 2 });
+const hx = bkX + 3.5, px = bkX + 12.5, cx_ = bkX + 21;
+rt([[m1.cx, gT + 5.5], [m1.cx, B0 + 57.5], [hx, B0 + 57.5], [hx, bkT]]);
+rt([[m2.cx, gT + 12], [m2.cx, B0 + 55.0], [px, B0 + 55.0], [px, bkT]], { color: VIO_E });
+rt([[m3.cx, gT + 2.4], [m3.cx, B0 + 48.0], [cx_, B0 + 48.0], [cx_, bkT]]);
+// heads and outputs
+const hdT = B0 + 73.5, hdW = 25;
+const hd = card(44.5, hdT, hdW, mH, 'Velocity heads', '');
+const bkB = bkT + bkH + 1.8;
+rt([[bkX + 4, bkB + 0.2], [bkX + 4, hdT]]);
+const oT = hdT + mH + 3.6, xr = 47, xv = 67;
+rt([[xr, hdT + mH], [xr, oT]]);
+rt([[xv, hdT + mH], [xv, oT]]);
+strip(xr - 11 - 3, oT, hs(3), ROSE);
+strip(xv - 11 + 2, oT, hs(8), PERI);
+R(xr - 14 + SW / 2, oT + 4.3, '3', { ha: 'center' });
+R(xv - 9 + SW / 2, oT + 4.3, '8', { ha: 'center' });
+
+// ================================================================ c: one block, expanded
+const CX0 = 95.0;
+f.letter('c', CX0, Tp(B0 + 0.4));
+const fT = B0 + 4.2, fH = 78.3, fX = CX0, fW = 78.5;
+[2, 1].forEach((k) => f.group({ x: fX + k * 1.2, y: Tp(fT + fH + k * 1.2), w: fW, h: fH }));
+f.group({ x: fX, y: Tp(fT + fH), w: fW, h: fH });
+f.el.lastElementChild.style.background = '#fff';
+const xs = 122, xp = 146, xl = 100.5, xm = 162, xq = 131.5;
+// inputs of the block: h stream, pair tile, condition
+strip(xs - SW / 2, 40.0, 5.5, HID);
+R(xs - SW / 2 - 1.6, 42.75, '768', { ha: 'right' });
+tile(xp - 6, 39.0, 12, VIO, { n: 6 });
+R(xp - 6.8, 47.0, '256', { ha: 'right' });
+rect(xm - 7, 40.0, 7, 2.4, ROSE); rect(xm, 40.0, 7, 2.4, PERI);
+const md = card(xm - 9, 46.2, 18, 5.6, 'Modulation', '');
+rt([[xm, 42.4], [xm, md.t]]);
+// pair stream: update with residual, then the bias into attention
+const pu = card(xp - 10, 55.0, 20, 8.5, 'Pair update', 'denoiser only');
+rt([[xp, 51.0], [xp, pu.t]], { color: VIO_E });
+f.dot(xp, Tp(52.8));
+const py = 67.2;
+rt([[xp, 52.8], [xq, 52.8], [xq, py], [xp - 1.9, py]], { color: VIO_E });
+rt([[xp, pu.b], [xp, py - 1.9]], { color: VIO_E });
+f.plus(xp, Tp(py));
+// attention with pair bias, gated feed-forward, the two residual plus nodes
+const atT = 74, at = card(xs - 18, atT, 36, 5.6, 'Pair-biased attention', '');
+const dA = atT - 3.8, pA = at.b + 5.2;
+rt([[xp, py + 1.9], [xp, atT + 1.4], [at.r + 0.1, atT + 1.4]], { color: VIO_E });
+rt([[xs, 45.5], [xs, atT]]);
+f.dot(xs, Tp(dA));
+rt([[xs, at.b], [xs, pA - 1.9]]);
+f.plus(xs, Tp(pA));
+const dF = pA + 4.2, ffT = dF + 3.4, ff = card(xs - 15, ffT, 30, 5.6, 'Gated feed-forward', '');
+rt([[xs, pA + 1.9], [xs, ff.t]]);
+f.dot(xs, Tp(dF));
+const pF = ff.b + 5.2;
+rt([[xs, ff.b], [xs, pF - 1.9]]);
+f.plus(xs, Tp(pF));
+rt([[xs, dA], [xl, dA], [xl, pA], [xs - 1.9, pA]]);
+rt([[xs, dF], [xl, dF], [xl, pF], [xs - 1.9, pF]]);
+const oY = pF + 3.4;
+rt([[xs, pF + 1.9], [xs, oY]]);
+strip(xs - SW / 2, oY, 5.5, HID);
+// condition: one bus into both halves (shift, scale and gate are in the table)
+rt([[xm, md.b], [xm, atT + 4.2], [at.r + 0.1, atT + 4.2]]);
+f.dot(xm, Tp(atT + 4.2));
+rt([[xm, atT + 4.2], [xm, ff.cy], [ff.r + 0.1, ff.cy]]);
+// zoom lines from the repeated block of b to the expanded block
+const zl = (a, b) => { rt([a, b], { head: false, color: HAIR, dashed: true }); };
+zl([bkX + bkW, bkT], [fX, fT]);
+zl([bkX + bkW + 1.8, bkT + bkH + 1.8], [fX, fT + fH]);
+
+// ================================================================ note
+R(GL, 123.0, 'Base model, unconditional. No Omniverso output is shown.', { fs: 6.55 });
+</script></body></html>

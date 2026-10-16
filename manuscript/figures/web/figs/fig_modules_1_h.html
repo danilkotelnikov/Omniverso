@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_modules_1, native contacts and a proposed training scheme</title></head><body>
+<style>
+/* local type ladder (the kit still has the old sizes): letters 9, titles and block names 7.5, labels 7, floor 6.5 */
+.fig .letter b{font-size:9pt}
+.fig .card .t{font-size:7.5pt}
+.fig .card.tool .s{font-size:7pt;line-height:1.2}
+.fig .stage{font-size:7.5pt}
+.fig .pill em{font-size:6.55pt}
+.fig .pill{line-height:1.2;padding:0 .6mm}
+.fig .stage.fam-full{border-style:dashed}
+.fig .pill.dashed{border-style:dashed;border-color:#0A0A0A;border-width:.8pt}
+.fig .ptag{position:absolute;transform:translate(-50%,-50%);background:#fff;border:.6pt solid #0A0A0A;border-radius:.5mm;padding:.25mm .9mm;font-size:7pt;font-weight:700;line-height:1.15;white-space:nowrap;color:#0A0A0A}
+</style>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_modules_1_h.svg--></div></div>
+<script>
+// fig_modules_1_h (2026-10-16, palette G, third round: panel b redrawn as Interface-JEPA of section 207). Panel a: typed native contact profile of PDB 1MEL (VHH chain A
+// against lysozyme chain L, first copy), computed from the deposited coordinates and classified by PDBe Arpeggio 1.4.4 (tables/fig_modules_1_contacts.csv); tiles drawn
+// by plots/fig_modules_1_h.py. Beside it the interface in 3D (struct/render_fig_modules_1_h.py, group fm1h): framework white, CDR loops in three shades of the binder
+// family (the same shades as the CDR strip), contact residues as sticks, the nine Arpeggio hydrogen-bond residue pairs dashed. Panel b: the proposed Interface-JEPA
+// training scheme of section 207 as blocks in the grammar of NanoDeNovo Fig. 8: antibody and antigen lanes (visible context) into the online encoder and the predictor;
+// the native target, a pair tile of antibody against antigen residues over the full variable domain, into the target encoder (moving average of the online encoder, no
+// gradient); the two latents of the masked units are compared. Every block is designed, none is implemented.
+const W = 178, H = 168.6;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#0A0A0A', HAIR = '#777777', MINT_D = '#317F45', ROSE_D = '#AC3F3F';
+const GL = 1.5, GR = 176.5;
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, ...o });
+const rt = (pts, o = {}) => f.route(pts.map(([x, t]) => [x, Tp(t)]), o);
+const art = (name) => window.ART[name];
+
+// ================================================================ a: native contacts of the deposited complex (data)
+f.letter('a', GL, Tp(0.6));
+R(GL + 5.0, 2.4, 'Native contacts, deposited complex', { bold: true, fs: 7.5 });
+R(GL + 5.0, 6.0, 'PDB 1MEL, chain A numbering (not IMGT); pairs within 4.5 Å', { fs: 7 });
+R(GL + 5.0, 9.4, 'interaction types by PDBe Arpeggio (own geometry, up to 5.0 Å)', { fs: 7 });
+const GX0 = 15.0, GT0 = 30.0, GT1 = 102.0;                 // grid of the plot layer
+R(GX0, 12.7, 'VHH (nanobody) residues, by CDR (binding loop)', { fs: 7 });
+R(3.6, (GT0 + GT1) / 2, 'Lysozyme (antigen) residues in contact', { fs: 7, ha: 'center', rot: true });
+
+// the interface in 3D
+{ const x = 99.5, t = 9.0, w = 77.0, h = w / art('fm1h__ins').ar;
+  f.state({ x, y: Tp(t + h), w, h });
+  const im = f.image({ x, y: Tp(t + h), w, name: 'fm1h__ins' });
+  const P = (n) => { const p = im.pt(n); return [p[0], H - p[1]]; };           // anchor as [x, t]
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const lead = (a, b, c = HAIR) => rt([a, b], { head: false, color: c, width: 0.17 });
+  R(x + 0.3, 7.0, 'Lysozyme', { bold: true, fs: 7.5, color: MINT_D });
+  R(x + w - 0.3, 7.0, 'VHH', { bold: true, fs: 7.5, color: ROSE_D, ha: 'right' });
+  // loop names: the leader ends on the C-alpha of a contact residue of that loop (anchors of the render: H1 Gly30, H2 Gly54, H3 Glu108)
+  [['ca_A_30', 'CDR-H1', 137.0], ['ca_A_54', 'CDR-H2', 157.0]].forEach(([k, name, lx]) => {
+    const p = P(k); R(lx, 7.0, name, { ha: 'center' }); lead([lx, 8.6], p); f.dot(p[0], Tp(p[1]));
+  });
+  { const p = P('ca_A_108'); R(167.0, t + h + 3.4, 'CDR-H3', { ha: 'center' }); lead([165.5, t + h + 1.6], p); f.dot(p[0], Tp(p[1])); }
+  R(x, t + h + 3.4, 'Sticks: contact residues. Dashed: 9 hydrogen bonds', { fs: 7 });
+  // three hydrogen-bond pairs named as in the tile map: the tag sits in the picture, the leader ends in the middle of the dashed line
+  const ptag = (cx, ct, s, a, b) => {
+    const d = document.createElement('div'); d.className = 'ptag'; d.id = f.id('text'); d.textContent = s;
+    d.style.left = cx + 'mm'; d.style.top = ct + 'mm'; f.el.appendChild(d);
+    const m = mid(P(a), P(b)); lead([cx, ct + (m[1] > ct ? 2.0 : -2.0)], m, INK);
+  };
+  ptag(137.7, 62.2, 'Tyr118–Lys116', 'hbv_118_116', 'hbl_118_116');
+  ptag(111.5, 45.5, 'Ser105–Glu35', 'hbv_105_35', 'hbl_105_35');
+  ptag(117.5, 19.5, 'Tyr106–Asp52', 'hbv_106_52', 'hbl_106_52');
+}
+
+// static key of the tile types (swatches are in the plot layer)
+{ const kx = 99.5, kt = 76.6, dx = 41.5, dy = 4.9, off = 4.2 + 1.4;
+  R(kx, kt - 2.4, 'Interaction type, PDBe Arpeggio', { bold: true, fs: 7 });
+  const names = [['Hydrogen bond (dashed in 3D)', 0, 0], ['Polar contact', 0, 1], ['Weak hydrogen bond', 0, 2], ['Carbonyl contact', 0, 3], ['Hydrophobic', 0, 4],
+                 ['Aromatic or ring', 1, 0], ['Split: several types', 1, 2]];
+  names.forEach(([s, c, r]) => R(kx + c * dx + off, kt + r * dy + 1.7, s));
+  R(kx + dx + off, kt + 3 * dy + 0.4, 'Star: backbone atom', { fs: 7 });          // two-line label of the star swatch
+  R(kx + dx + off, kt + 3 * dy + 3.0, 'on either side', { fs: 7 });
+  R(kx + dx + off, kt + 1 * dy + 0.4, 'No specific type:', { fs: 7 });          // two-line label of the cream swatch
+  R(kx + dx + off, kt + 1 * dy + 3.0, 'no class reported', { fs: 7 });
+  R(kx, kt + 5 * dy + 2.2, 'Look for: CDR-H3 has 41 of 55 pairs and all 9 hydrogen bonds.', { fs: 7 });
+}
+
+// ================================================================ b: the proposed training scheme, Interface-JEPA (section 207)
+const B = 109.8;
+f.letter('b', GL, Tp(B));
+R(GL + 5.0, B + 1.8, 'Proposed training scheme: Interface-JEPA (not implemented)', { bold: true, fs: 7.5 });
+R(GL + 5.0, B + 5.4, 'JEPA = joint-embedding predictive architecture', { fs: 7 });
+R(GL + 5.0, B + 8.8, 'Units: residues; scope: full variable domain, not loops alone', { fs: 7 });
+{ const s = document.createElement('div');                  // key chip: what the dashed outline of a block means
+  s.className = 'sw fam-full'; s.id = f.id('chip'); s.style.cssText = `left:128.2mm;top:${B + 0.3}mm;width:4.4mm;height:3mm`; f.el.appendChild(s);
+  R(134.0, B + 1.8, 'dashed = proposed, not implemented', { fs: 7 });
+  const g = document.createElement('div');                  // key chip: a dashed gap in a lane is a masked unit
+  g.className = 'sw fam-full'; g.id = f.id('chip'); g.style.cssText = `left:129.3mm;top:${B + 3.9}mm;width:2.2mm;height:3.4mm`; f.el.appendChild(g);
+  R(134.0, B + 5.6, 'dashed gap = masked unit', { fs: 7 }); }
+const ROWA = B + 16.6, ROWG = B + 24.9, R1C = (ROWA + ROWG) / 2, TT = B + 33.6, TW = 12.0, R2C = TT + TW / 2, RM = (R1C + R2C) / 2, TH = 13, RH = 6.5;
+const tool = (x, tc, w, h, title, sub, o = {}) => f.tool({ x, y: Tp(tc + h / 2), w, h, title, sub, fam: 'full', dashed: true, ...o });
+const pill = (x, tc, w, h, text, sub, fill) => { f.pill({ x, y: Tp(tc + h / 2), w, h, text, sub, fam: 'palelilac', dashed: true }); const e = f.el.lastElementChild; e.style.setProperty('background', fill, 'important'); };
+const badge = (x, t, n) => f.badge({ x, y: Tp(t), n, fam: 'full' });
+f.stage({ x: GL, y: Tp(R2C + RH + 1), w: 6, h: R2C - R1C + 2 * RH + 2 + 3, text: 'Proposed training step', fam: 'full' });
+const EX = 54, EW = 26, PX = 88, PW = 26, LX = 118.5, LW = 29, CX = 153, CW = GR - 153;
+// row 1: visible context (antibody lane and antigen lane) -> online encoder -> predictor -> predicted latent
+R(10.0, ROWA - 4.3, 'Antibody: full variable domain', { fs: 7 });
+R(10.0, ROWG - 4.3, 'Antigen', { fs: 7 });
+rt([[46.3, ROWA], [50.6, ROWA], [50.6, R1C]], { head: false });
+rt([[46.3, ROWG], [50.6, ROWG], [50.6, R1C]], { head: false });
+rt([[50.6, R1C], [EX - 0.3, R1C]]);
+tool(EX, R1C, EW, TH, 'Online encoder', 'reads the<br>visible context');
+rt([[EX + EW, R1C], [PX - 0.3, R1C]]);
+tool(PX, R1C, PW, TH, 'Predictor', 'guesses the<br>masked units');
+rt([[PX + PW, R1C], [LX - 0.3, R1C]]);
+pill(LX, R1C, LW, 8.4, 'Predicted latent', 'per masked unit', '#EFCBFF');
+badge(EX + 0.3, R1C - TH / 2 + 0.3, 1);
+badge(PX + 0.3, R1C - TH / 2 + 0.3, 2);
+// row 2: native target (pair tile, antibody residues against antigen residues) -> target encoder -> target latent
+R(10.0, TT - 3.8, 'Native target: antibody × antigen pairs', { fs: 7 });
+R(11.6, TT + TW / 2, 'antigen', { fs: 6.55, ha: 'center', rot: true });
+R(14.0 + TW / 2, TT + TW + 3.4, 'antibody', { fs: 6.55, ha: 'center' });
+rt([[29.2, R2C], [EX - 0.3, R2C]]);
+tool(EX, R2C, EW, TH, 'Target encoder', 'reads the masked<br>native target');
+rt([[EX + EW, R2C], [LX - 0.3, R2C]]);
+R((EX + EW + LX) / 2, R2C + 3.0, 'no gradient', { ha: 'center' });
+pill(LX, R2C, LW, 8.4, 'Target latent', 'per masked unit', '#EFCBFF');
+badge(EX + 0.3, R2C - TH / 2 + 0.3, 3);
+// the target encoder follows the online encoder by a moving average of its weights
+rt([[EX + EW / 2, R1C + TH / 2], [EX + EW / 2, R2C - TH / 2 - 0.3]], { dashed: true });
+R(EX + EW / 2 + 2.6, (R1C + TH / 2 + R2C - TH / 2) / 2, 'moving average of weights', { fs: 7 });
+// compare
+rt([[LX + LW, R1C], [149.6, R1C], [149.6, RM], [CX - 0.3, RM]]);
+rt([[LX + LW, R2C], [149.6, R2C], [149.6, RM]], { head: false });
+tool(CX, RM, CW, 15, 'Compare', 'distance between<br>normalised latents');
+badge(CX + 0.3, RM - 7.5 + 0.3, 4);
+
+// ================================================================ relation of a to b, and sources
+R(GL, B + 52.4, 'a: the 4.5 Å contact rule of training labels, Interface-JEPA targets and gate F-EPI. b: the scheme.', { fs: 6.55 });
+R(GL, B + 55.8, 'Sources: PDB 1MEL; interaction types by PDBe Arpeggio 1.4.4.', { fs: 6.55 });
+</script></body></html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Evaluation design and evidence, design E</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_evidence.svg--></div></div>
+<script>
+// Millimetres, t is measured downwards from the top edge (the kit itself is bottom-up).
+const W = 178, H = 143.802;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Y = t => H - t;
+const mod = (x, t, w, h, o) => f.module({ x, y: Y(t + h), w, h, ...o, dashed: o.dashed ?? (o.fam === 'full') });  // full-system boxes are dashed
+const rt = (pts, o) => f.route(pts.map(([x, t]) => [x, Y(t)]), o);
+const lab = (x, t, s, o) => f.label(x, Y(t), s, { fs: 6.2, ...o });
+const grp = (x, t, w, h, title) => f.group({ x, y: Y(t + h), w, h, title });
+const INK = 'var(--ink)', SUBC = 'var(--sub)', BLUE = '#0072B2', VERM = '#D55E00', INDIGO = '#3C34D6';
+const XL = 3, CW = 83.25, XR = XL + CW + 6;
+
+// ============================================================ a: four axes join records into components
+f.letter('a', 2.5, Y(0.3), 'computer');
+const RH = 7, RG = 1.6, GY = 5.0;
+['Training', 'Calibration', 'Test'].forEach((b, i) => {
+  const t = GY + i * (RH + RG);
+  rt([[XL + 36, t + RH / 2], [XL + 54, t + RH / 2]]);
+  mod(XL + 54, t, CW - 54, RH, { title: b, fam: 'grey' });
+});
+const gbot = GY + 3 * RH + 2 * RG;
+lab(XL + CW / 2, gbot + 3.4, 'Component goes wholly to one bin.', { ha: 'center', bold: true, fs: 6.8, color: INK });
+[['A1', 'antigen sequence', 'identity ≥ 40%, coverage ≥ 80%'],
+ ['A2', 'antigen structure', 'TM-score ≥ 0.50, coverage ≥ 80%'],
+ ['A3', 'epitope residues', 'Jaccard ≥ 0.30 on 4.5 Å contacts'],
+ ['A4', 'CDR-H3', 'identity ≥ 80%, coverage ≥ 80%']].forEach(([a, n, th], i) => {
+  const t = gbot + 3.4 + 5.8 + i * 3.9;
+  lab(XL + 9, t, a, { bold: true, color: INK });
+  lab(XL + 14, t, n, { color: INK });
+  lab(XL + 38, t, th, { color: INK });
+});
+
+// ============================================================ b: published panels sit on different dates
+f.letter('b', XR - 0.5, Y(0.3));
+lab(175.5, 5.4, 'T* = 2025-01-01', { ha: 'right', bold: true, fs: 6.8, color: INK });
+const AXL = XR + 1, AXT = 8.0, PITCH = 8.6;
+[['Fromm et al.', 'training cut-off, all methods: 2021-09-30'],
+ ['FoldBench', 'target deposit window: 2023-01-13 to 2024-11-01'],
+ ['Origin-1', 'training entries released before 2024-01-01'],
+ ['SNAC-DB', 'public benchmark deposits up to 2025-03-31']].forEach(([n, l2], r) => {
+  lab(AXL, AXT + r * PITCH + 1.4, n, { bold: true, fs: 6.8, color: INK });
+  lab(AXL, AXT + r * PITCH + 4.3, l2, { color: SUBC });
+});
+
+// ============================================================ c: a claim needs its matching level
+const t2 = 59;
+f.letter('c', 2.5, Y(t2 + 0.3));
+const RHL = 8.5, PL = 9.9;
+const levels = [   // top to bottom
+  { n: 'Experimental', u: 'predeclared laboratory protocols', s: 'not in this work', fam: 'grey', icon: 'flask-2', col: SUBC },
+  { n: 'External', u: 'independent complexes, panels, assay units', s: '', fam: 'full', icon: 'world' },
+  { n: 'System', u: 'replayed campaign, complete artefacts', s: 'in part: resume, run record', fam: 'base', icon: 'server', col: INDIGO },
+  { n: 'Interface', u: 'cross-module fixtures', s: 'in part: shard reader', fam: 'base', icon: 'plug-connected', col: INDIGO },
+  { n: 'Component', u: 'cluster-disjoint examples, named gates', s: '', fam: 'full', icon: 'puzzle' },
+  { n: 'Algebra', u: 'derivations and numerical fixtures', s: 'shapes, masks, units, parameter counts', fam: 'base', icon: 'math-function', col: INDIGO },
+];
+const G1T = t2 + 4.5, G2T = G1T + 13.5 + 4.5;
+grp(XL, G1T, CW, 13.5, 'experimental release');
+grp(XL, G2T, CW, 53.1, 'computational nomination');
+levels.forEach((L, i) => {
+  const t = i === 0 ? G1T + 2.5 : G2T + 2.5 + (i - 1) * PL;
+  mod(XL + 2.5, t, 28, RHL, { title: L.n, icon: L.icon, fam: L.fam, layout: 'plain' });
+  const c = t + RHL / 2, x = XL + 2.5 + 28 + 2.5;
+  if (L.s) { lab(x, c - 1.45, L.u, { color: INK }); lab(x, c + 1.45, L.s, { bold: true, color: L.col }); }
+  else lab(x, c, L.u, { color: INK });
+});
+f.legend(6.4, Y(139.0), [['indigo', 'Base model'], ['full', 'Full system', true]], 28);
+document.querySelectorAll('.sw.dashed').forEach(e => { e.style.borderStyle = 'dashed'; });  // kit.css .sw is solid and wins over .dashed
+
+// ============================================================ d: the record is fixed before any outcome
+f.letter('d', XR - 0.5, Y(t2 + 0.3), 'computer');
+const NL0 = XR + 8, NLW = 70, nx = v => NL0 + v / 0.20 * NLW, TA = 93;
+lab(nx(0.10) + 1.2, TA - 11.0, 'ceiling 0.10', { color: SUBC });
+lab(nx(0.09) - 2.0, TA - 6.2, 'point estimate 0.09\n18 failures in 200 domains', { ha: 'right', color: BLUE });
+lab(nx(0.1305) + 1.8, TA - 4.2, 'one-sided 95% exact\nupper bound 0.131', { color: VERM });
+mod(XR, 123.6, CW, 11, { title: 'Upper bound above ceiling: gate fails.', sub: ['Beta quantile 0.95, parameters 19 and 182'], fam: 'grey' });
+</script></body></html>

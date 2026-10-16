@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_state, grammar rebuild</title>
+<!-- local overrides of the kit for the type ladder of 2026-10-16 evening (letters 9 pt, object names 7.5 pt, secondary 6.5 pt); .plots goes above the band -->
+<style>.plots{z-index:3}.fig .letter b{font-size:9pt}.fig .state .st{font-size:7.5pt}.fig .band b{font-size:7.5pt}.fig .band span{font-size:6.5pt}</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/fig_state_g.svg--></div></div>
+<script>
+// fig_state, grammar rebuild (2026-10-16, type ladder, word limits and overclaim fixes of the evening). Arial only. Pictures: PDB 1MEL chain A (camel VHH cAb-Lys3), first copy,
+// flat renders of struct/render_fig_state.py (group state). Panel b strips come from plots/fig_state_g.py (same geometry constants as below). The masks m, e and d are chosen
+// for the illustration (toy schema of the full system) with the counts of the text; the loops are chosen sequence-index spans, not IMGT. No Omniverso output is shown.
+// The data pipeline of the E page moved to tables/fig_state.md.
+const W = 178, H = 104.4;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#111111', SUB = '#444444', HAIR = '#777777';  // design-E ink, sub, guide
+const GL = 1.5, GR = 176.5;                                // grid: left and right margin
+const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o });
+const line = (a, b) => f.route([a, b], { head: false, color: HAIR, width: 0.14 });
+
+// ---------------------------------------------------------------- a: the same VHH, residues outside the set as a transparent ghost
+f.letter('a', GL, Tp(0.8));
+const CT = 4.8, CH = 33.6, CG = 3.7, CW = (GR - GL - 3 * CG) / 4;
+const cards = [['state__cov', 'positive occupancy'], ['state__m', MS('m', 8.4)], ['state__e', MS('e', 8.4)], ['state__d', MS('d', 8.4)]];
+const boxes = cards.map(([name, title], i) => {
+  const x = GL + i * (CW + CG);
+  f.state({ x, y: Tp(CT + CH), w: CW, h: CH, title });
+  const iw = CW - 3.6, ih = iw / window.ART[name].ar;
+  return f.image({ x: x + (CW - iw) / 2, y: Tp(CT + 6.4 + ih), w: iw, name });
+});
+// loop names on the first render, in empty space beside the loops; leaders end at the middle residue of each loop (anchors of struct/out/index.state.json)
+{ const P = (n) => boxes[0].pt(n);
+  const lab = (n, name, lx, lt, sx, st) => { const p = P(n); R(lx, lt, name, { ha: 'center' }); line([sx, Tp(st)], [p[0], p[1]]); };
+  lab('cdr_h2', 'H2', 5.6, 12.8, 8.0, 13.2);
+  lab('cdr_h1', 'H1', 5.6, 17.6, 8.0, 17.8);
+  lab('cdr_h3', 'H3', 5.6, 30.6, 8.0, 30.2); }
+
+// ---------------------------------------------------------------- b: the same sets on the residue axis (positions to scale)
+f.letter('b', GL, Tp(41.0));
+const X0 = 52.0, U = 0.817;                                // same as plots/fig_state_g.py
+const xL = (k) => X0 + (k - 1) * U, xC = (a, b = a) => (xL(a) + xL(b + 1)) / 2;
+const BAR = { t: 49.0, h: 5.0 }, ROW_T = [60.4, 74.0, 82.0, 90.0], AXIS_T = 94.2;
+const TX = GL + 2.4;                                       // text column, shared with the band text
+[['H1', 26, 32], ['H2', 52, 57], ['H3', 99, 122]].forEach(([n, a, b]) => R(xC(a, b), BAR.t - 2.6, n, { ha: 'center' }));
+// row 0: the deposited chain, no status
+R(TX, ROW_T[0], 'positive occupancy: 127 of 148');
+// one status band over the three chosen masks (toy schema of the full system); the base model is a separate chip below
+const BAND_T = 64.5, BAND_H = 5.6;
+f.band({ x: GL, y: Tp(BAND_T + BAND_H), w: GR - GL, h: BAND_H, text: 'Full system', sub: '', fam: 'full', dashed: true });
+R(TX, ROW_T[1], '$m$ assembled residues: 130');
+R(TX, ROW_T[2], '$e$ transported residues: 20');
+R(TX, ROW_T[3], '$d$ sequence-design residues: 12');
+// axis: ticks, title between the ticks 50 and 100; relation and base-model chip in the text column
+const TL = AXIS_T + 3.7;
+[1, 50, 100, 148].forEach((k) => R(xC(k), TL, String(k), { ha: 'center', fs: 6.5, color: SUB }));
+R((xC(50) + xC(100)) / 2, TL, 'sequence index', { ha: 'center', fs: 6.5, color: SUB });
+R(TX, TL, '$d$ ≤ $e$ ≤ $m$', { fs: 8.4 });
+{ const sw = document.createElement('div'); sw.className = 'sw fam-indigo';
+  sw.style.cssText = `left:19.5mm;top:${TL - 1.5}mm`; f.el.appendChild(sw);
+  R(24.7, TL, 'base model: $e$=$d$=$m$'); }
+// claim boundary: one line of 14 words
+R(GL, 102.7, 'PDB 1MEL. Chosen masks and illustrative loop spans, not IMGT annotation. No Omniverso output.', { fs: 6.5, color: SUB });
+</script></body></html>

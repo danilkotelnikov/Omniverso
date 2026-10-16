@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Marginal gain, exact-size selection, signed losses (design E)</title>
+<style>.katex .katex-sizing.reset-size3.size1{font-size:.88em !important}</style></head><body>
+<!--KATEX-->
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_risk_2.svg--></div></div>
+<script>
+const W = 178, H = 97.5, T = (t) => H - t;           // t = distance from the top edge, mm
+const f = new Fig(document.getElementById('fig'), W, H);
+const K = (s) => katex.renderToString(s, { throwOnError: false, output: 'html' });
+const M = (s, k = 1.08) => `<span style="font-size:${k}em">${K(s)}</span>`;   // inline maths inside a text line
+function fm(x, t, html, { fs = 6.2, ha = 'left', color = 'var(--ink)', bold = false } = {}) {
+  const d = document.createElement('div');
+  d.className = 'lab'; d.id = f.id('label');
+  const tr = ha === 'center' ? 'translate(-50%,-50%)' : ha === 'right' ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
+  d.style.cssText = `left:${x}mm;top:${f.Y(T(t))}mm;font-size:${fs}pt;color:${color};font-weight:${bold ? 700 : 400};transform:${tr}`;
+  d.innerHTML = html; f.el.appendChild(d);
+}
+const mod = (x, t, w, h, fam, title, sub) => f.module({ x, y: T(t + h), w, h, title, sub, fam });
+const ROSE = '#C24E6E', PERI = '#4256B5', INDIGO = '#3C34D6';
+const EQ = 7.5;
+
+// ---- d: diminishing returns (plot layer holds the axes and the curves) ---------------------------------
+f.letter('d', 2, T(0));
+fm(2.5, 5.4, M('p_j') + ' for targets 1, 2:  A (0.8, 0.1)  B (0.2, 0.7)  C (0.5, 0.5)');
+fm(42, 16.0, 'open marks: B alone, 0.713');
+fm(42, 19.8, 'filled marks: B after A, 0.598');
+fm(13 + 68 / 2, 12 + 25 + 6.6, 'existing target coverage ' + M('S'), { ha: 'center' });
+fm(2.5, 50.2, 'Pair scores, ' + M('N') + ' = 2:  {A,B} 1.281,  {A,C} 1.303,  {B,C} 1.319');
+
+// ---- e: exact-size selector -------------------------------------------------------------------------
+f.letter('e', 94, T(0));
+f.tex(95, T(8.4), 'F_{\\mathrm{cov}}(\\mathcal{B})=\\sum_j w_j\\log\\left(1+\\sum_{X\\in\\mathcal{B}}p_j(X)\\right)', { fs: EQ });
+const EX = 94, EW = 82, cxe = EX + EW / 2;
+mod(EX, 15, EW, 9, 'grey', 'Exact size ' + M('|\\mathcal{B}|=N', 1.0) + ', set before scoring', []);
+mod(EX, 28.5, EW, 10.5, 'grey', 'Hard feasibility', ['self-risk · collision · format · assembly']);
+mod(EX, 43, EW, 13.5, 'grey', 'Solver status', ['OPTIMAL · FEASIBLE_WITH_GAP', 'INFEASIBLE_PORTFOLIO · UNKNOWN']);
+f.route([[cxe, T(24)], [cxe, T(28.5)]]);
+f.route([[cxe, T(39)], [cxe, T(43)]]);
+
+// ---- f: signed losses ---------------------------------------------------------------------------------
+f.letter('f', 2, T(63));
+const CW = 34, CG = 12, CX = [2, 2 + CW + CG, 2 + 2 * (CW + CG)];
+const TTOP = 69, TH = 11, BTOP = 85, BH = 11;
+mod(CX[1], TTOP, CW, TH, 'peri', 'Signed panel ' + M('\\Pi', 1.0), ['required · forbidden']);
+mod(CX[2], TTOP, CW, TH, 'grey', 'Generic PSR', ['separate field']);
+mod(CX[0], BTOP, CW, BH, 'rose', 'Candidate ' + M('X', 1.0), ['construct fixed']);
+mod(CX[1], BTOP, CW, BH, 'indigo', 'Pair oracle', ['assay-mapped']);
+mod(CX[2], BTOP, CW, BH, 'grey', 'Signed losses', [M('\\ell_r') + ' · ' + M('\\ell_f')]);
+f.route([[CX[1] + CW / 2, T(TTOP + TH)], [CX[1] + CW / 2, T(BTOP)]], { color: PERI });
+f.route([[CX[0] + CW, T(BTOP + BH / 2)], [CX[1], T(BTOP + BH / 2)]], { color: ROSE });
+f.route([[CX[1] + CW, T(BTOP + BH / 2)], [CX[2], T(BTOP + BH / 2)]], { color: INDIGO });
+const WX = CX[2] + CW + 10;
+fm(WX, BTOP + 1.4, 'Worked example, 3 forbidden');
+fm(WX, BTOP + 4.8, 'and 2 required:');
+fm(WX, BTOP + 8.6, M('\\ell_f') + ' = 0.3 + 0.2 = 0.5,   ' + M('\\ell_r') + ' = 0.3');
+</script></body></html>

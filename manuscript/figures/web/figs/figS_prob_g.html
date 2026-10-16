@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>figS_prob, grammar plate</title></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_prob_g.svg--></div></div>
+<script>
+// figS_prob_g (grammar plate, 2026-10-16, type ladder of the evening): probability on the path. Plot layer plots/figS_prob_g.py (same boxes as below). Arial only.
+// a: discrete mass against the density p_0 of the toy (figS_math_1 c); b: p_u(q) of dq/du = -q as a heat map with paths (figS_math_3 a);
+// c: the bridge kernel on the same canvas (figS_density a). Strings and numbers from alt/src/figS_math_1.py, figS_math_3.py, figS_density.py.
+// Colours: design-E values (ink, line, sub, rule, indigo family) and Okabe-Ito data colours only.
+const W = 178, H = 61;
+const f = new Fig(document.getElementById('fig'), W, H);
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#111111', BLUE = '#0072B2', VERM = '#D55E00', RULE = '#8A8A8A';
+const GL = 1.5;
+// plot boxes (left, width) = plots/figS_prob_g.py; top MT, height MH; q axis from -0.4 to 3.0 in all of them
+const MT = 12.5, MH = 36, QL = [-0.4, 3.0];
+const DA = { x: 9.5, w: 17 }, CA = { x: 33, w: 17 }, BA = { x: 63.5, w: 50 }, CB = { x: 128, w: 48.5 };
+const X2 = 54.0, X3 = 118.5;                               // left edge of columns b and c (panel letter)
+const tq = (q) => MT + (QL[1] - q) / (QL[1] - QL[0]) * MH;   // state q -> top-down mm
+const xu = (ax, u) => ax.x + u * ax.w;                       // master time u -> mm
+// text with $maths$ pieces: labels 7 pt, maths 8.4 pt; Greek letters the kit does not map (gamma, zeta) are set italic here (local helper, see notes)
+const R = (x, t, s, o = {}) => {
+  const d = f.rich(x, Tp(t), s, { fs: 7, mfs: 8.4, color: INK, ...o });
+  d.innerHTML = d.innerHTML.replace(/[γζξ]/g, (c) => '<i>' + c + '</i>');
+  return d;
+};
+function seg(x0, t0, x1, t1, { color = '#222222', w = 0.353 } = {}) {
+  f.route([[x0, Tp(t0)], [x1, Tp(t1)]], { head: false, color });
+  f.svg.lastElementChild.style.strokeWidth = w;
+}
+const YMID = MT + MH / 2, XL_T = 54.3;                      // x titles: centre line below the tick labels
+
+// ---------------------------------------------------------------- a: mass and density
+f.letter('a', GL, Tp(0.6));
+R(DA.x + DA.w / 2, 8.0, 'Discrete', { ha: 'center', fs: 7.5, bold: true });
+R(CA.x + CA.w / 2, 8.0, 'Continuous', { ha: 'center', fs: 7.5, bold: true });
+R(4.6, YMID, 'probability mass', { ha: 'center', rot: true });
+R(CA.x + 0.52 / 1.9 * CA.w, tq(2.0), 'area', { ha: 'center' });
+R(CA.x + 8.0, tq(2.78), '$p_0$', { ha: 'left' });
+
+// ---------------------------------------------------------------- b: density of the ODE on the path
+f.letter('b', X2, Tp(0.6));
+R(X2 + 4.2, 2.2, 'ODE', { ha: 'left', fs: 7.5, bold: true });
+R(57.5, YMID, 'state $q$', { ha: 'center', rot: true });
+R(BA.x + BA.w / 2, XL_T, '$u$', { ha: 'center' });
+R(xu(BA, 0.02), tq(2.86), '$p_0$', { ha: 'left' });
+R(xu(BA, 0.03), tq(1.7), '$q_0$', { ha: 'left' });
+R(BA.x + BA.w + 1.6, tq(2 / Math.E), '$q_1$', { ha: 'left' });
+R(xu(BA, 0.985), tq(1.5), '$p_1$', { ha: 'right' });
+// colour key of the heat maps (b and c): in the band above b (next to its equation), 40 vector steps of the colour map (a gradient is rasterised by the PDF printer)
+const NS = 'http://www.w3.org/2000/svg';
+const RAMP = [[0, '#FFFFFF'], [0.5, '#D8DAFA'], [1, '#3B33D4']];     // = plots/figS_prob_g.py; the densest data reach the end of the ramp
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const colAt = (v) => { const i = v < 0.5 ? 0 : 1, [a, ca] = RAMP[i], [b, cb] = RAMP[i + 1], k = (v - a) / (b - a), A = hex(ca), B = hex(cb); return 'rgb(' + A.map((x, j) => Math.round(x + (B[j] - x) * k)).join(',') + ')'; };
+const KX = BA.x + 38.2, KB = 6.6, BW = 12, NSTEP = 40;
+R(BA.x, 6.6, '$\\mathrm{d}q/\\mathrm{d}u=-q$', { ha: 'left' });
+R(KX - 12.4, KB, 'density', { ha: 'left' });
+for (let i = 0; i < NSTEP; i++) {
+  const r = document.createElementNS(NS, 'rect');
+  [['x', KX + i * BW / NSTEP], ['y', KB - 1.2], ['width', BW / NSTEP + 0.03], ['height', 2.4], ['fill', colAt((i + 0.5) / NSTEP)]].forEach(([k, v]) => r.setAttribute(k, v));
+  f.svg.appendChild(r);
+}
+const fr = document.createElementNS(NS, 'rect');
+[['x', KX], ['y', KB - 1.2], ['width', BW], ['height', 2.4], ['fill', 'none'], ['stroke', '#444444'], ['stroke-width', 0.14]].forEach(([k, v]) => fr.setAttribute(k, v));
+f.svg.appendChild(fr);
+
+// ---------------------------------------------------------------- c: bridge kernel on the same canvas
+f.letter('c', X3, Tp(0.6));
+R(X3 + 4.2, 2.2, 'Bridge', { ha: 'left', fs: 7.5, bold: true });
+R(CB.x - 8.4, 7.1, 'γ', { ha: 'center' });
+R(CB.x + CB.w / 2, XL_T, '$u$', { ha: 'center' });
+[[BLUE, '$I$', 2.86, 0.353], [RULE, 'analytic bridge draws', 2.54, 0.2], [VERM, 'analytic Gaussian kernel', 2.22, 0.353]].forEach(([c, s, q, w]) => {
+  seg(CB.x + 1.6, tq(q), CB.x + 5.4, tq(q), { color: c, w });
+  R(CB.x + 6.6, tq(q), s, { ha: 'left' });
+});
+
+// ---------------------------------------------------------------- the one equation outside a plot, and the claim boundary
+const ET = 58.6;
+R(X3, ET, '$s_{0.5}(0.8)=1.25$', { ha: 'left' });
+R(GL, ET, 'Computed toy example; no Omniverso output is shown.', { fs: 6.5, color: 'var(--sub)' });
+</script></body></html>

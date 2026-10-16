@@ -1,0 +1,247 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>figS_guid_i, a guided run in five moves</title>
+<style>
+/* local type ladder: letters 9, titles 7.5, labels 7, floor 6.5 */
+.fig .letter b{font-size:9pt}
+.fig .stage i{font-style:normal;font-weight:400;font-size:7pt}
+.fig .stage.fam-full{border-style:dashed}
+.fig .group .gt{font-size:7.5pt;font-weight:700;color:var(--ink);top:-1.9mm}
+.fig .card.tool .s{font-size:7pt;color:var(--ink)}
+.fig .card.tool .s .rule{display:block;margin-top:.9mm}
+.fig .card.tool{padding:1mm 1.3mm}
+.fig .tbox b{font-weight:700}
+.sw.fam-full{border-style:dashed}
+.fig .chipx{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;background:#fff;border:.5pt solid #0A0A0A;border-radius:1.2mm;font-size:7pt;line-height:1;color:#0A0A0A}
+</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_guid_i.svg--></div></div>
+<script>
+// figS_guid_i (palette G, grammar H): the concept of guided sampling in the full system (designed, not implemented), in pictures first.
+// Row a: block pipeline (stage strip, dashed = designed blocks, numbered moves). Panels b, c, d: one picture per move 3, 4 and 5, in dashed frames.
+// Real pictures: struct/out_G series__t0..t3 (toy noise-to-structure frames of PDB 1MEL) and anat__vhh (PDB 1MEL chain A); the ghost outline of anat__vhh
+// is traced by plots/figS_guid_i.py and read from the inlined SVG (<script id="geom">). Every number below is provisional and re-asserted in this script
+// (a failed assertion stops the build). Manuscript: sections 208 and s01 (S1.4, S1.7). Arial only.
+const GEOM = JSON.parse(document.getElementById('geom').textContent);
+const W = 178, H = 170.0;
+const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
+const Tp = (t) => H - t;                                   // top-down mm -> kit y
+const INK = '#0A0A0A', SUB = '#2B2B2B', HAIR = '#777777';
+const A_FILL = '#FBB153', A_EDGE = '#9A5600';              // goal A, touch the epitope (apricot family)
+const B_FILL = '#01B151', B_EDGE = '#317F45';              // goal B, stay stable (green family)
+const MAR = '#9B2D61', VIO = '#F1C3DD', LIL = '#EFCBFF', PUR = '#7A29BB';
+const NS = 'http://www.w3.org/2000/svg';
+const art = (n) => window.ART[n];
+const R = (x, t, s, o = {}) => { const d = f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o }); if (o.ha === 'center') d.style.textAlign = 'center'; return d; };
+const rt = (pts, o = {}) => f.route(pts.map(([x, t]) => [x, Tp(t)]), o);
+const assert = (c, m) => { if (!c) throw new Error('assertion failed: ' + m); };
+// plain box at (x, t) top-down mm
+const box = (x, t, w, h, o = {}) => {
+  const d = document.createElement('div'); d.id = f.id('bar');
+  d.style.cssText = `position:absolute;left:${x}mm;top:${t}mm;width:${w}mm;height:${h}mm;background:${o.fill || '#fff'};border:${o.bw || '.6pt'} solid ${o.edge || INK};border-radius:${o.r ?? .3}mm;opacity:${o.op ?? 1}`;
+  f.el.appendChild(d); return d;
+};
+// arrow with a drawn head (the kit's marker is fixed at 1.15 mm); coordinates (x, t) top-down mm; returns the length
+const arrow = (x1, t1, x2, t2, o = {}) => {
+  const w = o.w ?? .5, hl = o.hl ?? 2.0, hw = o.hw ?? 0.9, col = o.color || INK;
+  const L = Math.hypot(x2 - x1, t2 - t1), ux = (x2 - x1) / L, uy = (t2 - t1) / L, bx = x2 - ux * hl, by = t2 - uy * hl;
+  const l = document.createElementNS(NS, 'path'); l.setAttribute('d', `M${x1} ${t1}L${bx} ${by}`); l.setAttribute('style', `stroke:${col};stroke-width:${w};fill:none`);
+  const h = document.createElementNS(NS, 'path'); h.setAttribute('d', `M${x2} ${t2}L${bx - uy * hw} ${by + ux * hw}L${bx + uy * hw} ${by - ux * hw}Z`); h.setAttribute('style', `fill:${col};stroke:none`);
+  f.svg.append(l, h); return L;
+};
+const img = (name, x, t, w, op = 1) => { const h = w / art(name).ar; f.image({ x, y: Tp(t + h), w, name }); f.el.lastElementChild.style.opacity = op; return h; };
+const GL = 1.5, GR = 176.5;
+
+// ================================================================ a: a guided run in five moves
+f.letter('a', GL, Tp(0.2));
+R(GL + 5.8, 1.9, 'A guided run in five moves', { bold: true, fs: 7.5 });
+
+// the walk: 4 frames of the noise-to-structure series, drawn as stacked cards (a population of runs, x 8)
+const GX = 10, GW = GR - GX, GT = 7.0, GH = 34.2, BB = GT + GH;
+const BT = 47.8, BH = 23.5, BW = 28, BG = (GW - 5 * BW) / 4;
+// one stage strip over both rows (the band of runs and the five moves)
+{ f.stage({ x: GL, y: Tp(BT + BH), w: 6.4, h: BT + BH - 5.4, text: '', fam: 'full' });
+  const s = f.el.lastElementChild.querySelector('span'); s.innerHTML = 'Guided sampling <i>(designed)</i>'; }
+f.group({ x: GX, y: Tp(BB), w: GW, h: GH, title: '8 runs walk from noise to a molecule' });
+const FW = 20.5, CWD = FW + 1.2, CHT = FW / art('series__t0').ar + 1.2, FT = 11.6;
+const STK = 1.1, FX0 = 15, FPITCH = (172.6 - 2 * STK - CWD - FX0) / 3;
+const fx = (k) => FX0 + k * FPITCH;
+const chipx = (x, t, w, h, text) => { const d = document.createElement('div'); d.className = 'chipx'; d.id = f.id('chip'); d.style.cssText = `left:${x}mm;top:${t}mm;width:${w}mm;height:${h}mm`; d.textContent = text; f.el.appendChild(d); return d; };
+for (let k = 0; k < 4; k++) {
+  [2, 1].forEach((j) => box(fx(k) + j * STK, FT + j * STK, CWD, CHT, { bw: '.5pt', r: .9 }));
+  box(fx(k), FT, CWD, CHT, { bw: '.5pt', r: .9 });
+  img(`series__t${k}`, fx(k) + .6, FT + .6, FW);
+  chipx(fx(k) + CWD - 4.6, FT - 2.0, 6.2, 3.6, '×8');
+}
+const WM = FT + CHT / 2 + STK;                              // lane centre of the walk
+const XM = [];
+for (let k = 0; k < 3; k++) {
+  const x1 = fx(k) + CWD + 2 * STK + 1.0, x2 = fx(k + 1) - 1.2, xm = (x1 + x2) / 2;
+  XM.push(xm);
+  rt([[x1, WM], [x2, WM]]);
+  box(xm - 1.0, WM - 1.0, 2.0, 2.0, { r: 1, bw: '.6pt' });
+  R(xm, WM - 4.2, 'check', { ha: 'center' });
+}
+R(fx(0) + CWD / 2, FT + CHT + 2 * STK + 2.2, 'noise', { ha: 'center' });
+R(fx(3) + CWD / 2, FT + CHT + 2 * STK + 2.2, 'molecule', { ha: 'center' });
+
+// the five moves
+const bx = (i) => GX + i * (BW + BG);
+const MOVES = [
+  ['Check', 'scores the almost-finished molecule'],
+  ['Guide', 'nudges moves toward the goals<span class="rule">never rules out a move the base kernel can make</span>'],
+  ['Balance goals', 'weights from the goals’ pull'],
+  ['Limit the step', 'step limit: judged on the built molecule'],
+  ['Weigh, resample', 'copies heavy runs, drops light ones'],
+];
+MOVES.forEach(([title, sub], i) => {
+  f.tool({ x: bx(i), y: Tp(BT + BH), w: BW, h: BH, title, sub, fam: 'full', dashed: true });
+  f.badge({ x: bx(i) + 0.3, y: Tp(BT + 0.3), n: i + 1, fam: 'full' });
+  if (i < 4) rt([[bx(i) + BW + 0.4, BT + BH / 2], [bx(i + 1) - 0.4, BT + BH / 2]]);
+});
+// from the walk into move 1 at a check; after resampling the runs return to the first check and go on
+rt([[bx(0) + BW / 2, BB + 0.2], [bx(0) + BW / 2, BT - 0.4]]);
+R(bx(0) + BW / 2 + 1.8, (BB + BT) / 2, 'at a check');
+{ const RY = BB + 2.4;
+  rt([[bx(4) + BW / 2, BT - 0.2], [bx(4) + BW / 2, RY], [XM[0], RY], [XM[0], WM + 1.2]]);
+  const d = R(128, RY, 'runs continue', { ha: 'center' }); d.style.background = '#fff'; d.style.padding = '0 1.2mm'; d.style.zIndex = 6; }
+
+// ================================================================ shared panel furniture: dashed frame (designed step), header, look-for line
+const PT = 75.5, Q = PT + 4.6, FH = 84.2, LOOK_T = Q + 79.8;
+const FR = { b: [1.5, 49], c: [53.5, 53], d: [109.5, 67] };
+Object.values(FR).forEach(([x, w]) => { f.state({ x, y: Tp(Q + FH), w, h: FH, dashed: true }); });
+const head = (ch, n, title) => {
+  const x0 = FR[ch][0];
+  f.letter(ch, x0, Tp(PT + 0.2));
+  f.badge({ x: x0 + 6.0, y: Tp(PT + 1.9), n, fam: 'full' });
+  R(x0 + 9.0, PT + 1.9, title, { bold: true, fs: 7.5 });
+};
+const look = (ch, html) => f.note({ x: FR[ch][0] + 1.6, y: Tp(LOOK_T), w: FR[ch][1] - 3.2, text: '<b>Look for:</b> ' + html, fs: 7 });
+
+// ================================================================ b: two goals, balanced (move 3)
+head('b', 3, 'Two goals, balanced');
+{ const SCL = 48, BASE = Q + 52.0, bw = 3.4, ig = .5, gg = 2.8;
+  const A0 = 0.40, B0 = 0.62;                                // scores before the step (provisional)
+  const WS = [0.66, 0.40], SD = [0.62, 0.74];                // after one step: weighted sum, shared direction (provisional)
+  assert(WS[0] > A0 && WS[1] < B0, 'weighted sum: goal A up, goal B down');
+  assert(SD[0] > A0 && SD[1] > B0, 'shared direction: both goals up');
+  R(4.5, BASE - 0.5 * SCL, 'score (higher is better)', { ha: 'center', rot: true });
+  [['weighted\nsum', 7.4, WS], ['shared\ndirection', 29.0, SD]].forEach(([name, x0, aft]) => {
+    R(x0 + 8.6, Q + 9.0, name, { ha: 'center', bold: true });
+    const gx = [x0, x0 + 2 * bw + ig + gg];
+    [[A0, aft[0], A_FILL, A_EDGE, 'A'], [B0, aft[1], B_FILL, B_EDGE, 'B']].forEach(([b, a, fill, edge, lab], g) => {
+      box(gx[g], BASE - b * SCL, bw, b * SCL, { fill: '#fff', edge, bw: '.8pt', r: .2 });
+      box(gx[g] + bw + ig, BASE - a * SCL, bw, a * SCL, { fill, edge, bw: '.8pt', r: .2 });
+      arrow(gx[g] + bw + ig + bw / 2, BASE - b * SCL, gx[g] + bw + ig + bw / 2, BASE - a * SCL, { w: .45, hl: 1.5, hw: .75 });   // the step: from the old to the new score
+      R(gx[g] + bw + ig / 2, BASE + 3.2, lab, { ha: 'center', bold: true });
+    });
+    rt([[x0 - 0.8, BASE], [x0 + 18.0, BASE]], { head: false });
+  });
+  // key: goals, then the real swatches of before (outline) and after (filled)
+  const KY = [BASE + 9.0, BASE + 13.6, BASE + 18.2], kx = 3.1;
+  [[A_FILL, A_EDGE, 'A: touch the epitope'], [B_FILL, B_EDGE, 'B: stay stable']].forEach(([fill, edge, t], i) => {
+    box(kx, KY[i] - 1.4, 4.2, 2.8, { fill, edge, bw: '.7pt', r: .4 }); R(kx + 5.6, KY[i], t);
+  });
+  box(kx, KY[2] - 1.4, 2.1, 2.8, { fill: '#fff', edge: A_EDGE, bw: '.7pt', r: .2 }); box(kx + 2.1, KY[2] - 1.4, 2.1, 2.8, { fill: '#fff', edge: B_EDGE, bw: '.7pt', r: .2 });
+  R(kx + 5.6, KY[2], 'before: outline');
+  box(kx + 23.2, KY[2] - 1.4, 2.1, 2.8, { fill: A_FILL, edge: A_EDGE, bw: '.7pt', r: .2 }); box(kx + 25.3, KY[2] - 1.4, 2.1, 2.8, { fill: B_FILL, edge: B_EDGE, bw: '.7pt', r: .2 });
+  R(kx + 28.8, KY[2], 'after: filled');
+}
+look('b', 'both bars rise on the right.');
+
+// ================================================================ c: same step, different change (move 4)
+head('c', 4, 'Same step, different change');
+{ // provisional numbers: the amount of change in the built molecule per step, and the step limit; the ghost moves in proportion to the change
+  const chA = 0.45, chB = 0.10, LIMIT = 0.30;
+  assert(chA > LIMIT && chB < LIMIT, 'bar A beyond the limit, bar B inside');
+  const ROT = 36, SHX = 7.0, SHT = -3.5;                     // ghost: rotation (deg) and shift (mm) per unit of change
+  const X0 = FR.c[0] + 1.6, XW = FR.c[1] - 3.2;
+  R(X0, Q + 3.4, 'same length, different direction');
+  R(X0, Q + 6.7, 'in design coordinates');
+  const PS = 14.5, PW = 20.5, ARL = 9.5;
+  const cols = [[X0 + XW * 0.25, 'step A', chA, true], [X0 + XW * 0.75, 'step B', chB, false]];
+  const lens = [];
+  cols.forEach(([cx, name, ch, first], i) => {
+    R(cx, Q + 11.3, name, { ha: 'center', bold: true });
+    f.state({ x: cx - PS / 2, y: Tp(Q + 13.2 + PS), w: PS, h: PS });
+    const cy = Q + 13.2 + PS / 2;
+    rt([[cx - PS / 2 + 1, cy], [cx + PS / 2 - 1, cy]], { head: false, color: '#BDBDBD', width: .2 });
+    rt([[cx, Q + 13.2 + 1], [cx, Q + 13.2 + PS - 1]], { head: false, color: '#BDBDBD', width: .2 });
+    lens.push(first ? arrow(cx - ARL / 2, cy, cx + ARL / 2, cy, { w: .7, hl: 2.4, hw: 1.2 }) : arrow(cx, cy + ARL / 2, cx, cy - ARL / 2, { w: .7, hl: 2.4, hw: 1.2 }));
+    rt([[cx, Q + 13.2 + PS + 0.3], [cx, Q + 32.2 - 0.5]]);
+    if (first) R(cx + 1.8, Q + 30.0, 'build');
+    // the built molecule: the solid picture is before the step, the dashed outline is the same molecule after it
+    const px = cx - PW / 2, pt = Q + 32.2, ph = img('anat__vhh', px, pt, PW);
+    const th = ROT * ch * Math.PI / 180, c0 = [px + PW / 2, pt + ph / 2], cs = Math.cos(th), sn = Math.sin(th);
+    const poly = GEOM.vhh_outline.map(([fxr, fyr]) => {
+      const x = px + fxr * PW - c0[0], t = pt + (1 - fyr) * ph - c0[1];
+      return [c0[0] + x * cs - t * sn + SHX * ch, Tp(c0[1] + x * sn + t * cs + SHT * ch)];
+    });
+    f.ghost(poly, { color: MAR, width: .35, dash: '1.0 .7' });
+  });
+  assert(Math.abs(lens[0] - lens[1]) < 1e-9, 'the two arrows have equal length');
+  R(X0 + XW / 2, Q + 57.3, 'solid: before, dashed: after', { ha: 'center' });
+  // the amount of change on a labelled axis, with the step limit
+  const xb0 = X0 + 5.0, SCX = 38.0 / 0.5, xl = xb0 + LIMIT * SCX;
+  [['A', chA, Q + 63.2], ['B', chB, Q + 66.8]].forEach(([lab, ch, t]) => {
+    R(X0 + 2.0, t + 1.2, lab, { ha: 'center', bold: true });
+    box(xb0, t, ch * SCX, 2.4, { fill: VIO, edge: MAR, bw: '.7pt', r: .2 });
+  });
+  rt([[xl, Q + 62.4], [xl, Q + 70.0]], { head: false, dashed: true });
+  R(xl, Q + 61.0, 'limit', { ha: 'center' });
+  rt([[xb0, Q + 71.0], [xb0 + 38.0, Q + 71.0]], { head: false });
+  R(xb0 + 19.0, Q + 75.2, 'change in the built molecule,\nprovisional', { ha: 'center' });
+}
+look('c', 'only A passes the limit.');
+
+// ================================================================ d: weights and resampling (move 5)
+head('d', 5, 'Weights and resampling');
+{ const N = 8;
+  const Wt = [0.46, 0.30, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04];         // normalised weights, sorted (provisional): two heavy runs, six light
+  const sum = Wt.reduce((a, b) => a + b, 0);
+  assert(Math.abs(sum - 1) < 1e-12, 'weights sum to 1');
+  const ess = 1 / Wt.reduce((a, b) => a + b * b, 0);                      // effective sample size = 1 / sum of squared weights
+  const NEFF = Math.round(ess);
+  assert(Math.abs(ess - 3.2134) < 0.001 && NEFF === 3 && ess < N / 2, 'effective number of runs about 3 of 8, below N/2 so resampling runs');
+  // one stratified draw: one uniform point in each of the N strata of [0, 1)
+  const U = [0.20, 0.50, 0.70, 0.30, 0.40, 0.60, 0.05, 0.55];
+  const cum = []; Wt.reduce((a, b, i) => (cum[i] = a + b), 0);
+  const anc = U.map((u, i) => { const p = (i + u) / N; return cum.findIndex((c) => p < c - 1e-12); });
+  const cnt = Wt.map((_, k) => anc.filter((a) => a === k).length);
+  assert(cnt.reduce((a, b) => a + b, 0) === N, 'offspring counts sum to N');
+  cnt.forEach((c, k) => assert(c === Math.floor(N * Wt[k]) || c === Math.ceil(N * Wt[k]), 'stratified counts stay within floor and ceil of N w'));
+  assert(cnt[0] === 4 && cnt[1] === 3 && cnt.slice(2).reduce((a, b) => a + b, 0) === 1, 'heavy runs copied about 4 and 3 times, the light runs once in all');
+  assert(anc.every((a, i, v) => i === 0 || a >= v[i - 1]), 'ancestors ordered (no crossing lines)');
+  const heavy = (k) => k < 2;
+  const X0 = FR.d[0] + 1.6, PIT = 8.0, CW = 7.3, CHH = CW / art('series__t3').ar + 0.9, IW = 6.4, BWD = 5.4;
+  const cx = (i) => X0 + i * PIT + CW / 2;
+  const SC = 36, BASE1 = Q + 27.8, T1 = Q + 29.0, T2 = Q + 52.5;
+  const bar = (i, w, op) => box(cx(i) - BWD / 2, BASE1 - w * SC, BWD, w * SC, { fill: LIL, edge: PUR, bw: '.6pt', r: .15, op });
+  const run = (i, t, hv, op) => {
+    box(X0 + i * PIT, t, CW, CHH, { fill: hv ? LIL : '#fff', edge: hv ? PUR : INK, bw: hv ? '1pt' : '.6pt', r: .8, op });
+    img('series__t3', X0 + i * PIT + (CW - IW) / 2, t + (CHH - IW / art('series__t3').ar) / 2, IW, op);
+  };
+  R(X0, Q + 3.4, 'bar = weight');
+  // before resampling: eight runs, a weight bar over each; the dropped light runs are faded
+  Wt.forEach((w, i) => { const op = cnt[i] ? 1 : 0.3; bar(i, w, op); run(i, T1, heavy(i), op); });
+  rt([[X0 - 0.6, BASE1], [X0 + 7 * PIT + CW + 0.6, BASE1]], { head: false });
+  R(X0 + 2 * PIT + 0.4, Q + 13.4, `about ${NEFF} of ${N} runs count`, { bold: true, fs: 7.5 });
+  R(X0 + 2 * PIT + 0.4, Q + 17.2, '(effective sample size)');
+  // the draw: each run of the new population names its ancestor, the line leaves the thumbnail of that run
+  anc.forEach((a, k) => rt([[cx(a), T1 + CHH + 0.3], [cx(k), T2 - 0.6]], { color: HAIR, width: .22 }));
+  // after resampling: copies of the heavy runs filled, the kept light run outlined, equal weights
+  anc.forEach((a, k) => run(k, T2, heavy(a), 1));
+  R(X0, T2 + CHH + 3.0, 'after resampling: equal weights');
+  // key
+  const KY = [T2 + CHH + 7.2, T2 + CHH + 10.8], kx = X0;
+  box(kx, KY[0] - 1.4, 4.2, 2.8, { fill: LIL, edge: PUR, bw: '1pt', r: .4 }); R(kx + 5.6, KY[0], 'heavy run');
+  box(kx + 24.0, KY[0] - 1.4, 4.2, 2.8, { fill: '#fff', edge: INK, bw: '.6pt', r: .4 }); R(kx + 29.6, KY[0], 'light run, kept');
+  box(kx, KY[1] - 1.4, 4.2, 2.8, { fill: '#fff', edge: INK, bw: '.6pt', r: .4, op: 0.3 }); R(kx + 5.6, KY[1], 'light run, dropped (faded)');
+}
+look('d', 'heavy runs are copied.');
+
+// ================================================================ footer: status and numbers
+const FY = Q + FH + 3.6;
+R(GL, FY, 'Bars and counts are provisional values.');
+{ const s = document.createElement('div'); s.className = 'sw fam-full'; s.id = f.id('chip');
+  s.style.cssText = `left:140.2mm;top:${FY - 1.5}mm;width:4.4mm;height:3mm`; f.el.appendChild(s);
+  R(146.0, FY, 'dashed: designed'); }
+</script></body></html>

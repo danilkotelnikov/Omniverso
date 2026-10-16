@@ -58,6 +58,10 @@ GRID = "#D8DDE3"
 # Okabe-Ito, for data plots
 OI = {"black": "#000000", "orange": "#E69F00", "sky": "#56B4E9", "green": "#009E73",
       "yellow": "#F0E442", "blue": "#0072B2", "vermillion": "#D55E00", "purple": "#CC79A7"}
+import os as _os
+if _os.environ.get("OMNI_PAL") == "G":    # palette G (sampled from the NanoDeNovo paper): Okabe-Ito names mapped to G data tones, for plot layers written before G
+    OI = {"black": "#000000", "orange": "#9A5600", "sky": "#9DB2DA", "green": "#317F45", "yellow": "#FBB153",
+          "blue": "#1D397B", "vermillion": "#AC3F3F", "purple": "#7A29BB"}
 DATA_COLORS = [OI["blue"], OI["vermillion"], OI["green"], OI["orange"], OI["sky"], OI["purple"]]
 
 FS = 7.0          # body text, pt (Nature: 5 to 7 pt)

@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fig_training, design E</title>
+<style>.fig .card{padding:.9mm 2.2mm}</style></head><body>
+<div class="page"><div class="fig" id="fig" style="padding:0"></div></div>
+<script>
+// Page of fig_training (design E). Schematic only, no data plot. Strings and numbers from alt/src/fig_training.py (reference_2gpu.json).
+const W = 178, H = 66;
+const T = (t) => H - t;                       // y from the top edge
+const f = new Fig(document.getElementById('fig'), W, H);
+const LM = 1.5, RM = 176.5, INK = '#111111', SUB = '#444444';
+const FOOT = 63.2;                            // baseline row of the two notes
+
+// slim cell: kit chip with the module stroke
+const cell = (x, t, w, h, text) => {
+  f.chip({ x, y: T(t + h), w, h, text, fam: 'grey', fs: 6.2 });
+  const e = f.el.lastChild; e.style.borderWidth = '.5pt'; e.style.borderRadius = '.6mm';
+};
+
+// ============================================================ a  length buckets
+f.letter('a', LM - 0.5, T(0.2));
+const BUCKETS = [{ L: 300, mb: 8, acc: 3 }, { L: 400, mb: 6, acc: 4 }, { L: 500, mb: 4, acc: 6 }];
+const CX0 = 14.5, CS = 2.9, RH = 5.0;          // first cell x, mm per sample, cell height
+BUCKETS.forEach((b, i) => {
+  const t0 = 6.0 + i * 19;
+  f.label(LM, T(t0), `Up to ${b.L} residues: ${b.mb} × ${b.acc} × 2 = ${2 * b.mb * b.acc}`, { fs: 6.8, bold: true, color: INK });
+  [0, 1].forEach((r) => {
+    const t = t0 + 2.9 + r * (RH + 0.6);
+    f.label(CX0 - 1.4, T(t + RH / 2 + 0.3), `rank ${r}`, { ha: 'right', color: SUB });
+    for (let k = 0; k < b.acc; k++) cell(CX0 + k * b.mb * CS, t, b.mb * CS - 0.5, RH, String(b.mb));
+  });
+});
+f.label(LM, T(FOOT), 'Both ranks use one bucket per update.', { color: SUB });
+
+// ============================================================ b  one distributed update
+const BX = 93.0, BW = RM - BX;
+f.letter('b', BX - 0.5, T(0.2));
+const steps = ['Draw bucket; each rank takes a slice',
+  'Microsteps 1 to k-1: loss / 48, no_sync',
+  'Last microstep: FP32 gradient sum',
+  'Clip global norm to 1; finite check on every rank'];
+const SH = 6.2, SG = 3.6, boxes = [];
+steps.forEach((s, i) => {
+  boxes.push(f.module({ x: BX, y: T(5.0 + i * (SH + SG) + SH), w: BW, h: SH, sub: [s], fam: 'grey' }));
+  if (i) f.route([[boxes[i].cx, boxes[i - 1].b], [boxes[i].cx, boxes[i].t]]);
+});
+const last = boxes[3], OW = 40, OH = 14, SPLIT = 5.0, yo = last.b - SPLIT - OH;
+const ok = f.module({ x: BX, y: yo, w: OW, h: OH, title: 'All finite:', sub: ['AdamW step;', 'increment step;', 'EMA after step 1000'], fam: 'ok' });
+const bad = f.module({ x: RM - OW, y: yo, w: OW, h: OH, title: 'Any not finite:', sub: ['skip update,', 'clear gradients, restore RNG'], fam: 'fail' });
+const ym = last.b - SPLIT / 2, cx = BX + BW / 2;
+f.route([[cx, last.b], [cx, ym], [ok.cx, ym], [ok.cx, ok.t]]);
+f.route([[cx, ym], [bad.cx, ym], [bad.cx, bad.t]]);
+f.dot(cx, ym);
+f.label(BX, T(FOOT), 'k = 3, 4 or 6; three skips in a row stop the run.', { color: SUB });
+</script></body></html>
