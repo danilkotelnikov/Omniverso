@@ -4,40 +4,44 @@
 /* local type ladder: letters 9, titles 7.5, labels 7, floor 6.5 */
 .fig .letter b{font-size:9pt}
 .fig .stage i{font-style:normal;font-weight:400;font-size:7pt}
-.fig .stage.fam-full{border-style:dashed}
 .fig .group .gt{font-size:7.5pt;font-weight:700;color:var(--ink);top:-1.9mm}
-.fig .card.tool .s{font-size:7pt;color:var(--ink)}
 .fig .card.tool .s .rule{display:block;margin-top:.9mm}
 .fig .card.tool{padding:1mm 1.3mm}
 .fig .tbox b{font-weight:700}
-.sw.fam-full{border-style:dashed}
+/* designed = navy block (stage hue of the architecture diagram) whose own outline is dashed; the fill stops at the border so the gaps of the dashes show white */
+.fig .card.tool.designed,.fig .stage.designed,.fig .sw.designed{border-style:dashed;background-clip:padding-box}
 .fig .chipx{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;background:#fff;border:.5pt solid #0A0A0A;border-radius:1.2mm;font-size:7pt;line-height:1;color:#0A0A0A}
 </style></head><body>
 <div class="page"><div class="fig" id="fig" style="padding:0"><!--INLINE_SVG ../plots/figS_guid_i.svg--></div></div>
 <script>
 // figS_guid_i (palette G, grammar H): the concept of guided sampling in the full system (designed, not implemented), in pictures first.
-// Row a: block pipeline (stage strip, dashed = designed blocks, numbered moves). Panels b, c, d: one picture per move 3, 4 and 5, in dashed frames.
-// Real pictures: struct/out_G series__t0..t3 (toy noise-to-structure frames of PDB 1MEL) and anat__vhh (PDB 1MEL chain A); the ghost outline of anat__vhh
-// is traced by plots/figS_guid_i.py and read from the inlined SVG (<script id="geom">). Every number below is provisional and re-asserted in this script
-// (a failed assertion stops the build). Manuscript: sections 208 and s01 (S1.4, S1.7). Arial only.
-const GEOM = JSON.parse(document.getElementById('geom').textContent);
-const W = 178, H = 170.0;
+// Row a: block pipeline in the grammar of the architecture diagram (navy stage strip and tool blocks with white names, cream numbered badges); a dashed outline
+// marks "designed". Panels b, c, d (plots keep their own colours): one picture per move 3, 4 and 5, in dashed frames.
+// Real pictures: struct/out_G series__t0..t3 (toy noise-to-structure frames of PDB 1MEL) and anat__vhh (PDB 1MEL chain A); the ghost outline of anat__vhh and the
+// centre of mass and visible box of every render are computed by plots/figS_guid_i.py and read from the inlined SVG (<script id="geom">).
+// ALIGNMENT: every position below comes from the grid constants of this script; at the end checkAlign() measures the rendered page and throws one Error that lists
+// every pair that differs by more than TOL = 0.25 mm, so the build report shows it. Every number is provisional and re-asserted. Manuscript: sections 208 and s01. Arial only.
+const GEOM = JSON.parse(document.getElementById('geom').textContent), EXT = GEOM.extent;
+const W = 178, H = 171.8;
+const TOL = 0.25;                                          // alignment tolerance, mm
 const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
 const Tp = (t) => H - t;                                   // top-down mm -> kit y
-const INK = '#0A0A0A', SUB = '#2B2B2B', HAIR = '#777777';
+const INK = '#0A0A0A', HAIR = '#777777', NAVY = '#1D397B';
 const A_FILL = '#FBB153', A_EDGE = '#9A5600';              // goal A, touch the epitope (apricot family)
 const B_FILL = '#01B151', B_EDGE = '#317F45';              // goal B, stay stable (green family)
 const MAR = '#9B2D61', VIO = '#F1C3DD', LIL = '#EFCBFF', PUR = '#7A29BB';
 const NS = 'http://www.w3.org/2000/svg';
 const art = (n) => window.ART[n];
-const R = (x, t, s, o = {}) => { const d = f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o }); if (o.ha === 'center') d.style.textAlign = 'center'; return d; };
-const rt = (pts, o = {}) => f.route(pts.map(([x, t]) => [x, Tp(t)]), o);
 const assert = (c, m) => { if (!c) throw new Error('assertion failed: ' + m); };
+const TAGS = {}; let PANEL = null;                         // elements of the panel being drawn, for the centring checks
+const tag = (el) => { if (PANEL) (TAGS[PANEL] = TAGS[PANEL] || []).push(el); return el; };
+const R = (x, t, s, o = {}) => { const d = f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o }); if (o.ha === 'center') d.style.textAlign = 'center'; return tag(d); };
+const rt = (pts, o = {}) => f.route(pts.map(([x, t]) => [x, Tp(t)]), o);
 // plain box at (x, t) top-down mm
 const box = (x, t, w, h, o = {}) => {
   const d = document.createElement('div'); d.id = f.id('bar');
   d.style.cssText = `position:absolute;left:${x}mm;top:${t}mm;width:${w}mm;height:${h}mm;background:${o.fill || '#fff'};border:${o.bw || '.6pt'} solid ${o.edge || INK};border-radius:${o.r ?? .3}mm;opacity:${o.op ?? 1}`;
-  f.el.appendChild(d); return d;
+  f.el.appendChild(d); return tag(d);
 };
 // arrow with a drawn head (the kit's marker is fixed at 1.15 mm); coordinates (x, t) top-down mm; returns the length
 const arrow = (x1, t1, x2, t2, o = {}) => {
@@ -47,44 +51,55 @@ const arrow = (x1, t1, x2, t2, o = {}) => {
   const h = document.createElementNS(NS, 'path'); h.setAttribute('d', `M${x2} ${t2}L${bx - uy * hw} ${by + ux * hw}L${bx + uy * hw} ${by - ux * hw}Z`); h.setAttribute('style', `fill:${col};stroke:none`);
   f.svg.append(l, h); return L;
 };
-const img = (name, x, t, w, op = 1) => { const h = w / art(name).ar; f.image({ x, y: Tp(t + h), w, name }); f.el.lastElementChild.style.opacity = op; return h; };
+// a render placed so that the centre of mass of its visible pixels sits at (cx, cy) mm; the visible box is checked against its card later
+const imgCOM = (name, cx, cy, w, op = 1) => {
+  const h = w / art(name).ar, c = EXT[name].com, x = cx - c[0] * w, t = cy - c[1] * h;
+  f.image({ x, y: Tp(t + h), w, name }); const el = f.el.lastElementChild; el.style.opacity = op; tag(el);
+  return { el, name, x, t, w, h, com: c, bbox: EXT[name].bbox };
+};
 const GL = 1.5, GR = 176.5;
+const REC = { cards: [], blocks: [], heads: {}, groups: {} };      // elements recorded for checkAlign()
 
-// ================================================================ a: a guided run in five moves
-f.letter('a', GL, Tp(0.2));
-R(GL + 5.8, 1.9, 'A guided run in five moves', { bold: true, fs: 7.5 });
-
-// the walk: 4 frames of the noise-to-structure series, drawn as stacked cards (a population of runs, x 8)
-const GX = 10, GW = GR - GX, GT = 7.0, GH = 34.2, BB = GT + GH;
-const BT = 47.8, BH = 23.5, BW = 28, BG = (GW - 5 * BW) / 4;
-// one stage strip over both rows (the band of runs and the five moves)
-{ f.stage({ x: GL, y: Tp(BT + BH), w: 6.4, h: BT + BH - 5.4, text: '', fam: 'full' });
-  const s = f.el.lastElementChild.querySelector('span'); s.innerHTML = 'Guided sampling <i>(designed)</i>'; }
-f.group({ x: GX, y: Tp(BB), w: GW, h: GH, title: '8 runs walk from noise to a molecule' });
-const FW = 20.5, CWD = FW + 1.2, CHT = FW / art('series__t0').ar + 1.2, FT = 11.6;
-const STK = 1.1, FX0 = 15, FPITCH = (172.6 - 2 * STK - CWD - FX0) / 3;
-const fx = (k) => FX0 + k * FPITCH;
-const chipx = (x, t, w, h, text) => { const d = document.createElement('div'); d.className = 'chipx'; d.id = f.id('chip'); d.style.cssText = `left:${x}mm;top:${t}mm;width:${w}mm;height:${h}mm`; d.textContent = text; f.el.appendChild(d); return d; };
-for (let k = 0; k < 4; k++) {
-  [2, 1].forEach((j) => box(fx(k) + j * STK, FT + j * STK, CWD, CHT, { bw: '.5pt', r: .9 }));
-  box(fx(k), FT, CWD, CHT, { bw: '.5pt', r: .9 });
-  img(`series__t${k}`, fx(k) + .6, FT + .6, FW);
-  chipx(fx(k) + CWD - 4.6, FT - 2.0, 6.2, 3.6, '×8');
-}
-const WM = FT + CHT / 2 + STK;                              // lane centre of the walk
-const XM = [];
-for (let k = 0; k < 3; k++) {
-  const x1 = fx(k) + CWD + 2 * STK + 1.0, x2 = fx(k + 1) - 1.2, xm = (x1 + x2) / 2;
-  XM.push(xm);
-  rt([[x1, WM], [x2, WM]]);
-  box(xm - 1.0, WM - 1.0, 2.0, 2.0, { r: 1, bw: '.6pt' });
-  R(xm, WM - 4.2, 'check', { ha: 'center' });
-}
-R(fx(0) + CWD / 2, FT + CHT + 2 * STK + 2.2, 'noise', { ha: 'center' });
-R(fx(3) + CWD / 2, FT + CHT + 2 * STK + 2.2, 'molecule', { ha: 'center' });
-
-// the five moves
+// ================================================================ grid of row a
+const GX = 10, GW = GR - GX, GT = 7.0;                      // frame of the band of runs: left edge, width, top edge
+const FW = 20.5, CWD = 22.4, CHT = 24.8, STK = 1.1, PADX = 5.0;   // render width, card, one stack step (dx = dy), margin stack to frame
+const FT = GT + 4.4, GH = 4.4 + CHT + 2 * STK + 5.0, BB = GT + GH;   // card top, frame height, frame bottom edge
+const FX0 = GX + PADX, FXN = GR - PADX - 2 * STK - CWD;     // left edge of the first and of the last card
+const fx = (k) => FX0 + k * (FXN - FX0) / 3;
+const BGAP = 6.0, BT = BB + BGAP, BH = 22.8, BW = 28, BG = (GW - 5 * BW) / 4;   // gap frame to blocks, block top, height, width, gap
 const bx = (i) => GX + i * (BW + BG);
+const PT_MM = 25.4 / 72, HBF = 0.8 * PT_MM / 2, HBB = 1.0 * PT_MM / 2, HBC = 0.5 * PT_MM / 2;   // half the border of the frame (0.8 pt), of a block (1 pt) and of a card (0.5 pt): corners are taken on the line centres
+const RY = ((BB - HBF) + (BT + HBB)) / 2;                   // the return route: midway between the line of the frame bottom and the line of the block tops
+const WM = FT + CHT / 2;                                    // lane of the walk: the vertical centre of the cards
+
+f.letter('a', GL, Tp(0.2));
+R(GL + 5.8, 1.97, 'A guided run in five moves', { bold: true, fs: 7.5 });
+
+// navy stage strip over both rows: from the top edge of the frame of runs to the bottom edge of the blocks
+{ f.stage({ x: GL, y: Tp(BT + BH), w: 6.4, h: BT + BH - GT, text: '', fam: 'indigo' });
+  const el = f.el.lastElementChild; el.classList.add('designed'); el.querySelector('span').innerHTML = 'Guided sampling <i>(designed)</i>'; REC.strip = el; }
+f.group({ x: GX, y: Tp(BB), w: GW, h: GH, title: '8 runs walk from noise to a molecule' }); REC.frame = f.el.lastElementChild;
+const chipx = (x, t, w, h, text) => { const d = document.createElement('div'); d.className = 'chipx'; d.id = f.id('chip'); d.style.cssText = `left:${x}mm;top:${t}mm;width:${w}mm;height:${h}mm`; d.textContent = text; f.el.appendChild(d); return d; };
+// four stacks of eight runs: three cards one step apart (the same step for every stack), the render centred by its centre of mass, a x8 badge centred on the top-right corner
+for (let k = 0; k < 4; k++) {
+  const x = fx(k), back2 = box(x + 2 * STK, FT + 2 * STK, CWD, CHT, { bw: '.5pt', r: .9 }), back1 = box(x + STK, FT + STK, CWD, CHT, { bw: '.5pt', r: .9 });
+  const front = box(x, FT, CWD, CHT, { bw: '.5pt', r: .9 });
+  const im = imgCOM(`series__t${k}`, x + CWD / 2, FT + CHT / 2, FW);
+  const chip = chipx(x + CWD - HBC - 3.1, FT + HBC - 1.8, 6.2, 3.6, '×8');
+  REC.cards.push({ k, back2, back1, front, im, chip });
+}
+REC.checks = [];
+for (let k = 0; k < 3; k++) {                               // arrows between the stacks, a check circle on each, a label centred over it
+  const x1 = fx(k) + CWD + 2 * STK + 1.0, x2 = fx(k + 1) - 1.0, xm = (x1 + x2) / 2;
+  rt([[x1, WM], [x2, WM]]);
+  const circ = box(xm - 1.0, WM - 1.0, 2.0, 2.0, { r: 1, bw: '.6pt' });
+  const lab = R(xm, WM - 4.2, 'check', { ha: 'center' });
+  REC.checks.push({ k, x1, x2, xm, circ, lab });
+}
+R(fx(0) + CWD / 2, FT + CHT + 2 * STK + 2.6, 'noise', { ha: 'center' });
+R(fx(3) + CWD / 2, FT + CHT + 2 * STK + 2.6, 'molecule', { ha: 'center' });
+
+// the five moves: navy tool blocks, white names and sub-lines, cream badges centred on the top-left corner, an own dashed outline for "designed"
 const MOVES = [
   ['Check', 'scores the almost-finished molecule'],
   ['Guide', 'nudges moves toward the goals<span class="rule">never rules out a move the base kernel can make</span>'],
@@ -93,54 +108,65 @@ const MOVES = [
   ['Weigh, resample', 'copies heavy runs, drops light ones'],
 ];
 MOVES.forEach(([title, sub], i) => {
-  f.tool({ x: bx(i), y: Tp(BT + BH), w: BW, h: BH, title, sub, fam: 'full', dashed: true });
-  f.badge({ x: bx(i) + 0.3, y: Tp(BT + 0.3), n: i + 1, fam: 'full' });
+  f.tool({ x: bx(i), y: Tp(BT + BH), w: BW, h: BH, title, sub, fam: 'indigo' });
+  const el = f.el.lastElementChild; el.classList.add('designed');
+  f.badge({ x: bx(i) + HBB, y: Tp(BT + HBB), n: i + 1, fam: 'grey' });
+  REC.blocks.push({ i, el, badge: f.el.lastElementChild });
   if (i < 4) rt([[bx(i) + BW + 0.4, BT + BH / 2], [bx(i + 1) - 0.4, BT + BH / 2]]);
 });
-// from the walk into move 1 at a check; after resampling the runs return to the first check and go on
-rt([[bx(0) + BW / 2, BB + 0.2], [bx(0) + BW / 2, BT - 0.4]]);
-R(bx(0) + BW / 2 + 1.8, (BB + BT) / 2, 'at a check');
-{ const RY = BB + 2.4;
-  rt([[bx(4) + BW / 2, BT - 0.2], [bx(4) + BW / 2, RY], [XM[0], RY], [XM[0], WM + 1.2]]);
-  const d = R(128, RY, 'runs continue', { ha: 'center' }); d.style.background = '#fff'; d.style.padding = '0 1.2mm'; d.style.zIndex = 6; }
+// from the frame into move 1 at a check; the return route runs midway between the frame bottom and the block tops, from the centre of block 5's top edge
+// to the centre of the first check circle
+const XD = bx(0) + BW / 2, XU = bx(4) + BW / 2, XC1 = REC.checks[0].xm, XL = (XC1 + XU) / 2;
+rt([[XD, BB], [XD, BT - 0.4]]);
+REC.down = R(XD + 1.8, RY, 'at a check');
+rt([[XU, BT + HBB], [XU, RY], [XC1, RY], [XC1, WM + 1.3]]);
+REC.runs = R(XL, RY, 'runs continue', { ha: 'center' }); REC.runs.style.background = '#fff'; REC.runs.style.padding = '0 1.2mm'; REC.runs.style.zIndex = 6;
 
-// ================================================================ shared panel furniture: dashed frame (designed step), header, look-for line
-const PT = 75.5, Q = PT + 4.6, FH = 84.2, LOOK_T = Q + 79.8;
-const FR = { b: [1.5, 49], c: [53.5, 53], d: [109.5, 67] };
-Object.values(FR).forEach(([x, w]) => { f.state({ x, y: Tp(Q + FH), w, h: FH, dashed: true }); });
-const head = (ch, n, title) => {
+// ================================================================ shared panel furniture
+const PT = BT + BH + 3.6, Q = PT + 4.6, FH = 86.2, LOOK_T = Q + FH - 5.0;
+const FR = { b: [1.5, 49], c: [53.5, 53], d: [109.5, 67] };   // frame left edge and width: 3 mm gaps, 1.5 mm margins
+const OFF = { b: 1.5, c: 0.6, d: -0.1 };                   // vertical offset that centres each panel's content between the frame top and the look-for line
+Object.entries(FR).forEach(([ch, [x, w]]) => { f.state({ x, y: Tp(Q + FH), w, h: FH, dashed: true }); REC.groups[ch] = { frame: f.el.lastElementChild }; });
+const head = (ch, n, title) => {                            // letter, cream badge and title share one baseline row in every panel
   const x0 = FR[ch][0];
-  f.letter(ch, x0, Tp(PT + 0.2));
-  f.badge({ x: x0 + 6.0, y: Tp(PT + 1.9), n, fam: 'full' });
-  R(x0 + 9.0, PT + 1.9, title, { bold: true, fs: 7.5 });
+  f.letter(ch, x0, Tp(PT + 0.2)); const L = f.el.lastElementChild;
+  f.badge({ x: x0 + 6.0, y: Tp(PT + 1.94), n, fam: 'grey' }); const Bd = f.el.lastElementChild;
+  const Tt = R(x0 + 9.0, PT + 1.97, title, { bold: true, fs: 7.5 });
+  REC.groups[ch].head = { L, Bd, Tt }; PANEL = ch;
 };
-const look = (ch, html) => f.note({ x: FR[ch][0] + 1.6, y: Tp(LOOK_T), w: FR[ch][1] - 3.2, text: '<b>Look for:</b> ' + html, fs: 7 });
+const look = (ch, html) => { REC.groups[ch].look = f.note({ x: FR[ch][0] + 1.6, y: Tp(LOOK_T), w: FR[ch][1] - 3.2, text: '<b>Look for:</b> ' + html, fs: 7 }); PANEL = null; };
 
 // ================================================================ b: two goals, balanced (move 3)
 head('b', 3, 'Two goals, balanced');
-{ const SCL = 48, BASE = Q + 52.0, bw = 3.4, ig = .5, gg = 2.8;
-  const A0 = 0.40, B0 = 0.62;                                // scores before the step (provisional)
-  const WS = [0.66, 0.40], SD = [0.62, 0.74];                // after one step: weighted sum, shared direction (provisional)
+{ const T = (r) => Q + OFF.b + r, G = REC.groups.b;
+  const SCL = 0.44, BASE = T(50.0), bw = 3.4, ig = .5, gg = 2.8, CWB = 4 * bw + 2 * ig + gg, GAPB = 4.2;   // mm per score point; chart width
+  const A0 = 40, B0 = 62;                                    // scores before the step, 0 to 100 (provisional)
+  const WS = [66, 40], SD = [62, 74];                        // after one step: weighted sum, shared direction (provisional)
   assert(WS[0] > A0 && WS[1] < B0, 'weighted sum: goal A up, goal B down');
   assert(SD[0] > A0 && SD[1] > B0, 'shared direction: both goals up');
-  R(4.5, BASE - 0.5 * SCL, 'score (higher is better)', { ha: 'center', rot: true });
-  [['weighted\nsum', 7.4, WS], ['shared\ndirection', 29.0, SD]].forEach(([name, x0, aft]) => {
-    R(x0 + 8.6, Q + 9.0, name, { ha: 'center', bold: true });
-    const gx = [x0, x0 + 2 * bw + ig + gg];
+  const fc = FR.b[0] + FR.b[1] / 2, c1 = fc - (2 * CWB + GAPB) / 2, c2 = c1 + CWB + GAPB;   // the two charts centred in the frame
+  R(FR.b[0] + 3.0, BASE - 16.5, 'score (higher is better)', { ha: 'center', rot: true });
+  G.charts = [];
+  [['weighted\nsum', c1, WS], ['shared\ndirection', c2, SD]].forEach(([name, x0, aft]) => {
+    const heading = R(x0 + CWB / 2, T(9.0), name, { ha: 'center', bold: true });
+    const gx = [x0, x0 + 2 * bw + ig + gg], bars = [], vals = [], labs = [];
     [[A0, aft[0], A_FILL, A_EDGE, 'A'], [B0, aft[1], B_FILL, B_EDGE, 'B']].forEach(([b, a, fill, edge, lab], g) => {
-      box(gx[g], BASE - b * SCL, bw, b * SCL, { fill: '#fff', edge, bw: '.8pt', r: .2 });
-      box(gx[g] + bw + ig, BASE - a * SCL, bw, a * SCL, { fill, edge, bw: '.8pt', r: .2 });
+      const b0 = box(gx[g], BASE - b * SCL, bw, b * SCL, { fill: '#fff', edge, bw: '.8pt', r: .2 });
+      const b1 = box(gx[g] + bw + ig, BASE - a * SCL, bw, a * SCL, { fill, edge, bw: '.8pt', r: .2 });
       arrow(gx[g] + bw + ig + bw / 2, BASE - b * SCL, gx[g] + bw + ig + bw / 2, BASE - a * SCL, { w: .45, hl: 1.5, hw: .75 });   // the step: from the old to the new score
-      R(gx[g] + bw + ig / 2, BASE + 3.2, lab, { ha: 'center', bold: true });
+      vals.push([b0, R(gx[g] + bw / 2, BASE + 3.2, String(b), { ha: 'center' })], [b1, R(gx[g] + bw + ig + bw / 2, BASE + 3.2, String(a), { ha: 'center' })]);
+      labs.push([[b0, b1], R(gx[g] + bw + ig / 2, BASE + 6.9, lab, { ha: 'center', bold: true })]);
+      bars.push(b0, b1);
     });
-    rt([[x0 - 0.8, BASE], [x0 + 18.0, BASE]], { head: false });
+    rt([[x0 - 0.8, BASE], [x0 + CWB + 0.8, BASE]], { head: false });
+    G.charts.push({ heading, bars, vals, labs, x0 });
   });
-  // key: goals, then the real swatches of before (outline) and after (filled)
-  const KY = [BASE + 9.0, BASE + 13.6, BASE + 18.2], kx = 3.1;
+  // key: goals, then the real swatches of before (outline) and after (filled); one left edge
+  const KY = [T(62.2), T(66.4), T(70.6)], kx = FR.b[0] + 1.6; G.key = [];
   [[A_FILL, A_EDGE, 'A: touch the epitope'], [B_FILL, B_EDGE, 'B: stay stable']].forEach(([fill, edge, t], i) => {
-    box(kx, KY[i] - 1.4, 4.2, 2.8, { fill, edge, bw: '.7pt', r: .4 }); R(kx + 5.6, KY[i], t);
+    G.key.push(box(kx, KY[i] - 1.4, 4.2, 2.8, { fill, edge, bw: '.7pt', r: .4 })); R(kx + 5.6, KY[i], t);
   });
-  box(kx, KY[2] - 1.4, 2.1, 2.8, { fill: '#fff', edge: A_EDGE, bw: '.7pt', r: .2 }); box(kx + 2.1, KY[2] - 1.4, 2.1, 2.8, { fill: '#fff', edge: B_EDGE, bw: '.7pt', r: .2 });
+  G.key.push(box(kx, KY[2] - 1.4, 2.1, 2.8, { fill: '#fff', edge: A_EDGE, bw: '.7pt', r: .2 })); box(kx + 2.1, KY[2] - 1.4, 2.1, 2.8, { fill: '#fff', edge: B_EDGE, bw: '.7pt', r: .2 });
   R(kx + 5.6, KY[2], 'before: outline');
   box(kx + 23.2, KY[2] - 1.4, 2.1, 2.8, { fill: A_FILL, edge: A_EDGE, bw: '.7pt', r: .2 }); box(kx + 25.3, KY[2] - 1.4, 2.1, 2.8, { fill: B_FILL, edge: B_EDGE, bw: '.7pt', r: .2 });
   R(kx + 28.8, KY[2], 'after: filled');
@@ -149,52 +175,55 @@ look('b', 'both bars rise on the right.');
 
 // ================================================================ c: same step, different change (move 4)
 head('c', 4, 'Same step, different change');
-{ // provisional numbers: the amount of change in the built molecule per step, and the step limit; the ghost moves in proportion to the change
-  const chA = 0.45, chB = 0.10, LIMIT = 0.30;
+{ const T = (r) => Q + OFF.c + r, G = REC.groups.c;
+  // provisional numbers: the amount of change in the built molecule per step (0 to 50) and the step limit; the ghost moves in proportion to the change
+  const chA = 45, chB = 10, LIMIT = 30, MAXV = 50;
   assert(chA > LIMIT && chB < LIMIT, 'bar A beyond the limit, bar B inside');
-  const ROT = 36, SHX = 7.0, SHT = -3.5;                     // ghost: rotation (deg) and shift (mm) per unit of change
-  const X0 = FR.c[0] + 1.6, XW = FR.c[1] - 3.2;
-  R(X0, Q + 3.4, 'same length, different direction');
-  R(X0, Q + 6.7, 'in design coordinates');
+  const ROT = 0.36, SHX = 0.07, SHT = -0.035;                // ghost: rotation (deg) and shift (mm) per unit of change
+  const X0 = FR.c[0] + 1.6, XW = FR.c[1] - 3.2, FC = FR.c[0] + FR.c[1] / 2;
+  R(X0, T(3.4), 'same length, different direction');
+  R(X0, T(6.7), 'in design coordinates');
   const PS = 14.5, PW = 20.5, ARL = 9.5;
-  const cols = [[X0 + XW * 0.25, 'step A', chA, true], [X0 + XW * 0.75, 'step B', chB, false]];
-  const lens = [];
-  cols.forEach(([cx, name, ch, first], i) => {
-    R(cx, Q + 11.3, name, { ha: 'center', bold: true });
-    f.state({ x: cx - PS / 2, y: Tp(Q + 13.2 + PS), w: PS, h: PS });
-    const cy = Q + 13.2 + PS / 2;
+  const cols = [[FC - XW / 4, 'step A', chA, true], [FC + XW / 4, 'step B', chB, false]];
+  const lens = []; G.cols = [];
+  cols.forEach(([cx, name, ch, first]) => {
+    const lab = R(cx, T(11.3), name, { ha: 'center', bold: true });
+    f.state({ x: cx - PS / 2, y: Tp(T(13.2) + PS), w: PS, h: PS }); const plane = tag(f.el.lastElementChild);
+    const cy = T(13.2) + PS / 2;
     rt([[cx - PS / 2 + 1, cy], [cx + PS / 2 - 1, cy]], { head: false, color: '#BDBDBD', width: .2 });
-    rt([[cx, Q + 13.2 + 1], [cx, Q + 13.2 + PS - 1]], { head: false, color: '#BDBDBD', width: .2 });
+    rt([[cx, T(13.2) + 1], [cx, T(13.2) + PS - 1]], { head: false, color: '#BDBDBD', width: .2 });
     lens.push(first ? arrow(cx - ARL / 2, cy, cx + ARL / 2, cy, { w: .7, hl: 2.4, hw: 1.2 }) : arrow(cx, cy + ARL / 2, cx, cy - ARL / 2, { w: .7, hl: 2.4, hw: 1.2 }));
-    rt([[cx, Q + 13.2 + PS + 0.3], [cx, Q + 32.2 - 0.5]]);
-    if (first) R(cx + 1.8, Q + 30.0, 'build');
-    // the built molecule: the solid picture is before the step, the dashed outline is the same molecule after it
-    const px = cx - PW / 2, pt = Q + 32.2, ph = img('anat__vhh', px, pt, PW);
-    const th = ROT * ch * Math.PI / 180, c0 = [px + PW / 2, pt + ph / 2], cs = Math.cos(th), sn = Math.sin(th);
+    rt([[cx, T(13.2) + PS + 0.3], [cx, T(32.2) - 0.5]]);
+    if (first) R(cx - 1.8, T(30.0), 'build', { ha: 'right' });
+    // the built molecule: the solid picture is before the step, the dashed outline is the same molecule after it; both turn about the centre of mass
+    const ph = PW / art('anat__vhh').ar, pic = imgCOM('anat__vhh', cx, T(32.2) + ph / 2, PW);
+    const th = ROT * ch * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th);
     const poly = GEOM.vhh_outline.map(([fxr, fyr]) => {
-      const x = px + fxr * PW - c0[0], t = pt + (1 - fyr) * ph - c0[1];
-      return [c0[0] + x * cs - t * sn + SHX * ch, Tp(c0[1] + x * sn + t * cs + SHT * ch)];
+      const x = pic.x + fxr * PW - cx, t = pic.t + (1 - fyr) * ph - (T(32.2) + ph / 2);
+      return [cx + x * cs - t * sn + SHX * ch, Tp(T(32.2) + ph / 2 + x * sn + t * cs + SHT * ch)];
     });
     f.ghost(poly, { color: MAR, width: .35, dash: '1.0 .7' });
+    G.cols.push({ cx, lab, plane, pic });
   });
   assert(Math.abs(lens[0] - lens[1]) < 1e-9, 'the two arrows have equal length');
-  R(X0 + XW / 2, Q + 57.3, 'solid: before, dashed: after', { ha: 'center' });
-  // the amount of change on a labelled axis, with the step limit
-  const xb0 = X0 + 5.0, SCX = 38.0 / 0.5, xl = xb0 + LIMIT * SCX;
-  [['A', chA, Q + 63.2], ['B', chB, Q + 66.8]].forEach(([lab, ch, t]) => {
-    R(X0 + 2.0, t + 1.2, lab, { ha: 'center', bold: true });
-    box(xb0, t, ch * SCX, 2.4, { fill: VIO, edge: MAR, bw: '.7pt', r: .2 });
+  R(FC, T(57.3), 'solid: before, dashed: after', { ha: 'center' });
+  // the amount of change on a labelled axis centred in the frame, with the step limit; the values stand in one right-aligned column
+  const xb0 = FC - 19.0, SCX = 38.0 / MAXV, xl = xb0 + LIMIT * SCX; G.bars = [];
+  [['A', chA, T(63.2)], ['B', chB, T(66.8)]].forEach(([lab, ch, t]) => {
+    R(xb0 - 3.5, t + 1.2, lab, { ha: 'center', bold: true });
+    G.bars.push(box(xb0, t, ch * SCX, 2.4, { fill: VIO, edge: MAR, bw: '.7pt', r: .2 }));
+    R(X0 + XW - 0.4, t + 1.2, String(ch), { ha: 'right' });
   });
-  rt([[xl, Q + 62.4], [xl, Q + 70.0]], { head: false, dashed: true });
-  R(xl, Q + 61.0, 'limit', { ha: 'center' });
-  rt([[xb0, Q + 71.0], [xb0 + 38.0, Q + 71.0]], { head: false });
-  R(xb0 + 19.0, Q + 75.2, 'change in the built molecule,\nprovisional', { ha: 'center' });
+  rt([[xl, T(62.4)], [xl, T(70.0)]], { head: false, dashed: true });
+  R(xl, T(61.0), 'limit ' + LIMIT, { ha: 'center' });
+  rt([[xb0, T(71.0)], [xb0 + 38.0, T(71.0)]], { head: false }); G.axis = [xb0, xb0 + 38.0];
+  R(FC, T(75.2), 'change in the built molecule,\nprovisional', { ha: 'center' });
 }
 look('c', 'only A passes the limit.');
 
 // ================================================================ d: weights and resampling (move 5)
 head('d', 5, 'Weights and resampling');
-{ const N = 8;
+{ const T = (r) => Q + OFF.d + r, G = REC.groups.d, N = 8;
   const Wt = [0.46, 0.30, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04];         // normalised weights, sorted (provisional): two heavy runs, six light
   const sum = Wt.reduce((a, b) => a + b, 0);
   assert(Math.abs(sum - 1) < 1e-12, 'weights sum to 1');
@@ -211,37 +240,107 @@ head('d', 5, 'Weights and resampling');
   assert(cnt[0] === 4 && cnt[1] === 3 && cnt.slice(2).reduce((a, b) => a + b, 0) === 1, 'heavy runs copied about 4 and 3 times, the light runs once in all');
   assert(anc.every((a, i, v) => i === 0 || a >= v[i - 1]), 'ancestors ordered (no crossing lines)');
   const heavy = (k) => k < 2;
-  const X0 = FR.d[0] + 1.6, PIT = 8.0, CW = 7.3, CHH = CW / art('series__t3').ar + 0.9, IW = 6.4, BWD = 5.4;
-  const cx = (i) => X0 + i * PIT + CW / 2;
-  const SC = 36, BASE1 = Q + 27.8, T1 = Q + 29.0, T2 = Q + 52.5;
-  const bar = (i, w, op) => box(cx(i) - BWD / 2, BASE1 - w * SC, BWD, w * SC, { fill: LIL, edge: PUR, bw: '.6pt', r: .15, op });
-  const run = (i, t, hv, op) => {
-    box(X0 + i * PIT, t, CW, CHH, { fill: hv ? LIL : '#fff', edge: hv ? PUR : INK, bw: hv ? '1pt' : '.6pt', r: .8, op });
-    img('series__t3', X0 + i * PIT + (CW - IW) / 2, t + (CHH - IW / art('series__t3').ar) / 2, IW, op);
+  // one grid: a label column and eight run columns on one pitch, the whole table centred in the frame
+  const LABW = 8.2, PIT = 6.95, CW = 6.2, IW = 5.4, BWD = 4.6, CHH = CW / art('series__t3').ar + 0.8, TW = LABW + 7 * PIT + CW;
+  const XL = FR.d[0] + FR.d[1] / 2 - TW / 2, CX0 = XL + LABW, cx = (i) => CX0 + i * PIT + CW / 2;
+  const SC = 34, BASE1 = T(24.0), NUM1 = T(27.4), T1 = T(30.0), NUM2 = T(40.4), T2 = T(53.5);
+  G.table = { XL, TW, thumbs: [[], []], w: [], c: [] };
+  const run = (i, t, hv, op, row) => {
+    const card = box(CX0 + i * PIT, t, CW, CHH, { fill: hv ? LIL : '#fff', edge: hv ? PUR : INK, bw: hv ? '1pt' : '.6pt', r: .8, op });
+    const im = imgCOM('series__t3', cx(i), t + CHH / 2, IW, op);
+    G.table.thumbs[row].push({ card, im });
   };
-  R(X0, Q + 3.4, 'bar = weight');
-  // before resampling: eight runs, a weight bar over each; the dropped light runs are faded
-  Wt.forEach((w, i) => { const op = cnt[i] ? 1 : 0.3; bar(i, w, op); run(i, T1, heavy(i), op); });
-  rt([[X0 - 0.6, BASE1], [X0 + 7 * PIT + CW + 0.6, BASE1]], { head: false });
-  R(X0 + 2 * PIT + 0.4, Q + 13.4, `about ${NEFF} of ${N} runs count`, { bold: true, fs: 7.5 });
-  R(X0 + 2 * PIT + 0.4, Q + 17.2, '(effective sample size)');
-  // the draw: each run of the new population names its ancestor, the line leaves the thumbnail of that run
-  anc.forEach((a, k) => rt([[cx(a), T1 + CHH + 0.3], [cx(k), T2 - 0.6]], { color: HAIR, width: .22 }));
+  // before resampling: eight runs, a weight bar and its value over each thumbnail, the copies kept under it; the dropped light runs are faded
+  Wt.forEach((w, i) => {
+    const op = cnt[i] ? 1 : 0.3;
+    box(cx(i) - BWD / 2, BASE1 - w * SC, BWD, w * SC, { fill: LIL, edge: PUR, bw: '.6pt', r: .15, op });
+    run(i, T1, heavy(i), op, 0);
+    G.table.w.push(R(cx(i), NUM1, w.toFixed(2), { ha: 'center' })); G.table.c.push(R(cx(i), NUM2, String(cnt[i]), { ha: 'center' }));
+  });
+  rt([[CX0 - 0.5, BASE1], [CX0 + 7 * PIT + CW + 0.5, BASE1]], { head: false });
+  R(XL, NUM1, 'weight'); R(XL, NUM2, 'copies');
+  R(CX0 + 2 * PIT, T(9.6), `about ${NEFF} of ${N} runs count`, { bold: true });
+  R(CX0 + 2 * PIT, T(13.2), '(effective sample size)');
+  // the draw: each run of the new population names its ancestor, the line leaves the "copies" entry of that run
+  anc.forEach((a, k) => rt([[cx(a), NUM2 + 2.2], [cx(k), T2 - 0.6]], { color: HAIR, width: .22 }));
   // after resampling: copies of the heavy runs filled, the kept light run outlined, equal weights
-  anc.forEach((a, k) => run(k, T2, heavy(a), 1));
-  R(X0, T2 + CHH + 3.0, 'after resampling: equal weights');
-  // key
-  const KY = [T2 + CHH + 7.2, T2 + CHH + 10.8], kx = X0;
-  box(kx, KY[0] - 1.4, 4.2, 2.8, { fill: LIL, edge: PUR, bw: '1pt', r: .4 }); R(kx + 5.6, KY[0], 'heavy run');
+  anc.forEach((a, k) => run(k, T2, heavy(a), 1, 1));
+  R(XL, T2 + CHH + 3.2, 'after resampling: equal weights');
+  // key: one left edge
+  const KY = [T2 + CHH + 7.4, T2 + CHH + 11.0], kx = XL; G.key = [];
+  G.key.push(box(kx, KY[0] - 1.4, 4.2, 2.8, { fill: LIL, edge: PUR, bw: '1pt', r: .4 })); R(kx + 5.6, KY[0], 'heavy run');
   box(kx + 24.0, KY[0] - 1.4, 4.2, 2.8, { fill: '#fff', edge: INK, bw: '.6pt', r: .4 }); R(kx + 29.6, KY[0], 'light run, kept');
-  box(kx, KY[1] - 1.4, 4.2, 2.8, { fill: '#fff', edge: INK, bw: '.6pt', r: .4, op: 0.3 }); R(kx + 5.6, KY[1], 'light run, dropped (faded)');
+  G.key.push(box(kx, KY[1] - 1.4, 4.2, 2.8, { fill: '#fff', edge: INK, bw: '.6pt', r: .4, op: 0.3 })); R(kx + 5.6, KY[1], 'light run, dropped (faded)');
 }
 look('d', 'heavy runs are copied.');
 
 // ================================================================ footer: status and numbers
 const FY = Q + FH + 3.6;
 R(GL, FY, 'Bars and counts are provisional values.');
-{ const s = document.createElement('div'); s.className = 'sw fam-full'; s.id = f.id('chip');
-  s.style.cssText = `left:140.2mm;top:${FY - 1.5}mm;width:4.4mm;height:3mm`; f.el.appendChild(s);
-  R(146.0, FY, 'dashed: designed'); }
+{ const tx = R(GR, FY, 'dashed: designed', { ha: 'right' }); const w = tx.getBoundingClientRect(), o = f.el.getBoundingClientRect();
+  const s = document.createElement('div'); s.className = 'sw designed'; s.id = f.id('chip');
+  s.style.cssText = `left:${(w.left - o.left) * 25.4 / 96 - 2.0 - 4.4}mm;top:${FY - 1.5}mm;width:4.4mm;height:3mm;background:${NAVY}`; f.el.appendChild(s); }
+
+// ================================================================ alignment checks (tolerance TOL, measured on the rendered page)
+function checkAlign() {
+  const K = 25.4 / 96, o = f.el.getBoundingClientRect();
+  const M = (el) => { const r = el.getBoundingClientRect(); const m = { l: (r.left - o.left) * K, t: (r.top - o.top) * K, r: (r.right - o.left) * K, b: (r.bottom - o.top) * K }; m.w = m.r - m.l; m.h = m.b - m.t; m.cx = (m.l + m.r) / 2; m.cy = (m.t + m.b) / 2; return m; };
+  const fails = [], near = (a, b, msg, tol = TOL) => { if (!(Math.abs(a - b) <= tol)) fails.push(`${msg}: ${a.toFixed(3)} vs ${b.toFixed(3)}`); };
+  const textBox = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); const r = rg.getBoundingClientRect(); return { cx: ((r.left + r.right) / 2 - o.left) * K, cy: ((r.top + r.bottom) / 2 - o.top) * K }; };
+  // 1. cards, stacks, badges
+  const fr0 = M(REC.cards[0].front);
+  REC.cards.forEach(({ k, back2, back1, front, im, chip }) => {
+    const fm = M(front), i1 = M(im.el), c1 = M(back1), c2 = M(back2), ch = M(chip), tb = textBox(chip);
+    near(i1.l + im.com[0] * i1.w, fm.cx, `card ${k}: centre of mass x`); near(i1.t + im.com[1] * i1.h, fm.cy, `card ${k}: centre of mass y`);
+    const bb = [i1.l + im.bbox[0] * i1.w, i1.t + im.bbox[1] * i1.h, i1.l + im.bbox[2] * i1.w, i1.t + im.bbox[3] * i1.h];
+    [['left', bb[0] - fm.l], ['top', bb[1] - fm.t], ['right', fm.r - bb[2]], ['bottom', fm.b - bb[3]]].forEach(([n, g]) => { if (g < 0.5) fails.push(`card ${k}: visible pixels ${g.toFixed(2)} mm from the ${n} edge (at least 0.5)`); });
+    near(c1.l - fm.l, STK, `card ${k}: back1 dx`); near(c1.t - fm.t, STK, `card ${k}: back1 dy`); near(c2.l - fm.l, 2 * STK, `card ${k}: back2 dx`); near(c2.t - fm.t, 2 * STK, `card ${k}: back2 dy`);
+    near(fm.w, CWD, `card ${k}: width`); near(fm.h, CHT, `card ${k}: height`); near(fm.t, fr0.t, `card ${k}: common top`);
+    near(ch.cx, fm.r - HBC, `badge x8 ${k}: centre x on the top-right corner (line centre)`); near(ch.cy, fm.t + HBC, `badge x8 ${k}: centre y on the top-right corner (line centre)`);
+    near(tb.cx, ch.cx, `badge x8 ${k}: text centre x`); near(tb.cy, ch.cy, `badge x8 ${k}: text centre y`);
+  });
+  // 2. check circles and labels
+  REC.checks.forEach(({ k, xm, circ, lab }) => { const c = M(circ), l = M(lab); near(c.cx, xm, `check ${k}: circle on the arrow centre`); near(c.cy, WM, `check ${k}: circle on the arrow line`); near(l.cx, c.cx, `check ${k}: label centred over the circle`); near(l.cy, WM - 4.2, `check ${k}: label height`); });
+  { const ys = REC.checks.map((c) => M(c.lab).cy); near(Math.max(...ys), Math.min(...ys), 'check labels on one height'); const gaps = REC.checks.map((c) => c.x2 - c.x1); near(Math.max(...gaps), Math.min(...gaps), 'check arrows of one length'); }
+  // 3. blocks, badges, route
+  const b0 = M(REC.blocks[0].el);
+  REC.blocks.forEach(({ i, el, badge }) => { const b = M(el), g = M(badge); near(g.cx, b.l + HBB, `block ${i + 1}: badge centre x on the top-left corner (line centre)`); near(g.cy, b.t + HBB, `block ${i + 1}: badge centre y on the top-left corner (line centre)`); near(b.t, b0.t, `block ${i + 1}: common top`); near(b.w, BW, `block ${i + 1}: width`); near(b.h, BH, `block ${i + 1}: height`); near(g.w, M(REC.blocks[0].badge).w, `block ${i + 1}: badge size`); });
+  { const fm = M(REC.frame), bl = REC.blocks.map((x) => M(x.el)), runs = M(REC.runs), dn = M(REC.down), c1 = M(REC.checks[0].circ);
+    near(RY - (fm.b - HBF), (b0.t + HBB) - RY, 'return route midway between the frame bottom line and the block top lines'); near(fm.b, BB, 'frame bottom edge'); near(b0.t, BT, 'block tops');
+    near(XU, bl[4].cx, 'return route: right leg on the centre of block 5'); near(XC1, c1.cx, 'return route: left leg on the centre of the first check circle'); near(XD, bl[0].cx, "'at a check' arrow on the centre of block 1");
+    near(runs.cy, RY, "'runs continue' on the route"); near(runs.cx, (XC1 + XU) / 2, "'runs continue' centred on the route"); near(runs.l - XC1, XU - runs.r, "'runs continue': equal gaps left and right");
+    near(dn.cy, RY, "'at a check' label on the route height");
+    const st = M(REC.strip); near(st.t, fm.t, 'strip top on the frame top'); near(st.b, b0.b, 'strip bottom on the block bottoms'); }
+  // 4. panel headers, frames, look-for lines
+  const chs = ['b', 'c', 'd'], hm = chs.map((c) => REC.groups[c].head), fm = chs.map((c) => M(REC.groups[c].frame)), lk = chs.map((c) => M(REC.groups[c].look));
+  chs.forEach((c, i) => { const h = hm[i], t = M(h.Tt), bd = M(h.Bd), L = M(h.L);
+    near(t.cy, M(hm[0].Tt).cy, `panel ${c}: title baseline row`); near(bd.cy, M(hm[0].Bd).cy, `panel ${c}: step badge height`); near(L.cy, M(hm[0].L).cy, `panel ${c}: letter height`); near(bd.w, M(hm[0].Bd).w, `panel ${c}: step badge size`);
+    near(bd.l - fm[i].l, M(hm[0].Bd).l - fm[0].l, `panel ${c}: step badge distance from the frame`); near(t.l - fm[i].l, M(hm[0].Tt).l - fm[0].l, `panel ${c}: title x offset`);
+    near(fm[i].t, fm[0].t, `panel ${c}: frame top`); near(fm[i].b, fm[0].b, `panel ${c}: frame bottom`); near(lk[i].t, lk[0].t, `panel ${c}: look-for baseline`); near(lk[i].l - fm[i].l, lk[0].l - fm[0].l, `panel ${c}: look-for x offset`);
+    near(bd.cy, L.cy, `panel ${c}: badge on the letter row`, 0.3); });
+  // 5. contents centred in the frames: horizontally by the main graphic, vertically by the union of the content between the frame top and the look-for line
+  chs.forEach((c, i) => { const els = (TAGS[c] || []).map(M), top = Math.min(...els.map((e) => e.t)), bot = Math.max(...els.map((e) => e.b));
+    near((top + bot) / 2, (fm[i].t + lk[i].t) / 2, `panel ${c}: content centred between the frame top and the look-for line (top gap ${(top - fm[i].t).toFixed(2)}, bottom gap ${(lk[i].t - bot).toFixed(2)})`); });
+  { // b: charts
+    const G = REC.groups.b, fc = fm[0].cx, all = G.charts.flatMap((c) => c.bars.map(M)), L = Math.min(...all.map((e) => e.l)), Rr = Math.max(...all.map((e) => e.r));
+    near((L + Rr) / 2, fc, 'b: the two charts centred in the frame');
+    G.charts.forEach((ch, n) => { const bs = ch.bars.map(M), l = Math.min(...bs.map((e) => e.l)), r = Math.max(...bs.map((e) => e.r)); near(M(ch.heading).cx, (l + r) / 2, `b: heading ${n + 1} centred over its bars`);
+      ch.vals.forEach(([bar, txt], j) => near(M(txt).cx, M(bar).cx, `b: chart ${n + 1} value ${j + 1} under its bar`)); const vy = ch.vals.map(([, t]) => M(t).cy); near(Math.max(...vy), Math.min(...vy), `b: chart ${n + 1} value row on one height`);
+      ch.labs.forEach(([pair, txt], j) => near(M(txt).cx, (M(pair[0]).l + M(pair[1]).r) / 2, `b: chart ${n + 1} group label ${j + 1} centred under its pair`)); const ly = ch.labs.map(([, t]) => M(t).cy); near(Math.max(...ly), Math.min(...ly), `b: chart ${n + 1} group labels on one height`); });
+    const k = G.key.map(M); near(Math.max(...k.map((e) => e.l)), Math.min(...k.map((e) => e.l)), 'b: legend swatches on one left edge'); }
+  { // c: columns, pictures, axis
+    const G = REC.groups.c, fc = fm[1].cx;
+    near((M(G.cols[0].plane).cx + M(G.cols[1].plane).cx) / 2, fc, 'c: the two columns centred in the frame');
+    G.cols.forEach((col, n) => { const p = M(col.pic.el), x = p.l + col.pic.com[0] * p.w; near(x, M(col.plane).cx, `c: picture ${n + 1} (centre of mass) under its plane`); near(M(col.lab).cx, M(col.plane).cx, `c: label ${n + 1} over its plane`); });
+    near((G.axis[0] + G.axis[1]) / 2, fc, 'c: the change axis centred in the frame'); near(M(G.bars[0]).l, M(G.bars[1]).l, 'c: bars on one left edge'); }
+  { // d: table
+    const G = REC.groups.d, T = G.table; near(T.XL + T.TW / 2, fm[2].cx, 'd: the table centred in the frame');
+    [0, 1].forEach((row) => { const th = T.thumbs[row].map((x) => M(x.card)); for (let i = 1; i < th.length; i++) near(th[i].l - th[i - 1].l, th[1].l - th[0].l, `d: row ${row + 1} thumbnail pitch ${i}`); const ty = th.map((x) => x.t); near(Math.max(...ty), Math.min(...ty), `d: row ${row + 1} thumbnails on one height`);
+      T.thumbs[row].forEach(({ card, im }, i) => { const c = M(card), m = M(im.el); near(m.l + im.com[0] * m.w, c.cx, `d: row ${row + 1} render ${i + 1} centre of mass x`); near(m.t + im.com[1] * m.h, c.cy, `d: row ${row + 1} render ${i + 1} centre of mass y`); }); });
+    T.thumbs[0].forEach(({ card }, i) => { near(M(T.w[i]).cx, M(card).cx, `d: weight ${i + 1} centred on its thumbnail`); near(M(T.c[i]).cx, M(card).cx, `d: copies ${i + 1} centred on its thumbnail`); });
+    const wy = T.w.map((e) => M(e).cy), cy = T.c.map((e) => M(e).cy); near(Math.max(...wy), Math.min(...wy), 'd: weights on one height'); near(Math.max(...cy), Math.min(...cy), 'd: copies on one height');
+    const k = G.key.map(M); near(Math.max(...k.map((e) => e.l)), Math.min(...k.map((e) => e.l)), 'd: legend swatches on one left edge'); near(k[0].l, T.XL, 'd: legend on the table edge'); }
+  if (fails.length) throw new Error('alignment, tolerance ' + TOL + ' mm: ' + fails.join('; '));
+}
+checkAlign();
 </script></body></html>

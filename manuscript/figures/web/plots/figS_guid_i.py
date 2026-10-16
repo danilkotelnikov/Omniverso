@@ -45,6 +45,21 @@ def rdp(pts: np.ndarray, eps: float) -> np.ndarray:
     return pts[keep]
 
 
+def extents(names: list[str]) -> dict:
+    """Centre of mass (alpha weighted) and visible bounding box (alpha above 32) of each trimmed render, as fractions of the picture, y downwards.
+    The page centres a picture in its card by the centre of mass (not by the trimmed box) and asserts that the visible box stays inside the card."""
+    out = {}
+    for n in names:
+        im = Image.open(PNG.parent / f"{n}_t.png").convert("RGBA")
+        a = np.asarray(im)[:, :, 3].astype(float)
+        hgt, wid = a.shape
+        ys, xs = np.nonzero(a > 32)
+        wgt = a / 255.0
+        out[n] = dict(com=[round(float((wgt.sum(0) * np.arange(wid)).sum() / wgt.sum() / wid), 4), round(float((wgt.sum(1) * np.arange(hgt)).sum() / wgt.sum() / hgt), 4)],
+                      bbox=[round(float(xs.min() / wid), 4), round(float(ys.min() / hgt), 4), round(float((xs.max() + 1) / wid), 4), round(float((ys.max() + 1) / hgt), 4)])
+    return out
+
+
 def main() -> None:
     im = Image.open(PNG).convert("RGBA")
     w, h = im.size
@@ -66,7 +81,8 @@ def main() -> None:
     pts = np.vstack([rdp(pts[: j + 1], EPS), rdp(pts[j:], EPS)[1:]])
     assert 40 <= len(pts) <= 400, len(pts)
     assert pts.min() >= -0.01 and pts.max() <= 1.01
-    geom = dict(vhh_outline=[[round(float(x), 4), round(float(y), 4)] for x, y in pts], source="struct/out_G/anat__vhh_t.png alpha, closed and traced")
+    geom = dict(vhh_outline=[[round(float(x), 4), round(float(y), 4)] for x, y in pts], source="struct/out_G/anat__vhh_t.png alpha, closed and traced",
+                extent=extents(["series__t0", "series__t1", "series__t2", "series__t3", "anat__vhh"]))
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1">'
            '<script type="application/json" id="geom">' + json.dumps(geom) + "</script></svg>\n")
     OUT.write_text(svg, encoding="utf-8")

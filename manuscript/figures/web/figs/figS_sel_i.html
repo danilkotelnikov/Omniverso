@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>figS_sel_i, from many designs to N</title>
 <style>
-/* local type ladder: letters 9, titles and block names 7.5, labels 7, floor 6.5 */
+/* local type ladder: letters 9, titles and block names 7.5, labels and numbers 7, floor 6.5 */
 .fig .letter b{font-size:9pt}
 .fig .stage i{font-style:normal;font-weight:400;font-size:6.55pt}
 .fig .pill{line-height:1.22}
@@ -9,36 +9,57 @@
 .fig .rep{display:none}
 .look{justify-content:center!important;align-items:flex-start!important;text-align:left!important;padding:0 2.2mm!important;line-height:1.2!important}
 .look b{font-weight:700}.look span{text-wrap:balance}
+.designed{border-style:dashed!important;background-clip:padding-box!important}
 </style></head><body>
 <div class="page"><div class="fig" id="fig" style="padding:0"></div></div>
 <script>
-// figS_sel_i (palette G, grammar H). Selection layer of the full system, drawn as a concept picture: from many designs to N.
-// Row a: block pipeline (stage strip, numbered steps, pills, key). Row b to d: three concept panels (ranks flip between worlds,
-// near copies on one patch, did it touch the epitope). Glyphs (cards, bars, antigen, circles) are plain SVG in a layer below the text;
-// no matplotlib layer, no raster. Section: Decisions under ambiguity and portfolio selection (Methods); placement from Judging and
-// specificity. Designed, not implemented. Values in b to d are provisional; the asserts below tie them to the manuscript formulas.
-const W = 178, H = 155;
+// figS_sel_i (palette G, grammar H, architecture look). Selection layer of the full system as a concept picture: from many designs to N.
+// Row a: block pipeline (navy stage strip and tool blocks with their own dashed outline = designed, pale data pills, cream numbered badges, black arrows).
+// Row b to d: three concept panels. Pictures are real renders: VHH of PDB 1MEL (struct/out_G anat__vhh) and hen egg-white lysozyme of 1MEL
+// (struct/render_fig_sel_i.py, group seli: layers pat and inset). Everything is placed from one grid; the assertions at the end of the script throw an Error
+// (reported by build.mjs under "errors") when a position is off by more than 0.25 mm. Plots (bars) keep their own data colours.
+// Section: Decisions under ambiguity and portfolio selection (Methods); placement from Judging and specificity. Designed, not implemented.
+const W = 178, H = 162;
 const f = new Fig(document.getElementById('fig'), W, H, { svgTop: true });
 const Tp = (t) => H - t;                                   // top-down mm -> kit y
 const NS = 'http://www.w3.org/2000/svg';
+const TOL = 0.25, MMPX = 25.4 / 96;
 const INK = '#0A0A0A', SUB = '#2B2B2B', GREYTXT = '#555555';
-const C = { mint: '#91D7AB', rose: '#E16F6B', roseD: '#AC3F3F', apricot: '#FBB153', apricotD: '#9A5600', green: '#01B151',
+const C = { mint: '#91D7AB', rose: '#E16F6B', roseD: '#AC3F3F', apricot: '#FBB153', apricotD: '#9A5600', indigo: '#1D397B',
   palepink: '#FFD9D7', palelilac: '#EFCBFF', purple: '#9B51E1', purpleD: '#7A29BB', cream: '#FFEDD1', creamD: '#151515' };
+// centre of mass and visible box of each raster (fractions of the trimmed image); computed by plots/figS_sel_i.py, which checks these numbers
+const PIC = {"anat__vhh": {"ar": 0.87509, "com": [0.5632, 0.5211], "box": [0.194, 0.0059, 0.8724, 0.9934]}, "seli__pat": {"ar": 1.2226, "com": [0.4671, 0.4923], "box": [0.0062, 0.0067, 0.9938, 0.9933]}, "seli__inset": {"ar": 0.75037, "com": [0.4711, 0.5055], "box": [0.0079, 0.0059, 0.9911, 0.9941]}};
 
-// ---- numbers behind the pictures (asserted, so a wrong edit fails the build report)
+// ---- numbers behind the pictures (asserted)
 const ENT = (U) => -Math.log(0.5 * Math.exp(-2 * U[0]) + 0.5 * Math.exp(-2 * U[1])) / 2;   // entropic score, pi = (0.5, 0.5), eta = 2
 const MEAN = (U) => (U[0] + U[1]) / 2;
 const GAIN = (p, S) => Math.log(1 + p / (1 + S));
 const near = (a, b, e = 6e-4) => Math.abs(a - b) < e;
-const DES = [{ u: [0.9, 0.3], rk: ['1st', '10th'] }, { u: [0.6, 0.5], rk: ['2nd', '3rd'] }, { u: [0.4, 0.6], rk: ['3rd', '2nd'] }];
-if (!(near(ENT(DES[0].u), 0.515) && near(ENT(DES[1].u), 0.5475) && near(ENT(DES[2].u), 0.490))) throw new Error('panel b: scores do not follow the entropic rule');
+const DES = [{ u: [0.9, 0.3], rk: [1, 10] }, { u: [0.7, 0.4], rk: [2, 3] }, { u: [0.4, 0.6], rk: [3, 2] }];
+if (!(near(ENT(DES[0].u), 0.515) && near(ENT(DES[1].u), 0.5278) && near(ENT(DES[2].u), 0.490))) throw new Error('panel b: scores do not follow the entropic rule');
 DES.forEach((d) => { d.cs = ENT(d.u); d.avg = MEAN(d.u); d.worst = Math.min(...d.u); if (!(d.worst < d.cs && d.cs < d.avg)) throw new Error('panel b: cautious score not between worst and average'); });
 const bestAvg = DES.reduce((a, d, i) => (d.avg > DES[a].avg ? i : a), 0), bestCs = DES.reduce((a, d, i) => (d.cs > DES[a].cs ? i : a), 0);
 if (bestAvg !== 0 || bestCs !== 1) throw new Error('panel b: average must pick design 1, cautious score design 2');
 const G_ALONE = GAIN(0.2, 0) + GAIN(0.7, 0), G_AFTER = GAIN(0.2, 0.8) + GAIN(0.7, 0.1);      // manuscript check: p(A) = (0.8, 0.1), p(B) = (0.2, 0.7)
 if (!(near(G_ALONE, 0.713) && near(G_AFTER, 0.598))) throw new Error('panel c: gain values do not match the manuscript check');
-const CNT = { eOnly: 4, both: 6, cOnly: 2 };
-if (CNT.eOnly + CNT.both !== 10 || CNT.both + CNT.cOnly !== 8) throw new Error('panel d: counts');
+// counts of panel d, from struct/render_fig_sel_i.py (asserted there, written to struct/out_G/seli.data.json)
+const CNT = { requested: 10, contacted: 24, overlap: 8, eOnly: 2, cOnly: 16 };
+if (CNT.eOnly + CNT.overlap !== CNT.requested || CNT.overlap + CNT.cOnly !== CNT.contacted) throw new Error('panel d: counts');
+
+// ---- the grid (mm, t down). Every position below is computed from these constants
+const G = {
+  GL: 1.5, GR: 176.5,                                      // left and right margin
+  A_TITLE: 3.8, STRIP_T: 8.5, STRIP_H: 43.5,               // row a: title centre, stage strip
+  YM: 29.6,                                                // row a: the one centre line of pool, blocks, arrows and portfolio
+  CARD_S: { w: 4.6, h: 7.0 }, CARD_M: { w: 6.2, h: 9.4 }, // small card (pool, portfolio, panel c) and medium card (panel b), same aspect
+  PITCH_X: 5.2,                                            // one horizontal pitch of small cards
+  T2: 55.5, FT: 65.0, FB: 141.8,                           // row 2: letters, frame top, frame bottom (common to b, c, d)
+  G0: 104.0, RP: 4.4,                                      // shared row grid of the lower blocks (row k at G0 + k RP)
+  PANEL: { b: { x: 1.5, w: 58 }, c: { x: 62.5, w: 62 }, d: { x: 127.5, w: 49 } },
+};
+G.title_t = G.T2 + 2.0; G.sub_t = G.T2 + 6.2;
+G.look_t = G.FB + 1.3; G.look_h = 12;
+const row = (k) => G.G0 + G.RP * k;                         // centre t of grid row k
 
 // ---- glyph layer, below all text (the kit svg with arrows stays above)
 const gl = document.createElementNS(NS, 'svg');
@@ -50,195 +71,290 @@ const rect = (x, t, w, h, o = {}) => S('rect', { x, y: t, width: w, height: h, r
 const seg = (x1, t1, x2, t2, o = {}) => S('line', { x1, y1: t1, x2, y2: t2, stroke: o.stroke || INK, 'stroke-width': o.sw ?? 0.2 });
 const R = (x, t, s, o = {}) => f.rich(x, Tp(t), s, { color: INK, fs: 7, mfs: 8.4, ...o });
 const rt = (pts, o = {}) => f.route(pts.map(([x, t]) => [x, Tp(t)]), o);
-const tool = (x, t, w, h, title, sub, o = {}) => f.tool({ x, y: Tp(t + h), w, h, title, sub, fam: 'green', ...o });
+const tool = (x, t, w, h, title, sub, o = {}) => f.tool({ x, y: Tp(t + h), w, h, title, sub, fam: 'indigo', ...o });
 const pill = (x, t, w, h, text, sub, fam) => f.pill({ x, y: Tp(t + h), w, h, text, sub, fam });
-const badge = (x, t, n) => f.badge({ x, y: Tp(t), n, fam: 'grey' });
-const dashLast = (n) => { const els = [...f.el.querySelectorAll('.card')]; els.slice(-n).forEach((e) => { e.style.borderStyle = 'dashed'; }); };
-const rnd = (i) => { const v = Math.sin(i * 12.9898 + 1.7) * 43758.5453; return v - Math.floor(v); };
-// design card with two score ticks: world 1 (pale) and world 2 (saturated)
+const lastEl = () => f.el.lastElementChild;
+
+// ---- registry for the build-time assertions
+const REG = { badges: [], pics: [], nums: [], vals: [], arrows: [], rows: [], same: [], centres: [], frames: [], pitch: [], titles: [] };
+const mm = (el) => { const r = el.getBoundingClientRect(), o = f.el.getBoundingClientRect();
+  return { l: (r.left - o.left) * MMPX, r: (r.right - o.left) * MMPX, t: (r.top - o.top) * MMPX, b: (r.bottom - o.top) * MMPX, w: r.width * MMPX, h: r.height * MMPX,
+    cx: ((r.left + r.right) / 2 - o.left) * MMPX, ct: ((r.top + r.bottom) / 2 - o.top) * MMPX }; };
+
+// number badge, centre exactly on the top-left corner (x, t) of its owner; one size everywhere
+function stepBadge(x, t, n, owner) { f.badge({ x, y: Tp(t), n, fam: 'grey' }); const el = lastEl(); REG.badges.push({ el, x, t, owner }); return el; }
+// a card (SVG rect) with registry
 function card(x, t, w, h, o = {}) {
-  rect(x, t, w, h, { fill: o.fill, stroke: o.stroke || INK, sw: o.sw || 0.22, rx: o.rx ?? 0.7 });
-  const [a, b] = o.ticks, tw = w * 0.26, th = h * 0.7, base = t + h * 0.86;
-  rect(x + w * 0.2, base - th * a, tw, th * a, { fill: C.palelilac, stroke: C.purpleD, sw: 0.12 });
-  rect(x + w * 0.54, base - th * b, tw, th * b, { fill: C.purple, stroke: C.purpleD, sw: 0.12 });
+  const el = rect(x, t, w, h, { fill: o.fill || '#fff', stroke: o.stroke || INK, sw: o.sw || 0.22, rx: o.rx ?? 0.8 });
+  return { el, x, t, w, h };
 }
-let clipN = 0;
-function antigen(cx, ct, rx, ry, named = true) {
-  const id = 'agclip' + (++clipN), defs = S('defs'), cp = S('clipPath', { id }, defs);
-  S('ellipse', { cx, cy: ct, rx, ry }, cp);
-  S('ellipse', { cx, cy: ct, rx, ry, fill: C.mint, stroke: 'none' });
-  const p1 = [cx - rx * 0.82, ct - ry * 0.57], p2 = [cx - rx * 0.82, ct + ry * 0.57];
-  [p1, p2].forEach((p) => S('circle', { cx: p[0], cy: p[1], r: 3.8, fill: C.apricot, stroke: C.apricotD, 'stroke-width': 0.2, 'clip-path': `url(#${id})` }));
-  S('ellipse', { cx, cy: ct, rx, ry, fill: 'none', stroke: INK, 'stroke-width': 0.3 });
-  [[p1, '1'], [p2, '2']].forEach(([p, n]) => (named ? R(p[0] + 4.4, p[1], `patch ${n}`, { fs: 6.55 }) : R(p[0] + 2.2, p[1] + 0.3, n, { ha: 'center', bold: true, fs: 7 })));
-  return { p1, p2 };
+// picture centred by the centre of mass of its visible pixels (alpha above 0.5); the visible height is visH
+function placePic(name, cx, ct, visH, owner) {
+  const P = PIC[name], bh = P.box[3] - P.box[1], ih = visH / bh, iw = ih * P.ar;
+  const im = document.createElement('img');
+  im.className = 'art'; im.id = f.id('structure'); im.src = `${window.ART_DIR}/${name}_t.png`;
+  im.style.cssText = `position:absolute;left:${cx - P.com[0] * iw}mm;top:${ct - P.com[1] * ih}mm;width:${iw}mm;height:${ih}mm`;
+  f.el.appendChild(im);
+  REG.pics.push({ el: im, name, cx, ct, owner });
+  return { x: cx - P.com[0] * iw, t: ct - P.com[1] * ih, w: iw, h: ih };
 }
-function strip(x, t, w, h, name, sub) {                    // stage strip, two lines: name bold, status plain
-  f.stage({ x, y: Tp(t + h), w, h, text: '', fam: 'green' });
-  const el = f.el.lastElementChild; el.style.borderStyle = 'dashed';
-  const s = el.querySelector('span'); s.style.textAlign = 'center'; s.innerHTML = `${name}<br><i>${sub}</i>`;
+// VHH thumbnail in a card of size (w, h): visible height = h - 1 mm, COM on the card centre
+function vhhCard(x, t, size, o = {}) {
+  const c = card(x, t, size.w, size.h, o);
+  placePic('anat__vhh', x + size.w / 2, t + size.h / 2, size.h - 1.0, c);
+  return c;
 }
-const GL = 1.5, GR = 176.5;
+// decimal-aligned number: integer part right-aligned at xdot, fraction left-aligned at xdot (all numbers: 7 pt, same style)
+function num(xdot, t, str, o = {}) {
+  const [ip, fp] = str.split('.');
+  const a = R(xdot, t, ip, { ha: 'right', ...o });
+  const b = fp !== undefined ? R(xdot, t, '.' + fp, { ha: 'left', ...o }) : null;
+  const n = { a, b, xdot, t, str }; REG.nums.push(n); return n;
+}
+const onRow = (el, k) => { REG.rows.push({ el, k }); return el; };
 
 // ================================================================ a: from many designs to N
-f.letter('a', GL, Tp(2.0));
-R(7.0, 3.8, 'From many designs to N', { bold: true, fs: 7.5 });
-strip(GL, 8.5, 6.4, 41.5, 'Selection', '(designed)');
-const YM = 29;
+f.letter('a', G.GL, Tp(2.0));
+R(7.0, G.A_TITLE, 'From many designs to N', { bold: true, fs: 7.5 });
+const YM = G.YM;
+// geometry of the row, all from the card pitch
+const CS = G.CARD_S, PX = G.PITCH_X, PY = CS.h + 0.5 + 1.5 + 0.6;       // card, gap, ticks, gap
+const POOL = { x: 10, cols: 8, rows: 3, pad: 2.2, head: 6.0 };
+POOL.w = (POOL.cols - 1) * PX + CS.w + 2 * POOL.pad;
+POOL.h = POOL.head + (POOL.rows - 1) * PY + CS.h + 0.5 + 1.5 + 2.0;
+POOL.t = YM - POOL.h / 2;
+const BLK = { w: 28, h: 19 };
+const B1X = POOL.x + POOL.w + 5.9, B2X = B1X + BLK.w + 24;
+const BT = YM - BLK.h / 2;
+const PORT = { x: B2X + BLK.w + 5.6, t: POOL.t, h: POOL.h }; PORT.w = G.GR - PORT.x;
 
-// pool: a grid of scored candidates, each with a tick per world
-rect(10, 11, 36, 36, { fill: C.cream, stroke: C.creamD, sw: 0.21, rx: 3 });
-R(28, 14.4, 'Scored candidates', { ha: 'center' });
-{ const cw = 3.9, ch = 5.2, px = 4.55, py = 6.2, x0 = 10 + (36 - (6 * px + cw)) / 2, t0 = 19.0;
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) { const i = r * 7 + c;
-    card(x0 + c * px, t0 + r * py, cw, ch, { fill: C.palepink, stroke: C.roseD, sw: 0.2, rx: 0.6, ticks: [0.25 + 0.7 * rnd(i), 0.25 + 0.7 * rnd(i + 40)] }); } }
-rt([[46.3, YM], [51.7, YM]]);
+// stage strip (navy, own dashed outline = designed)
+f.stage({ x: G.GL, y: Tp(G.STRIP_T + G.STRIP_H), w: 6.4, h: G.STRIP_H, text: '', fam: 'indigo' });
+{ const el = lastEl(); el.classList.add('designed'); const s = el.querySelector('span'); s.style.textAlign = 'center'; s.innerHTML = 'Selection<br><i>(designed)</i>'; }
 
-// 1: score in several worlds
-rt([[67.5, 16.4], [67.5, 19.2]]);
-pill(49.5, 6.6, 36, 9.8, 'KL ball', 'limit on how far the world<br>weights may drift from equal', 'grey');
-tool(52, 19.5, 31, 19, 'Score in several worlds', 'a world: one plausible model', { repeat: 3 }); dashLast(3);
-badge(52.3, 19.8, 1);
-rt([[85.7, YM], [108.7, YM]]);
-R(97.2, 25.6, 'cautious score\nper design', { ha: 'center' });
+// score ticks under a card: pale = world 1, saturated = world 2, bottoms on one baseline, pair centred under the card
+const ticks = (c, key, hs) => {
+  const base = c.t + c.h + 0.5 + 1.5, cxm = c.x + c.w / 2;
+  [[-1.15, hs[0], C.palelilac, 'l'], [0.25, hs[1], C.purple, 'r']].forEach(([off, h, fill, side]) => {
+    const el = rect(cxm + off, base - h, 0.9, h, { fill, stroke: C.purpleD, sw: 0.1 });
+    REG.centres.push({ what: 'tick', el, key, side, cx: cxm, base });
+  });
+};
+// pool: 24 small VHH cards
+rect(POOL.x, POOL.t, POOL.w, POOL.h, { fill: C.cream, stroke: C.creamD, sw: 0.21, rx: 3 });
+R(POOL.x + POOL.w / 2, POOL.t + 3.0, 'Scored candidates', { ha: 'center' });
+const rnd = (i) => { const v = Math.sin(i * 12.9898 + 1.7) * 43758.5453; return v - Math.floor(v); };
+const poolX0 = POOL.x + POOL.pad, poolT0 = POOL.t + POOL.head;
+for (let r = 0; r < POOL.rows; r++) for (let c = 0; c < POOL.cols; c++) {
+  const i = r * POOL.cols + c, x = poolX0 + c * PX, t = poolT0 + r * PY;
+  const cd = vhhCard(x, t, CS);
+  REG.pitch.push({ name: 'pool', el: cd.el, i: c, j: r, x0: poolX0, t0: poolT0, px: PX, py: PY });
+  ticks(cd, `${r}-${c}`, [0.3 + 1.2 * rnd(i), 0.3 + 1.2 * rnd(i + 40)]);
+}
+rt([[POOL.x + POOL.w + 0.3, YM], [B1X - 0.3, YM]]);
 
-// key: dashed = designed, pool candidate against chosen design
-[[43.0, C.green, INK, true, 'dashed: designed, not implemented'], [46.2, C.palepink, C.roseD, false, 'pool candidate'], [49.4, C.rose, INK, false, 'chosen design']].forEach(([t, fill, stroke, dash, lab]) => {
-  rect(52, t - 1.3, 3.6, 2.6, { fill, stroke, sw: 0.3, dash: dash ? '0.9 0.6' : null }); R(56.8, t, lab);
-});
+// block 1: score in several worlds (navy tool block, stack of three = several, dashed outline = designed)
+rt([[B1X + BLK.w / 2, 16.6], [B1X + BLK.w / 2, BT - 0.3]]);
+pill(B1X + BLK.w / 2 - 18, 7.0, 36, 9.6, 'KL ball', 'limit on how far the world<br>weights may drift from equal', 'grey'); REG.same.push({ el: lastEl(), cx: B1X + BLK.w / 2 });
+tool(B1X, BT, BLK.w, BLK.h, 'Score in several worlds', 'a world: one plausible model', { repeat: 3 });
+[...f.el.querySelectorAll('.card')].slice(-3).forEach((e) => e.classList.add('designed'));
+const block1 = lastEl();
+stepBadge(B1X, BT, 1, block1);
+const arr12 = [B1X + BLK.w + 2.3, B2X - 0.3];
+rt([[arr12[0], YM], [arr12[1], YM]]);
+R((arr12[0] + arr12[1]) / 2, YM - 4.0, 'cautious score\nper design', { ha: 'center' });
 
-// 2: pick N together
-rt([[124.5, 16.4], [124.5, 19.2]]);
-pill(106.5, 6.6, 36, 9.8, 'At most 2 designs', 'per CDR-H3 cluster', 'grey');
-tool(109, 19.5, 31, 19, 'Pick N together', 'best set, not the top N'); dashLast(1);
-badge(109.3, 19.8, 2);
-rt([[124.5, 38.8], [124.5, 41.1]]);
-pill(106.5, 41.2, 36, 10.2, 'Solver report', 'best set proved, gap left,<br>or no set exists', 'grey');
-rt([[140.3, YM], [145.7, YM]]);
+// block 2: pick N together
+rt([[B2X + BLK.w / 2, 16.6], [B2X + BLK.w / 2, BT - 0.3]]);
+pill(B2X + BLK.w / 2 - 18, 7.0, 36, 9.6, 'At most 2 designs', 'per CDR-H3 cluster', 'grey'); REG.same.push({ el: lastEl(), cx: B2X + BLK.w / 2 });
+tool(B2X, BT, BLK.w, BLK.h, 'Pick N together', 'best set, not the top N'); lastEl().classList.add('designed');
+const block2 = lastEl();
+stepBadge(B2X, BT, 2, block2);
+rt([[B2X + BLK.w / 2, BT + BLK.h + 0.3], [B2X + BLK.w / 2, 42.2]]);
+pill(B2X + BLK.w / 2 - 18, 42.4, 36, 9.6, 'Solver report', 'best set proved, gap left,<br>or no set exists', 'grey'); REG.same.push({ el: lastEl(), cx: B2X + BLK.w / 2 });
+rt([[B2X + BLK.w + 0.3, YM], [PORT.x - 0.3, YM]]);
 
-// portfolio of N: the chosen cards
-rect(146, 11, 30.5, 36, { fill: C.palepink, stroke: C.roseD, sw: 0.21, rx: 3 });
-R(161.25, 14.4, 'Portfolio of N', { ha: 'center' });
-{ const cw = 7, ch = 8.4, px = 8.6;
-  [[0, 19.0, [0.9, 0.8]], [1, 19.0, [0.85, 0.9]], [2, 19.0, [0.8, 0.85]]].forEach(([c, t, k]) => card(149.15 + c * px, t, cw, ch, { fill: C.rose, ticks: k, sw: 0.25, rx: 0.9 }));
-  [[0, 29.4, [0.8, 0.9]], [1, 29.4, [0.9, 0.75]]].forEach(([c, t, k]) => card(153.45 + c * px, t, cw, ch, { fill: C.rose, ticks: k, sw: 0.25, rx: 0.9 }));
-  R(161.25, 43.4, 'N is fixed first', { fs: 6.55, ha: 'center' }); }
+// key: dashed outline = designed; amber outline = chosen design
+{ const kx = B1X, k1 = BT + BLK.h + 5.4, k2 = k1 + 3.4;
+  rect(kx, k1 - 1.3, 3.6, 2.6, { fill: C.indigo, stroke: INK, sw: 0.3, dash: '0.8 0.55' }); R(kx + 5.0, k1, 'dashed: designed, not implemented');
+  rect(kx, k2 - 1.3, 3.6, 2.6, { fill: '#fff', stroke: C.apricot, sw: 0.5 }); R(kx + 5.0, k2, 'amber outline: chosen design'); }
 
-// ================================================================ row 2: frames, titles, reading lines
-const T2 = 53.5, FT = T2 + 9.5, CH = 72;
-const PN = { b: { x: 1.5, w: 53.5 }, c: { x: 59.5, w: 62 }, d: { x: 126, w: 50.5 } };
+// portfolio of N: five chosen cards on the same pitch, each with an amber outline concentric with its card, centred on the row centre line
+rect(PORT.x, PORT.t, PORT.w, PORT.h, { fill: C.palepink, stroke: C.roseD, sw: 0.21, rx: 3 });
+R(PORT.x + PORT.w / 2, PORT.t + 3.0, 'Portfolio of N', { ha: 'center' });
+{ const x0 = PORT.x + (PORT.w - (4 * PX + CS.w)) / 2, t = YM - CS.h / 2 - 1.0;
+  for (let i = 0; i < 5; i++) {
+    const x = x0 + i * PX;
+    const ring = rect(x - 0.25, t - 0.25, CS.w + 0.5, CS.h + 0.5, { fill: 'none', stroke: C.apricot, sw: 0.45, rx: 1.0 });
+    const c = vhhCard(x, t, CS);
+    REG.centres.push({ what: 'ring', ring, card: c });
+    REG.pitch.push({ name: 'portfolio', el: c.el, i, j: 0, x0, t0: t, px: PX, py: PY });
+    ticks(c, `p${i}`, [1.0 + 0.4 * rnd(i + 90), 1.0 + 0.4 * rnd(i + 120)]);
+  }
+  R(PORT.x + PORT.w / 2, t + CS.h + 0.5 + 1.5 + 4.2, 'N is fixed first', { ha: 'center' }); }
+
+// ================================================================ row 2: frames, titles, reading lines (one top, one bottom, one baseline)
 const TT = { b: ['Ranks flip between worlds', 'the worse world counts more'],
   c: ['Top scores can crowd one patch', 'second design on one patch adds less'],
   d: ['Did it touch the epitope?', 'after a design exists'] };
 const LOOK = { b: 'design 1 is first, then tenth; the cautious score picks design 2.',
   c: 'designs 1, 2, 3 all hit patch 1; swapping 3 for 4 covers patch 2.',
-  d: '6 of 10 requested residues are touched; 2 contacts fall outside.' };
+  d: `${CNT.overlap} of ${CNT.requested} requested residues are touched; ${CNT.cOnly} contacts fall outside.` };
+const PNL = {};
 for (const ch of ['b', 'c', 'd']) {
-  const { x, w } = PN[ch];
-  f.letter(ch, x, Tp(T2 + 0.2));
-  R(x + 5.2, T2 + 2.0, TT[ch][0], { bold: true, fs: 7.5 });
-  R(x + 5.2, T2 + 6.2, TT[ch][1], { color: SUB });
-  f.state({ x, y: Tp(FT + CH), w, h: CH }); f.el.lastElementChild.style.background = 'transparent';
-  const lt = FT + CH + 1.3;
-  pill(x, lt, w, 12, '', '', 'grey');
-  const el = f.el.lastElementChild; el.classList.add('look');
-  el.innerHTML = `<span><b>Look for:</b> ${LOOK[ch]}</span>`;
+  const { x, w } = G.PANEL[ch];
+  f.letter(ch, x, Tp(G.T2 + 0.2));
+  const letter = lastEl();
+  const tEl = R(x + 5.2, G.title_t, TT[ch][0], { bold: true, fs: 7.5 });
+  let sEl;
+  if (ch === 'd') { pill(x + 5.2, G.sub_t - 2.1, 11.5, 4.2, 'check', '', 'grey'); const el = lastEl(); el.style.background = '#fff'; el.style.fontWeight = '700'; el.style.borderColor = INK; el.style.borderWidth = '0.8pt';
+    sEl = R(x + 5.2 + 11.5 + 1.4, G.sub_t, TT[ch][1], { color: SUB }); REG.titles.push({ what: 'chip', el }); }
+  else sEl = R(x + 5.2, G.sub_t, TT[ch][1], { color: SUB });
+  f.state({ x, y: Tp(G.FB), w, h: G.FB - G.FT }); lastEl().style.background = 'transparent';
+  const fr = lastEl();
+  pill(x, G.look_t, w, G.look_h, '', '', 'grey'); const lk = lastEl(); lk.classList.add('look');
+  lk.innerHTML = `<span><b>Look for:</b> ${LOOK[ch]}</span>`;
+  REG.frames.push({ ch, fr, lk, tEl, sEl, letter });
+  PNL[ch] = { x, w, pl: x + 3.2, pr: x + w - 2.5, xm: x + w / 2 };
 }
-badge(PN.b.x + 2.4, FT, 1);
-badge(PN.c.x + 2.4, FT, 2);
-{ pill(PN.d.x + PN.d.w - 13.0, FT - 1.4, 11.5, 4.2, 'check', '', 'grey'); const el = f.el.lastElementChild; el.style.background = '#fff'; el.style.fontWeight = '700'; el.style.borderColor = INK; el.style.borderWidth = '0.8pt'; }
+// step badges 1 and 2 at the right end of the title row (same centre line as the titles)
+for (const [ch, n] of [['b', 1], ['c', 2]]) { const p = PNL[ch]; const el = stepBadge(p.x + p.w - 2.4, G.title_t, n, null); REG.titles.push({ what: 'badge', el }); }
 
 // ================================================================ b: ranks flip between worlds
-{ const base = 103, K = 30, LX = 3.2, cx = [21.6, 34.3, 47.0];
-  rect(5, 66.0, 3.4, 2.6, { fill: C.palelilac, sw: 0.3 }); R(9.6, 67.3, 'world 1');
-  rect(24.5, 66.0, 3.4, 2.6, { fill: C.purple, sw: 0.3 }); R(29.1, 67.3, 'world 2');
-  rect(cx[1] - 6.4, 79.5, 12.8, 43.7, { fill: C.cream, stroke: 'none', sw: 0, rx: 1.5 });   // the cautious pick: cream band behind its column
+{ const p = PNL.b, M = G.CARD_M, base = 100.0, K = 22, LX = p.pl + 3.8;
+  const cxs = [p.x + 28.5, p.x + 39.9, p.x + 51.3];
+  const band = rect(cxs[1] - 5.4, G.FT + 1.0, 10.8, row(5) + 2.2 - (G.FT + 1.0), { fill: C.cream, stroke: 'none', sw: 0, rx: 1.5 });   // the cautious pick: cream band behind its column
+  const labels = ['score, world 1', 'score, world 2', 'rank, world 1', 'rank, world 2', 'average', 'cautious score'];
+  labels.forEach((s, k) => onRow(R(LX, row(k), s), k));
+  [[0, C.palelilac], [1, C.purple]].forEach(([k, fill]) => onRow(rect(p.pl, row(k) - 1.3, 2.8, 2.6, { fill, sw: 0.3 }), k));
   DES.forEach((d, i) => {
-    [[-5.5, 0, C.palelilac, INK], [0.3, 1, C.purple, '#fff']].forEach(([off, wi, fill, tc]) => {
-      const h = d.u[wi] * K, bx = cx[i] + off;
-      rect(bx, base - h, 5.2, h, { fill, sw: 0.3 });
-      R(bx + 2.6, base - h + 2.2, d.u[wi].toFixed(1), { ha: 'center', color: tc, bold: wi === 1, fs: 6.55 });
-      R(bx + 2.6, base - h - 2.4, d.rk[wi], { ha: 'center', bold: i === 0 });
+    const cx = cxs[i];
+    const mc = vhhCard(cx - M.w / 2, 68.5, M);
+    stepBadge(cx - M.w / 2, 68.5, i + 1, mc.el);
+    [[-4.8, 0, C.palelilac], [0.4, 1, C.purple]].forEach(([off, wi, fill]) => {
+      const h = d.u[wi] * K, el = rect(cx + off, base - h, 4.4, h, { fill, sw: 0.3 });
+      REG.centres.push({ what: 'bar', el, i, wi, cx, base });
     });
-    R(cx[i], 107.0, `design ${i + 1}`, { ha: 'center', bold: true });
-    R(cx[i], 112.2, d.avg.toFixed(2), { ha: 'center', color: GREYTXT, bold: i === bestAvg });
-    pill(cx[i] - 5.6, 115.6, 11.2, 5.2, d.cs.toFixed(3), '', 'grey');
-    const ch = f.el.lastElementChild; ch.style.background = '#fff'; if (i === bestCs) { ch.style.borderWidth = '1.6pt'; ch.style.borderColor = INK; ch.style.fontWeight = '700'; }
+    // every value is centred on the design's column axis cx (the axis of its card, badge corner pair and bar pair); same format within a row, same 7 pt
+    const val = (k, str, o = {}) => { const el = R(cx, row(k), str, { ha: 'center', ...o }); onRow(el, k); REG.vals.push({ el, cx, str }); };
+    val(0, d.u[0].toFixed(2)); val(1, d.u[1].toFixed(2)); val(2, String(d.rk[0])); val(3, String(d.rk[1]));
+    val(4, d.avg.toFixed(2), { bold: i === bestAvg }); val(5, d.cs.toFixed(2), { bold: i === bestCs });
+    REG.centres.push({ what: 'bcard', el: mc.el, cx });
   });
-  seg(15.5, base, 53.5, base, { sw: 0.3 });
-  R(LX, 112.2, 'average', { color: GREYTXT });
-  R(LX, 118.3, 'cautious\nscore');
-  R(cx[1], 125.6, 'cautious pick', { ha: 'center', bold: true });
-  R(LX, 131.0, 'cautious score leans toward the worse\nworld; between the average and the worst');
+  seg(cxs[0] - 5.7, base, cxs[2] + 5.7, base, { sw: 0.3 });
+  onRow(R(cxs[1], row(6), 'cautious pick', { ha: 'center', bold: true }), 6);
+  onRow(R(LX, row(7), 'cautious score leans toward the worse'), 7);
+  onRow(R(LX, row(8), 'world; between the average and the worst'), 8);
+  REG.centres.push({ what: 'band', el: band, cx: cxs[1] });
 }
 
 // ================================================================ c: top scores can crowd one patch
-{ const x0 = PN.c.x, SC = [65.5, 91.0], CY = 11.6;
-  const labels = [['Top three scores', 'patch 2 not covered'], ['Chosen together', 'both covered']];
-  const ds = [[1, 2, 3], [1, 2, 4]], aims = [[1, 1, 1], [1, 1, 2]];     // design number and patch aimed at, per card
-  SC.forEach((top, s) => {
-    R(x0 + 2.5, top + 2.4, labels[s][0], { bold: true });
-    const cy = top + CY, cx = x0 + 40;
-    const { p1, p2 } = antigen(cx, cy, 8.6, 9.0, s === 0);
-    const P = { 1: p1, 2: p2 };
-    [0, 1, 2].forEach((k) => {
-      const ct = cy - 5.6 + k * 5.6 - 1.6;                  // card top
-      rect(x0 + 3, ct, 12.4, 4.8, { fill: C.rose, sw: 0.25, rx: 0.8 });
-      R(x0 + 3 + 6.2, ct + 2.4, String(ds[s][k]), { ha: 'center', bold: true, fs: 7.5 });
-      const tgt = P[aims[s][k]];
-      rt([[x0 + 15.7, ct + 2.4], [tgt[0] - 1.8, tgt[1] + (k - 1) * 0.9]]);
+{ const p = PNL.c, AG = 'seli__pat', A = 22.0, SCH = 28.3, SA = G.FT + 2.0;
+  const scenes = [{ top: SA, head: 'Top three scores', out: 'patch 2 not covered', cards: [[1, 'R'], [2, 'R'], [3, 'R']] },
+                  { top: SA + SCH, head: 'Chosen together', out: 'both covered', cards: [[1, 'R'], [2, 'R'], [4, 'L']] }];
+  const anch = window.ART[AG].anchors;
+  const slot = (top, k) => top + 4.6 + k * (CS.h + 0.8);
+  scenes.forEach((sc, s) => {
+    const ctr = sc.top + 4.6 + (SCH - 4.6) / 2;                         // centre line of the scene below its header
+    R(p.pl, sc.top + 2.3, sc.head, { bold: true });
+    R(p.pr - CS.w - 3.4, sc.top + 2.3, sc.out, { ha: 'right' });
+    const pic = placePic(AG, p.xm, ctr, A, { x: p.xm, t: ctr });
+    const px1 = pic.x + anch.patch1_edge[0] * pic.w, pt1 = pic.t + anch.patch1_edge[1] * pic.h;
+    const px2 = pic.x + anch.patch2_edge[0] * pic.w, pt2 = pic.t + anch.patch2_edge[1] * pic.h;
+    // amber patch badges on the outer edge of each patch (the arrows end on them); centre = patch edge point + (+-1.9, 0)
+    const bd = [[1, px1 + 1.9, pt1], [2, px2 - 1.9, pt2]];
+    const used = new Set(sc.cards.map((c) => (c[1] === 'R' ? 1 : 2)));
+    bd.forEach(([n, bx, bt]) => { if (!used.has(n)) return; f.badge({ x: bx, y: Tp(bt), n, fam: 'apricot' }); REG.badges.push({ el: lastEl(), x: bx, t: bt }); });
+    // thumbnails with their numbers; arrows end on the patch badge
+    let kR = 0;
+    sc.cards.forEach(([dn, side]) => {
+      const k = side === 'R' ? kR++ : 1;
+      const x = side === 'R' ? p.pr - CS.w : p.pl, t = slot(sc.top, k);
+      const cd = vhhCard(x, t, CS);
+      stepBadge(x, t, dn, cd.el);
+      REG.pitch.push({ name: `c${s}${side}`, el: cd.el, i: 0, j: k, x0: x, t0: slot(sc.top, 0), px: 0, py: CS.h + 0.8 });
+      const [bn, bx, bt] = side === 'R' ? bd[0] : bd[1];
+      const x0a = side === 'R' ? x : x + CS.w, y0a = t + CS.h / 2;   // tail exactly on the edge midpoint of its card
+      const dx = bx - x0a, dy = bt - y0a, L = Math.hypot(dx, dy), r = 1.9 + 0.35;
+      rt([[x0a, y0a], [bx - dx / L * r, bt - dy / L * r]]);
+      REG.arrows.push({ path: f.svg.lastElementChild, card: cd.el, side });
     });
-    R(cx, cy + 9.0 + 2.2, labels[s][1], { ha: 'center' });
   });
-  R(x0 + 40 + 8.6 + 1.4, SC[0] + CY, 'antigen');
-  seg(x0 + 2, 90.4, x0 + 60, 90.4, { stroke: '#777777', sw: 0.2 });
-  // gain of design 2 on patch 1: alone, then after design 1; the white stub is what overlap takes away
-  R(x0 + 2.5, 118.6, 'Gain of design 2 on patch 1', { bold: true });
-  const K = 50, bx = x0 + 3, t1 = 121.0, t2 = 126.0, bh = 3.8;
-  rect(bx, t1, G_ALONE * K, bh, { fill: C.rose, sw: 0.3 });
-  R(bx + 1.4, t1 + 1.95, 'design 2 alone', { fs: 6.55 });
-  R(bx + G_ALONE * K + 1.6, t1 + 1.95, G_ALONE.toFixed(2), { bold: true });
-  rect(bx + G_AFTER * K, t2, (G_ALONE - G_AFTER) * K, bh, { fill: '#fff', stroke: C.roseD, sw: 0.25 });
-  rect(bx, t2, G_AFTER * K, bh, { fill: C.rose, sw: 0.3 });
-  R(bx + 1.4, t2 + 1.95, 'after design 1', { fs: 6.55 });
-  R(bx + G_ALONE * K + 1.6, t2 + 1.95, G_AFTER.toFixed(2), { bold: true });
-  const sx = bx + (G_ALONE + G_AFTER) / 2 * K;
-  seg(sx, t2 + bh, sx, t2 + bh + 1.4, { sw: 0.2 });
-  R(sx, t2 + bh + 2.7, 'lost to overlap', { ha: 'center', fs: 6.55 });
+  seg(p.pl - 1.0, SA + SCH - 0.3, p.pr + 1.0, SA + SCH - 0.3, { stroke: '#777777', sw: 0.2 });
+  // gain of design 2 on patch 1: alone, then after design 1; numbers in one right-aligned column on the shared grid
+  const K = 50, bh = 3.6, xdot = p.pl + G_ALONE * K + 6.5;
+  onRow(R(p.pl, row(5), 'Gain of design 2 on patch 1', { bold: true }), 5);
+  [[6, G_ALONE, 'design 2 alone'], [7, G_AFTER, 'after design 1']].forEach(([k, v, lab]) => {
+    onRow(rect(p.pl, row(k) - bh / 2, v * K, bh, { fill: C.rose, sw: 0.3 }), k);
+    onRow(R(p.pl + 1.4, row(k), lab), k);
+    const n = num(xdot, row(k), v.toFixed(2)); onRow(n.b, k);
+  });
+  rect(p.pl + G_AFTER * K, row(7) - bh / 2, (G_ALONE - G_AFTER) * K, bh, { fill: '#fff', stroke: C.roseD, sw: 0.25 });
+  const sx = p.pl + (G_ALONE + G_AFTER) / 2 * K;
+  seg(sx, row(7) + bh / 2, sx, row(8) - 1.7, { sw: 0.2 });
+  onRow(R(sx, row(8), 'lost to overlap', { ha: 'center' }), 8);
 }
 
-// ================================================================ d: did it touch the epitope? (two overlapping circles)
-{ const rA = 13.5, rB = 12.1, dd = 15.5, cy = 91.0;
-  const xA = PN.d.x + (PN.d.w - (rA + dd + rB)) / 2 + rA, xB = xA + dd, xL = xA - rA, xR = xB + rB;
-  // hatch: amber ground with rose stripes, clipped to a convex region by scanning (vector, no pattern, no clipPath)
-  const hatch = (inside, x0, t0, x1, t1) => {
-    for (let c = x0 + t0; c <= x1 + t1; c += 1.5) {
-      let a = null, b = null;
-      for (let y = t0; y <= t1; y += 0.04) { const x = c - y; if (inside(x, y)) { if (!a) a = [x, y]; b = [x, y]; } }
-      if (a && b) seg(a[0], a[1], b[0], b[1], { stroke: C.rose, sw: 0.7 });
-    } };
-  const inA = (x, y) => (x - xA) ** 2 + (y - cy) ** 2 <= rA * rA, inB = (x, y) => (x - xB) ** 2 + (y - cy) ** 2 <= rB * rB;
-  S('circle', { cx: xA, cy, r: rA, fill: C.apricot, stroke: 'none' });
-  S('circle', { cx: xB, cy, r: rB, fill: C.rose, stroke: 'none' });
-  { const pts = []; for (let y = cy - rB; y <= cy + rB; y += 0.05) { const a = Math.sqrt(Math.max(0, rA * rA - (y - cy) ** 2)), b = Math.sqrt(Math.max(0, rB * rB - (y - cy) ** 2));
-      const lo = Math.max(xA - a, xB - b), hi = Math.min(xA + a, xB + b); if (lo < hi) pts.push([lo, hi, y]); }
-    const d = pts.map((q) => `${q[0]},${q[2]}`).join(' L') + ' L' + pts.slice().reverse().map((q) => `${q[1]},${q[2]}`).join(' L');
-    S('path', { d: 'M' + d + ' Z', fill: C.apricot, stroke: 'none' }); }
-  hatch((x, y) => inA(x, y) && inB(x, y), xB - rB, cy - rB, xA + rA, cy + rB);
-  S('circle', { cx: xA, cy, r: rA, fill: 'none', stroke: INK, 'stroke-width': 0.35 });
-  S('circle', { cx: xB, cy, r: rB, fill: 'none', stroke: INK, 'stroke-width': 0.35 });
-  R(xL, 72.8, 'Requested epitope: 10', { bold: true });
-  R(xR, 108.2, 'Contacted: 8', { bold: true, ha: 'right' });
-  [[(xL + (xB - rB)) / 2, CNT.eOnly], [((xB - rB) + (xA + rA)) / 2, CNT.both], [((xA + rA) + xR) / 2, CNT.cOnly]].forEach(([x, n]) => {
-    rect(x - 2.4, cy - 2.0, 4.8, 4.0, { fill: '#fff', sw: 0.25, rx: 1.0 }); R(x, cy, String(n), { ha: 'center', bold: true, fs: 7.5 }); });
-  // one key for the panel
-  [['A', 'epitope only', 116.2], ['S', 'overlap', 120.6], ['B', 'contact only', 125.0]].forEach(([k, lab, t]) => {
-    rect(xL, t - 1.5, 4.4, 3.0, { fill: k === 'B' ? C.rose : C.apricot, sw: 0.3 });
-    if (k === 'S') hatch((x, y) => x >= xL && x <= xL + 4.4 && y >= t - 1.5 && y <= t + 1.5, xL, t - 1.5, xL + 4.4, t + 1.5);
-    rect(xL, t - 1.5, 4.4, 3.0, { fill: 'none', sw: 0.3 }); R(xL + 6.2, t, lab);
+// ================================================================ d: did it touch the epitope?
+{ const p = PNL.d, AG = 'seli__inset', visH = 46.0, cw = 39.2, ct = G.FT + 2.0, chh = 50.6;
+  const cd = card(p.xm - cw / 2, ct, cw, chh, { sw: 0.3, rx: 1.0 });
+  placePic(AG, p.xm, ct + chh / 2, visH, cd);
+  const xl = p.xm - cw / 2, xr = p.xm + cw / 2, lx = xl + 5.0;
+  const classes = [[4, 'epitope only', CNT.eOnly, C.apricot, C.apricotD], [5, 'overlap', CNT.overlap, C.apricot, C.roseD], [6, 'contact only', CNT.cOnly, C.rose, C.roseD]];
+  classes.forEach(([k, lab, n, fill, edge]) => {
+    onRow(rect(xl, row(k) - 1.5, 3.4, 3.0, { fill, stroke: edge, sw: 0.55 }), k);
+    onRow(R(lx, row(k), lab), k); const nn = num(xr, row(k), String(n)); onRow(nn.a, k);
   });
+  seg(xl, row(6) + 2.2, xr, row(6) + 2.2, { stroke: '#777777', sw: 0.2 });
+  [[7, 'requested', CNT.requested], [8, 'contacted', CNT.contacted]].forEach(([k, lab, n]) => { onRow(R(lx, row(k), lab), k); const nn = num(xr, row(k), String(n)); onRow(nn.a, k); });
 }
 
 // ================================================================ boundary line
-R(GL, 151.8, 'Provisional values in b to d. Source: Methods, selection.', { fs: 6.55 });
+R(G.GL, G.look_t + G.look_h + 3.6, 'Provisional values in b to d. Source: Methods, selection.', { fs: 6.55 });
+
+// ================================================================ build-time assertions (tolerance 0.25 mm)
+{ const fails = [], eq = (a, b, w, tol = TOL) => { if (!(Math.abs(a - b) <= tol)) fails.push(`${w}: ${a.toFixed(3)} vs ${b.toFixed(3)}`); };
+  // 1 number badges: centre on the owner's top-left corner (or on the patch edge point), one size
+  REG.badges.forEach((b, i) => { const r = mm(b.el), o = b.owner ? mm(b.owner) : null; eq(r.cx, o ? o.l : b.x, `badge ${i} x`); eq(r.ct, o ? o.t : b.t, `badge ${i} t`); eq(r.w, 3.8, `badge ${i} size`); eq(r.h, 3.8, `badge ${i} size`); });
+  // 2 pictures: centre of mass of the visible pixels on the owner's centre; visible box inside the card with a margin of at least 0.3 mm
+  REG.pics.forEach((q) => { const P = PIC[q.name], r = mm(q.el);
+    eq(r.l + P.com[0] * r.w, q.cx, `${q.name} COM x`); eq(r.t + P.com[1] * r.h, q.ct, `${q.name} COM t`);
+    if (q.owner.w !== undefined) { eq(q.owner.x + q.owner.w / 2, q.cx, `${q.name} card centre x`); eq(q.owner.t + q.owner.h / 2, q.ct, `${q.name} card centre t`);
+      const bl = r.l + P.box[0] * r.w, br = r.l + P.box[2] * r.w, bt = r.t + P.box[1] * r.h, bb = r.t + P.box[3] * r.h, m = [bl - q.owner.x, q.owner.x + q.owner.w - br, bt - q.owner.t, q.owner.t + q.owner.h - bb];
+      if (Math.min(...m) < 0.3) fails.push(`${q.name} visible box too close to its card (${m.map((v) => v.toFixed(2)).join(', ')})`); } });
+  // 3 thumbnails on one pitch (measured on the cards)
+  REG.pitch.forEach((q, i) => { const r = mm(q.el); eq(r.l, q.x0 + q.i * q.px, `${q.name} ${i} pitch x`); eq(r.t, q.t0 + q.j * q.py, `${q.name} ${i} pitch t`); });
+  // 4 frames: one top, one bottom; reading lines one top and height; letters, titles, sub-lines, step badges and the chip on shared lines
+  const f0 = mm(REG.frames[0].fr), l0 = mm(REG.frames[0].lk), tt0 = mm(REG.frames[0].tEl), ss0 = mm(REG.frames[0].sEl), le0 = mm(REG.frames[0].letter);
+  REG.frames.forEach((q) => { const r = mm(q.fr), l = mm(q.lk), a = mm(q.tEl), s = mm(q.sEl), le = mm(q.letter);
+    eq(r.t, G.FT, `frame ${q.ch} top`); eq(r.b, G.FB, `frame ${q.ch} bottom`); eq(r.t, f0.t, `frame ${q.ch} top vs b`); eq(r.b, f0.b, `frame ${q.ch} bottom vs b`);
+    eq(l.t, l0.t, `look ${q.ch} top`); eq(l.h, l0.h, `look ${q.ch} height`); eq(l.t, r.b + 1.3, `look ${q.ch} gap`);
+    eq(a.ct, tt0.ct, `title ${q.ch}`); eq(s.ct, ss0.ct, `sub-line ${q.ch}`); eq(le.t, le0.t, `letter ${q.ch}`); });
+  REG.titles.forEach((q, i) => { const r = mm(q.el); eq(r.ct, q.what === 'chip' ? ss0.ct : tt0.ct, `${q.what} ${i} centre line`); });
+  // 5 numbers: decimal alignment in fixed columns (integer part ends at the column, fraction starts there), centred under their design, one size
+  const fs0 = getComputedStyle(REG.nums[0].a).fontSize;
+  REG.nums.forEach((n, i) => { const a = mm(n.a); eq(a.r, n.xdot, `number ${n.str} (${i}) integer part right edge`);
+    if (n.b) { const b = mm(n.b); eq(b.l, n.xdot, `number ${n.str} (${i}) fraction left edge`); if (n.cx !== undefined) eq((a.l + b.r) / 2, n.cx, `number ${n.str} (${i}) centred under its design`, 0.5); }
+    if (getComputedStyle(n.a).fontSize !== fs0) fails.push(`number ${n.str} (${i}) font size`); });
+  // 5b values of panel b: centred on the design column axis, one font size
+  REG.vals.forEach((v, i) => { eq(mm(v.el).cx, v.cx, `value ${v.str} (${i}) centred on its design axis`); if (getComputedStyle(v.el).fontSize !== fs0) fails.push(`value ${v.str} (${i}) font size`); });
+  // 5c panel c: the cards of both columns on one x grid (left column at the panel's left margin, right column mirrored), arrow tails exactly on the card edge midpoints
+  { const pc = PNL.c; REG.pitch.filter((q) => q.name.startsWith('c')).forEach((q) => { const r = mm(q.el); const ok = Math.abs(r.l - pc.pl) <= TOL || Math.abs(r.r - pc.pr) <= TOL; if (!ok) fails.push(`panel c card ${q.name} off the two-column grid (${r.l.toFixed(2)}, ${r.r.toFixed(2)})`); });
+    REG.arrows.forEach((a, i) => { const m = /^M\s*([-\d.e]+)[ ,]+([-\d.e]+)/.exec(a.path.getAttribute('d')), c = mm(a.card);
+      eq(parseFloat(m[1]), a.side === 'R' ? c.l : c.r, `arrow ${i} tail x on the card edge`); eq(parseFloat(m[2]), c.ct, `arrow ${i} tail t on the card edge midpoint`); }); }
+  // 6 the shared row grid of the lower blocks of b, c and d
+  REG.rows.forEach((q, i) => { eq(mm(q.el).ct, row(q.k), `row ${q.k} element ${i}`, 0.4); });
+  // 7 bars: pair centred on the column, one baseline; ticks centred under the card on one baseline; rings concentric; band on the column
+  REG.centres.forEach((q) => { const r = q.el ? mm(q.el) : null;
+    if (q.what === 'bar') { eq(r.b, q.base, `bar ${q.i}.${q.wi} baseline`); eq(r.cx, q.cx + (q.wi === 0 ? -2.6 : 2.6), `bar ${q.i}.${q.wi} offset`); }
+    if (q.what === 'ring') { const a = mm(q.ring); eq(a.cx, q.card.x + q.card.w / 2, 'ring x'); eq(a.ct, q.card.t + q.card.h / 2, 'ring t'); }
+    if (q.what === 'tick') { eq(r.cx, q.cx + (q.side === 'l' ? -0.7 : 0.7), `tick ${q.key} ${q.side} x`); eq(r.b, q.base, `tick ${q.key} ${q.side} baseline`); }
+    if (q.what === 'band') eq(r.cx, q.cx, 'pick band centre');
+    if (q.what === 'bcard') eq(r.cx, q.cx, 'panel b card centre on its design axis'); });
+  // 8 row a: pills one size and centred on their blocks, containers and blocks on the centre line
+  REG.same.forEach((q, i) => { const r = mm(q.el), r0 = mm(REG.same[0].el); eq(r.w, r0.w, `pill ${i} width`); eq(r.h, r0.h, `pill ${i} height`); eq(r.cx, q.cx, `pill ${i} centred on its block`); });
+  eq(mm(REG.same[0].el).t, mm(REG.same[1].el).t, 'KL and rule pills share a top');
+  eq(mm(block1).ct, YM, 'block 1 centre line'); eq(mm(block2).ct, YM, 'block 2 centre line'); eq(POOL.t + POOL.h / 2, YM, 'pool centre line'); eq(PORT.t + PORT.h / 2, YM, 'portfolio centre line');
+  if (fails.length) throw new Error('figS_sel_i alignment (' + fails.length + '): ' + fails.slice(0, 14).join(' | '));
+}
 </script></body></html>

@@ -71,7 +71,7 @@ Plan Gamma = diag(0.4, 0.3), reference masses mu_R = mu_E = (0.5, 0.5), cost C =
 
 Unmatched mass 0.3 per side (0.1 and 0.2 for the two rows, and the same for the columns); each marginal KL = 0.05749. The objective terms 0.05749 + 0.05749 + 0.05427 = 0.16926 with a cost term of 0.00000 belong to another plate. The plan is written by hand, not solver output.
 
-## Table T5: placement counts (panel d) and the metrics they give
+## Table T5: placement counts of the old plate (figS_sel_g) and the metrics they give; the new panel d uses the real counts of T8
 
 | Quantity | Value |
 |---|---|
@@ -81,25 +81,40 @@ Unmatched mass 0.3 per side (0.1 and 0.2 for the two rows, and the same for the 
 | Coverage R_E = 6/10 | 0.60 |
 | EpiF1 = 2 x 6 / (12 + 4 + 2) | 0.667 |
 
-Epitope registration reuses P_E, R_E and EpiF1 of the conditioning section, computed on the selected pose (Judging and specificity). The c1 render of PDB 1MEL (c1__ag) shows 24 epitope residues, not 10, so no structure sits in panel d.
+Epitope registration reuses P_E, R_E and EpiF1 of the conditioning section, computed on the selected pose (Judging and specificity). These were hand-chosen counts (10 requested = 4 + 6, 8 contacted = 6 + 2); the new panel d shows a real render and the counts of T8.
 
 ## Table T6: values drawn in panel b (provisional; designs 2 and 3 are chosen for the picture)
 
-World 1 and world 2 have reference weights (0.5, 0.5); eta = 2. One rule gives every cautious score: U_ent = -(1/eta) log( 0.5 exp(-eta U_1) + 0.5 exp(-eta U_2) ). The page computes the numbers from this rule and asserts them at load (0.515, 0.5475, 0.490). Ranks are among a pool of 10 designs; the seven designs not drawn are assumed to score below 0.4 in world 1, and in world 2 one scores above 0.6 and six score between 0.3 and 0.5.
+World 1 and world 2 have reference weights (0.5, 0.5); eta = 2. One rule gives every cautious score: U_ent = -(1/eta) log( 0.5 exp(-eta U_1) + 0.5 exp(-eta U_2) ). The page computes the numbers from this rule and asserts them at load (0.515, 0.5278, 0.490) and that each cautious score lies strictly between the worst world and the average. All scores are printed with two decimals. Ranks are among a pool of 10 designs; the seven designs not drawn are assumed to score below 0.4 in world 1, and in world 2 one scores above 0.6 and six score between 0.3 and 0.4.
 
-| Design | U (world 1, world 2) | Rank (world 1, world 2) | Average | Worst world | Cautious score U_ent (shown) |
-|---|---|---|---|---|---|
-| 1 | (0.9, 0.3) | (1st, 10th) | 0.60 | 0.3 | 0.515 (0.515; the manuscript's check example) |
-| 2 | (0.6, 0.5) | (2nd, 3rd) | 0.55 | 0.5 | 0.5475 (0.548) |
-| 3 | (0.4, 0.6) | (3rd, 2nd) | 0.50 | 0.4 | 0.490 (0.490) |
+| Design | U (world 1, world 2) | Rank (world 1, world 2) | Average | Worst world | Cautious score U_ent (printed) | Weights nu* (world 1, world 2) |
+|---|---|---|---|---|---|---|
+| 1 | (0.9, 0.3) | (1, 10) | 0.60 | 0.3 | 0.5149 (0.51; the manuscript's check example, 0.515) | (0.231, 0.769) |
+| 2 | (0.7, 0.4) | (2, 3) | 0.55 | 0.4 | 0.5278 (0.53) | (0.354, 0.646) |
+| 3 | (0.4, 0.6) | (3, 2) | 0.50 | 0.4 | 0.4901 (0.49) | (0.599, 0.401) |
 
-The average would pick design 1 (0.60); the cautious score picks design 2 (0.548 against 0.515 and 0.490). The cautious score lies strictly between the worst world and the average in each row, and the weights shift toward the worse world: nu* = (0.231, 0.769) for design 1, (0.45, 0.55) for design 2, (0.599, 0.401) for design 3 (the worse world is world 2, world 2 and world 1 respectively). Design 1 is the manuscript's own check example; designs 2 and 3 are not in the manuscript.
+The average picks design 1 (0.60); the cautious score picks design 2 (0.53 against 0.51 and 0.49). In each row the cautious score lies strictly between the worst world and the average, and the weights shift toward the worse world (world 2, world 2 and world 1 respectively). Design 1 is the manuscript's own check example; designs 2 and 3 are not in the manuscript. Design 2 was (0.6, 0.5) in the first version of the plate (cautious 0.5475); it became (0.7, 0.4) so that the cautious score and the average differ at two decimals (0.53 against 0.55).
 
 ## Table T7: panel c, which designs aim where (pictogram choices, no data)
 
 | Row | Designs | Aimed at | Reading |
 |---|---|---|---|
 | Top three scores | 1, 2, 3 | patch 1, patch 1, patch 1 | patch 2 not covered |
-| Chosen together | 1, 2, 4 | patch 1, patch 1, patch 2 | both patches covered; design 4 replaces design 3 |
+| Chosen together | 1, 2, 4 | patch 1, patch 1, patch 2 | both covered; design 4 replaces design 3 |
 
-Gain bars (manuscript check, two targets of weight 1, p(A) = (0.8, 0.1), p(B) = (0.2, 0.7)): in the figure design 2 plays B and design 1 plays A. Alone 0.713 (shown 0.71); after design 1 0.598 (shown 0.60); the stub is the difference, 0.115.
+Gain bars (manuscript check, two targets of weight 1, p(A) = (0.8, 0.1), p(B) = (0.2, 0.7)): in the figure design 2 plays B and design 1 plays A. Alone 0.713 (printed 0.71); after design 1 0.598 (printed 0.60); the stub is the difference, 0.115. The page asserts both values from the formula log(1 + p / (1 + S)).
+
+## Table T8: the residue sets of panels c and d (PDB 1MEL, lysozyme chain L, author numbering)
+
+Computed and asserted by `struct/render_fig_sel_i.py` (group `seli`); written to `struct/out_G/seli.data.json`. Contact rule: any atom within 4.5 angstrom of the VHH, protein only (24 residues, equal to the lysozyme residues of `tables/fig_modules_1_contacts.csv`). Exposed: residue SASA over 50 A^2 (Shrake-Rupley, lysozyme alone).
+
+| Set | Residues | Count |
+|---|---|---|
+| Contacted (the project's contact definition) | 35, 46, 47, 48, 50, 52, 57, 58, 59, 61, 62, 63, 73, 75, 98, 101, 103, 106, 107, 108, 109, 112, 113, 116 | 24 |
+| Requested (also patch 1 of panel c): the 10 exposed residues with C-alpha nearest the centroid of the contacted C-alpha | 44, 46, 62, 75, 97, 103, 106, 107, 109, 112 | 10 |
+| Overlap (requested and contacted) | 46, 62, 75, 103, 106, 107, 109, 112 | 8 |
+| Requested only | 44, 97 | 2 |
+| Contacted only | 35, 47, 48, 50, 52, 57, 58, 59, 61, 63, 73, 98, 101, 108, 113, 116 | 16 |
+| Patch 2 of panel c: the 10 exposed, non-contacted, non-requested residues nearest the one whose direction from the centroid is closest to 90 degrees from patch 1 (anchor residue 22, centroid angle between the two patches 94 degrees) | 13, 18, 19, 21, 22, 23, 96, 100, 102, 121 | 10 |
+
+Precision of the contact set against the request, P = 8/24 = 0.33, coverage R = 8/10 = 0.80 (the metrics of the conditioning section; not printed in the figure, whose reading line quotes the counts). The contact set is that of the native VHH in 1MEL and stands in for the contacts of a design; the requested patch is a chosen target, not an annotation of the entry.
